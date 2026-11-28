@@ -578,6 +578,72 @@ async function checkWrittenSearchSidebar(send, events, args) {
   return failures;
 }
 
+async function checkReviewSearchScope(send, events, args) {
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 1280,
+    height: 1000,
+    deviceScaleFactor: 1,
+    mobile: false
+  });
+  events.length = 0;
+  await send("Page.navigate", { url: urlFor(args.base, "/#/review") });
+  const ready = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector("[data-review-search-input]"))`, 15000);
+  await sleep(300);
+  const problems = [];
+  if (!ready) problems.push("review search not ready");
+  const initial = await evaluate(send, `({
+    scopes: document.querySelectorAll("[data-review-search-scope]").length,
+    savedActive: Boolean(document.querySelector('[data-review-search-scope="saved"]') && document.querySelector('[data-review-search-scope="saved"]').classList.contains("is-active")),
+    placeholder: document.querySelector("[data-review-search-input]") ? document.querySelector("[data-review-search-input]").placeholder : ""
+  })`);
+  if (initial.scopes !== 2) problems.push("scope buttons " + initial.scopes);
+  if (!initial.savedActive) problems.push("saved scope not active");
+  if (initial.placeholder.indexOf("目前複習清單") === -1) problems.push("saved placeholder " + initial.placeholder);
+
+  await evaluate(send, `document.querySelector('[data-review-search-scope="all"]').click()`);
+  const allActive = await waitFor(send, `document.querySelector('[data-review-search-scope="all"]').classList.contains("is-active") && document.querySelector("[data-review-search-input]").placeholder.indexOf("全題庫") !== -1`, 5000);
+  await evaluate(send, `(() => {
+    const input = document.querySelector("[data-review-search-input]");
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+    setter.call(input, "存續");
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  })()`);
+  const allResults = await waitFor(send, `document.querySelectorAll("[data-review-select]").length > 0 && Boolean(document.querySelector("[data-review-toggle]"))`, 15000);
+  const addKey = allResults ? await evaluate(send, `document.querySelector("[data-review-toggle]").dataset.reviewToggle`) : "";
+  if (!allActive) problems.push("all scope not active");
+  if (!allResults || !addKey) problems.push("all-scope results missing");
+  if (addKey) {
+    await evaluate(send, `document.querySelector('[data-review-toggle=${JSON.stringify(addKey)}]').click()`);
+    const added = await waitFor(send, `!document.querySelector('[data-review-toggle=${JSON.stringify(addKey)}]')`, 5000);
+    if (!added) problems.push("add from review search failed");
+
+    await evaluate(send, `document.querySelector('[data-review-search-scope="saved"]').click()`);
+    const savedActive = await waitFor(send, `document.querySelector('[data-review-search-scope="saved"]').classList.contains("is-active") && Boolean(document.querySelector('[data-review-select=${JSON.stringify(addKey)}]'))`, 5000);
+    const savedState = await evaluate(send, `({
+      addButtons: document.querySelectorAll("[data-review-toggle]").length,
+      resultCount: document.querySelectorAll("[data-review-select]").length
+    })`);
+    if (!savedActive) problems.push("added item missing from saved scope");
+    if (savedState.addButtons) problems.push("saved scope shows add buttons " + savedState.addButtons);
+
+    await evaluate(send, `document.querySelector('[data-review-select=${JSON.stringify(addKey)}]').click()`);
+    const removeReady = await waitFor(send, `Boolean(document.querySelector('[data-review-remove=${JSON.stringify(addKey)}]'))`, 5000);
+    if (!removeReady) problems.push("review remove button missing");
+    if (removeReady) {
+      await evaluate(send, `document.querySelector('[data-review-remove=${JSON.stringify(addKey)}]').click()`);
+      const removed = await waitFor(send, `!document.querySelector('[data-review-select=${JSON.stringify(addKey)}]')`, 5000);
+      if (!removed) problems.push("review cleanup failed");
+    }
+  }
+
+  if (problems.length) {
+    console.log("FAIL review search scope — " + problems.join("; "));
+  } else {
+    console.log("ok   review search scope");
+  }
+  return problems.length ? 1 : 0;
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const connection = await connect(args.cdp);
@@ -656,6 +722,9 @@ async function main() {
     }
     if (args.only.indexOf("past-exam") !== -1) {
       failed += await checkPracticeNext(send, events, args);
+    }
+    if (args.only.indexOf("review") !== -1 || args.only.indexOf("review-search") !== -1) {
+      failed += await checkReviewSearchScope(send, events, args);
     }
     ws.close();
     if (failed) {
@@ -888,6 +957,7 @@ async function main() {
 
   failed += await checkWrittenSearchSidebar(send, events, args);
   failed += await checkPracticeNext(send, events, args);
+  failed += await checkReviewSearchScope(send, events, args);
 
   // 404 page only when testing a remote origin (local Python server has its own 404).
   if (args.remote) {

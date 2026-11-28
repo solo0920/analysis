@@ -176,7 +176,7 @@
 - **SC-003**: 切換前後 `scrollY` 差異 ≤ 1px；搜尋輸入框與篩選列容器 DOM 身分不變。
 - **SC-004**: 從預設 115 年切換到 113 年時，年度晶片立即更新，載入完成後摘要顯示 113 年題數；整個過程沒有全頁空白。
 - **SC-005**: 「存續期間」在 115 年（全部次別）為 5 筆、全部年度為 58 筆；搜尋字串在年度切換後保留。
-- **SC-006**: `check-ui.js` 現有 56 組路由／viewport／theme 檢查與新增無閃爍檢查全數通過。
+- **SC-006**: `check-ui.js` 現有 60 組路由／viewport／theme 檢查與新增無閃爍檢查全數通過。
 - **SC-007**: `#/past-exams/written` 未搜尋時 sidebar 顯示 348 題、右側顯示第一題；搜尋「存續期間」7 筆、「股東會」13 筆；1280px 時 sidebar 在左、題卡在右，390px 時上下堆疊且 sidebar 可捲動；預設第一筆、點第二筆後右側題卡與 active 同步；清除搜尋恢復 348 題 sidebar。
 - **SC-008**: 目標式檢查 `check-ui.js --only written-exams` 涵蓋 390／1280、深淺主題、未搜尋 348 題 sidebar、搜尋 sidebar、點選切換、預設展開參考解答與清除恢復；`file://` 與正式站同路由通過，0 `.katex-error`、0 水平溢出。
 - **SC-009**: `#/past-exams` 未搜尋時 sidebar 顯示目前篩選題目（115 年全部次別為 252 題）、右側顯示第一題；點第二題後右側題幹與 active 同步；搜尋「存續期間」sidebar 顯示符合結果，點結果可載入右側面板；清除搜尋恢復目前篩選題目。
@@ -192,7 +192,7 @@
 
 - **預設範圍**：本次修改的檔案＋直接受影響的路由與互動。計算／申論題 sidebar 變更只跑 `bash site/scripts/verify.sh` 與 `node site/scripts/check-ui.js --only written-exams`；選擇題 sidebar 變更只跑 `--only past-exams`。
 - **相關互動**：`written-exams`／`written-search` 必須加跑 sidebar 配置、預設參考解答、點選切換與清除恢復；`past-exams`／`past-search`／`past-exam` 必須加跑練習 sidebar 題目列表、搜尋、點選切換與清除恢復；`past-exam` 另加跑練習模式下一題檢查。
-- **全站 smoke test**：只在修改 router、全站 CSS／design token、跨頁共用元件、搜尋索引、`check-ui.js` 本身，或使用者明確要求時執行完整 56 組。
+- **全站 smoke test**：只在修改 router、全站 CSS／design token、跨頁共用元件、搜尋索引、`check-ui.js` 本身，或使用者明確要求時執行完整 60 組。
 - **未執行全站 smoke test 時**：changelog／`documents/content_review_checklist.md` 必須明確記錄已測路由、viewport／theme、`file://`、正式站結果與「未執行全站 smoke test」，不得寫成「全站通過」。
 
 ## Out of Scope

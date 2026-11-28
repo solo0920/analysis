@@ -392,7 +392,7 @@
   let reviewExplanationsPromise = null;
   let reviewStorageMode = "idb";
   let reviewDbPromise = null;
-  const reviewState = { selectedKey: "", subject: "all", query: "", previewKey: "" };
+  const reviewState = { selectedKey: "", subject: "all", query: "", previewKey: "", searchScope: "saved" };
   const REVIEW_SEARCH_LIMIT = 20;
   const reviewSearchState = {
     index: null,
@@ -1014,6 +1014,30 @@
     }
   }
 
+  function selectReviewSearchScope(scope) {
+    if (scope !== "saved" && scope !== "all") {
+      return;
+    }
+    reviewState.searchScope = scope;
+    reviewState.previewKey = "";
+    if (reviewSearchActive()) {
+      prepareReviewSearchResults();
+      updateReviewSearchDom();
+      if (scope === "all") {
+        const query = String(reviewState.query || "");
+        ensureReviewSearchIndex().then(function (index) {
+          if (!index || !isReviewRoute() || reviewSearchScope() !== "all" || String(reviewState.query || "") !== query) {
+            return;
+          }
+          prepareReviewSearchResults();
+          updateReviewSearchDom();
+        });
+      }
+      return;
+    }
+    updateReviewSearchDom();
+  }
+
   function handleReviewClick(event) {
     const toggle = event.target.closest("[data-review-toggle]");
     if (toggle) {
@@ -1044,6 +1068,12 @@
     if (clearSearch) {
       event.preventDefault();
       clearReviewSearch();
+      return true;
+    }
+    const searchScope = event.target.closest("[data-review-search-scope]");
+    if (searchScope) {
+      event.preventDefault();
+      selectReviewSearchScope(searchScope.dataset.reviewSearchScope);
       return true;
     }
     const clear = event.target.closest("[data-review-clear]");
@@ -1161,6 +1191,29 @@
 
   function reviewSearchActive() {
     return Boolean(String(reviewState.query || "").trim());
+  }
+
+  function reviewSearchScope() {
+    return reviewState.searchScope === "all" ? "all" : "saved";
+  }
+
+  function reviewSearchEntriesForScope(scope) {
+    if (scope !== "all" && !reviewKeys.size) {
+      return [];
+    }
+    const entries = reviewSearchEntries();
+    if (scope === "all") {
+      return entries;
+    }
+    return entries.filter(function (entry) {
+      return reviewKeys.has(entry.key);
+    });
+  }
+
+  function reviewSearchPlaceholder() {
+    return reviewSearchScope() === "all"
+      ? "模糊搜尋全題庫：題幹、選項或關鍵字…"
+      : "模糊搜尋目前複習清單：題幹、選項或關鍵字…";
   }
 
   function reviewSearchMatchesSubject(entry) {
@@ -1331,13 +1384,15 @@
     return reviewSearchState.promise;
   }
 
-  function performReviewSearch(query, limit) {
+  function performReviewSearch(query, limit, scope) {
     const normalizedQuery = normalize(query);
     const max = Math.max(1, limit || REVIEW_SEARCH_LIMIT);
     if (!normalizedQuery) {
       return { results: [], total: 0 };
     }
-    const entries = reviewSearchEntries();
+    const searchScope = scope || reviewSearchScope();
+    const entries = reviewSearchEntriesForScope(searchScope);
+    const useIndex = searchScope === "all";
     const matches = new Map();
     entries.forEach(function (entry) {
       if (!reviewSearchMatchesSubject(entry)) {
@@ -1355,7 +1410,7 @@
         : 400 - Math.min(fullIndex, 200);
       matches.set(entry.key, { entry: entry, relevance: relevance });
     });
-    if (reviewSearchState.index && reviewSearchState.source === entries) {
+    if (useIndex && reviewSearchState.index && reviewSearchState.source === reviewSearchEntries()) {
       reviewSearchState.index.search(String(query), {
         limit: Math.max(max * 4, 48),
         filter: reviewSearchMatchesSubject
@@ -1407,7 +1462,7 @@
       reviewState.previewKey = "";
       return;
     }
-    const payload = performReviewSearch(reviewState.query, REVIEW_SEARCH_LIMIT);
+    const payload = performReviewSearch(reviewState.query, REVIEW_SEARCH_LIMIT, reviewSearchScope());
     reviewSearchState.results = payload.results;
     reviewSearchState.total = payload.total;
     if (!reviewSearchState.results.some(function (entry) {
@@ -1421,30 +1476,41 @@
   }
 
   function reviewSearchStatusText() {
+    const scope = reviewSearchScope();
     if (!reviewSearchActive()) {
-      return "搜尋全部題目：選擇題、計算／申論題與考前猜題";
+      return scope === "all"
+        ? "搜尋全部題目：選擇題、計算／申論題與考前猜題"
+        : "搜尋目前複習清單（" + reviewFilteredItems().length + " 題）";
     }
     const total = reviewSearchState.total || reviewSearchState.results.length;
-    if (reviewSearchState.status === "loading") {
-      return "找到 " + total + " 題 · 模糊索引建立中…";
+    const scopeLabel = scope === "all" ? "全題庫" : "目前清單";
+    if (scope === "all" && reviewSearchState.status === "loading") {
+      return scopeLabel + " · 找到 " + total + " 題 · 模糊索引建立中…";
     }
-    if (reviewSearchState.status === "error") {
-      return "找到 " + total + " 題 · 模糊索引不可用，已使用字串比對";
+    if (scope === "all" && reviewSearchState.status === "error") {
+      return scopeLabel + " · 找到 " + total + " 題 · 模糊索引不可用，已使用字串比對";
     }
-    return "找到 " + total + " 題";
+    return scopeLabel + " · 找到 " + total + " 題";
   }
 
   function renderReviewSearchBox() {
     const query = reviewState.query || "";
+    const scope = reviewSearchScope();
     return [
       '<div class="past-exam-search-shell review-search-shell">',
       '  <div class="past-exam-search-field">',
       '    <span class="past-exam-search-icon" aria-hidden="true">⌕</span>',
-      '    <label class="sr-only" for="review-search-input">搜尋全部複習題目</label>',
-      '    <input id="review-search-input" class="past-exam-search-input" type="search" data-review-search-input value="' + escapeHtml(query) + '" placeholder="模糊搜尋全部題目：題幹、選項或關鍵字…" autocomplete="off" enterkeyhint="search" aria-controls="review-sidebar" aria-describedby="review-search-status">',
+      '    <label class="sr-only" for="review-search-input">' + (scope === "all" ? "搜尋全部題目" : "搜尋目前複習清單") + '</label>',
+      '    <input id="review-search-input" class="past-exam-search-input" type="search" data-review-search-input value="' + escapeHtml(query) + '" placeholder="' + escapeHtml(reviewSearchPlaceholder()) + '" autocomplete="off" enterkeyhint="search" aria-controls="review-sidebar" aria-describedby="review-search-status">',
       '    <button class="past-exam-search-clear" type="button" data-review-search-clear aria-label="清除複習題搜尋"' + (query ? "" : " hidden") + '>✕</button>',
       '  </div>',
-      '  <div class="review-search-meta"><span id="review-search-status" aria-live="polite">' + escapeHtml(reviewSearchStatusText()) + '</span></div>',
+      '  <div class="review-search-meta">',
+      '    <span id="review-search-status" aria-live="polite">' + escapeHtml(reviewSearchStatusText()) + '</span>',
+      '    <div class="review-search-scope" role="group" aria-label="搜尋範圍">',
+      '      <button class="review-search-scope-btn' + (scope === "saved" ? " is-active" : "") + '" type="button" data-review-search-scope="saved" aria-pressed="' + (scope === "saved") + '">目前清單</button>',
+      '      <button class="review-search-scope-btn' + (scope === "all" ? " is-active" : "") + '" type="button" data-review-search-scope="all" aria-pressed="' + (scope === "all") + '">全題庫</button>',
+      '    </div>',
+      '  </div>',
       "</div>"
     ].join("");
   }
@@ -1458,6 +1524,15 @@
     if (status) {
       status.textContent = reviewSearchStatusText();
     }
+    const input = document.querySelector("[data-review-search-input]");
+    if (input) {
+      input.placeholder = reviewSearchPlaceholder();
+    }
+    document.querySelectorAll("[data-review-search-scope]").forEach(function (button) {
+      const active = button.dataset.reviewSearchScope === reviewSearchScope();
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
     const sidebar = document.getElementById("review-sidebar");
     if (!sidebar && reviewSearchActive()) {
       render();
@@ -1495,7 +1570,7 @@
     reviewState.previewKey = "";
     prepareReviewSearchResults();
     updateReviewSearchDom();
-    if (reviewSearchActive()) {
+    if (reviewSearchActive() && reviewSearchScope() === "all") {
       ensureReviewSearchIndex().then(function (index) {
         if (!index || !isReviewRoute() || String(reviewState.query || "") !== query) {
           return;
@@ -1843,7 +1918,7 @@
         renderReviewSearchBox(),
         '  <section class="review-empty">',
         "    <h2>還沒有複習題</h2>",
-        "    <p>使用上方搜尋全題目，或到考古題練習、計算／申論題與考前猜題按「加入複習題」，題目就會出現在這裡。</p>",
+        "    <p>將上方搜尋範圍切到「全題庫」，即可模糊搜尋並加入複習題；或到考古題練習、計算／申論題與考前猜題按「加入複習題」。</p>",
         '    <div class="review-empty-links">',
         '      <a class="btn btn-primary" href="#/past-exams">選擇題練習</a>',
         '      <a class="btn" href="#/past-exams/written">計算／申論題</a>',
