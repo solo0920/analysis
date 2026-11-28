@@ -644,6 +644,58 @@ async function checkReviewSearchScope(send, events, args) {
   return problems.length ? 1 : 0;
 }
 
+async function checkAllSearchResults(send, events, args, names) {
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 1280,
+    height: 1000,
+    deviceScaleFactor: 1,
+    mobile: false
+  });
+  let failures = 0;
+  const configs = [
+    { name: "past", route: "/#/past-exams", input: "#past-exam-search-input", results: "#past-exam-search-results [data-past-open]", status: "#past-exam-search-status" },
+    { name: "written", route: "/#/past-exams/written", input: "#written-search-input", results: "#written-search-results [data-written-open]", status: "#written-search-status" }
+  ].filter(function (config) {
+    return !names || names.indexOf(config.name) !== -1;
+  });
+  for (const config of configs) {
+    const route = config.route;
+    const inputSelector = config.input;
+    const resultSelector = config.results;
+    const statusSelector = config.status;
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, route) });
+    const ready = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector(${JSON.stringify(inputSelector)}))`, 15000);
+    await sleep(300);
+    await evaluate(send, `(() => {
+      const input = document.querySelector(${JSON.stringify(inputSelector)});
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+      setter.call(input, "利率");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    })()`);
+    const capped = await waitFor(send, `document.querySelectorAll(${JSON.stringify(resultSelector)}).length > 12`, 15000);
+    await sleep(400);
+    const state = await evaluate(send, `({
+      count: document.querySelectorAll(${JSON.stringify(resultSelector)}).length,
+      status: document.querySelector(${JSON.stringify(statusSelector)}) ? document.querySelector(${JSON.stringify(statusSelector)}).textContent.trim() : "",
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      katexErrors: document.querySelectorAll(".katex-error").length
+    })`);
+    const problems = [];
+    if (!ready) problems.push("page not ready");
+    if (!capped) problems.push("result count not above 12");
+    if (state.count <= 12) problems.push("only " + state.count + " results");
+    if (state.status !== "共 " + state.count + " 筆") problems.push("status " + state.status);
+    if (state.status.indexOf("顯示前") !== -1) problems.push("status still capped");
+    if (state.overflow > 1) problems.push("overflow " + state.overflow);
+    if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
+    if (problems.length) failures += 1;
+    console.log((problems.length ? "FAIL" : "ok  ") + " all fuzzy results " + route + " " + state.count +
+      (problems.length ? " — " + problems.join("; ") : ""));
+  }
+  return failures;
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const connection = await connect(args.cdp);
@@ -725,6 +777,16 @@ async function main() {
     }
     if (args.only.indexOf("review") !== -1 || args.only.indexOf("review-search") !== -1) {
       failed += await checkReviewSearchScope(send, events, args);
+    }
+    const allResultScopes = [];
+    if (args.only.indexOf("past-exams") !== -1 || args.only.indexOf("past-search") !== -1 || args.only.indexOf("past-exam") !== -1) {
+      allResultScopes.push("past");
+    }
+    if (args.only.indexOf("written-exams") !== -1 || args.only.indexOf("written-search") !== -1) {
+      allResultScopes.push("written");
+    }
+    if (allResultScopes.length) {
+      failed += await checkAllSearchResults(send, events, args, allResultScopes);
     }
     ws.close();
     if (failed) {
@@ -957,6 +1019,7 @@ async function main() {
 
   failed += await checkWrittenSearchSidebar(send, events, args);
   failed += await checkPracticeNext(send, events, args);
+  failed += await checkAllSearchResults(send, events, args);
   failed += await checkReviewSearchScope(send, events, args);
 
   // 404 page only when testing a remote origin (local Python server has its own 404).

@@ -158,6 +158,7 @@
 - **FR-029**: sidebar 題目按鈕的 hover 不得把邊框改成 accent 色；只有 `.is-active`（點選或上下鍵選取）才顯示 accent 外框。非選取項目的鍵盤 focus 使用中性 `--line-strong` outline，避免與「目前選取題目」混淆；`#/past-exams` 與 `#/past-exams/written` 共用同一規則。
 - **FR-030**: `#/past-exams` 與 `#/past-exams/written` 的 sidebar 題目卡 padding 必須約為原 `12px 13px` 的三分之一（`4px`），讓 1280px 下題目卡高度約 55px、同一 sidebar 可顯示更多題目；兩個頁面共用 `.past-exam-search-result` 規則。
 - **FR-031**: 兩個考古題頁面的篩選列只能有「年度」與「科目」兩列，不得出現「次別」標籤、次別下拉選單、`data-practice-session`／`data-written-session`，也不得有「範圍內精確篩選」列或 `data-practice-search`／`data-written-keyword`；搜尋統一使用上方模糊搜尋框。選擇年度時必須包含該年度全部次別（115 年為 252 題），不得預設只顯示最新一次考試；`?session=` 參數不得再影響結果。
+- **FR-032**: `#/past-exams` 與 `#/past-exams/written` 的 sidebar 模糊搜尋必須顯示全部符合結果，不得限制前 12 筆或截斷清單；狀態文字為「共 N 筆」，且 N 必須等於 sidebar 實際題目數。`#/past-exams` 預設 115 年搜「利率」為 52 筆、written 全年度為 95 筆，兩頁都必須完整列出。
 
 ### Key Entities
 
@@ -185,6 +186,7 @@
 - **SC-012**: hover 非選取題目時 computed border color 與預設相同（不變 accent），outline 為 none；點選或上下鍵選取後才出現 accent border，`is-active` 與右側內容同步；兩個考古題頁面皆一致。
 - **SC-013**: 兩個考古題 sidebar 題目卡的 computed padding 為 `4px`，1280px 下前 20 題最大高度不超過 58px（實測 54.66px），且不產生水平溢出。
 - **SC-014**: 兩個考古題頁面的篩選列標籤只有「年度／科目」，次別 select 數量為 0、`次別` 篩選標籤數量為 0、`data-practice-search`／`data-written-keyword` 數量為 0；`#/past-exams` 預設 115 年顯示 252 題（兩個次別合計），`?session=115Q2` 不改變題數。
+- **SC-015**: 兩頁 sidebar 模糊搜尋「利率」時，`#/past-exams` 顯示 52 筆、`#/past-exams/written` 顯示 95 筆；狀態皆為「共 N 筆」，N 等於實際 `[data-past-open]`／`[data-written-open]` 數量，沒有「顯示前 12 筆」文字，且不產生水平溢出。
 
 ## Testing Scope
 

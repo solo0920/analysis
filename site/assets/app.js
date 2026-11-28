@@ -4010,8 +4010,6 @@
     }
   }
 
-  const PAST_FUZZY_LIMIT = 12;
-
   function pastFuzzyScopeText() {
     if (!practiceState) {
       return "全部年度 · 全部科目";
@@ -4091,9 +4089,9 @@
     return pastFuzzyState.promise;
   }
 
-  function performPastFuzzySearch(query, limit) {
+  function performPastFuzzySearch(query) {
     const normalizedQuery = normalize(query);
-    const max = Math.max(1, limit || PAST_FUZZY_LIMIT);
+    const max = Math.max(1, practiceQuestions.length);
     if (!normalizedQuery) {
       return { results: [], total: 0 };
     }
@@ -4123,7 +4121,7 @@
 
     if (pastFuzzyState.index && pastFuzzyState.source === practiceQuestions) {
       pastFuzzyState.index.search(String(query), {
-        limit: Math.max(max * 4, 48),
+        limit: Math.max(max, 48),
         filter: pastFuzzyMatchesFilters
       }).forEach(function (result) {
         if (matches.has(result.id)) {
@@ -4263,7 +4261,7 @@
         status.textContent = "沒有符合的題目";
       } else {
         status.textContent = searching
-          ? "共 " + total + " 筆" + (total > questions.length ? "，顯示前 " + questions.length + " 筆" : "")
+          ? "共 " + total + " 筆"
           : "共 " + total + " 題";
       }
     }
@@ -4355,7 +4353,7 @@
     const generation = pastFuzzyState.generation + 1;
     pastFuzzyState.generation = generation;
     pastFuzzyState.pending = false;
-    const payload = performPastFuzzySearch(query, PAST_FUZZY_LIMIT);
+    const payload = performPastFuzzySearch(query);
     pastFuzzyState.results = payload.results;
     pastFuzzyState.total = payload.total;
     renderPracticeSidebar();
@@ -4366,7 +4364,7 @@
       if (!index || generation !== pastFuzzyState.generation || pastFuzzyQuery.trim() !== query) {
         return;
       }
-      const next = performPastFuzzySearch(query, PAST_FUZZY_LIMIT);
+      const next = performPastFuzzySearch(query);
       pastFuzzyState.results = next.results;
       pastFuzzyState.total = next.total;
       renderPracticeSidebar();
@@ -5503,8 +5501,6 @@
       escapeHtml(yearLabel) + " · " + escapeHtml(subjectLabel) + " · 完整參考解答";
   }
 
-  const WRITTEN_FUZZY_LIMIT = 12;
-
   function writtenFuzzyScopeText() {
     ensureWrittenState();
     const yearLabel = writtenState.year === "all" ? "全部年度" : writtenState.year + " 年";
@@ -5586,9 +5582,9 @@
     return writtenFuzzyState.promise;
   }
 
-  function performWrittenFuzzySearch(query, limit) {
+  function performWrittenFuzzySearch(query) {
     const normalizedQuery = normalize(query);
-    const max = Math.max(1, limit || WRITTEN_FUZZY_LIMIT);
+    const max = Math.max(1, writtenQuestions.length);
     if (!normalizedQuery) {
       return { results: [], total: 0 };
     }
@@ -5621,7 +5617,7 @@
 
     if (writtenFuzzyState.index && writtenFuzzyState.source === writtenQuestions) {
       writtenFuzzyState.index.search(String(query), {
-        limit: Math.max(max * 4, 48),
+        limit: Math.max(max, 48),
         filter: writtenMatchesMetadata
       }).forEach(function (result) {
         if (matches.has(result.id)) {
@@ -5766,7 +5762,7 @@
         status.textContent = "沒有符合的題目";
       } else {
         status.textContent = searching
-          ? "共 " + total + " 筆" + (total > questions.length ? "，顯示前 " + questions.length + " 筆" : "")
+          ? "共 " + total + " 筆"
           : "共 " + total + " 題";
       }
     }
@@ -5858,7 +5854,7 @@
       const generation = writtenFuzzyState.generation + 1;
       writtenFuzzyState.generation = generation;
       writtenFuzzyState.pending = false;
-      const payload = performWrittenFuzzySearch(query, WRITTEN_FUZZY_LIMIT);
+      const payload = performWrittenFuzzySearch(query);
       writtenFuzzyState.results = payload.results;
       writtenFuzzyState.total = payload.total;
       renderWrittenSidebar();
@@ -5869,7 +5865,7 @@
         if (!index || generation !== writtenFuzzyState.generation || writtenFuzzyQuery.trim() !== query) {
           return;
         }
-        const next = performWrittenFuzzySearch(query, WRITTEN_FUZZY_LIMIT);
+        const next = performWrittenFuzzySearch(query);
         writtenFuzzyState.results = next.results;
         writtenFuzzyState.total = next.total;
         renderWrittenSidebar();

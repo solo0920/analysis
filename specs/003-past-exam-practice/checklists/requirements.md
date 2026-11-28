@@ -67,9 +67,10 @@
 
 - [x] 390px／1280px、深淺主題與 `file://` 實測通過。
 - [x] 0 `.katex-error`、0 水平溢出。
-- [x] 目標式檢查 `check-ui.js --only past-exams` 通過（含選擇題 sidebar、搜尋、點選與清除恢復、無次別篩選、115 年 252 題）。
+- [x] 兩個考古題 sidebar 模糊搜尋顯示全部符合結果；「利率」在選擇題 52 筆、計算／申論題 95 筆，狀態「共 N 筆」等於實際題目數，沒有「顯示前 12 筆」。
 - [x] 目標式檢查 `check-ui.js --only written-exams` 通過（含預設參考解答、sidebar 互動、無 `<small>`、鍵盤上下切換、無次別篩選）。
-- [x] 完整 `check-ui.js` 56 組路由／viewport／theme 檢查通過。
+- [x] 目標式檢查 `check-ui.js --only past-exams` 通過（含選擇題 sidebar、搜尋、點選與清除恢復、無次別篩選、115 年 252 題）。
+- [x] 完整 `check-ui.js` 60 組路由／viewport／theme 檢查通過。
 - [x] 完整檢查只在需要全站 smoke test 時執行；本次 sidebar 變更的預設範圍為 `--only written-exams` 與 `--only past-exams`。
 - [x] 規格與 `documents/architecture.md` 已同步。
 - [x] 測試範圍規範見 `specs/004-targeted-testing/spec.md`。

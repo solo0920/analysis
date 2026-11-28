@@ -370,7 +370,7 @@ node site/scripts/check-ui.js
 node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 ```
 
-`check-ui.js` 會檢查 15 條路由（首頁、科目、章節、考古題、題庫模糊搜尋、計算／申論題、申論題模糊搜尋、複習題、複習題模糊搜尋、考前猜題、諾貝爾、模型總覽、總經時事）在 390／1280、深淺主題下的 selector、`.katex-error`、水平溢出與 console errors，並以 7 個內容斷言核對 2026 NKPC、已修正的會計例題、泰勒法則與古典學派新章；另以題庫模糊搜尋實測「存續期間」可得到 12 筆結果，並檢查選擇題與計算／申論題切換年度／科目時 `#main` 子節點、搜尋框、篩選列與列表節點不變、沒有 route loader；練習模式另檢查「顯示答案／下一題／上一題」按鈕順序與下一題前進；選擇題另檢查 sidebar 題目列表、搜尋、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換、只有年度／科目兩列、無次別與精確篩選、115 年 252 題；計算／申論題另檢查未搜尋 348 題 sidebar、搜尋結果 sidebar、右側題卡、預設展開參考解答、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換與清除後恢復、只有年度／科目兩列、無次別與精確篩選；複習題另檢查「目前清單／全題庫」搜尋範圍、預設目前清單、全題庫加入一題後可在目前清單搜尋到、移除後恢復。
+`check-ui.js` 會檢查 15 條路由（首頁、科目、章節、考古題、題庫模糊搜尋、計算／申論題、申論題模糊搜尋、複習題、複習題模糊搜尋、考前猜題、諾貝爾、模型總覽、總經時事）在 390／1280、深淺主題下的 selector、`.katex-error`、水平溢出與 console errors，並以 7 個內容斷言核對 2026 NKPC、已修正的會計例題、泰勒法則與古典學派新章；另以題庫模糊搜尋實測「存續期間」可得到 12 筆結果，並檢查選擇題與計算／申論題切換年度／科目時 `#main` 子節點、搜尋框、篩選列與列表節點不變、沒有 route loader；練習模式另檢查「顯示答案／下一題／上一題」按鈕順序與下一題前進；選擇題另檢查 sidebar 題目列表、搜尋、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換、只有年度／科目兩列、無次別與精確篩選、115 年 252 題；計算／申論題另檢查未搜尋 348 題 sidebar、搜尋結果 sidebar、右側題卡、預設展開參考解答、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換與清除後恢復、只有年度／科目兩列、無次別與精確篩選；複習題另檢查「目前清單／全題庫」搜尋範圍、預設目前清單、全題庫加入一題後可在目前清單搜尋到、移除後恢復；另以「利率」實測選擇題 sidebar 52 筆、計算／申論題 sidebar 95 筆全部顯示，狀態「共 N 筆」等於實際題目數。
 
 可用 `--only <route>` 只跑指定路由與其互動檢查，例如 `node site/scripts/check-ui.js --only written-exams`；其他路由的內容、搜尋、申論題 smoke test 不會執行。完整 60 組只在路由／全域版面變更時跑。分級與指令見 [`documents/qa-playbook.md`](../documents/qa-playbook.md)；測試範圍規範見 [`specs/004-targeted-testing/spec.md`](../specs/004-targeted-testing/spec.md)。`--base` 指向正式站時另檢查 404 頁。`check-ui.js` 不在 `verify.sh` 內（GitHub Actions runner 不保證有 Chrome），屬部署前手動檢查；部署後改用 `check-live.sh`。
 
@@ -593,6 +593,8 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 2026-11-28 將同一套題庫搜尋套用到 `#/past-exams/written`：計算／申論題頁改為與選擇題頁一致的單一篩選卡，含模糊搜尋、搜尋範圍、年度／科目／次別、範圍內精確篩選與卡片下方的相關度排序結果；只索引 348 題計算／申論題庫。搜尋結果可點選開啟對應題卡並捲動到該題；年度／科目／次別切換改為原地更新，不呼叫 `render()`、不替換 `#main`、不顯示 route loader，搜尋字串與精確關鍵字在科目／次別切換時保留、年度切換清除精確關鍵字。390px／1280px 與 `file://` 實測「存續期間」7 筆、「股東會」13 筆，0 `.katex-error`、0 水平溢出；`check-ui.js` 新增申論題搜尋與無閃爍 smoke test。
 
 2026-11-28 部署改為 GitHub Actions 建置＋Cloudflare Workers 部署：新增 `package.json`／`package-lock.json` 固定 `wrangler@4.169.0`、`esbuild@0.28.2`，`.github/workflows/deploy.yml` 在 push `main` 後執行 `npm ci`、`verify.sh` 與 `wrangler deploy`；`build-core-bundle.js` 優先使用本地 esbuild，找不到時才以 `npx` 並加上 120 秒 timeout，失敗即停止。`verify.sh` 本機實測 1.58 秒；GitHub Actions 首次部署 26 秒（job 23 秒）、第二次 20 秒（job 17 秒），`npm ci` 5–6 秒、verify 2 秒、`wrangler deploy` 5 秒；正式站 `version.json` 與 commit 一致。Cloudflare Workers Builds 的 Git 自動部署停用，避免重複建置。
+
+2026-11-28 考古題 sidebar fuzzy 搜尋改為顯示全部符合結果：`#/past-exams` 與 `#/past-exams/written` 不再限制前 12 筆，移除 `PAST_FUZZY_LIMIT`／`WRITTEN_FUZZY_LIMIT` 與「顯示前 12 筆」狀態文字；狀態一律顯示「共 N 筆」，N 等於實際列出的題目數。實測「利率」在選擇題 115 年為 52 筆、計算／申論題全年度為 95 筆，兩頁完整列出、sidebar 可捲動、0 水平溢出；`check-ui.js` 新增 all fuzzy results 檢查（1280px，兩頁）。
 
 2026-11-28 複習題 fuzzy 搜尋新增「目前清單／全題庫」範圍切換：`#/review` 預設只搜尋目前科目 tabs 篩選後的複習清單，維持在已加入的題目內快速找題；切到「全題庫」才搜尋全部選擇題、計算／申論題、考前猜題與整合題，並可直接按「＋」加入複習題。搜尋框 placeholder、狀態文字與結果列會依範圍更新；目前清單模式不建立 MiniSearch 索引，只用字串與 bigram 比對，全題庫模式才載入 MiniSearch。`check-ui.js` 新增 review search scope 檢查：預設目前清單、切到全題庫搜尋「存續」可加入一題、切回目前清單可搜到、移除後恢復；本機 `--only review` 2.2 秒通過。
 
