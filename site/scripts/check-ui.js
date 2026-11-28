@@ -926,15 +926,22 @@ async function main() {
   const subsectionReady = await waitFor(send, `Array.from(document.querySelectorAll("#search-results .search-result")).some((el) => el.textContent.includes("李嘉圖等價定理"))`, 8000);
   const subsectionState = await evaluate(send, `(() => {
     const result = Array.from(document.querySelectorAll("#search-results .search-result")).find((el) => el.textContent.includes("李嘉圖等價定理"));
-    return result ? {
+    if (!result) return { type: "", href: "", target: "", highlight: "" };
+    const href = result.getAttribute("href") || "";
+    const params = new URLSearchParams((href.split("?")[1] || ""));
+    return {
       type: (result.querySelector(".result-type") || {}).textContent || "",
-      href: result.getAttribute("href") || ""
-    } : { type: "", href: "" };
+      href: href,
+      target: params.get("target") || "",
+      highlight: params.get("highlight") || ""
+    };
   })()`);
   const subsectionProblems = [];
   if (!subsectionReady) subsectionProblems.push("result missing");
   if (subsectionState.type !== "小節") subsectionProblems.push("type " + subsectionState.type);
-  if (subsectionState.href !== "#/chapter/macro-03?section=2") subsectionProblems.push("href " + subsectionState.href);
+  if (!subsectionState.href.startsWith("#/chapter/macro-03?section=2")) subsectionProblems.push("href " + subsectionState.href);
+  if (subsectionState.target !== "section-2-sub-1") subsectionProblems.push("target " + subsectionState.target);
+  if (subsectionState.highlight !== "跨代利他") subsectionProblems.push("highlight " + subsectionState.highlight);
   if (subsectionProblems.length) failed += 1;
   console.log((subsectionProblems.length ? "FAIL" : "ok  ") + " search subsection " + subsectionState.type + (subsectionProblems.length ? " — " + subsectionProblems.join("; ") : ""));
 
@@ -971,6 +978,45 @@ async function main() {
   if (mathState.errors) mathProblems.push("katex errors " + mathState.errors);
   if (mathProblems.length) failed += 1;
   console.log((mathProblems.length ? "FAIL" : "ok  ") + " search katex " + mathState.katex + (mathProblems.length ? " — " + mathProblems.join("; ") : ""));
+
+  // Regression: clicking a search result must jump to the matching subsection and highlight the query.
+  await evaluate(send, `(() => {
+    const input = document.querySelector("#search-input");
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+    setter.call(input, "跨代利他");
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  })()`);
+  const deepLinkReady = await waitFor(send, `Array.from(document.querySelectorAll("#search-results .search-result")).some((el) => (el.getAttribute("href") || "").includes("target=section-2-sub-1"))`, 10000);
+  if (deepLinkReady) {
+    await evaluate(send, `Array.from(document.querySelectorAll("#search-results .search-result")).find((el) => (el.getAttribute("href") || "").includes("target=section-2-sub-1")).click()`);
+  }
+  const highlightReady = await waitFor(send, `Boolean(document.querySelector("#section-2-sub-1 mark.search-highlight"))`, 12000);
+  await sleep(1800);
+  const highlightState = await evaluate(send, `(() => {
+    const mark = document.querySelector("#section-2-sub-1 mark.search-highlight");
+    const rect = mark ? mark.getBoundingClientRect() : null;
+    const params = new URLSearchParams((location.hash.split("?")[1] || ""));
+    return {
+      href: location.hash,
+      target: params.get("target") || "",
+      highlight: params.get("highlight") || "",
+      markText: mark ? mark.textContent : "",
+      inViewport: Boolean(rect && rect.top >= 0 && rect.bottom <= window.innerHeight),
+      background: mark ? getComputedStyle(mark).backgroundColor : "",
+      overflow: document.documentElement.scrollWidth - window.innerWidth
+    };
+  })()`);
+  const highlightProblems = [];
+  if (!deepLinkReady) highlightProblems.push("result missing");
+  if (!highlightReady) highlightProblems.push("highlight missing");
+  if (highlightState.target !== "section-2-sub-1") highlightProblems.push("target " + highlightState.target);
+  if (highlightState.highlight !== "跨代利他") highlightProblems.push("highlight " + highlightState.highlight);
+  if (highlightState.markText.indexOf("跨代利他") === -1) highlightProblems.push("mark text " + highlightState.markText);
+  if (!highlightState.inViewport) highlightProblems.push("highlight not in viewport");
+  if (!highlightState.background || highlightState.background === "rgba(0, 0, 0, 0)") highlightProblems.push("highlight background missing");
+  if (highlightState.overflow > 1) highlightProblems.push("overflow " + highlightState.overflow);
+  if (highlightProblems.length) failed += 1;
+  console.log((highlightProblems.length ? "FAIL" : "ok  ") + " search deep-link highlight" + (highlightProblems.length ? " — " + highlightProblems.join("; ") : ""));
 
   // Past-exam fuzzy search: question-bank-only results must respect the filter scope.
   events.length = 0;

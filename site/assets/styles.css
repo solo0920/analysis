@@ -2616,6 +2616,12 @@ a.landing-item:hover {
   background: var(--surface-2);
 }
 
+.section-subsection,
+.term-card,
+.model-diagram {
+  scroll-margin-top: calc(var(--header-h) + 20px);
+}
+
 .section-subsection-title {
   margin: 0 0 8px;
   color: var(--ink);
@@ -4761,6 +4767,19 @@ a.landing-item:hover {
 .search-result .result-arrow {
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+html.is-search-jump {
+  scroll-behavior: auto;
+}
+
+.search-highlight {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: var(--gold);
+  color: var(--surface);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .search-empty {

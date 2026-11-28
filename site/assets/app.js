@@ -2073,10 +2073,11 @@
 
   /* ----------------------------- render helpers ----------------------------- */
 
-  function renderTerms(terms) {
-    return '<dl class="term-grid">' + terms.map(function (term) {
+  function renderTerms(terms, sectionIndex) {
+    return '<dl class="term-grid">' + terms.map(function (term, termIndex) {
+      const termId = sectionIndex ? "section-" + sectionIndex + "-term-" + (termIndex + 1) : "";
       return [
-        '<div class="term-card">',
+        '<div class="term-card"' + (termId ? ' id="' + termId + '"' : "") + ">",
         "  <dt>" + renderInlineMath(term[0]) + "</dt>",
         "  <dd>" + renderInlineMath(term[1]) + "</dd>",
         "</div>"
@@ -2110,6 +2111,10 @@
     }).map(function (key) {
       return Object.assign({ key: key }, diagrams[key]);
     });
+  }
+
+  function diagramAnchorId(key) {
+    return "diagram-" + String(key || "").replace(/[^a-zA-Z0-9_-]/g, "-");
   }
 
   function getDiagram(chapterId, sectionIndex) {
@@ -2559,7 +2564,7 @@
       : "";
     const belowTables = split ? parametersTable : variablesTable + parametersTable;
     return [
-      '<figure class="model-diagram' + (split ? " has-split-layout" : "") + '">',
+      '<figure class="model-diagram' + (split ? " has-split-layout" : "") + '"' + (diagram.key ? ' id="' + escapeHtml(diagramAnchorId(diagram.key)) + '"' : "") + '>',
       '  <div class="diagram-head' + (mmd ? " has-code-toggle" : "") + '">',
       "    <div>",
       '      <p class="diagram-kicker">' + escapeHtml(diagram.kicker || "模型圖") + "</p>",
@@ -2769,7 +2774,7 @@
     ].join("");
   }
 
-  function renderSectionSubsections(section) {
+  function renderSectionSubsections(section, sectionIndex) {
     const subsections = Array.isArray(section.subsections) ? section.subsections : [];
     if (!subsections.length) {
       return "";
@@ -2777,8 +2782,9 @@
     return '<div class="section-subsections">' + subsections.map(function (sub, index) {
       const body = Array.isArray(sub.body) ? sub.body : [];
       const diagram = sub.diagramKey ? diagrams[sub.diagramKey] : null;
+      const subsectionId = sectionIndex ? "section-" + sectionIndex + "-sub-" + (index + 1) : "";
       return [
-        '<section class="section-subsection">',
+        '<section class="section-subsection"' + (subsectionId ? ' id="' + subsectionId + '"' : "") + ">",
         '  <h3 class="section-subsection-title">' + escapeHtml(sub.title || "補充 " + (index + 1)) + "</h3>",
         body.length ? '  <div class="section-body">' + body.map(function (text) {
           return "<p>" + renderInlineMath(text) + "</p>";
@@ -2839,10 +2845,10 @@
         return "<p>" + renderInlineMath(paragraph) + "</p>";
       }).join("") + "</div>",
       renderSectionTable(section.table),
-      renderSectionSubsections(section),
+      renderSectionSubsections(section, index + 1),
       sectionDiagrams.map(renderDiagram).join(""),
       '  <div class="subheading">名詞速查</div>',
-      renderTerms(section.terms),
+      renderTerms(section.terms, index + 1),
       formulaTex
         ? '  <div class="formula formula-katex" role="note">' + renderKatex(formulaTex, true) + (formulaEntry && formulaEntry.note ? '<p class="formula-note">' + renderInlineMath(formulaEntry.note) + "</p>" : "") + "</div>"
         : section.formula
@@ -9077,12 +9083,30 @@
           window.scrollTo({ top: 0, behavior: "auto" });
         }
       });
-    } else if (route.parts[0] === "chapter" && route.query.get("section")) {
-      const sectionId = "section-" + route.query.get("section");
+    } else if (route.parts[0] === "chapter" && (route.query.get("section") || route.query.get("target") || route.query.get("highlight"))) {
+      const sectionId = route.query.get("section") ? "section-" + route.query.get("section") : "";
+      const targetId = route.query.get("target") || sectionId;
+      const highlightQuery = route.query.get("highlight") || "";
       window.requestAnimationFrame(function () {
-        const target = document.getElementById(sectionId);
+        const target = targetId
+          ? (document.getElementById(targetId) || (sectionId ? document.getElementById(sectionId) : null))
+          : document.querySelector(".chapter-content");
         if (target) {
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          const firstMark = highlightSearchMatches(target, highlightQuery);
+          if (highlightQuery) {
+            document.documentElement.classList.add("is-search-jump");
+          }
+          (firstMark || target).scrollIntoView({
+            behavior: highlightQuery ? "auto" : "smooth",
+            block: firstMark ? "center" : "start"
+          });
+          if (highlightQuery) {
+            window.requestAnimationFrame(function () {
+              window.requestAnimationFrame(function () {
+                document.documentElement.classList.remove("is-search-jump");
+              });
+            });
+          }
         }
       });
     } else {
@@ -9440,6 +9464,7 @@
           sub: sectionContext,
           text: searchTextFromSection(chapter, section, sectionIndex),
           href: sectionHref,
+          target: "section-" + (sectionIndex + 1),
           chapterId: chapter.id,
           sectionIndex: sectionIndex + 1
         });
@@ -9462,6 +9487,7 @@
             sub: sectionContext + " · " + sectionDisplayTitle(section),
             text: text,
             href: sectionHref,
+            target: "section-" + (sectionIndex + 1) + "-sub-" + (subIndex + 1),
             chapterId: chapter.id,
             sectionIndex: sectionIndex + 1
           });
@@ -9481,12 +9507,13 @@
             sub: sectionContext + " · " + sectionDisplayTitle(section),
             text: text,
             href: sectionHref,
+            target: diagramAnchorId(diagram.key),
             chapterId: chapter.id,
             sectionIndex: sectionIndex + 1
           });
         });
 
-        section.terms.forEach(function (term) {
+        section.terms.forEach(function (term, termIndex) {
           index.push({
             type: "名詞",
             typeClass: "term",
@@ -9494,6 +9521,7 @@
             sub: chapter.title + " · " + sectionDisplayTitle(section),
             text: term[1],
             href: sectionHref,
+            target: "section-" + (sectionIndex + 1) + "-term-" + (termIndex + 1),
             chapterId: chapter.id,
             sectionIndex: sectionIndex + 1
           });
@@ -9623,11 +9651,80 @@
     });
   }
 
-  function searchHref(result) {
-    if (result.href) {
-      return result.href;
+  function searchHref(result, query) {
+    const base = result.href || ("#/chapter/" + result.chapterId + (result.sectionIndex ? "?section=" + result.sectionIndex : ""));
+    if (!result.chapterId) {
+      return base;
     }
-    return "#/chapter/" + result.chapterId + (result.sectionIndex ? "?section=" + result.sectionIndex : "");
+    const queryIndex = base.indexOf("?");
+    const path = queryIndex === -1 ? base : base.slice(0, queryIndex);
+    const params = new URLSearchParams(queryIndex === -1 ? "" : base.slice(queryIndex + 1));
+    if (result.target) {
+      params.set("target", result.target);
+    }
+    if (query) {
+      params.set("highlight", query);
+    }
+    const search = params.toString();
+    return path + (search ? "?" + search : "");
+  }
+
+  function highlightSearchMatches(root, query) {
+    if (!root) {
+      return null;
+    }
+    const needle = String(query || "").trim();
+    if (needle.length < 2) {
+      return null;
+    }
+    const lowerNeedle = needle.toLowerCase();
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        const parent = node.parentElement;
+        if (!parent || !node.nodeValue || !node.nodeValue.trim()) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        if (parent.closest(".katex, svg, script, style, textarea, input, .sr-only, mark.search-highlight")) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) {
+      nodes.push(walker.currentNode);
+    }
+    let firstMark = null;
+    let count = 0;
+    nodes.forEach(function (node) {
+      if (count >= 30) {
+        return;
+      }
+      const text = node.nodeValue;
+      const lower = text.toLowerCase();
+      let index = lower.indexOf(lowerNeedle);
+      if (index === -1) {
+        return;
+      }
+      const fragment = document.createDocumentFragment();
+      let last = 0;
+      while (index !== -1 && count < 30) {
+        fragment.appendChild(document.createTextNode(text.slice(last, index)));
+        const mark = document.createElement("mark");
+        mark.className = "search-highlight";
+        mark.textContent = text.slice(index, index + needle.length);
+        fragment.appendChild(mark);
+        if (!firstMark) {
+          firstMark = mark;
+        }
+        count += 1;
+        last = index + needle.length;
+        index = lower.indexOf(lowerNeedle, last);
+      }
+      fragment.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(fragment, node);
+    });
+    return firstMark;
   }
 
   function renderSearchResults(query) {
@@ -9702,7 +9799,7 @@
       const active = resultIndex === 0 ? " is-active" : "";
       resultIndex += 1;
       return [
-        '<a class="search-result' + active + '" href="' + searchHref(result) + '">',
+        '<a class="search-result' + active + '" href="' + escapeHtml(searchHref(result, trimmed)) + '">',
         '  <span class="result-type ' + escapeHtml(result.typeClass) + '">' + escapeHtml(result.type) + "</span>",
         "  <span><strong>" + renderSearchText(result.title) + "</strong><small>" + renderSearchText(result.sub) + "</small></span>",
         '  <span class="result-arrow" aria-hidden="true">→</span>',
