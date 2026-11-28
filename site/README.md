@@ -237,7 +237,7 @@ not_found_handling = "404-page"
 
 - 精確搜尋由 `app.js` 的 `performSearch()` 負責：正規化字串、對章節／單元／名詞／考前猜題與 3,710 題考古題的題幹、選項、答案做線性掃描與欄位評分。
 - 章節索引除標題、正文、表格與名詞外，也納入每個學習重點的 `subsections`（標題、正文、表格、公式）、`points`、`memory`、`formula`、`FORMULA_TEX` 註記、比率公式、圖表標題／圖說／變數／參數與章節解題策略；小節與圖表各自成為可點回該節的結果，因此「跨代利他」「兩期預算限制」這類只出現在小節正文的詞也能搜到。
-- 章節搜尋結果會附帶 `highlight`；小節、名詞卡與圖表另附 `target`。點選後直接跳到對應位置或章節內容的第一個命中處，並以 `mark.search-highlight` 標示查詢字串。標示最多 30 處，會跳過 KaTeX、SVG、`sr-only` 與既有標記，避免破壞公式與無障礙文字。
+- 章節搜尋結果會附帶 `highlight`；小節、名詞卡與圖表另附 `target`。點選後直接跳到對應位置或章節內容的第一個命中處，並以 `mark.search-highlight` 標示查詢字串；標記字色為白色、底色為深棕，深淺主題都維持對比。標示最多 30 處，會跳過 KaTeX、SVG、`sr-only` 與既有標記，避免破壞公式與無障礙文字。
 - 3,710 題考古題索引預設在首頁完成 render 後以 `requestIdleCallback` 背景載入；第一次開啟搜尋面板也會觸發載入，不需要再按「載入考古題搜尋」。
 - 索引包含題目 ID、題幹全文、四個選項、答案、年度、科目與場次；原始索引約 1.45 MB，gzip 約 440 KB。題幹與選項可被搜尋，答案保留在索引資料中。
 - 精確結果依「題幹命中 → 科目／場次命中 → 題幹或選項命中 → 出現次數」排序；模糊結果依 MiniSearch 分數與字元 bigram 相似度排序。
@@ -578,7 +578,7 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 
 2026-11-29 擴充全站搜尋索引：`buildSearchIndex()` 不再只索引章節標題、正文、表格與名詞，另納入 `subsections` 的標題／正文／表格／公式、`points`、`memory`、`formula`、`FORMULA_TEX` 註記、比率公式、圖表標題／圖說／變數／參數與章節解題策略。小節與圖表會各自成為「小節」「圖表」結果，點選後回到所屬章節；實測「跨代利他」可找到「一、李嘉圖等價定理」、「兩期預算限制」可找到同一小節，錯字「跨代莉他」也可由模糊搜尋命中。390px／1280px、深淺主題、`file://` 實測 0 水平溢出、0 console errors；`check-ui.js` 新增 search subsection 與 search fuzzy subsection 回歸檢查，60 組通過。
 
-2026-11-29 搜尋結果加入深層連結與字串標示：章節結果的 `href` 會附上 `highlight`（查詢字串），小節、名詞卡與圖表另附 `target`（DOM ID）；點選後由路由跳到目標位置，將可見文字中的查詢字串包成 `mark.search-highlight`，最多標示 30 處，並跳過 KaTeX、SVG、`sr-only` 與既有標記。章節層級結果會在 `.chapter-content` 內找第一個命中處；搜尋跳轉暫時套用 `html.is-search-jump` 關閉平滑捲動，讓長章節也能立即定位。`#/chapter/investment-17?section=2` 搜尋「資訊比率」實測跳到表格列並標示，`macro-03` 的「跨代利他」與「跨期預算限制」分別跳到小節與名詞卡。390px／1280px、深淺主題、`file://` 實測標記在視窗內、0 水平溢出、0 console errors；`check-ui.js` 新增 search deep-link highlight 檢查。
+2026-11-29 搜尋結果加入深層連結與字串標示：章節結果的 `href` 會附上 `highlight`（查詢字串），小節、名詞卡與圖表另附 `target`（DOM ID）；點選後由路由跳到目標位置，將可見文字中的查詢字串包成 `mark.search-highlight`（白色字、深棕底），最多標示 30 處，並跳過 KaTeX、SVG、`sr-only` 與既有標記。章節層級結果會在 `.chapter-content` 內找第一個命中處；搜尋跳轉暫時套用 `html.is-search-jump` 關閉平滑捲動，讓長章節也能立即定位。`#/chapter/investment-17?section=2` 搜尋「資訊比率」實測跳到表格列並標示，`macro-03` 的「跨代利他」與「跨期預算限制」分別跳到小節與名詞卡。390px／1280px、深淺主題、`file://` 實測標記在視窗內、0 水平溢出、0 console errors；`check-ui.js` 新增 search deep-link highlight 檢查。
 
 2026-11-28 在 `#/review` 新增全題目模糊搜尋：上方搜尋框沿用 MiniSearch 前綴／錯字容忍、精確子字串與中文字元 bigram 補位，索引全部選擇題、計算／申論題、考前猜題與整合題；搜尋結果顯示題號、科目與題幹摘要，可直接預覽並按「加入複習題」，已加入的題目顯示勾選。複習題清單為空時仍可使用搜尋；切換科目 tabs 會同步縮小搜尋範圍。`#/review` 路由會載入完整選擇題與計算／申論題分包以支援全題目搜尋，索引只存在記憶體。390px／1280px、深淺主題實測「存款」得到 148 題、可預覽與加入，0 console error；`check-ui.js` 增為 15 條路由。
 

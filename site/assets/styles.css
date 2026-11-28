@@ -4776,8 +4776,8 @@ html.is-search-jump {
 .search-highlight {
   padding: 0 3px;
   border-radius: 3px;
-  background: var(--gold);
-  color: var(--surface);
+  background: #7a4a12;
+  color: #fff;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
