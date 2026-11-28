@@ -110,6 +110,10 @@
       list.push("evolution");
     } else if (top === "macro-current") {
       list.push("macroCurrent");
+    } else if (top === "review") {
+      // The review page can fuzzy-search every past question, not only saved
+      // items, so it needs the full choice and written question bundles.
+      list.push("pastAll", "pastWritten");
     }
     return list;
   }

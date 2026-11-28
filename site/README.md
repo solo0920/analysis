@@ -11,7 +11,7 @@
 | 會計學 | `documents/accounting_toc.md` | 第 1–23 章，共 41 個具名節次 | 有列節名的章節照原節名呈現；未列節名的章節以「學習重點」標示。財務分析圖表內容另參考 `documents/accounting_contents.md` |
 | 證券交易相關法規與實務 | `documents/ExamScope.md`、`documents/securities_law_contents.md`、全國法規資料庫 Open API | 21 章、52 節 | 14 頁提供官方逐條全文（15 部法規、1,507 條）；7 頁以自律規範或主管機關連結與摘要呈現 |
 | 歷屆考古題練習庫 | 證基會歷屆試題下載、公開題庫鏡像 | 107–115 年、29 次考試、3,710 題選擇題＋107–115 年 348 題計算／申論題 | 選擇題可依年度／科目篩選，並可用上方題庫模糊搜尋（前綴、錯字容忍、相關度排序）；每題在公布答案後顯示逐選項參考解析；計算／申論題可依年度／科目篩選，並使用相同格式的題庫模糊搜尋；附完整參考解答並完成題意檢核；每題標示章節出處與考試次別，科目頁顯示各章出題次數與頻率；解題過程另整合進各科對應章節。 |
-| 複習題清單 | 使用者在本機加入的題目 | 全站選擇題、計算／申論題、考前猜題與章節題目卡 | 每題旁有「加入複習題」按鈕；`#/review` 以「全部／總體經濟學／投資學／會計學／證券法規」科目 tabs 篩選，左側以一行一題列出該科目題號，每列右側 hover／鍵盤 focus 顯示刪除按鈕，右側顯示題目、選項、答案與參考解答；清單存於瀏覽器 IndexedDB（`analyst-review-db`），不送到後端。 |
+| 複習題清單 | 使用者在本機加入的題目 | 全站選擇題、計算／申論題、考前猜題與章節題目卡 | 每題旁有「加入複習題」按鈕；`#/review` 以「全部／總體經濟學／投資學／會計學／證券法規」科目 tabs 篩選，左側以一行一題列出該科目題號，每列右側 hover／鍵盤 focus 顯示刪除按鈕，右側顯示題目、選項、答案與參考解答；上方另提供全題目模糊搜尋（題幹、選項、考前猜題），搜尋結果可直接加入複習題；清單存於瀏覽器 IndexedDB（`analyst-review-db`），不送到後端。 |
 | 近二年總經時事 | 公開官方資料與 114–115 年試題 | 15 個國際金融與臺灣政策主題 | 美國對等關稅、Fed FOMC 與利率、全球物價、公債市場穩定、黃金、安倍三箭、加密貨幣監理、美元穩定幣、CBDC、AI、歐債、臺灣貨幣政策；12 個主題另附 KaTeX 公式與官方參考資料。20 則美國重大經濟新聞 TOP 20 摘要已整合至對應主題卡，另有 8 大優先主題與 5 題綜合申論。 |
 | 2026 年 12 月考前猜題 | 官方資料、歷屆命題邏輯與時事 | 總體 34、投資 33、會計 15、法規 15；97 題組／118 個部分；6 組整合 | 依 2026-10-23 資訊整理的單一題庫模擬猜題；同主題重複題已整併為 21 組多部分題組；含 118 個部分完整參考解答、38 條整合公式、2 組敏感度分析、8 項時事指標與準備順序；非官方題目。 |
 
@@ -212,7 +212,7 @@ not_found_handling = "404-page"
 - `#/past-exams/written`：107–115 年計算／申論題（348 題；可依年度／科目篩選；全部完整參考解答）；左側 sidebar 未搜尋時顯示全部題目、搜尋後顯示結果，右側顯示選取題卡並預設展開參考解答
 - `#/macro-current`：近二年重要國際金融時事與臺灣總經政策（15 個主題；12 個主題含 KaTeX 公式；20 則美國重大經濟新聞摘要已整合至主題卡，另有 8 大主題與 5 題綜合申論；入口與麵包屑皆在考前猜題下）
 - `#/exam-forecast`：2026 年 12 月四科單一題庫（97 題組／118 個部分、74 個題組含「本題公式」、21 組多部分題組、6 組整合、38 條整合公式、2 組敏感度；分頁只有全部／總體／投資／會計／法規；標題下方有「近二年時事 · 總經政策」入口卡片）
-- `#/review`：複習題（IndexedDB；全部／總體／投資／會計／法規 tabs；左側一行一題的題號清單、右側題目與參考解答；`?question=` 可直接選題）
+- `#/review`：複習題（IndexedDB；全部／總體／投資／會計／法規 tabs；上方全題目模糊搜尋、左側一行一題的題號或搜尋結果、右側題目與參考解答；`?question=` 可直接選題）
 - `#/chapter/<id>`：章節內容
 - `#/sources`：資料來源
 - `#/about`：使用說明與進度重置
@@ -325,7 +325,7 @@ ExamSolutionData[] {
 - 考古題資料集中於 `site/assets/content-past-exams.js` 的 `window.PAST_EXAMS`；年度分包另註冊 `window.PAST_EXAMS_YEAR_BUNDLES`，章節分包註冊 `window.CHAPTER_DATA`，切換年度或章節時由 `app.js` 重新 hydrate，不整頁重新載入；`answer` 是官方可接受答案的字母陣列，例如 `["B", "C"]` 代表 B、C 均給分，`["A", "B", "C", "D"]` 代表 A–D 均給分。練習時選到任一個官方可接受答案都算答對。逐選項解析另存於 `content-past-exams-explanations.js` 的 `window.PAST_EXAM_EXPLANATIONS`，以題目 id 為鍵；練習模式按「看答案」、瀏覽模式按「顯示答案」後顯示，官方答案仍以 `PAST_EXAMS.answer` 為準。解析由官方答案、題幹與章節內容整理，部分批次以自動化工具輔助產生並經結構與抽樣檢核，屬本站參考解析，不是官方公告。
 - 章節解題資料集中於 `site/assets/content-exam-solutions-107.js`–`-115.js` 的 `window.EXAM_SOLUTIONS`，依年度載入（115→107）；章節頁再由 `CHAPTER_DATA` 取得當前章節的解題，避免切換章節後被其他章節覆寫；`app.js` 以 `chapterId::sectionIndex` 聚合各年資料，`strategies` 去重、`focus` 保留第一筆；`examples` 只存 `questionId`、解題步驟、學習重點與常見錯誤（`trap`），題幹與答案仍由既有題庫提供。計算／申論例題標示「本站參考解答（非官方）」，代表選擇題則連結官方答案。
 - 考古題練習進度存在 `localStorage` 的 `analyst-past-exam-progress-v1`，只記錄每題最後一次選擇的字母；不記錄個資、不送到後端。切換年度、科目或搜尋時，練習與瀏覽模式會保留，按「開始練習」才切回練習模式並跳到目前範圍第一題未作答的題目。
-- 複習題存在瀏覽器 IndexedDB 的 `analyst-review-db` 資料庫、`questions` 物件倉庫，以題目 key（`exam::<id>`、`forecast::<題組>::<部分>`、`integrated::<id>`）為主鍵，存題幹、選項、答案、參考解答與來源；只留在本機、不送到後端。IndexedDB 不可用時才退回 `localStorage` 的 `analyst-review-questions-v1`。<code>#/review</code> 左側只列題號（CSS `white-space: nowrap`＋ellipsis，一行一題），右側顯示完整題目內容。
+- 複習題存在瀏覽器 IndexedDB 的 `analyst-review-db` 資料庫、`questions` 物件倉庫，以題目 key（`exam::<id>`、`forecast::<題組>::<部分>`、`integrated::<id>`）為主鍵，存題幹、選項、答案、參考解答與來源；只留在本機、不送到後端。IndexedDB 不可用時才退回 `localStorage` 的 `analyst-review-questions-v1`。<code>#/review</code> 左側只列題號（CSS `white-space: nowrap`＋ellipsis，一行一題），右側顯示完整題目內容；上方模糊搜尋會載入完整選擇題與計算／申論題分包，索引只用於當次瀏覽，不寫入 IndexedDB。
 - `terms` 是 `[名詞, 定義]` 陣列。
 - `table` 可省略；有值時為 `{ title, columns, rows, note }`，在正文後渲染為比較表。桌面版保留表格，390px 改為卡片堆疊；`columns` 與每一列的長度必須一致，表格標題與內容也會併入搜尋索引。
 - `formula` 可為空字串；非空時由 `content-formula-tex.js` 的 KaTeX 公式資料渲染。
@@ -370,7 +370,7 @@ node site/scripts/check-ui.js
 node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 ```
 
-`check-ui.js` 會檢查 14 條路由（首頁、科目、章節、考古題、題庫模糊搜尋、計算／申論題、申論題模糊搜尋、複習題、考前猜題、諾貝爾、模型總覽、總經時事）在 390／1280、深淺主題下的 selector、`.katex-error`、水平溢出與 console errors，並以 7 個內容斷言核對 2026 NKPC、已修正的會計例題、泰勒法則與古典學派新章；另以題庫模糊搜尋實測「存續期間」可得到 12 筆結果，並檢查選擇題與計算／申論題切換年度／科目時 `#main` 子節點、搜尋框、篩選列與列表節點不變、沒有 route loader；練習模式另檢查「顯示答案／下一題／上一題」按鈕順序與下一題前進；選擇題另檢查 sidebar 題目列表、搜尋、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換、只有年度／科目兩列、無次別與精確篩選、115 年 252 題；計算／申論題另檢查未搜尋 348 題 sidebar、搜尋結果 sidebar、右側題卡、預設展開參考解答、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換與清除後恢復、只有年度／科目兩列、無次別與精確篩選。
+`check-ui.js` 會檢查 15 條路由（首頁、科目、章節、考古題、題庫模糊搜尋、計算／申論題、申論題模糊搜尋、複習題、複習題模糊搜尋、考前猜題、諾貝爾、模型總覽、總經時事）在 390／1280、深淺主題下的 selector、`.katex-error`、水平溢出與 console errors，並以 7 個內容斷言核對 2026 NKPC、已修正的會計例題、泰勒法則與古典學派新章；另以題庫模糊搜尋實測「存續期間」可得到 12 筆結果，並檢查選擇題與計算／申論題切換年度／科目時 `#main` 子節點、搜尋框、篩選列與列表節點不變、沒有 route loader；練習模式另檢查「顯示答案／下一題／上一題」按鈕順序與下一題前進；選擇題另檢查 sidebar 題目列表、搜尋、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換、只有年度／科目兩列、無次別與精確篩選、115 年 252 題；計算／申論題另檢查未搜尋 348 題 sidebar、搜尋結果 sidebar、右側題卡、預設展開參考解答、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換與清除後恢復、只有年度／科目兩列、無次別與精確篩選。
 
 可用 `--only <route>` 只跑指定路由與其互動檢查，例如 `node site/scripts/check-ui.js --only written-exams`；其他路由的內容、搜尋、申論題 smoke test 不會執行。完整 56 組只在路由／全域版面變更時跑。分級與指令見 [`documents/qa-playbook.md`](../documents/qa-playbook.md)；測試範圍規範見 [`specs/004-targeted-testing/spec.md`](../specs/004-targeted-testing/spec.md)。`--base` 指向正式站時另檢查 404 頁。`check-ui.js` 不在 `verify.sh` 內（GitHub Actions runner 不保證有 Chrome），屬部署前手動檢查；部署後改用 `check-live.sh`。
 
@@ -571,6 +571,8 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 2026-11-28 補充 `107Q3-macro-written-7` 的期限貼水解答：明確定義 E2／E3／E4 分別為 1、2、3 年後開始的 1 年期預期利率，並把 2／3／4 年期的計算拆成「方程式→兩邊減期限貼水→求解」步驟；移除未渲染的 `**` 粗體。E2=2.5%、E3=2.8%、E4=3.7%，收益曲線結論不變。390px／1280px、深淺主題與 `file://` 正常。
 
 2026-11-28 補齊 `110Q2-macro-24` IS-LM 政府支出乘數題幹：原題缺貨幣市場方程式與參數，依原圖補上 `M/P_0=l(r)+k(y)` 及 `c'`、`t'`、`i'`、`k'`、`l'`；解析改為完整推導 `dy/dg=1/[1-c'(1-t')+i'k'/l']=1/0.44=2.2727≈2.273`，最接近選項 A（2.275），並說明利率上升的排擠效果使乘數小於簡單乘數 2.5。答案維持 A；390px／1280px、深淺主題與 `file://` 正常，搜尋索引同步。
+
+2026-11-28 在 `#/review` 新增全題目模糊搜尋：上方搜尋框沿用 MiniSearch 前綴／錯字容忍、精確子字串與中文字元 bigram 補位，索引全部選擇題、計算／申論題、考前猜題與整合題；搜尋結果顯示題號、科目與題幹摘要，可直接預覽並按「加入複習題」，已加入的題目顯示勾選。複習題清單為空時仍可使用搜尋；切換科目 tabs 會同步縮小搜尋範圍。`#/review` 路由會載入完整選擇題與計算／申論題分包以支援全題目搜尋，索引只存在記憶體。390px／1280px、深淺主題實測「存款」得到 148 題、可預覽與加入，0 console error；`check-ui.js` 增為 15 條路由。
 
 2026-11-28 把 `#/past-exams` 的題庫模糊搜尋與年度／科目／次別整合在同一張篩選卡（單一 section）：沿用右上角搜尋的精確子字串、MiniSearch 前綴／錯字容忍與中文字元 bigram 補位，只索引目前已載入的選擇題題庫（全部年度時 3,710 題）；年度、科目、次別與原有「範圍內精確篩選」都會套用為 filter，結果列在卡片下方並依相關度排序，點選可直接載入練習面板，Enter 開第一筆、Esc 清除。切換篩選改為原地更新：不觸發 hash 路由、不呼叫 `render()`、不替換 `#main`、不顯示 `#route-loader`，年度分包以 `window.__loadPastYear()` 背景載入並保留搜尋字串、DOM 節點與捲動位置；年度切換保留科目、重設次別、清除精確關鍵字，`history.replaceState()` 同步 `?year=`。390px／1280px、深淺主題與 `file://` 實測「存續期間」在 115 年 3 筆、全部年度 58 筆，「存續其間」5 筆；切換 113 年時 `#main` 子節點 0 次變更、route loader 0 次、scrollY 不變，單一 section、0 `.katex-error`、0 水平溢出；`check-ui.js` 增為 14 條路由、56 組檢查並加入題庫搜尋與無閃爍 smoke test；互動規格見 `specs/003-past-exam-practice/spec.md`。
 

@@ -93,6 +93,7 @@ const ROUTES = [
   { name: "written-search", path: "/#/past-exams/written", selector: "#written-search-input", expect: 1 },
   { name: "written-exam", path: "/#/past-exams/written?question=107Q3-accounting-written-5", selector: "#written-107Q3-accounting-written-5", expect: 1 },
   { name: "review", path: "/#/review", selector: ".review-hero", expect: null },
+  { name: "review-search", path: "/#/review", selector: "#review-search-input", expect: 1 },
   { name: "exam-forecast", path: "/#/exam-forecast?subject=accounting", selector: ".forecast-page", expect: null },
   { name: "nobel", path: "/#/nobel?group=nobel-17", selector: "#nobel-module-nobel-17", expect: 1 },
   { name: "models-macro", path: "/#/models/macro?chapter=macro-10", selector: "#models-macro-10", expect: 1 },
