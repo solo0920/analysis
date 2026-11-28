@@ -4776,10 +4776,15 @@ html.is-search-jump {
 .search-highlight {
   padding: 0 3px;
   border-radius: 3px;
-  background: #7a4a12;
-  color: #fff;
+  background: #fff;
+  color: inherit;
+  box-shadow: 0 0 0 1px rgba(24, 36, 38, 0.16);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+}
+
+[data-theme="dark"] .search-highlight {
+  color: #182426;
 }
 
 .search-empty {

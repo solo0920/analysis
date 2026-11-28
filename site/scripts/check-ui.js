@@ -1014,8 +1014,8 @@ async function main() {
   if (highlightState.highlight !== "跨代利他") highlightProblems.push("highlight " + highlightState.highlight);
   if (highlightState.markText.indexOf("跨代利他") === -1) highlightProblems.push("mark text " + highlightState.markText);
   if (!highlightState.inViewport) highlightProblems.push("highlight not in viewport");
-  if (!highlightState.background || highlightState.background === "rgba(0, 0, 0, 0)") highlightProblems.push("highlight background missing");
-  if (highlightState.color !== "rgb(255, 255, 255)") highlightProblems.push("highlight color " + highlightState.color);
+  if (highlightState.background !== "rgb(255, 255, 255)") highlightProblems.push("highlight background " + highlightState.background);
+  if (!highlightState.color || highlightState.color === "rgba(0, 0, 0, 0)" || highlightState.color === "rgb(255, 255, 255)") highlightProblems.push("highlight color " + highlightState.color);
   if (highlightState.overflow > 1) highlightProblems.push("overflow " + highlightState.overflow);
   if (highlightProblems.length) failed += 1;
   console.log((highlightProblems.length ? "FAIL" : "ok  ") + " search deep-link highlight" + (highlightProblems.length ? " — " + highlightProblems.join("; ") : ""));
