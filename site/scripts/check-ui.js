@@ -916,6 +916,39 @@ async function main() {
   if (!searchReady || searchCount === 0) failed += 1;
   console.log((searchReady && searchCount ? "ok  " : "FAIL") + " search results " + searchCount);
 
+  // Regression: subsection bodies should be indexed, not only section titles and terms.
+  await evaluate(send, `(() => {
+    const input = document.querySelector("#search-input");
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+    setter.call(input, "跨代利他");
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  })()`);
+  const subsectionReady = await waitFor(send, `Array.from(document.querySelectorAll("#search-results .search-result")).some((el) => el.textContent.includes("李嘉圖等價定理"))`, 8000);
+  const subsectionState = await evaluate(send, `(() => {
+    const result = Array.from(document.querySelectorAll("#search-results .search-result")).find((el) => el.textContent.includes("李嘉圖等價定理"));
+    return result ? {
+      type: (result.querySelector(".result-type") || {}).textContent || "",
+      href: result.getAttribute("href") || ""
+    } : { type: "", href: "" };
+  })()`);
+  const subsectionProblems = [];
+  if (!subsectionReady) subsectionProblems.push("result missing");
+  if (subsectionState.type !== "小節") subsectionProblems.push("type " + subsectionState.type);
+  if (subsectionState.href !== "#/chapter/macro-03?section=2") subsectionProblems.push("href " + subsectionState.href);
+  if (subsectionProblems.length) failed += 1;
+  console.log((subsectionProblems.length ? "FAIL" : "ok  ") + " search subsection " + subsectionState.type + (subsectionProblems.length ? " — " + subsectionProblems.join("; ") : ""));
+
+  // Regression: CJK typo should still reach the subsection entry through fuzzy search.
+  await evaluate(send, `(() => {
+    const input = document.querySelector("#search-input");
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+    setter.call(input, "跨代莉他");
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  })()`);
+  const fuzzySubsectionReady = await waitFor(send, `Array.from(document.querySelectorAll("#search-results .search-result")).some((el) => el.textContent.includes("李嘉圖等價定理"))`, 10000);
+  if (!fuzzySubsectionReady) failed += 1;
+  console.log((fuzzySubsectionReady ? "ok  " : "FAIL") + " search fuzzy subsection");
+
   // Regression: past-exam stems with \(...\) must render as KaTeX inside search results.
   await evaluate(send, `(() => {
     const input = document.querySelector("#search-input");

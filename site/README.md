@@ -236,6 +236,7 @@ not_found_handling = "404-page"
 ## 快速搜尋（MiniSearch 第一階段）
 
 - 精確搜尋由 `app.js` 的 `performSearch()` 負責：正規化字串、對章節／單元／名詞／考前猜題與 3,710 題考古題的題幹、選項、答案做線性掃描與欄位評分。
+- 章節索引除標題、正文、表格與名詞外，也納入每個學習重點的 `subsections`（標題、正文、表格、公式）、`points`、`memory`、`formula`、`FORMULA_TEX` 註記、比率公式、圖表標題／圖說／變數／參數與章節解題策略；小節與圖表各自成為可點回該節的結果，因此「跨代利他」「兩期預算限制」這類只出現在小節正文的詞也能搜到。
 - 3,710 題考古題索引預設在首頁完成 render 後以 `requestIdleCallback` 背景載入；第一次開啟搜尋面板也會觸發載入，不需要再按「載入考古題搜尋」。
 - 索引包含題目 ID、題幹全文、四個選項、答案、年度、科目與場次；原始索引約 1.45 MB，gzip 約 440 KB。題幹與選項可被搜尋，答案保留在索引資料中。
 - 精確結果依「題幹命中 → 科目／場次命中 → 題幹或選項命中 → 出現次數」排序；模糊結果依 MiniSearch 分數與字元 bigram 相似度排序。
@@ -243,7 +244,7 @@ not_found_handling = "404-page"
 - 精確結果優先，模糊結果另外標示「相似結果（模糊搜尋 · 依相關度）」；查詢長度 ≥ 2 時啟用模糊搜尋。
 - MiniSearch 只在第一次開啟搜尋面板時才動態載入 `assets/vendor/minisearch.min.js`，不影響首頁初始載入。
 - 參數：`prefix: true`、`fuzzy: 0.2`、`combineWith: "AND"`、`boost: { title: 2, sub: 1.2 }`；結果上限 24 筆。
-- 索引在第一次開啟搜尋時建立（核心索引約 42ms）；重建 MiniSearch bundle 可用 `node site/scripts/build-minisearch-bundle.mjs`（需網路與 npm）。
+- 索引在第一次開啟搜尋時建立；重建 MiniSearch bundle 可用 `node site/scripts/build-minisearch-bundle.mjs`（需網路與 npm）。
 - 若 MiniSearch 載入或建立失敗，精確搜尋仍可正常使用，不會阻斷搜尋面板。
 - 搜尋面板有 focus trap：開啟時背景 header／main／footer 設為 `inert`，Tab 與 Shift+Tab 只在 dialog 內循環；按 Esc 或關閉鈕後，焦點回到 `#search-open`，並同步 `aria-expanded`。`#search-open` 具 `aria-haspopup="dialog"`、`aria-controls="search-overlay"`。
 
@@ -370,7 +371,7 @@ node site/scripts/check-ui.js
 node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 ```
 
-`check-ui.js` 會檢查 15 條路由（首頁、科目、章節、考古題、題庫模糊搜尋、計算／申論題、申論題模糊搜尋、複習題、複習題模糊搜尋、考前猜題、諾貝爾、模型總覽、總經時事）在 390／1280、深淺主題下的 selector、`.katex-error`、水平溢出與 console errors，並以 7 個內容斷言核對 2026 NKPC、已修正的會計例題、泰勒法則與古典學派新章；另以題庫模糊搜尋實測「存續期間」可得到 12 筆結果，並檢查選擇題與計算／申論題切換年度／科目時 `#main` 子節點、搜尋框、篩選列與列表節點不變、沒有 route loader；練習模式另檢查「顯示答案／下一題／上一題」按鈕順序與下一題前進；選擇題另檢查 sidebar 題目列表、搜尋、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換、只有年度／科目兩列、無次別與精確篩選、115 年 252 題；計算／申論題另檢查未搜尋 348 題 sidebar、搜尋結果 sidebar、右側題卡、預設展開參考解答、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換與清除後恢復、只有年度／科目兩列、無次別與精確篩選；複習題另檢查「目前清單／全題庫」搜尋範圍、預設目前清單、全題庫加入一題後可在目前清單搜尋到、移除後恢復；另以「利率」實測選擇題 sidebar 52 筆、計算／申論題 sidebar 95 筆全部顯示，狀態「共 N 筆」等於實際題目數；並檢查兩頁「熱門題型排行」按鈕、題型 chips 依題數遞減、含利率／外匯／通膨、點選利率後清單數等於 chip 題數、全部題型恢復與收起後清除。
+`check-ui.js` 會檢查 15 條路由（首頁、科目、章節、考古題、題庫模糊搜尋、計算／申論題、申論題模糊搜尋、複習題、複習題模糊搜尋、考前猜題、諾貝爾、模型總覽、總經時事）在 390／1280、深淺主題下的 selector、`.katex-error`、水平溢出與 console errors，並以 7 個內容斷言核對 2026 NKPC、已修正的會計例題、泰勒法則與古典學派新章；另以「跨代利他」檢查小節正文索引與「跨代莉他」錯字模糊搜尋；另以題庫模糊搜尋實測「存續期間」可得到 12 筆結果，並檢查選擇題與計算／申論題切換年度／科目時 `#main` 子節點、搜尋框、篩選列與列表節點不變、沒有 route loader；練習模式另檢查「顯示答案／下一題／上一題」按鈕順序與下一題前進；選擇題另檢查 sidebar 題目列表、搜尋、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換、只有年度／科目兩列、無次別與精確篩選、115 年 252 題；計算／申論題另檢查未搜尋 348 題 sidebar、搜尋結果 sidebar、右側題卡、預設展開參考解答、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換與清除後恢復、只有年度／科目兩列、無次別與精確篩選；複習題另檢查「目前清單／全題庫」搜尋範圍、預設目前清單、全題庫加入一題後可在目前清單搜尋到、移除後恢復；另以「利率」實測選擇題 sidebar 52 筆、計算／申論題 sidebar 95 筆全部顯示，狀態「共 N 筆」等於實際題目數；並檢查兩頁「熱門題型排行」按鈕、題型 chips 依題數遞減、含利率／外匯／通膨、點選利率後清單數等於 chip 題數、全部題型恢復與收起後清除。
 
 可用 `--only <route>` 只跑指定路由與其互動檢查，例如 `node site/scripts/check-ui.js --only written-exams`；其他路由的內容、搜尋、申論題 smoke test 不會執行。完整 60 組只在路由／全域版面變更時跑。分級與指令見 [`documents/qa-playbook.md`](../documents/qa-playbook.md)；測試範圍規範見 [`specs/004-targeted-testing/spec.md`](../specs/004-targeted-testing/spec.md)。`--base` 指向正式站時另檢查 404 頁。`check-ui.js` 不在 `verify.sh` 內（GitHub Actions runner 不保證有 Chrome），屬部署前手動檢查；部署後改用 `check-live.sh`。
 
@@ -573,6 +574,8 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 2026-11-28 補齊 `110Q2-macro-24` IS-LM 政府支出乘數題幹：原題缺貨幣市場方程式與參數，依原圖補上 `M/P_0=l(r)+k(y)` 及 `c'`、`t'`、`i'`、`k'`、`l'`；解析改為完整推導 `dy/dg=1/[1-c'(1-t')+i'k'/l']=1/0.44=2.2727≈2.273`，最接近選項 A（2.275），並說明利率上升的排擠效果使乘數小於簡單乘數 2.5。答案維持 A；390px／1280px、深淺主題與 `file://` 正常，搜尋索引同步。
 
 2026-11-29 將 `#/chapter/investment-17?section=2` 的舊內容移除，改為「風險調整後報酬指標完整比較表」：5 欄（指標名稱、計算公式、分母衡量的風險／調整基準、指標類型、適用情境）× 9 列（夏普、崔納、資訊、索提諾、評價、卡瑪、歐米茄、M²、詹森 α），公式全部以 KaTeX 呈現。`renderSection()` 新增 `layout: "table-only"` 分支，只輸出正文與比較表，不再輸出名詞速查、比率公式總表、解題方法、考試重點與相關考古題；`content-exam-gap-supplements.js` 移除 `investment-17#1` 的舊補充子區塊；`validate-content.js` 允許 table-only 單元以比較表取代名詞與考試重點。390px 改為卡片堆疊、1280px 保留表格，深淺主題與 `file://` 實測 9 列／5 欄、20 個 KaTeX、0 `.katex-error`、0 水平溢出；`verify.sh` 196,647 項、0 失敗；`check-ui.js` 60 組通過。
+
+2026-11-29 擴充全站搜尋索引：`buildSearchIndex()` 不再只索引章節標題、正文、表格與名詞，另納入 `subsections` 的標題／正文／表格／公式、`points`、`memory`、`formula`、`FORMULA_TEX` 註記、比率公式、圖表標題／圖說／變數／參數與章節解題策略。小節與圖表會各自成為「小節」「圖表」結果，點選後回到所屬章節；實測「跨代利他」可找到「一、李嘉圖等價定理」、「兩期預算限制」可找到同一小節，錯字「跨代莉他」也可由模糊搜尋命中。390px／1280px、深淺主題、`file://` 實測 0 水平溢出、0 console errors；`check-ui.js` 新增 search subsection 與 search fuzzy subsection 回歸檢查，60 組通過。
 
 2026-11-28 在 `#/review` 新增全題目模糊搜尋：上方搜尋框沿用 MiniSearch 前綴／錯字容忍、精確子字串與中文字元 bigram 補位，索引全部選擇題、計算／申論題、考前猜題與整合題；搜尋結果顯示題號、科目與題幹摘要，可直接預覽並按「加入複習題」，已加入的題目顯示勾選。複習題清單為空時仍可使用搜尋；切換科目 tabs 會同步縮小搜尋範圍。`#/review` 路由會載入完整選擇題與計算／申論題分包以支援全題目搜尋，索引只存在記憶體。390px／1280px、深淺主題實測「存款」得到 148 題、可預覽與加入，0 console error；`check-ui.js` 增為 15 條路由。
 

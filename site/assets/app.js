@@ -9309,6 +9309,108 @@
     }
   }
 
+  function searchTextFromFormula(value) {
+    return String(value || "")
+      .replace(/\\[a-zA-Z]+/g, " ")
+      .replace(/[{}$^_]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function searchTextFromTable(table) {
+    if (!table) {
+      return "";
+    }
+    return [
+      table.title || "",
+      Array.isArray(table.columns) ? table.columns.join(" ") : "",
+      Array.isArray(table.rows) ? table.rows.map(function (row) {
+        return Array.isArray(row) ? row.join(" ") : String(row || "");
+      }).join(" ") : "",
+      table.note || ""
+    ].filter(Boolean).join(" ");
+  }
+
+  function searchTextFromDiagram(diagram) {
+    if (!diagram) {
+      return "";
+    }
+    const details = [];
+    ["variables", "parameters"].forEach(function (field) {
+      (Array.isArray(diagram[field]) ? diagram[field] : []).forEach(function (item) {
+        if (Array.isArray(item)) {
+          details.push(item.join(" "));
+        } else if (item && typeof item === "object") {
+          details.push([item.symbol, item.name, item.description].filter(Boolean).join(" "));
+        } else if (item) {
+          details.push(String(item));
+        }
+      });
+    });
+    return [
+      diagram.title || "",
+      diagram.caption || "",
+      diagram.note || "",
+      searchTextFromFormula(diagram.formula),
+      details.join(" ")
+    ].filter(Boolean).join(" ");
+  }
+
+  function searchTextFromSubsection(subsection, diagram) {
+    if (!subsection) {
+      return "";
+    }
+    return [
+      subsection.title || "",
+      Array.isArray(subsection.body) ? subsection.body.join(" ") : "",
+      searchTextFromTable(subsection.table),
+      searchTextFromFormula(subsection.formula),
+      searchTextFromDiagram(diagram)
+    ].filter(Boolean).join(" ");
+  }
+
+  function searchTextFromSection(chapter, section, sectionIndex) {
+    const formulaEntry = formulaTexFor(chapter, section);
+    const subsectionDiagramKeys = new Set(
+      (Array.isArray(section.subsections) ? section.subsections : [])
+        .map(function (sub) { return sub.diagramKey; })
+        .filter(Boolean)
+    );
+    const sectionDiagrams = getDiagrams(chapter.id, sectionIndex).filter(function (diagram) {
+      return !subsectionDiagramKeys.has(diagram.key);
+    });
+    const ratioFormulas = chapter.subjectId === "investment" && section.layout !== "table-only"
+      ? investmentRatioFormulas().filter(function (entry) {
+          return entry.chapterId === chapter.id && entry.sectionTitle === section.title;
+        })
+      : [];
+    const solution = examSolutionFor(chapter, sectionIndex + 1);
+    const solutionText = solution ? [
+      solution.focus || "",
+      Array.isArray(solution.strategies) ? solution.strategies.join(" ") : "",
+      Array.isArray(solution.examples) ? solution.examples.map(function (example) {
+        return [
+          example.takeaway || "",
+          example.trap || "",
+          Array.isArray(example.steps) ? example.steps.join(" ") : ""
+        ].join(" ");
+      }).join(" ") : ""
+    ].join(" ") : "";
+    return [
+      Array.isArray(section.body) ? section.body.join(" ") : "",
+      searchTextFromTable(section.table),
+      Array.isArray(section.points) ? section.points.join(" ") : "",
+      section.memory || "",
+      searchTextFromFormula(section.formula),
+      formulaEntry && formulaEntry.note ? formulaEntry.note : "",
+      ratioFormulas.map(function (entry) {
+        return [entry.name, entry.formula, entry.note].filter(Boolean).join(" ");
+      }).join(" "),
+      sectionDiagrams.map(searchTextFromDiagram).join(" "),
+      solutionText
+    ].filter(Boolean).join(" ");
+  }
+
   function buildSearchIndex() {
     const index = [];
     fuzzyState.index = null;
@@ -9329,15 +9431,59 @@
       });
 
       chapter.sections.forEach(function (section, sectionIndex) {
+        const sectionHref = "#/chapter/" + chapter.id + "?section=" + (sectionIndex + 1);
+        const sectionContext = chapter.subjectName + " · " + chapterLabel(chapter) + " " + chapter.title;
         index.push({
           type: isFocusSection({ id: chapter.subjectId }, section) ? "重點" : "節",
           typeClass: "",
           title: sectionDisplayTitle(section),
-          sub: chapter.subjectName + " · " + chapterLabel(chapter) + " " + chapter.title,
-          text: sectionDisplayTitle(section) + " " + section.body.join(" ") + (section.table ? " " + section.table.title + " " + section.table.columns.join(" ") + " " + section.table.rows.map(function (row) { return row.join(" "); }).join(" ") : ""),
-          href: "#/chapter/" + chapter.id + "?section=" + (sectionIndex + 1),
+          sub: sectionContext,
+          text: searchTextFromSection(chapter, section, sectionIndex),
+          href: sectionHref,
           chapterId: chapter.id,
           sectionIndex: sectionIndex + 1
+        });
+
+        const subsectionDiagramKeys = new Set(
+          (Array.isArray(section.subsections) ? section.subsections : [])
+            .map(function (sub) { return sub.diagramKey; })
+            .filter(Boolean)
+        );
+        (Array.isArray(section.subsections) ? section.subsections : []).forEach(function (sub, subIndex) {
+          const diagram = sub.diagramKey ? diagrams[sub.diagramKey] : null;
+          const text = searchTextFromSubsection(sub, diagram);
+          if (!text) {
+            return;
+          }
+          index.push({
+            type: "小節",
+            typeClass: "",
+            title: sub.title || "補充 " + (subIndex + 1),
+            sub: sectionContext + " · " + sectionDisplayTitle(section),
+            text: text,
+            href: sectionHref,
+            chapterId: chapter.id,
+            sectionIndex: sectionIndex + 1
+          });
+        });
+
+        getDiagrams(chapter.id, sectionIndex).filter(function (diagram) {
+          return !subsectionDiagramKeys.has(diagram.key);
+        }).forEach(function (diagram) {
+          const text = searchTextFromDiagram(diagram);
+          if (!text) {
+            return;
+          }
+          index.push({
+            type: "圖表",
+            typeClass: "",
+            title: diagram.title || "章節圖表",
+            sub: sectionContext + " · " + sectionDisplayTitle(section),
+            text: text,
+            href: sectionHref,
+            chapterId: chapter.id,
+            sectionIndex: sectionIndex + 1
+          });
         });
 
         section.terms.forEach(function (term) {
@@ -9347,7 +9493,7 @@
             title: term[0],
             sub: chapter.title + " · " + sectionDisplayTitle(section),
             text: term[1],
-            href: "#/chapter/" + chapter.id + "?section=" + (sectionIndex + 1),
+            href: sectionHref,
             chapterId: chapter.id,
             sectionIndex: sectionIndex + 1
           });
