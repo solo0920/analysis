@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-28
 
-**Updated**: 2026-11-28
+**Updated**: 2026-11-29
 
 **Status**: Implemented
 
@@ -26,6 +26,7 @@
 2. **Given** 本次只修改某章節內容檔，**When** 執行 UI 檢查，**Then** 只跑該章節路由；若內容不影響 DOM 結構，可只跑 `verify.sh`。
 3. **Given** 本次修改共用 CSS 或 router，**When** 影響範圍無法縮小到單一路由，**Then** 先跑受影響的多個路由；仍無法確認時才升級為全站 smoke test。
 4. **Given** 本次只修改文件或建置腳本，**When** 不需要瀏覽器驗證，**Then** 只跑 `verify.sh` 與相關語法檢查，不啟動 Chrome。
+5. **Given** 本次只修改單一 leaf selector 的顏色、字級、間距或圓角，且沒有改 layout／design token，**When** 執行 UI 檢查，**Then** 以目標路由的 390／1280、深淺截圖或 CDP computed-style 斷言為準，不執行 full smoke test；changelog 明確記錄「未執行全站 smoke test」。
 
 ---
 
@@ -64,7 +65,8 @@
 ### Edge Cases
 
 - 修改 `site/assets/app.js` 但只影響單一 render 函式：仍以受影響路由為範圍；若同時改到共用 helper，需把呼叫該 helper 的路由列入相關路由。
-- 修改 `site/assets/styles.css`：先跑受影響頁面；若選擇器跨多頁或改到 design token，升級為全站 smoke test。
+- 修改 `site/assets/styles.css`：若只改單一 leaf selector 的顏色／字級／間距／圓角，且沒有改 layout／display／position／overflow／z-index／design token，走 V 級目標式檢查；若選擇器跨多頁、改到 design token 或 layout 屬性，升級為全站 smoke test。
+- 修改 `site/scripts/serve-static.js`、`package.json` 的本機 serve script：不需要全站 smoke test；但要實際啟動伺服器並跑一次目標路由，確認 HTTP 200、no-store 與 console 沒有 `ERR_CONNECTION_RESET`。
 - 修改搜尋索引或 router：視為跨頁變更，直接跑全站 smoke test。
 - 修改 `site/scripts/check-ui.js`：至少跑一次完整 `--only` 目標與一次完整 smoke test，確認測試本身沒有壞。
 - 修改 `documents/**`、`specs/**`、根目錄 README：不需要瀏覽器檢查；跑 `verify.sh` 或相關文件檢查即可。
@@ -78,7 +80,7 @@
 
 - **FR-001**: 每次修改都必須先執行 `bash site/scripts/verify.sh`；建置、內容、SEO 或連結失敗時不得進入瀏覽器檢查。
 - **FR-002**: 預設 UI 檢查範圍必須是「本次修改的檔案」＋「直接受影響的路由與互動」，不得預設執行全站 60 組。
-- **FR-003**: 目標式檢查必須使用 `node site/scripts/check-ui.js --only <route>`；可重複指定多個相關路由，例如 `--only subject,chapter`。
+- **FR-003**: B 級目標式檢查必須使用 `node site/scripts/check-ui.js --only <route>`；可重複指定多個相關路由，例如 `--only subject,chapter`。
 - **FR-004**: `past-exam` 目標必須包含練習模式「顯示答案／下一題／上一題」互動檢查；`written-exams`／`written-search` 目標必須包含計算／申論題 sidebar 互動檢查。
 - **FR-005**: 只有在以下情況才執行完整 `check-ui.js`（本機與／或正式站）：修改 router、全站 CSS／design token、跨頁共用元件、搜尋索引、`check-ui.js` 本身，或使用者明確要求全站 smoke test。
 - **FR-006**: UI 變更的目標式檢查必須涵蓋 390px／1280px、深淺主題；可直接開啟的頁面另需 `file://` 檢查，部署後另需正式站同路由檢查。
@@ -86,6 +88,8 @@
 - **FR-008**: 不得同時執行兩個 `check-ui.js`；需要多個範圍時依序執行，或合併成一個 `--only` 清單。
 - **FR-009**: 全站 smoke test 指令與正式站版本必須保留在文件與 `documents/qa-playbook.md`，不得因目標式流程而移除。
 - **FR-010**: GitHub Actions 部署前的 `verify.sh` 不受 UI 檢查範圍影響；完整瀏覽器 smoke test 仍是部署前／後的手動檢查。
+- **FR-011**: 純視覺 CSS 變更（單一 leaf selector、只改顏色／字級／間距／圓角，未改 layout 或 design token）MUST 使用目標路由的 390／1280、深淺截圖或 CDP computed-style 斷言；MUST NOT 預設執行 full smoke test。
+- **FR-012**: 本機 runtime 檢查 MUST 使用 `npm run serve` 或 `node site/scripts/serve-static.js`；MUST NOT 使用 Python 3.9 `python3 -m http.server` 作為預設，因其 HTTP/1.0 與 backlog 5 會造成 `ERR_CONNECTION_RESET`。
 
 ### Key Entities
 
@@ -94,6 +98,7 @@
 - **targeted check**：`check-ui.js --only <route>`，只跑指定路由與其相關互動。
 - **full smoke test**：完整 `check-ui.js` 60 組路由／viewport／theme 檢查。
 - **related interaction**：`past-exam` 的下一題檢查、`written-exams` 的 sidebar 檢查等，不屬於一般路由 selector 檢查。
+- **visual-only change**：只改單一 leaf selector 的顏色、字級、間距或圓角，沒有改 layout／display／position／overflow／z-index／design token；可走 V 級目標式驗證。
 
 ## Success Criteria *(mandatory)*
 
@@ -104,6 +109,8 @@
 - **SC-003**: 受影響路由在 390／1280、深淺主題、`file://` 與正式站皆通過，且 0 `.katex-error`、0 水平溢出。
 - **SC-004**: 全站 smoke test 仍可在需要時執行，本機 60 組通過、正式站版本與 `version.json` 一致。
 - **SC-005**: 每次修改的 changelog／checklist 都能看出測試範圍與是否執行全站 smoke test。
+- **SC-006**: 符合 V 級條件的 CSS 視覺變更，本機驗證在 3 分鐘內完成，且不執行 60 組 full smoke test。
+- **SC-007**: 使用 `npm run serve` 時，500 次並行請求（concurrency 6／12／50）的 `ERR_CONNECTION_RESET` 為 0；文件中不再建議以 Python 3.9 `http.server` 作為預設本機伺服器。
 
 ## Out of Scope
 

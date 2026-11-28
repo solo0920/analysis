@@ -69,6 +69,7 @@ site/
 │   ├── check-js-syntax.js     # 單一 Node 進程檢查 JS 語法；.mjs 交給 node --check
 │   ├── check-links.js         # 檢查靜態 HTML 的站內 href/src
 │   ├── check-ui.js            # Chrome CDP runtime 檢查（390／1280、深淺主題）
+│   ├── serve-static.js        # 本機 Node 靜態伺服器（HTTP/1.1、keep-alive、no-store）
 │   ├── verify.sh              # 建置、內容／SEO 驗證與 version.json
 │   ├── write-version.js       # 產生 site/version.json
 │   ├── check-live.sh          # 正式站狀態與 version.json 比對
@@ -143,13 +144,20 @@ site/
 
 ## 本機預覽
 
-建議用靜態伺服器：
+建議用內建的 Node 靜態伺服器（HTTP/1.1、keep-alive、no-store）：
 
 ```bash
-python3 -m http.server 8765 --directory site
+npm run serve
+# 或 node site/scripts/serve-static.js
 ```
 
-開啟 <http://localhost:8765/>。
+開啟 <http://127.0.0.1:8765/>。
+
+不建議使用 Python 3.9 的 `python3 -m http.server`：它預設 HTTP/1.0 且連線佇列只有 5，Chrome 平行載入章節分包時可能出現 `ERR_CONNECTION_RESET`。本機 Node 伺服器可避免這個問題；`--port`、`--host`、`--directory` 可調整參數。
+
+### 本機 `ERR_CONNECTION_RESET` 根因
+
+2026-11-29 以壓力測試重現：Python 3.9.6 `http.server` 的 `SimpleHTTPRequestHandler.protocol_version` 為 `HTTP/1.0`、`ThreadingHTTPServer.request_queue_size` 為 5；對 `diagrams-macro-2.js` 連發 500 次請求，concurrency 6／12／50 分別出現 306／411／321 次 `ECONNRESET`。同一個檔案改用 HTTP/1.1＋backlog 128 的 Python server，或 `site/scripts/serve-static.js` 的 Node server，三種 concurrency 都是 0 次。這是本機伺服器的連線關閉與佇列問題，不是章節 JS 或 `check-ui.js` 的錯誤；遇到時請改用 `npm run serve`。
 
 也可以直接開啟 `site/index.html`。內容全部內嵌，不需要 `fetch`，所以 `file://` 可正常顯示；只有外部資料來源連結需要網路。
 
@@ -357,14 +365,14 @@ bash site/scripts/verify.sh             # 建置＋JS 語法／內容平行檢�
 node site/scripts/verify-nobel-api.js   # 需網路；比對官方 API 的年份與得主
 ```
 
-`verify.sh` 以 `site/scripts/check-js-syntax.js` 在單一 Node 進程檢查 173 個 `.js`，另以 `node --check` 檢查 3 個 `.mjs`（共 176 個 JS），並與內容驗證平行執行；本機完整流程約 2.4 秒。`check-links.js` 會檢查 84 頁靜態 HTML 的站內 `href`／`src`／`srcset` 與 CSS `url()`（目前 2,810 條、0 斷鏈）。若只想檢查個別項目，可直接執行 `validate-content.js`、`check-js-syntax.js`、`check-links.js`、`validate-seo.js` 或 `node --check <file>`。
+`verify.sh` 以 `site/scripts/check-js-syntax.js` 在單一 Node 進程檢查 178 個 JS／MJS 檔案，並與內容驗證平行執行；本機完整流程約 2.4 秒。`check-links.js` 會檢查 84 頁靜態 HTML 的站內 `href`／`src`／`srcset` 與 CSS `url()`（目前 2,810 條、0 斷鏈）。若只想檢查個別項目，可直接執行 `validate-content.js`、`check-js-syntax.js`、`check-links.js`、`validate-seo.js` 或 `node --check <file>`。
 
 `validate-seo.js` 會確認首頁、84 個靜態頁、Sitemap、robots.txt、llms.txt 與 JSON-LD 都使用正式網域 `https://analysis.ragdemo.win`，每個靜態頁的 canonical／og:url 指向自身，Sitemap URL 與實際頁面完全一致，且沒有殘留 GitHub Pages 網域。GitHub Actions 的 `verify.sh` 會在部署前執行 JavaScript 語法檢查、`validate-content.js` 與 `validate-seo.js`，任一失敗即停止部署。
 
 需要 runtime 檢查時，先啟動本機伺服器與 Chrome，再執行：
 
 ```bash
-python3 -m http.server 8765 --directory site
+npm run serve
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   --headless=new --remote-debugging-port=9223 \
   --user-data-dir=/tmp/analysis-chrome about:blank
@@ -573,6 +581,8 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 2026-11-28 補充 `107Q3-macro-written-7` 的期限貼水解答：明確定義 E2／E3／E4 分別為 1、2、3 年後開始的 1 年期預期利率，並把 2／3／4 年期的計算拆成「方程式→兩邊減期限貼水→求解」步驟；移除未渲染的 `**` 粗體。E2=2.5%、E3=2.8%、E4=3.7%，收益曲線結論不變。390px／1280px、深淺主題與 `file://` 正常。
 
 2026-11-28 補齊 `110Q2-macro-24` IS-LM 政府支出乘數題幹：原題缺貨幣市場方程式與參數，依原圖補上 `M/P_0=l(r)+k(y)` 及 `c'`、`t'`、`i'`、`k'`、`l'`；解析改為完整推導 `dy/dg=1/[1-c'(1-t')+i'k'/l']=1/0.44=2.2727≈2.273`，最接近選項 A（2.275），並說明利率上升的排擠效果使乘數小於簡單乘數 2.5。答案維持 A；390px／1280px、深淺主題與 `file://` 正常，搜尋索引同步。
+
+2026-11-29 將「純視覺 CSS」寫入 QA 規範：`specs/004-targeted-testing/spec.md` 新增 V 級（單一 leaf selector、只改顏色／字級／間距／圓角，未改 layout／design token）與 FR-011／SC-006；`documents/qa-playbook.md` 新增 V 級判定條件與快速流程，符合條件時只跑目標路由 390／1280 深淺截圖或 CDP computed-style 斷言，不跑 full 60 組，並在 changelog 明確記錄「未執行全站 smoke test」。另新增 `site/scripts/serve-static.js` 與 `npm run serve`（Node HTTP/1.1、keep-alive、backlog 511、no-store），查明本機 `ERR_CONNECTION_RESET` 是 Python 3.9 `http.server` 的 HTTP/1.0＋backlog 5 造成：500 次並行請求在 concurrency 6／12／50 分別重現 306／411／321 次 `ECONNRESET`，改用 Node server 或 HTTP/1.1＋backlog 128 後皆為 0 次。README 與 QA playbook 已改用 `npm run serve`，不再建議 Python `http.server`。
 
 2026-11-29 將 `#/chapter/investment-17?section=2` 的舊內容移除，改為「風險調整後報酬指標完整比較表」：5 欄（指標名稱、計算公式、分母衡量的風險／調整基準、指標類型、適用情境）× 9 列（夏普、崔納、資訊、索提諾、評價、卡瑪、歐米茄、M²、詹森 α），公式全部以 KaTeX 呈現。`renderSection()` 新增 `layout: "table-only"` 分支，只輸出正文與比較表，不再輸出名詞速查、比率公式總表、解題方法、考試重點與相關考古題；`content-exam-gap-supplements.js` 移除 `investment-17#1` 的舊補充子區塊；`validate-content.js` 允許 table-only 單元以比較表取代名詞與考試重點。390px 改為卡片堆疊、1280px 保留表格，深淺主題與 `file://` 實測 9 列／5 欄、20 個 KaTeX、0 `.katex-error`、0 水平溢出；`verify.sh` 196,647 項、0 失敗；`check-ui.js` 60 組通過。
 
