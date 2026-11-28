@@ -2795,6 +2795,20 @@
     const sectionId = "section-" + (index + 1);
     const focus = isFocusSection(subject, section);
     const kicker = focus ? "學習重點 " : "";
+    // 少數章節只需要單一比較表，不再輸出名詞速查、公式總表、解題方法與考古題。
+    if (section.layout === "table-only") {
+      const paragraphs = Array.isArray(section.body) ? section.body : [];
+      return [
+        '<section class="section-block" id="' + sectionId + '" data-section-index="' + index + '">',
+        '  <div class="section-kicker">' + kicker + padNumber(index + 1) + "</div>",
+        "  <h2>" + escapeHtml(sectionDisplayTitle(section)) + "</h2>",
+        '  <div class="section-body">' + paragraphs.map(function (paragraph) {
+          return "<p>" + renderInlineMath(paragraph) + "</p>";
+        }).join("") + "</div>",
+        renderSectionTable(section.table),
+        "</section>"
+      ].join("");
+    }
     const subsectionDiagramKeys = new Set(
       (Array.isArray(section.subsections) ? section.subsections : [])
         .map(function (sub) { return sub.diagramKey; })

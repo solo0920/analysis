@@ -758,8 +758,12 @@ allChapters.forEach(function (chapter) {
 allChapters.forEach(function (chapter) {
   chapter.sections.forEach(function (section, index) {
     check(Array.isArray(section.body) && section.body.length > 0, chapter.id + " 第 " + (index + 1) + " 單元缺少正文");
-    check(Array.isArray(section.terms) && section.terms.length > 0, chapter.id + " 第 " + (index + 1) + " 單元缺少名詞");
-    check(Array.isArray(section.points) && section.points.length > 0, chapter.id + " 第 " + (index + 1) + " 單元缺少考試重點");
+    if (section.layout === "table-only") {
+      check(Boolean(section.table), chapter.id + " 第 " + (index + 1) + " 單元缺少比較表");
+    } else {
+      check(Array.isArray(section.terms) && section.terms.length > 0, chapter.id + " 第 " + (index + 1) + " 單元缺少名詞");
+      check(Array.isArray(section.points) && section.points.length > 0, chapter.id + " 第 " + (index + 1) + " 單元缺少考試重點");
+    }
     (section.terms || []).forEach(function (term) {
       check(Array.isArray(term) && term.length === 2 && term[0] && term[1], chapter.id + " 有格式錯誤的名詞卡");
       if (Array.isArray(term) && term.length === 2) {

@@ -1119,37 +1119,6 @@
           }
         }
       ]
-    },
-
-    "investment-17#1": {
-      terms: [
-        ["Sharpe 比率", "超額報酬除以總風險 σ。"],
-        ["Treynor 比率", "超額報酬除以系統風險 β。"],
-        ["Jensen α", "實際報酬減去 CAPM 必要報酬。"],
-        ["資訊比率", "主動報酬除以追蹤誤差。"]
-      ],
-      subsections: [
-        {
-          title: "Sharpe、Treynor 與 Jensen α 計算",
-          body: [
-            "Sharpe 比率 \\(=(R_p-R_f)/\\sigma_p\\)，衡量每單位總風險的超額報酬；Treynor 比率 \\(=(R_p-R_f)/\\beta_p\\)，衡量每單位系統風險的超額報酬；Jensen \\(\\alpha=R_p-[R_f+\\beta_p(R_m-R_f)]\\)。",
-            "例：\\(R_p=12\\%\\)、\\(R_f=2\\%\\)、\\(\\sigma_p=20\\%\\)、\\(\\beta_p=1.2\\)、\\(R_m=10\\%\\)。Sharpe \\(=10/20=0.5\\)；Treynor \\(=10/1.2\\approx8.33\\%\\)；Jensen \\(\\alpha=12-[2+1.2\\times8]=0.4\\%\\)。",
-            "若投資組合已充分分散，用 Treynor 或 Jensen α 較合適；若只比較單一基金且未分散，Sharpe 比率較能反映總風險。資訊比率則用於主動管理，分母是追蹤誤差。"
-          ],
-          formula: String.raw`Sharpe=\frac{R_p-R_f}{\sigma_p},\qquad Treynor=\frac{R_p-R_f}{\beta_p},\qquad \alpha=R_p-[R_f+\beta_p(R_m-R_f)]`,
-          table: {
-            title: "風險調整績效指標",
-            columns: ["指標", "分母", "適用", "解讀"],
-            rows: [
-              ["Sharpe", "總風險 σ", "未充分分散的組合", "每單位總風險的超額報酬"],
-              ["Treynor", "系統風險 β", "充分分散的組合", "每單位系統風險的超額報酬"],
-              ["Jensen α", "CAPM 必要報酬", "評估主動管理", "正 α 代表打敗市場"],
-              ["資訊比率", "追蹤誤差", "主動 vs 基準", "每單位主動風險的主動報酬"]
-            ],
-            note: "績效指標要與同類策略、相同期間與相同基準比較；不同指標可能給出不同排名。"
-          }
-        }
-      ]
     }
   };
 

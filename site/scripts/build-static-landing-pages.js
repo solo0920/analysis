@@ -969,6 +969,8 @@ function chapterPage(subject, slug, chapter, index) {
   ].join("");
   const sectionCards = sections.map(function (section, sectionIndex) {
     const firstSub = Array.isArray(section.subsections) ? section.subsections[0] : null;
+    const termCount = Array.isArray(section.terms) ? section.terms.length : 0;
+    const metaLabel = termCount ? termCount + " 個名詞" : (section.table ? "比較表" : "本節重點");
     const subNote = firstSub ? [
       '  <p class="landing-subsection-note"><strong>' + escapeHtml(truncateText(cleanText(firstSub.title || ""), 80)) + '：</strong>' +
         escapeHtml(truncateText((firstSub.body || [])[0] || "", 180)) + "</p>"
@@ -978,7 +980,7 @@ function chapterPage(subject, slug, chapter, index) {
       '  <div class="landing-chapter-head"><span>第 ' + (sectionIndex + 1) + ' 節</span><h3>' + escapeHtml(sectionTitleText(section.title)) + "</h3></div>",
       "  <p>" + escapeHtml(truncateText((section.body || [])[0] || "", 180)) + "</p>",
       subNote,
-      '  <div class="landing-chapter-meta"><span>' + (Array.isArray(section.terms) ? section.terms.length : 0) + ' 個名詞</span><a href="' + rootHref(2, "#/chapter/" + chapter.id + "?section=" + (sectionIndex + 1)) + '">閱讀本節 →</a></div>',
+      '  <div class="landing-chapter-meta"><span>' + escapeHtml(metaLabel) + '</span><a href="' + rootHref(2, "#/chapter/" + chapter.id + "?section=" + (sectionIndex + 1)) + '">閱讀本節 →</a></div>',
       "</article>"
     ].join("");
   }).join("");

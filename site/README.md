@@ -327,11 +327,11 @@ ExamSolutionData[] {
 - 考古題練習進度存在 `localStorage` 的 `analyst-past-exam-progress-v1`，只記錄每題最後一次選擇的字母；不記錄個資、不送到後端。切換年度、科目或搜尋時，練習與瀏覽模式會保留，按「開始練習」才切回練習模式並跳到目前範圍第一題未作答的題目。
 - 複習題存在瀏覽器 IndexedDB 的 `analyst-review-db` 資料庫、`questions` 物件倉庫，以題目 key（`exam::<id>`、`forecast::<題組>::<部分>`、`integrated::<id>`）為主鍵，存題幹、選項、答案、參考解答與來源；只留在本機、不送到後端。IndexedDB 不可用時才退回 `localStorage` 的 `analyst-review-questions-v1`。<code>#/review</code> 左側只列題號（CSS `white-space: nowrap`＋ellipsis，一行一題），右側顯示完整題目內容；上方 fuzzy 搜尋預設只搜尋目前科目篩選後的複習清單，切到「全題庫」才載入完整選擇題與計算／申論題分包，索引只用於當次瀏覽，不寫入 IndexedDB。
 - `terms` 是 `[名詞, 定義]` 陣列。
-- `table` 可省略；有值時為 `{ title, columns, rows, note }`，在正文後渲染為比較表。桌面版保留表格，390px 改為卡片堆疊；`columns` 與每一列的長度必須一致，表格標題與內容也會併入搜尋索引。
+- `table` 可省略；有值時為 `{ title, columns, rows, note }`，在正文後渲染為比較表。桌面版保留表格，390px 改為卡片堆疊；`columns` 與每一列的長度必須一致，表格標題與內容也會併入搜尋索引。`layout: "table-only"` 的單元只渲染正文與 `table`，不輸出名詞速查、公式總表、解題方法、考試重點與相關考古題；目前用於 investment-17 第 2 單元。
 - `formula` 可為空字串；非空時由 `content-formula-tex.js` 的 KaTeX 公式資料渲染。
 - **公式一律用 KaTeX**：118 個學習單元的公式集中於 `window.FORMULA_TEX`，以 `章節 ID::節名` 綁定；比例分析 32 條、選擇權 30 條與諾貝爾 58 屆的公式也由 KaTeX 渲染。KaTeX 0.19.0 已放在 `site/assets/katex/`，不依賴 CDN，`file://` 可離線顯示。變數的數字下標寫成 `P_0`、`D_1`、`E_2`，上標寫在整個變數後，例如 `\sigma_p^2`、`w_1^2`；共變異數與變異數使用 `\operatorname{Cov}`、`\operatorname{Var}`。
 - **未標記的數學子句自動 KaTeX 化**：`renderWrittenAnswer()` 內建 `autoMathProseToHtml()`／`clauseToTex()`，會把正文、名詞、考試重點、記憶卡、解題策略、參考解答、章節摘要、科目說明、圖表說明與考古題題幹／選項中的全形運算子、上下標、希臘字母與常見變數轉成 TeX；超過 240 字元的表格型題幹維持原樣，避免手機版溢出。因此資料檔可保留原始文字，顯示時仍統一為 KaTeX。
-- **投資學比例公式只有一份**：`window.INVESTMENT_RATIO_FORMULAS` 同時供 `#/investment/formulas` 的「比例分析公式列表」與對應章節使用：`investment-14` 顯示 26 條財務比率，`investment-17` 顯示 6 條風險調整績效與市場時機指標，`investment-04` 的 Sharpe 公式則以 `ratioFormulaId` 引用同一筆資料。每條公式以 `chapterId` 與 `sectionTitle` 綁定章節；修改名稱、公式、LaTeX、說明或綁定位置，公式總表頁與章節頁會同步更新。驗證器會檢查章節／節次是否存在、公式是否重複，以及綁定節次不得另有 `formula` 字串，避免雙來源。比例公式的分數以 `\dfrac` 排版，避免 KaTeX 行內模式把分子、分母縮成 0.7 倍，讓公式文字與表格其他欄位同級。
+- **投資學比例公式只有一份**：`window.INVESTMENT_RATIO_FORMULAS` 同時供 `#/investment/formulas` 的「比例分析公式列表」與對應章節使用：`investment-14` 顯示 26 條財務比率，`investment-17` 顯示 6 條風險調整績效與市場時機指標，`investment-04` 的 Sharpe 公式則以 `ratioFormulaId` 引用同一筆資料。每條公式以 `chapterId` 與 `sectionTitle` 綁定章節；修改名稱、公式、LaTeX、說明或綁定位置，公式總表頁與章節頁會同步更新。驗證器會檢查章節／節次是否存在、公式是否重複，以及綁定節次不得另有 `formula` 字串，避免雙來源。比例公式的分數以 `\dfrac` 排版，避免 KaTeX 行內模式把分子、分母縮成 0.7 倍，讓公式文字與表格其他欄位同級。第 17 章第 2 單元已改為九項風險調整指標比較表，公式仍保留在公式總表頁。
 - **選擇權評價優先順序只有一份**：`window.INVESTMENT_OPTION_PRIORITIES` 提供 `#/investment/formulas` 的 7 項準備順序、30 條 KaTeX 公式、54 項變數定義與說明；二項式（含 Put）、Black-Scholes、買賣權平價的公式與變數都從這份資料渲染。
 - **投資學核心公式庫只有一份**：`window.INVESTMENT_FORMULA_LIBRARY` 以 10 類、66 條公式整理貨幣時間價值、投資報酬與風險、投資組合、資產定價、股票評價、債券分析、衍生性商品與 Greeks、風險管理、績效評估與資本結構；每筆有 `latex`、`note`、`priority`、`examSkill`、`variables` 與選填 `chapterId`，公式總表頁與技術分析章節可共用。
 - **技術分析指標只有一份**：`window.INVESTMENT_TECHNICAL_INDICATORS` 以 5 類、50 種指標整理趨勢、動能、波動率與通道、成交量與資金流、支撐壓力與複合指標；每筆有公式、參數、限制、優先級與選填章節連結，供獨立的 `#/investment/technical` 頁面與投資學第十五章使用；公式總表不再重複顯示技術指標。
@@ -571,6 +571,8 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 2026-11-28 補充 `107Q3-macro-written-7` 的期限貼水解答：明確定義 E2／E3／E4 分別為 1、2、3 年後開始的 1 年期預期利率，並把 2／3／4 年期的計算拆成「方程式→兩邊減期限貼水→求解」步驟；移除未渲染的 `**` 粗體。E2=2.5%、E3=2.8%、E4=3.7%，收益曲線結論不變。390px／1280px、深淺主題與 `file://` 正常。
 
 2026-11-28 補齊 `110Q2-macro-24` IS-LM 政府支出乘數題幹：原題缺貨幣市場方程式與參數，依原圖補上 `M/P_0=l(r)+k(y)` 及 `c'`、`t'`、`i'`、`k'`、`l'`；解析改為完整推導 `dy/dg=1/[1-c'(1-t')+i'k'/l']=1/0.44=2.2727≈2.273`，最接近選項 A（2.275），並說明利率上升的排擠效果使乘數小於簡單乘數 2.5。答案維持 A；390px／1280px、深淺主題與 `file://` 正常，搜尋索引同步。
+
+2026-11-29 將 `#/chapter/investment-17?section=2` 的舊內容移除，改為「風險調整後報酬指標完整比較表」：5 欄（指標名稱、計算公式、分母衡量的風險／調整基準、指標類型、適用情境）× 9 列（夏普、崔納、資訊、索提諾、評價、卡瑪、歐米茄、M²、詹森 α），公式全部以 KaTeX 呈現。`renderSection()` 新增 `layout: "table-only"` 分支，只輸出正文與比較表，不再輸出名詞速查、比率公式總表、解題方法、考試重點與相關考古題；`content-exam-gap-supplements.js` 移除 `investment-17#1` 的舊補充子區塊；`validate-content.js` 允許 table-only 單元以比較表取代名詞與考試重點。390px 改為卡片堆疊、1280px 保留表格，深淺主題與 `file://` 實測 9 列／5 欄、20 個 KaTeX、0 `.katex-error`、0 水平溢出；`verify.sh` 196,647 項、0 失敗；`check-ui.js` 60 組通過。
 
 2026-11-28 在 `#/review` 新增全題目模糊搜尋：上方搜尋框沿用 MiniSearch 前綴／錯字容忍、精確子字串與中文字元 bigram 補位，索引全部選擇題、計算／申論題、考前猜題與整合題；搜尋結果顯示題號、科目與題幹摘要，可直接預覽並按「加入複習題」，已加入的題目顯示勾選。複習題清單為空時仍可使用搜尋；切換科目 tabs 會同步縮小搜尋範圍。`#/review` 路由會載入完整選擇題與計算／申論題分包以支援全題目搜尋，索引只存在記憶體。390px／1280px、深淺主題實測「存款」得到 148 題、可預覽與加入，0 console error；`check-ui.js` 增為 15 條路由。
 
