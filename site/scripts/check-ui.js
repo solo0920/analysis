@@ -696,6 +696,84 @@ async function checkAllSearchResults(send, events, args, names) {
   return failures;
 }
 
+async function checkExamTopicRanking(send, events, args, names) {
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 1280,
+    height: 1000,
+    deviceScaleFactor: 1,
+    mobile: false
+  });
+  let failures = 0;
+  const configs = [
+    { name: "past", route: "/#/past-exams", toggle: "[data-practice-topics-toggle]", prefix: "practice", list: "#past-exam-search-results [data-past-open]", summary: "#past-exam-filter-summary", total: 252 },
+    { name: "written", route: "/#/past-exams/written", toggle: "[data-written-topics-toggle]", prefix: "written", list: "#written-search-results [data-written-open]", summary: "#written-filter-summary", total: 348 }
+  ].filter(function (config) {
+    return !names || names.indexOf(config.name) !== -1;
+  });
+  for (const config of configs) {
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, config.route) });
+    const ready = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector(${JSON.stringify(config.toggle)}))`, 15000);
+    await sleep(300);
+    const problems = [];
+    const initial = await evaluate(send, `({
+      label: document.querySelector(${JSON.stringify(config.toggle)}) ? document.querySelector(${JSON.stringify(config.toggle)}).textContent.trim() : "",
+      expanded: document.querySelector(${JSON.stringify(config.toggle)}) ? document.querySelector(${JSON.stringify(config.toggle)}).getAttribute("aria-expanded") : "",
+      row: Boolean(document.querySelector("#${config.prefix === "practice" ? "past-exam" : "written"}-topic-row"))
+    })`);
+    if (!ready) problems.push("page not ready");
+    if (initial.label !== "熱門題型排行") problems.push("initial button " + initial.label);
+    if (initial.expanded !== "false") problems.push("initial expanded " + initial.expanded);
+    if (initial.row) problems.push("topic row visible initially");
+    await evaluate(send, `document.querySelector(${JSON.stringify(config.toggle)}).click()`);
+    const opened = await waitFor(send, `document.querySelector(${JSON.stringify(config.toggle)}).getAttribute("aria-expanded") === "true" && Boolean(document.querySelector("[data-${config.prefix}-topic]"))`, 5000);
+    await sleep(300);
+    const topics = await evaluate(send, `Array.from(document.querySelectorAll("[data-${config.prefix}-topic]")).map(function (button) {
+      const count = button.querySelector(".past-exam-topic-count");
+      return {
+        id: button.dataset.${config.prefix}Topic,
+        label: button.textContent.replace(/\\s+/g, " ").trim(),
+        count: count ? Number(count.textContent) : -1
+      };
+    }).filter(function (topic) { return topic.id; })`);
+    if (!opened) problems.push("topic row did not open");
+    if (topics.length < 8) problems.push("topic buttons " + topics.length);
+    const sorted = topics.every(function (topic, index) {
+      return index === 0 || topics[index - 1].count >= topic.count;
+    });
+    if (!sorted) problems.push("topics not sorted");
+    ["利率", "外匯", "通膨"].forEach(function (label) {
+      if (!topics.some(function (topic) { return topic.label.indexOf(label) === 0; })) {
+        problems.push(label + " topic missing");
+      }
+    });
+    const rate = topics.find(function (topic) { return topic.id === "interest-rate"; });
+    if (!rate) {
+      problems.push("interest rate topic missing");
+    } else {
+      await evaluate(send, `document.querySelector('[data-${config.prefix}-topic="interest-rate"]').click()`);
+      const filtered = await waitFor(send, `document.querySelectorAll(${JSON.stringify(config.list)}).length === ${rate.count} && document.querySelector(${JSON.stringify(config.summary)}).textContent.indexOf("題型「利率」") !== -1`, 5000);
+      const filteredState = await evaluate(send, `({
+        count: document.querySelectorAll(${JSON.stringify(config.list)}).length,
+        active: document.querySelectorAll('[data-${config.prefix}-topic].is-active').length
+      })`);
+      if (!filtered) problems.push("rate filter not applied");
+      if (filteredState.count !== rate.count) problems.push("rate count " + filteredState.count + " != " + rate.count);
+      if (filteredState.active !== 1) problems.push("active topic " + filteredState.active);
+      await evaluate(send, `document.querySelector('[data-${config.prefix}-topic=""]').click()`);
+      const cleared = await waitFor(send, `document.querySelectorAll(${JSON.stringify(config.list)}).length === ${config.total} && document.querySelector(${JSON.stringify(config.summary)}).textContent.indexOf("題型「") === -1`, 5000);
+      if (!cleared) problems.push("all topics did not restore list");
+    }
+    await evaluate(send, `document.querySelector(${JSON.stringify(config.toggle)}).click()`);
+    const closed = await waitFor(send, `document.querySelector(${JSON.stringify(config.toggle)}).getAttribute("aria-expanded") === "false" && !document.querySelector("[data-${config.prefix}-topic]")`, 5000);
+    if (!closed) problems.push("topic row did not close");
+    if (problems.length) failures += 1;
+    console.log((problems.length ? "FAIL" : "ok  ") + " exam topics " + config.name + " " + topics.length +
+      (problems.length ? " — " + problems.join("; ") : ""));
+  }
+  return failures;
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const connection = await connect(args.cdp);
@@ -787,6 +865,7 @@ async function main() {
     }
     if (allResultScopes.length) {
       failed += await checkAllSearchResults(send, events, args, allResultScopes);
+      failed += await checkExamTopicRanking(send, events, args, allResultScopes);
     }
     ws.close();
     if (failed) {
@@ -1020,6 +1099,7 @@ async function main() {
   failed += await checkWrittenSearchSidebar(send, events, args);
   failed += await checkPracticeNext(send, events, args);
   failed += await checkAllSearchResults(send, events, args);
+  failed += await checkExamTopicRanking(send, events, args);
   failed += await checkReviewSearchScope(send, events, args);
 
   // 404 page only when testing a remote origin (local Python server has its own 404).

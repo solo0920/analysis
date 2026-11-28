@@ -6623,6 +6623,33 @@ a.landing-item:hover {
   color: var(--on-accent);
 }
 
+.past-exam-topic-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.past-exam-topic-count {
+  min-width: 21px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.past-exam-topic-chip.is-active .past-exam-topic-count {
+  background: rgba(255, 255, 255, 0.2);
+  color: inherit;
+}
+
+.past-exam-topic-empty {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
 .past-exam-filter-summary {
   margin-top: 14px;
   padding-top: 12px;

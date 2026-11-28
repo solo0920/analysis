@@ -358,6 +358,7 @@
   let sectionObserver = null;
   let toastTimer = null;
   let practiceState = null;
+  let practiceTopicsOpen = false;
   let practiceYearLoading = false;
   let pastFuzzyQuery = "";
   const pastFuzzyState = {
@@ -372,6 +373,7 @@
     total: 0
   };
   let writtenState = null;
+  let writtenTopicsOpen = false;
   let writtenFuzzyQuery = "";
   const writtenFuzzyState = {
     index: null,
@@ -3557,6 +3559,107 @@
     return (b.year - a.year) || (b.session - a.session);
   }
 
+  const EXAM_TOPIC_LIMIT = 50;
+  const EXAM_TOPICS = [
+    { id: "interest-rate", label: "利率", terms: ["利率", "利息", "貼現率"] },
+    { id: "fx", label: "外匯", terms: ["外匯", "匯率", "即期匯率", "遠期匯率", "換匯"] },
+    { id: "inflation", label: "通膨", terms: ["通膨", "通貨膨脹", "物價上漲", "消費者物價", "cpi"] },
+    { id: "monetary-policy", label: "貨幣政策", terms: ["貨幣政策", "央行", "中央銀行", "公開市場操作", "重貼現", "存款準備率", "準備金"] },
+    { id: "money-supply", label: "貨幣供給", terms: ["貨幣供給", "m1", "m2", "貨幣乘數", "準備貨幣"] },
+    { id: "fiscal-policy", label: "財政政策", terms: ["財政政策", "政府支出", "稅收", "預算", "財政赤字"] },
+    { id: "growth", label: "經濟成長", terms: ["經濟成長", "gdp", "國民生產", "景氣", "經濟成長率"] },
+    { id: "unemployment", label: "失業", terms: ["失業", "就業", "勞動參與"] },
+    { id: "trade", label: "國際貿易", terms: ["國際貿易", "比較利益", "關稅", "貿易障礙", "貿易順差", "貿易逆差"] },
+    { id: "international-finance", label: "國際金融", terms: ["國際收支", "購買力平價", "利率平價", "國際金融"] },
+    { id: "bond", label: "債券", terms: ["債券", "公司債", "公債", "票面利率"] },
+    { id: "duration", label: "存續期間", terms: ["存續期間", "存續期", "duration", "macaulay", "修正存續"] },
+    { id: "yield", label: "殖利率", terms: ["殖利率", "到期殖利率", "ytm", "yieldtomaturity"] },
+    { id: "stock", label: "股票", terms: ["股票", "股價", "普通股", "特別股", "每股"] },
+    { id: "valuation", label: "評價", terms: ["評價", "本益比", "p/e", "股利折現", "每股盈餘", "eps"] },
+    { id: "capm", label: "CAPM", terms: ["capm", "資本資產定價", "sml", "證券市場線"] },
+    { id: "portfolio", label: "投資組合", terms: ["投資組合", "資產配置", "分散", "效率前緣"] },
+    { id: "risk", label: "風險", terms: ["風險", "標準差", "變異數", "beta", "波動"] },
+    { id: "options", label: "選擇權", terms: ["選擇權", "買權", "賣權", "black-scholes", "履約價", "執行價格"] },
+    { id: "futures", label: "期貨", terms: ["期貨", "遠期契約", "避險", "套利", "基差"] },
+    { id: "efficient-market", label: "效率市場", terms: ["效率市場", "市場效率", "弱式", "半強式", "強式"] },
+    { id: "financial-statements", label: "財務報表", terms: ["財務報表", "資產負債表", "損益表", "現金流量表", "綜合損益"] },
+    { id: "revenue", label: "收入認列", terms: ["收入認列", "銷貨收入", "營業收入", "ifrs15"] },
+    { id: "inventory", label: "存貨", terms: ["存貨", "先進先出", "加權平均", "成本流動"] },
+    { id: "depreciation", label: "折舊", terms: ["折舊", "攤銷", "耐用年限"] },
+    { id: "lease", label: "租賃", terms: ["租賃", "使用權資產", "承租人"] },
+    { id: "income-tax", label: "所得稅", terms: ["所得稅", "遞延所得稅", "稅盾"] },
+    { id: "cash-flow", label: "現金流量", terms: ["現金流量", "營業活動", "投資活動", "籌資活動", "自由現金流"] },
+    { id: "corporate-governance", label: "公司治理", terms: ["公司治理", "董事", "監察人", "股東會", "獨立董事"] },
+    { id: "insider", label: "內線交易", terms: ["內線交易", "內部人", "重大消息"] },
+    { id: "securities-law", label: "證券交易法", terms: ["證券交易法", "證交法", "證券交易"] },
+    { id: "offering", label: "公開收購", terms: ["公開收購", "公開說明書", "承銷", "私募"] },
+    { id: "credit-risk", label: "信用風險", terms: ["信用風險", "違約", "信用評等"] },
+    { id: "liquidity", label: "流動性", terms: ["流動性", "變現", "流動比率", "速動比率"] },
+    { id: "derivatives", label: "衍生性商品", terms: ["衍生性商品", "衍生性金融商品", "交換", "swap"] },
+    { id: "ratios", label: "財務比率", terms: ["財務比率", "roe", "roa", "周轉率", "毛利率", "淨利率"] },
+    { id: "capital-budgeting", label: "資本預算", terms: ["資本預算", "npv", "irr", "還本期間", "內部報酬率"] },
+    { id: "cost-accounting", label: "成本會計", terms: ["成本會計", "變動成本", "固定成本", "邊際貢獻", "損益兩平"] },
+    { id: "dividend", label: "股利政策", terms: ["股利政策", "現金股利", "股票股利", "股利"] },
+    { id: "behavioral", label: "行為財務", terms: ["行為財務", "過度自信", "錨定", "損失趨避"] },
+    { id: "technical", label: "技術分析", terms: ["技術分析", "kd", "rsi", "移動平均", "macd"] },
+    { id: "macro-models", label: "總體模型", terms: ["is-lm", "islm", "adas", "總需求", "總供給", "菲利浦曲線"] }
+  ].map(function (topic) {
+    return {
+      id: topic.id,
+      label: topic.label,
+      terms: topic.terms.map(function (term) {
+        return normalize(term);
+      })
+    };
+  });
+  const EXAM_TOPIC_MAP = new Map(EXAM_TOPICS.map(function (topic) {
+    return [topic.id, topic];
+  }));
+
+  function examTopicText(question) {
+    return normalize([
+      question.stem || "",
+      question.kind || "",
+      Array.isArray(question.options) ? question.options.join(" ") : ""
+    ].join(" "));
+  }
+
+  function questionMatchesTopic(question, topicId) {
+    const topic = EXAM_TOPIC_MAP.get(topicId);
+    if (!topic) {
+      return true;
+    }
+    const text = examTopicText(question);
+    return topic.terms.some(function (term) {
+      return text.indexOf(term) !== -1;
+    });
+  }
+
+  function rankExamTopics(questions) {
+    const list = Array.isArray(questions) ? questions : [];
+    const counts = new Map();
+    list.forEach(function (question) {
+      const text = examTopicText(question);
+      EXAM_TOPICS.forEach(function (topic) {
+        if (topic.terms.some(function (term) { return text.indexOf(term) !== -1; })) {
+          counts.set(topic.id, (counts.get(topic.id) || 0) + 1);
+        }
+      });
+    });
+    return EXAM_TOPICS.map(function (topic) {
+      return { id: topic.id, label: topic.label, count: counts.get(topic.id) || 0 };
+    }).filter(function (topic) {
+      return topic.count > 0;
+    }).sort(function (a, b) {
+      return (b.count - a.count) || a.label.localeCompare(b.label, "zh-Hant");
+    });
+  }
+
+  function topicLabel(topicId) {
+    const topic = EXAM_TOPIC_MAP.get(topicId);
+    return topic ? topic.label : "";
+  }
+
   function loadPracticeAnswers() {
     const answers = new Map();
     try {
@@ -3610,6 +3713,7 @@
     practiceState = {
       year: requestedYear === "all" ? "all" : (targetYear || latestYear),
       subject: "all",
+      topic: "",
       fuzzyQuery: pastFuzzyQuery,
       mode: "practice",
       index: 0,
@@ -3633,6 +3737,7 @@
     }
     practiceState.year = question.year;
     practiceState.subject = question.subject;
+    practiceState.topic = "";
     pastFuzzyQuery = "";
     practiceState.fuzzyQuery = "";
     practiceState.mode = "practice";
@@ -3652,6 +3757,9 @@
         return false;
       }
       if (practiceState.subject !== "all" && question.subject !== practiceState.subject) {
+        return false;
+      }
+      if (practiceState.topic && !questionMatchesTopic(question, practiceState.topic)) {
         return false;
       }
       return true;
@@ -3832,8 +3940,9 @@
     const yearLabel = practiceState.year === "all" ? "全部年度" : practiceState.year + " 年";
     const subject = practiceState.subject === "all" ? null : practiceSubjectMap.get(practiceState.subject);
     const subjectLabel = subject ? (subject.short || subject.name) : "全部科目";
+    const topicSuffix = practiceState.topic ? " · 題型「" + escapeHtml(topicLabel(practiceState.topic)) + "」" : "";
     return "<strong>" + questions.length + "</strong> 題 · " + sessionCount + " 次考試 · " +
-      escapeHtml(yearLabel) + " · " + escapeHtml(subjectLabel);
+      escapeHtml(yearLabel) + " · " + escapeHtml(subjectLabel) + topicSuffix;
   }
 
   function practiceSummaryHtml() {
@@ -3878,6 +3987,7 @@
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", active ? "true" : "false");
     });
+    practiceSyncTopicChips();
   }
 
   function practiceRefreshSearchScope() {
@@ -3901,7 +4011,9 @@
   }
 
   function practiceApplyYearState() {
+    practiceSyncTopic();
     practiceSyncFilterChips();
+    practiceRefreshTopicRow();
     practiceResetCursor(practiceFilteredQuestions());
     practiceRefreshPastSearch(true);
     practiceRefreshSummary();
@@ -4017,7 +4129,8 @@
     const yearLabel = practiceState.year === "all" ? "全部年度" : practiceState.year + " 年";
     const subject = practiceState.subject === "all" ? null : practiceSubjectMap.get(practiceState.subject);
     const subjectLabel = subject ? (subject.short || subject.name) : "全部科目";
-    return yearLabel + " · " + subjectLabel;
+    const topicSuffix = practiceState.topic ? " · 題型「" + topicLabel(practiceState.topic) + "」" : "";
+    return yearLabel + " · " + subjectLabel + topicSuffix;
   }
 
   function pastFuzzyMatchesFilters(question) {
@@ -4028,6 +4141,9 @@
       return false;
     }
     if (practiceState.subject !== "all" && question.subject !== practiceState.subject) {
+      return false;
+    }
+    if (practiceState.topic && !questionMatchesTopic(question, practiceState.topic)) {
       return false;
     }
     return true;
@@ -4386,6 +4502,7 @@
       }
       practiceState.year = question.year;
       practiceState.subject = question.subject;
+      practiceState.topic = "";
       const filtered = practiceFilteredQuestions();
       index = filtered.findIndex(function (item) {
         return item.id === questionId;
@@ -4482,6 +4599,112 @@
     ].join("");
   }
 
+  function practiceTopicBaseQuestions() {
+    if (!practiceState) {
+      return [];
+    }
+    return practiceQuestions.filter(function (question) {
+      if (practiceState.year !== "all" && question.year !== practiceState.year) {
+        return false;
+      }
+      if (practiceState.subject !== "all" && question.subject !== practiceState.subject) {
+        return false;
+      }
+      return true;
+    });
+  }
+
+  function renderPracticeTopicButtons() {
+    const ranked = rankExamTopics(practiceTopicBaseQuestions());
+    const selectedId = practiceState.topic || "";
+    const selected = selectedId ? EXAM_TOPIC_MAP.get(selectedId) : null;
+    const visible = ranked.slice(0, EXAM_TOPIC_LIMIT);
+    if (selected && !visible.some(function (topic) { return topic.id === selected.id; })) {
+      const selectedCount = ranked.find(function (topic) { return topic.id === selected.id; });
+      if (selectedCount) {
+        visible.push(selectedCount);
+      }
+    }
+    if (!ranked.length) {
+      return '<span class="past-exam-topic-empty">目前範圍沒有可統計的題型</span>';
+    }
+    return [
+      '<button class="past-exam-chip past-exam-topic-chip' + (selectedId ? "" : " is-active") + '" type="button" data-practice-topic="" aria-pressed="' + (!selectedId) + '">全部題型</button>'
+    ].concat(visible.map(function (topic) {
+      const active = topic.id === selectedId;
+      return '<button class="past-exam-chip past-exam-topic-chip' + (active ? " is-active" : "") + '" type="button" data-practice-topic="' + escapeHtml(topic.id) + '" aria-pressed="' + active + '" title="' + escapeHtml(topic.label + " · " + topic.count + " 題") + '">' + escapeHtml(topic.label) + ' <span class="past-exam-topic-count">' + topic.count + "</span></button>";
+    })).join("");
+  }
+
+  function renderPracticeTopicRow() {
+    if (!practiceTopicsOpen) {
+      return "";
+    }
+    return [
+      '<div class="past-exam-filter-row" id="past-exam-topic-row">',
+      '  <span class="past-exam-filter-label">題型</span>',
+      '  <div class="past-exam-chips" id="past-exam-topic-chips">' + renderPracticeTopicButtons() + "</div>",
+      "</div>"
+    ].join("");
+  }
+
+  function practiceSyncTopicChips() {
+    document.querySelectorAll("[data-practice-topic]").forEach(function (button) {
+      const active = (button.dataset.practiceTopic || "") === (practiceState.topic || "");
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  function practiceRefreshTopicRow() {
+    const target = document.getElementById("past-exam-topic-chips");
+    if (!target) {
+      return;
+    }
+    target.innerHTML = renderPracticeTopicButtons();
+    practiceSyncTopicChips();
+  }
+
+  function practiceSyncTopic() {
+    if (!practiceState.topic) {
+      return;
+    }
+    const exists = rankExamTopics(practiceTopicBaseQuestions()).some(function (topic) {
+      return topic.id === practiceState.topic;
+    });
+    if (!exists) {
+      practiceState.topic = "";
+    }
+  }
+
+  function practiceToggleTopics() {
+    practiceTopicsOpen = !practiceTopicsOpen;
+    if (!practiceTopicsOpen) {
+      practiceState.topic = "";
+    }
+    const rows = document.getElementById("past-exam-filter-rows");
+    if (rows) {
+      rows.innerHTML = renderPracticeFilters();
+    }
+    const button = document.querySelector("[data-practice-topics-toggle]");
+    if (button) {
+      button.textContent = practiceTopicsOpen ? "收起題型排行" : "熱門題型排行";
+      button.setAttribute("aria-expanded", practiceTopicsOpen ? "true" : "false");
+    }
+    if (!practiceTopicsOpen) {
+      practiceResetCursor(practiceFilteredQuestions());
+      practiceSyncFilterChips();
+      practiceRefreshPastSearch(true);
+      practiceRefreshSummary();
+      practiceRefreshPanel(true);
+      return;
+    }
+    const target = document.getElementById("past-exam-topic-row");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
   function renderPracticeFilters() {
     ensurePracticeState();
     const years = Array.from(new Set(practiceSessions.map(function (session) {
@@ -4507,6 +4730,7 @@
       '  <span class="past-exam-filter-label">科目</span>',
       '  <div class="past-exam-chips">' + subjectButtons + "</div>",
       "</div>",
+      renderPracticeTopicRow(),
       '<div class="past-exam-filter-summary" id="past-exam-filter-summary">' + practiceSummaryHtml() + "</div>"
     ].join("");
   }
@@ -5421,6 +5645,7 @@
     writtenState = {
       year: "all",
       subject: "all",
+      topic: "",
       open: new Set()
     };
   }
@@ -5485,6 +5710,9 @@
       if (writtenState.subject !== "all" && question.subject !== writtenState.subject) {
         return false;
       }
+      if (writtenState.topic && !questionMatchesTopic(question, writtenState.topic)) {
+        return false;
+      }
       return true;
     });
   }
@@ -5497,8 +5725,9 @@
     const yearLabel = writtenState.year === "all" ? "全部年度" : writtenState.year + " 年";
     const subject = writtenState.subject === "all" ? null : writtenSubjectEntry(writtenState.subject);
     const subjectLabel = subject ? (subject.short || subject.name) : "全部科目";
+    const topicSuffix = writtenState.topic ? " · 題型「" + escapeHtml(topicLabel(writtenState.topic)) + "」" : "";
     return "<strong>" + questions.length + "</strong> 題 · " + sessionCount + " 次考試 · " +
-      escapeHtml(yearLabel) + " · " + escapeHtml(subjectLabel) + " · 完整參考解答";
+      escapeHtml(yearLabel) + " · " + escapeHtml(subjectLabel) + topicSuffix + " · 完整參考解答";
   }
 
   function writtenFuzzyScopeText() {
@@ -5506,7 +5735,8 @@
     const yearLabel = writtenState.year === "all" ? "全部年度" : writtenState.year + " 年";
     const subject = writtenState.subject === "all" ? null : writtenSubjectEntry(writtenState.subject);
     const subjectLabel = subject ? (subject.short || subject.name) : "全部科目";
-    return yearLabel + " · " + subjectLabel;
+    const topicSuffix = writtenState.topic ? " · 題型「" + topicLabel(writtenState.topic) + "」" : "";
+    return yearLabel + " · " + subjectLabel + topicSuffix;
   }
 
   function writtenMatchesMetadata(question) {
@@ -5517,6 +5747,9 @@
       return false;
     }
     if (writtenState.subject !== "all" && question.subject !== writtenState.subject) {
+      return false;
+    }
+    if (writtenState.topic && !questionMatchesTopic(question, writtenState.topic)) {
       return false;
     }
     return true;
@@ -5829,6 +6062,7 @@
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", active ? "true" : "false");
     });
+    writtenSyncTopicChips();
   }
 
   function writtenRefreshSearch(immediate) {
@@ -5879,7 +6113,9 @@
   }
 
   function writtenApplyFilterState() {
+    writtenSyncTopic();
     writtenSyncFilterChips();
+    writtenRefreshTopicRow();
     writtenRefreshSummary();
     writtenRefreshSearchScope();
     writtenRefreshSearch(true);
@@ -5963,6 +6199,106 @@
     }
   }
 
+  function writtenTopicBaseQuestions() {
+    ensureWrittenState();
+    return writtenQuestions.filter(function (question) {
+      if (writtenState.year !== "all" && question.year !== writtenState.year) {
+        return false;
+      }
+      if (writtenState.subject !== "all" && question.subject !== writtenState.subject) {
+        return false;
+      }
+      return true;
+    });
+  }
+
+  function renderWrittenTopicButtons() {
+    const ranked = rankExamTopics(writtenTopicBaseQuestions());
+    const selectedId = writtenState.topic || "";
+    const selected = selectedId ? EXAM_TOPIC_MAP.get(selectedId) : null;
+    const visible = ranked.slice(0, EXAM_TOPIC_LIMIT);
+    if (selected && !visible.some(function (topic) { return topic.id === selected.id; })) {
+      const selectedCount = ranked.find(function (topic) { return topic.id === selected.id; });
+      if (selectedCount) {
+        visible.push(selectedCount);
+      }
+    }
+    if (!ranked.length) {
+      return '<span class="past-exam-topic-empty">目前範圍沒有可統計的題型</span>';
+    }
+    return [
+      '<button class="past-exam-chip past-exam-topic-chip' + (selectedId ? "" : " is-active") + '" type="button" data-written-topic="" aria-pressed="' + (!selectedId) + '">全部題型</button>'
+    ].concat(visible.map(function (topic) {
+      const active = topic.id === selectedId;
+      return '<button class="past-exam-chip past-exam-topic-chip' + (active ? " is-active" : "") + '" type="button" data-written-topic="' + escapeHtml(topic.id) + '" aria-pressed="' + active + '" title="' + escapeHtml(topic.label + " · " + topic.count + " 題") + '">' + escapeHtml(topic.label) + ' <span class="past-exam-topic-count">' + topic.count + "</span></button>";
+    })).join("");
+  }
+
+  function renderWrittenTopicRow() {
+    if (!writtenTopicsOpen) {
+      return "";
+    }
+    return [
+      '<div class="past-exam-filter-row" id="written-topic-row">',
+      '  <span class="past-exam-filter-label">題型</span>',
+      '  <div class="past-exam-chips" id="written-topic-chips">' + renderWrittenTopicButtons() + "</div>",
+      "</div>"
+    ].join("");
+  }
+
+  function writtenSyncTopicChips() {
+    document.querySelectorAll("[data-written-topic]").forEach(function (button) {
+      const active = (button.dataset.writtenTopic || "") === (writtenState.topic || "");
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  function writtenRefreshTopicRow() {
+    const target = document.getElementById("written-topic-chips");
+    if (!target) {
+      return;
+    }
+    target.innerHTML = renderWrittenTopicButtons();
+    writtenSyncTopicChips();
+  }
+
+  function writtenSyncTopic() {
+    if (!writtenState.topic) {
+      return;
+    }
+    const exists = rankExamTopics(writtenTopicBaseQuestions()).some(function (topic) {
+      return topic.id === writtenState.topic;
+    });
+    if (!exists) {
+      writtenState.topic = "";
+    }
+  }
+
+  function writtenToggleTopics() {
+    writtenTopicsOpen = !writtenTopicsOpen;
+    if (!writtenTopicsOpen) {
+      writtenState.topic = "";
+    }
+    const rows = document.getElementById("written-filter-rows");
+    if (rows) {
+      rows.innerHTML = renderWrittenFilters();
+    }
+    const button = document.querySelector("[data-written-topics-toggle]");
+    if (button) {
+      button.textContent = writtenTopicsOpen ? "收起題型排行" : "熱門題型排行";
+      button.setAttribute("aria-expanded", writtenTopicsOpen ? "true" : "false");
+    }
+    if (!writtenTopicsOpen) {
+      writtenApplyFilterState();
+      return;
+    }
+    const target = document.getElementById("written-topic-row");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
   function renderWrittenFilters() {
     ensureWrittenState();
     const years = Array.from(new Set(writtenQuestions.map(function (question) { return question.year; }))).sort(function (a, b) { return b - a; });
@@ -5984,6 +6320,7 @@
       }).join(""),
       '    </div>',
       '  </div>',
+      renderWrittenTopicRow(),
       '  <div class="past-exam-filter-summary" id="written-filter-summary">' + writtenSummaryText() + '</div>'
     ].join("");
   }
@@ -6382,6 +6719,7 @@
     if (questionId) {
       writtenState.year = "all";
       writtenState.subject = "all";
+      writtenState.topic = "";
       writtenState.open.add(questionId);
       writtenFuzzyQuery = "";
       writtenFuzzyState.pending = false;
@@ -6405,6 +6743,7 @@
       '      </aside>',
       '      <div class="past-exam-hero-actions">',
       '        <a class="btn btn-primary" href="#/past-exams">回選擇題練習</a>',
+      '        <button class="btn" type="button" data-written-topics-toggle aria-expanded="' + (writtenTopicsOpen ? "true" : "false") + '" aria-controls="written-filter-rows">' + (writtenTopicsOpen ? "收起題型排行" : "熱門題型排行") + "</button>",
       '      </div>',
       '    </div>',
       '  </section>',
@@ -6500,6 +6839,7 @@
       '        <button class="btn btn-primary" type="button" data-practice-start>開始練習</button>',
       '        <a class="btn" href="#/past-exams/written">計算／申論題</a>',
       '        <a class="btn" href="' + escapeHtml(officialUrl) + '" target="_blank" rel="noopener noreferrer">證基會考題下載</a>',
+      '        <button class="btn" type="button" data-practice-topics-toggle aria-expanded="' + (practiceTopicsOpen ? "true" : "false") + '" aria-controls="past-exam-filter-rows">' + (practiceTopicsOpen ? "收起題型排行" : "熱門題型排行") + "</button>",
       "      </div>",
       "    </div>",
       "  </section>",
@@ -6585,6 +6925,22 @@
       if (target) {
         target.scrollIntoView({ behavior: "smooth", block: "start" });
       }
+      return true;
+    }
+
+    const topicToggle = event.target.closest("[data-written-topics-toggle]");
+    if (topicToggle) {
+      event.preventDefault();
+      writtenToggleTopics();
+      return true;
+    }
+
+    const topicButton = event.target.closest("[data-written-topic]");
+    if (topicButton) {
+      event.preventDefault();
+      ensureWrittenState();
+      writtenState.topic = topicButton.dataset.writtenTopic || "";
+      writtenApplyFilterState();
       return true;
     }
 
@@ -6675,6 +7031,25 @@
       return true;
     }
 
+    const topicToggle = event.target.closest("[data-practice-topics-toggle]");
+    if (topicToggle) {
+      event.preventDefault();
+      practiceToggleTopics();
+      return true;
+    }
+
+    const topicButton = event.target.closest("[data-practice-topic]");
+    if (topicButton) {
+      event.preventDefault();
+      practiceState.topic = topicButton.dataset.practiceTopic || "";
+      practiceResetCursor(practiceFilteredQuestions());
+      practiceSyncFilterChips();
+      practiceRefreshPastSearch(true);
+      practiceRefreshSummary();
+      practiceRefreshPanel(true);
+      return true;
+    }
+
     const yearJump = event.target.closest("[data-practice-year-jump]");
     if (yearJump) {
       event.preventDefault();
@@ -6712,6 +7087,8 @@
     if (subjectButton) {
       event.preventDefault();
       practiceState.subject = subjectButton.dataset.practiceSubject;
+      practiceSyncTopic();
+      practiceRefreshTopicRow();
       practiceResetCursor(practiceFilteredQuestions());
       practiceSyncFilterChips();
       practiceRefreshPastSearch(true);
@@ -6923,6 +7300,7 @@
     if (clearButton) {
       event.preventDefault();
       practiceState.subject = "all";
+      practiceState.topic = "";
       pastFuzzyQuery = "";
       practiceState.fuzzyQuery = "";
       practiceRefreshJumpbar();
@@ -6934,6 +7312,7 @@
       if (practiceState.year !== "all") {
         practiceSetYear("all");
       } else {
+        practiceRefreshTopicRow();
         practiceResetCursor(practiceFilteredQuestions());
         practiceSyncFilterChips();
         practiceRefreshPastSearch(true);

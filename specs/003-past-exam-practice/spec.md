@@ -159,6 +159,7 @@
 - **FR-030**: `#/past-exams` 與 `#/past-exams/written` 的 sidebar 題目卡 padding 必須約為原 `12px 13px` 的三分之一（`4px`），讓 1280px 下題目卡高度約 55px、同一 sidebar 可顯示更多題目；兩個頁面共用 `.past-exam-search-result` 規則。
 - **FR-031**: 兩個考古題頁面的篩選列只能有「年度」與「科目」兩列，不得出現「次別」標籤、次別下拉選單、`data-practice-session`／`data-written-session`，也不得有「範圍內精確篩選」列或 `data-practice-search`／`data-written-keyword`；搜尋統一使用上方模糊搜尋框。選擇年度時必須包含該年度全部次別（115 年為 252 題），不得預設只顯示最新一次考試；`?session=` 參數不得再影響結果。
 - **FR-032**: `#/past-exams` 與 `#/past-exams/written` 的 sidebar 模糊搜尋必須顯示全部符合結果，不得限制前 12 筆或截斷清單；狀態文字為「共 N 筆」，且 N 必須等於 sidebar 實際題目數。`#/past-exams` 預設 115 年搜「利率」為 52 筆、written 全年度為 95 筆，兩頁都必須完整列出。
+- **FR-033**: 兩頁 hero actions 必須有「熱門題型排行」按鈕；開啟後在「科目」列下方顯示「題型」chips，依目前年度／科目統計題幹、選項與題型中的財金／會計／法規／總體專有名詞，依命中題數由高到低排序並顯示題數，至少包含利率、外匯、通膨。點選題型必須同時篩選 sidebar、右側題目與摘要；「全部題型」清除篩選；切換年度／科目時排名與題數重算；收合排行時清除題型篩選。
 
 ### Key Entities
 
@@ -187,6 +188,7 @@
 - **SC-013**: 兩個考古題 sidebar 題目卡的 computed padding 為 `4px`，1280px 下前 20 題最大高度不超過 58px（實測 54.66px），且不產生水平溢出。
 - **SC-014**: 兩個考古題頁面的篩選列標籤只有「年度／科目」，次別 select 數量為 0、`次別` 篩選標籤數量為 0、`data-practice-search`／`data-written-keyword` 數量為 0；`#/past-exams` 預設 115 年顯示 252 題（兩個次別合計），`?session=115Q2` 不改變題數。
 - **SC-015**: 兩頁 sidebar 模糊搜尋「利率」時，`#/past-exams` 顯示 52 筆、`#/past-exams/written` 顯示 95 筆；狀態皆為「共 N 筆」，N 等於實際 `[data-past-open]`／`[data-written-open]` 數量，沒有「顯示前 12 筆」文字，且不產生水平溢出。
+- **SC-016**: 兩頁「熱門題型排行」開啟後，題型 chips 依題數遞減排序且包含利率、外匯、通膨；選擇題 115 年利率為 57 題、written 全年度利率為 110 題，點選後 sidebar 題數與 chip 題數一致；「全部題型」恢復 252／348 題；收合後題型列消失且摘要不再含題型。
 
 ## Testing Scope
 
