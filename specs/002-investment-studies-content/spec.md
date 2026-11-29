@@ -4,6 +4,8 @@
 
 **Created**: 2026-10-19
 
+**Updated**: 2026-11-29（新增公式呈現規範與 FR-016／FR-017）
+
 **Status**: Draft
 
 **Input**: User description: "依 documents/investment_contents.md 定義投資學章節，不要與總體經濟學混合"
@@ -68,6 +70,24 @@
 2. **Given** 使用者查看頁碼, **When** 該頁碼來自 Part 起始頁, **Then** 畫面標示為 Part 頁碼，不宣稱是該章的精確起始頁。
 3. **Given** 使用者查看關於頁面或科目說明, **When** 內容提到章節來源, **Then** 明確區分 `gross_economics_contents.md` 與 `investment_contents.md` 的用途。
 
+### User Story 4 - 以一致的教材式盒裝公式閱讀 (Priority: P2)
+
+考生需要在投資學章節看到一致、可掃讀的公式排版：每個公式各自有清楚的外框，多個公式垂直堆疊，而不是全部塞進單一「KEY FORMULA」卡片或擠在同一行。
+
+**Why priority**: 投資學有大量比率、評價與風險公式；一致的盒裝排列能讓考生快速辨識單一公式、聯立條件與推導步驟。
+
+**Independent Test**: 開啟 `investment-04` 第 2 節、`investment-05` 第 2 節與 `investment-09` 第 3 節，確認每個公式各自 boxed、垂直堆疊，頁面沒有 `KEY FORMULA` 標籤，390px 無頁面水平溢出。
+
+**Acceptance Scenarios**:
+
+1. **Given** 章節只有一個公式, **When** 顯示, **Then** 該公式以一個 `\boxed{}` 外框呈現。
+2. **Given** `gathered` 或 `aligned` 多行公式, **When** 顯示, **Then** 每個主要公式各自 boxed 並垂直堆疊；`aligned` 的 `&` 續行先併回上一行，不單獨成盒。
+3. **Given** 以 `\qquad` 分隔的多個公式, **When** 顯示, **Then** 拆成多個 boxed 外框，不擠在同一行。
+4. **Given** 章節公式區塊, **When** 顯示, **Then** 不出現 `KEY FORMULA` 標籤或外層卡片；公式說明文字 MAY 保留在盒裝公式下方。
+5. **Given** 390px 寬度與過寬公式, **When** 顯示, **Then** 公式只在公式區塊內水平捲動，頁面本身 MUST NOT 水平溢出。
+
+---
+
 ### Edge Cases
 
 - 來源缺少第十二章時，保留第十一章到第十三章之間的編號跳號，不自行補章。
@@ -76,6 +96,11 @@
 - 來源章名含「CAPM模型」等未加空格的寫法時，保留來源用字，不自行改寫成不同標題。
 - 來源檔案無法讀取時，既有內容維持可瀏覽，並回報最後一次成功更新時間。
 - 來源新增、刪除、改名或重排章節時，更新流程必須產生差異報告，不得無聲套用。
+- 已含 `\boxed{}` 的公式不得再被外層重複包一層；已完成的 boxed 堆疊應原樣保留。
+- `aligned` 中以 `&` 開頭的續行不得自成一個空盒子；必須先併回上一行再 boxed。
+- 公式過寬時，只能在 `.formula-stack` 容器內水平捲動，不得讓頁面產生水平溢出。
+- 投資學章節公式區塊不得再顯示 `KEY FORMULA` 標籤或外層卡片；公式說明文字不是公式本體，可保留在盒子下方。
+- 公式呈現規範只套用投資學章節；會計學、證券法規與總體經濟學的既有公式呈現不因本規範改變。
 
 ## Requirements *(mandatory)*
 
@@ -96,6 +121,8 @@
 - **FR-013**: 來源缺少節名或章頁碼時，內容 MUST 明確標示缺少，不得自行發明。
 - **FR-014**: 來源文件無法讀取時，既有內容 MUST 維持可瀏覽，且更新失敗 MUST 被明確回報。
 - **FR-015**: 學習重點 MAY 以單一比較表呈現；此類單元 MUST 保留正文並以 `layout: "table-only"` 標示，不強制名詞卡與考試重點。
+- **FR-016**: 投資學章節頁的公式區塊 MUST 使用教材式 boxed 堆疊：每個公式各自以 `\boxed{}` 呈現，多個公式以 `gathered` 垂直堆疊；MUST NOT 顯示 `KEY FORMULA` 標籤或外層卡片。單行公式、`gathered`、`aligned`、`\qquad` 分隔與既有 `\boxed` 公式 MUST 依同一規則呈現。
+- **FR-017**: 公式區塊在 390px MUST 保留可讀性；過寬公式 MUST 只在公式區塊內水平捲動，頁面 MUST NOT 水平溢出；渲染後 MUST 為 0 個 `.katex-fallback` 與 0 個 `.katex-error`。
 
 ### Key Entities
 
@@ -103,6 +130,7 @@
 - **Part**: 來源目錄中的五個部分；包含 Part 編號、名稱、起始頁與所屬章清單。
 - **章（Chapter）**: 來源目錄列出的投資學主題單元；包含章號、章名、所屬 Part 與全篇順序。
 - **學習重點（Study Unit）**: 本站編寫的章內複習單元；不是來源節名，包含主題、名詞、考試重點、記憶句與公式，或是以 `layout: "table-only"` 呈現的單一比較表。
+- **公式區塊（Formula Block）**: 章節或子區塊中的公式呈現單元；單一公式以一個 `\boxed{}` 呈現，多個公式以 `gathered` 垂直堆疊；包含原始 TeX、盒裝後 TeX 與下方說明文字，不含 `KEY FORMULA` 卡片。
 - **來源目錄文件（Source Contents Document）**: `documents/investment_contents.md`，提供 Parts、章號、章名與 Part 起始頁。
 
 ## Success Criteria *(mandatory)*
@@ -117,6 +145,7 @@
 - **SC-006**: 章內補充單元被標示為官方「第N節」的次數為 0。
 - **SC-007**: 審閱者可在 2 分鐘內利用科目頁的 16 章摘要完成完整性確認。
 - **SC-008**: 來源文件變更時，100% 的新增、刪除、改名與重排項目都會出現在差異報告中，無聲刪除數為 0。
+- **SC-009**: 投資學章節頁的公式區塊 100% 使用 boxed 垂直堆疊；`KEY FORMULA` 標籤數為 0；390px 頁面水平溢出為 0；`.katex-fallback` 與 `.katex-error` 皆為 0。
 
 ## Assumptions
 
