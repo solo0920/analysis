@@ -468,6 +468,103 @@
     return '<span class="katex-fallback">' + escapeHtml(source) + "</span>";
   }
 
+  /* 將公式轉成 Image 1 的教材式排版：每個公式各自一個 \boxed，垂直堆疊。
+     已含 \boxed 的資料維持原樣；gathered／aligned 會逐行拆開，
+     aligned 的續行（& 開頭）先併回上一行，避免出現只有運算子的盒子。 */
+  function splitTopLevelTex(tex) {
+    const source = String(tex || "");
+    const parts = [];
+    let start = 0;
+    let braceDepth = 0;
+    let environmentDepth = 0;
+    let index = 0;
+    while (index < source.length) {
+      const character = source[index];
+      if (character === "\\") {
+        if (source.startsWith("\\\\", index) && braceDepth === 0 && environmentDepth === 0) {
+          parts.push(source.slice(start, index));
+          start = index + 2;
+          index += 2;
+          continue;
+        }
+        if (source.startsWith("\\qquad", index) && braceDepth === 0 && environmentDepth === 0) {
+          parts.push(source.slice(start, index));
+          start = index + 6;
+          index += 6;
+          continue;
+        }
+        const beginMatch = source.slice(index).match(/^\\begin\{([^}]+)\}/);
+        if (beginMatch) {
+          environmentDepth += 1;
+          index += beginMatch[0].length;
+          continue;
+        }
+        const endMatch = source.slice(index).match(/^\\end\{([^}]+)\}/);
+        if (endMatch) {
+          environmentDepth = Math.max(0, environmentDepth - 1);
+          index += endMatch[0].length;
+          continue;
+        }
+        if (source[index + 1] === "{" || source[index + 1] === "}") {
+          index += 2;
+          continue;
+        }
+        index += 1;
+        continue;
+      }
+      if (character === "{") {
+        braceDepth += 1;
+      } else if (character === "}") {
+        braceDepth = Math.max(0, braceDepth - 1);
+      }
+      index += 1;
+    }
+    parts.push(source.slice(start));
+    return parts.map(function (part) {
+      return part.trim();
+    }).filter(Boolean);
+  }
+
+  function boxedFormulaParts(parts) {
+    const cleaned = parts.map(function (part) {
+      return part.replace(/[,\s]+$/, "").trim();
+    }).filter(Boolean);
+    if (!cleaned.length) {
+      return "";
+    }
+    if (cleaned.length === 1) {
+      return "\\boxed{" + cleaned[0] + "}";
+    }
+    return "\\begin{gathered}" + cleaned.map(function (part) {
+      return "\\boxed{" + part + "}";
+    }).join("\\\\[8pt]") + "\\end{gathered}";
+  }
+
+  function boxedFormulaTex(tex) {
+    const source = String(tex == null ? "" : tex).trim();
+    if (!source || source.indexOf("\\boxed") !== -1) {
+      return source;
+    }
+    const gathered = source.match(/^\\begin\{gathered\}([\s\S]*)\\end\{gathered\}$/);
+    if (gathered) {
+      return boxedFormulaParts(splitTopLevelTex(gathered[1]));
+    }
+    const aligned = source.match(/^\\begin\{aligned\}([\s\S]*)\\end\{aligned\}$/);
+    if (aligned) {
+      const merged = [];
+      splitTopLevelTex(aligned[1]).forEach(function (line) {
+        const continuation = line.match(/^\s*&(.*)$/);
+        if (continuation && merged.length) {
+          merged[merged.length - 1] += " " + continuation[1].trim();
+        } else {
+          merged.push(line.replace(/&/g, " ").trim());
+        }
+      });
+      return boxedFormulaParts(merged);
+    }
+    return boxedFormulaParts(splitTopLevelTex(source));
+  }
+
   function padNumber(value) {
     return String(value).padStart(2, "0");
   }
@@ -2774,11 +2871,12 @@
     ].join("");
   }
 
-  function renderSectionSubsections(section, sectionIndex) {
+  function renderSectionSubsections(section, sectionIndex, stackFormulas) {
     const subsections = Array.isArray(section.subsections) ? section.subsections : [];
     if (!subsections.length) {
       return "";
     }
+    const formulaClass = stackFormulas ? "formula formula-katex formula-stack" : "formula formula-katex";
     return '<div class="section-subsections">' + subsections.map(function (sub, index) {
       const body = Array.isArray(sub.body) ? sub.body : [];
       const diagram = sub.diagramKey ? diagrams[sub.diagramKey] : null;
@@ -2790,7 +2888,7 @@
           return "<p>" + renderInlineMath(text) + "</p>";
         }).join("") + "</div>" : "",
         sub.table ? renderSectionTable(sub.table) : "",
-        sub.formula ? '  <div class="formula formula-katex" role="note">' + renderKatex(sub.formula, true) + "</div>" : "",
+        sub.formula ? '  <div class="' + formulaClass + '" role="note">' + renderKatex(stackFormulas ? boxedFormulaTex(sub.formula) : sub.formula, true) + "</div>" : "",
         diagram ? renderDiagram(diagram) : "",
         "</section>"
       ].join("");
@@ -2801,6 +2899,8 @@
     const sectionId = "section-" + (index + 1);
     const focus = isFocusSection(subject, section);
     const kicker = focus ? "學習重點 " : "";
+    const stackFormulas = Boolean(subject && (subject.id === "macro" || subject.id === "investment"));
+    const formulaClass = stackFormulas ? "formula formula-katex formula-stack" : "formula formula-katex";
     // 少數章節只需要單一比較表，不再輸出名詞速查、公式總表、解題方法與考古題。
     if (section.layout === "table-only") {
       const paragraphs = Array.isArray(section.body) ? section.body : [];
@@ -2827,6 +2927,7 @@
       : [];
     const formulaEntry = chapter ? formulaTexFor(chapter, section) : null;
     const formulaTex = typeof formulaEntry === "string" ? formulaEntry : (formulaEntry && formulaEntry.tex ? formulaEntry.tex : "");
+    const formulaSource = formulaTex || section.formula || "";
     const ratioFormulas = chapter && subject.id === "investment"
       ? investmentRatioFormulas().filter(function (entry) {
           return entry.chapterId === chapter.id && entry.sectionTitle === section.title;
@@ -2837,6 +2938,20 @@
           return entry.id === section.ratioFormulaId;
         })
       : null;
+    let formulaMarkup = "";
+    if (stackFormulas) {
+      const stackTex = formulaSource || (linkedRatio && linkedRatio.latex) || "";
+      if (stackTex) {
+        const stackNote = (formulaEntry && formulaEntry.note) || (linkedRatio && linkedRatio.note) || "";
+        formulaMarkup = '  <div class="' + formulaClass + '" role="note">' + renderKatex(boxedFormulaTex(stackTex), true) + (stackNote ? '<p class="formula-note">' + renderInlineMath(stackNote) + "</p>" : "") + "</div>";
+      }
+    } else if (formulaTex) {
+      formulaMarkup = '  <div class="formula formula-katex" role="note">' + renderKatex(formulaTex, true) + (formulaEntry && formulaEntry.note ? '<p class="formula-note">' + renderInlineMath(formulaEntry.note) + "</p>" : "") + "</div>";
+    } else if (section.formula) {
+      formulaMarkup = '  <div class="formula" role="note">' + escapeHtml(section.formula) + "</div>";
+    } else if (linkedRatio) {
+      formulaMarkup = '  <div class="formula formula-math" role="note">' + ratioFormulaMarkup(linkedRatio) + "</div>";
+    }
     return [
       '<section class="section-block" id="' + sectionId + '" data-section-index="' + index + '">',
       '  <div class="section-kicker">' + kicker + padNumber(index + 1) + "</div>",
@@ -2845,17 +2960,11 @@
         return "<p>" + renderInlineMath(paragraph) + "</p>";
       }).join("") + "</div>",
       renderSectionTable(section.table),
-      renderSectionSubsections(section, index + 1),
+      renderSectionSubsections(section, index + 1, stackFormulas),
       sectionDiagrams.map(renderDiagram).join(""),
       '  <div class="subheading">名詞速查</div>',
       renderTerms(section.terms, index + 1),
-      formulaTex
-        ? '  <div class="formula formula-katex" role="note">' + renderKatex(formulaTex, true) + (formulaEntry && formulaEntry.note ? '<p class="formula-note">' + renderInlineMath(formulaEntry.note) + "</p>" : "") + "</div>"
-        : section.formula
-          ? '  <div class="formula" role="note">' + escapeHtml(section.formula) + "</div>"
-          : linkedRatio
-            ? '  <div class="formula formula-math" role="note">' + ratioFormulaMarkup(linkedRatio) + "</div>"
-            : "",
+      formulaMarkup,
       ratioFormulas.length
         ? '  <div class="ratio-inline"><div class="subheading">比率公式總表</div><p class="ratio-inline-note">以下公式與投資學頁面的比率列表共用同一份資料。</p>' + renderRatioFormulaTables(ratioFormulas, { showChapter: false }) + "</div>"
         : "",

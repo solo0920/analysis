@@ -2665,6 +2665,38 @@ a.landing-item:hover {
   font-size: 1.1em;
 }
 
+/* 總體經濟學／投資學：Image 1 的教材式公式堆疊。
+   每個公式由 \boxed 產生外框，移除容器第二層框線與 KEY FORMULA 標籤。 */
+[data-chapter-id^="macro-"] .formula.formula-katex.formula-stack,
+[data-chapter-id^="investment-"] .formula.formula-katex.formula-stack {
+  padding: 18px 8px;
+  border: 0;
+  background: transparent;
+  font-size: 1.3rem;
+}
+
+[data-chapter-id^="macro-"] .formula.formula-katex.formula-stack::before,
+[data-chapter-id^="investment-"] .formula.formula-katex.formula-stack::before {
+  content: none;
+}
+
+[data-chapter-id^="macro-"] .formula.formula-katex.formula-stack .katex,
+[data-chapter-id^="investment-"] .formula.formula-katex.formula-stack .katex {
+  font-size: 1.1em;
+}
+
+@media (max-width: 520px) {
+  [data-chapter-id^="macro-"] .formula.formula-katex.formula-stack,
+  [data-chapter-id^="investment-"] .formula.formula-katex.formula-stack {
+    font-size: 1.12rem;
+  }
+
+  [data-chapter-id^="macro-"] .formula.formula-katex.formula-stack .katex-display,
+  [data-chapter-id^="investment-"] .formula.formula-katex.formula-stack .katex-display {
+    text-align: left;
+  }
+}
+
 @media (max-width: 520px) {
   [data-chapter-id="accounting-15"] #section-3 .section-subsection .formula-katex,
   [data-chapter-id="investment-14"] #section-3 .section-subsection .formula-katex {
