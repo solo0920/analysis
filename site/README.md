@@ -583,7 +583,7 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 
 2026-11-28 補齊 `110Q2-macro-24` IS-LM 政府支出乘數題幹：原題缺貨幣市場方程式與參數，依原圖補上 `M/P_0=l(r)+k(y)` 及 `c'`、`t'`、`i'`、`k'`、`l'`；解析改為完整推導 `dy/dg=1/[1-c'(1-t')+i'k'/l']=1/0.44=2.2727≈2.273`，最接近選項 A（2.275），並說明利率上升的排擠效果使乘數小於簡單乘數 2.5。答案維持 A；390px／1280px、深淺主題與 `file://` 正常，搜尋索引同步。
 
-2026-11-29 移除快速章節導覽按鈕的原生 `title` tooltip：`.subject-quick-nav-num` 不再帶 `title` 屬性，滑鼠移過章號時不會在約 0.1 秒內彈出「第 N 章 …」的瀏覽器提示；章名仍保留在 `aria-label`，供螢幕閱讀器與鍵盤焦點使用。SPA 與靜態 `/subjects/<slug>/`、`/chapters/<slug>/` 同步移除。實測四科 quick nav 的 `[title]` 數量皆為 0、`[aria-label]` 數量等於章節按鈕數；`check-ui.js` 新增 quick nav 不得有 `title`、且 `aria-label` 數量必須完整的斷言，60 組與 `verify.sh` 196,774 項通過。
+2026-11-29 快速章節導覽 tooltip 改為 600ms 自訂提示：移除 `.subject-quick-nav-num` 的原生 `title`（滑鼠移過約 0.1 秒就彈出瀏覽器提示），改為 `data-tooltip`＋`assets/quick-nav-tooltip.js`。滑鼠 hover／鍵盤 focus 後延遲 600ms 才顯示單一固定定位 tooltip，內容為完整章名；tooltip 會依按鈕位置置中、限制在 viewport 內，長章名自動換行，`pointerout`／`focusout`／scroll／resize 立即隱藏。章名仍保留在 `aria-label`；SPA 與靜態 `/subjects/<slug>/`、`/chapters/<slug>/` 同步套用。實測 1280／390 的 05 按鈕 150ms 時 tooltip 尚未出現、700ms 後顯示「第 5 章 中央銀行與銀行業」，移出後隱藏；390px 的法規第 20 章長標題可換行且不超出 viewport。`check-ui.js` 新增 quick nav 不得有 `title`、`data-tooltip`／`aria-label` 數量完整，以及 600ms 延遲、viewport 內定位與移出隱藏斷言，60 組與 `verify.sh` 196,774 項通過。
 
 2026-11-29 移除四科章節頁標題上方的 eyebrow：`#/chapter/<id>` 的 `.chapter-head` 不再輸出「科目 · 部分 · 第 N 章」小字，章節標題 `<h1>` 直接成為章首第一個元素；靜態 `/chapters/<slug>/` 的 `.landing-hero` 同步移除「科目 · 第 N 章」eyebrow。首頁、科目頁、考古題與考前猜題等其他頁面的 eyebrow 不受影響。實測總體、投資、會計、法規章節頁在 1280／390 的 `.chapter-head .eyebrow` 皆為 0、h1 正常、0 水平溢出；`check-ui.js` 新增 chapter 路由不得有 `.chapter-head .eyebrow` 斷言，60 組與 `verify.sh` 196,774 項通過。
 

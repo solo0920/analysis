@@ -1492,6 +1492,35 @@ a.landing-item:hover {
   color: var(--on-accent);
 }
 
+.quick-nav-tooltip {
+  position: fixed;
+  z-index: 250;
+  max-width: min(360px, calc(100vw - 16px));
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-md);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.quick-nav-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.quick-nav-tooltip[hidden] {
+  display: none;
+}
+
 .subject-quick-nav-home:focus-visible,
 .subject-quick-nav-num:focus-visible {
   outline: 2px solid var(--accent);

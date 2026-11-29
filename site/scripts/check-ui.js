@@ -856,6 +856,71 @@ async function checkQuickNavNoFlicker(send, events, args) {
   return failed;
 }
 
+async function checkQuickNavTooltip(send, events, args) {
+  let failed = 0;
+  for (const viewport of [
+    { width: 1280, height: 1000, mobile: false },
+    { width: 390, height: 900, mobile: true }
+  ]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: viewport.width,
+      height: viewport.height,
+      deviceScaleFactor: 1,
+      mobile: viewport.mobile
+    });
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/subject/macro") });
+    const ready = await waitFor(send, `document.readyState === "complete" && document.querySelectorAll(".subject-quick-nav-num").length === 14`);
+    await sleep(300);
+    const state = await evaluate(send, `new Promise((resolve) => {
+      const link = document.querySelectorAll(".subject-quick-nav-num")[4];
+      const expected = link ? link.getAttribute("data-tooltip") : "";
+      const tip = () => document.getElementById("quick-nav-tooltip");
+      const fire = (type, relatedTarget) => link.dispatchEvent(new PointerEvent(type, {
+        bubbles: true,
+        pointerType: "mouse",
+        relatedTarget: relatedTarget || null
+      }));
+      fire("pointerover");
+      setTimeout(() => {
+        const early = Boolean(tip() && !tip().hidden);
+        setTimeout(() => {
+          const node = tip();
+          const rect = node ? node.getBoundingClientRect() : null;
+          const late = Boolean(node && !node.hidden && node.classList.contains("is-visible"));
+          const inViewport = Boolean(rect &&
+            rect.left >= 0 && rect.right <= window.innerWidth &&
+            rect.top >= 0 && rect.bottom <= window.innerHeight);
+          const text = node ? node.textContent : "";
+          fire("pointerout", document.body);
+          setTimeout(() => {
+            resolve({
+              expected,
+              early,
+              late,
+              text,
+              inViewport,
+              hiddenAfter: !tip() || tip().hidden
+            });
+          }, 150);
+        }, 550);
+      }, 150);
+    })`);
+    const problems = [];
+    if (!ready) problems.push("subject quick nav not ready");
+    if (!state.expected) problems.push("data-tooltip missing");
+    if (state.early) problems.push("tooltip shown before 600ms");
+    if (!state.late) problems.push("tooltip not shown after 600ms");
+    if (state.text !== state.expected) problems.push("tooltip text mismatch");
+    if (!state.inViewport) problems.push("tooltip outside viewport");
+    if (!state.hiddenAfter) problems.push("tooltip remained after pointerout");
+    if (problems.length) failed += 1;
+    console.log((problems.length ? "FAIL" : "ok  ") + " quick nav tooltip " + viewport.width + "px" +
+      (problems.length ? " — " + problems.join("; ") : ""));
+  }
+  return failed;
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const connection = await connect(args.cdp);
@@ -956,6 +1021,7 @@ async function main() {
       return name === "chapter" || name === "subject" || name.indexOf("quick-nav") !== -1;
     })) {
       failed += await checkQuickNavNoFlicker(send, events, args);
+      failed += await checkQuickNavTooltip(send, events, args);
     }
     ws.close();
     if (failed) {
@@ -986,6 +1052,7 @@ async function main() {
         return nav ? getComputedStyle(nav).marginBottom : "";
       })(),
       quickTitles: document.querySelectorAll(${JSON.stringify(check.selector + " .subject-quick-nav-num[title]")}).length,
+      quickTooltips: document.querySelectorAll(${JSON.stringify(check.selector + " .subject-quick-nav-num[data-tooltip]")}).length,
       quickAria: document.querySelectorAll(${JSON.stringify(check.selector + " .subject-quick-nav-num[aria-label]")}).length,
       breadcrumb: Boolean(document.querySelector(".breadcrumb")),
       katexErrors: document.querySelectorAll(".katex-error").length,
@@ -1003,6 +1070,7 @@ async function main() {
     if (check.quickNums && state.quickTag !== "NAV") problems.push("quick nav tag " + state.quickTag);
     if (check.quickNums && state.quickMarginBottom !== "0px") problems.push("quick nav margin-bottom " + state.quickMarginBottom);
     if (check.quickNums && state.quickTitles) problems.push("quick nav title tooltip " + state.quickTitles);
+    if (check.quickNums && state.quickTooltips !== check.quickNums) problems.push("quick nav data-tooltip count " + state.quickTooltips + " != " + check.quickNums);
     if (check.quickNums && state.quickAria !== check.quickNums) problems.push("quick nav aria-label count " + state.quickAria + " != " + check.quickNums);
     if (check.quickNums && state.breadcrumb) problems.push("breadcrumb still present");
     if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
@@ -1338,6 +1406,7 @@ async function main() {
     return name === "chapter" || name === "subject" || name.indexOf("quick-nav") !== -1;
   })) {
     failed += await checkQuickNavNoFlicker(send, events, args);
+    failed += await checkQuickNavTooltip(send, events, args);
   }
 
   // 404 page only when testing a remote origin (local Python server has its own 404).
