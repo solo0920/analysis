@@ -6434,6 +6434,10 @@ html.is-search-jump {
   margin-top: 24px;
 }
 
+.written-answers-toggle {
+  margin-left: auto;
+}
+
 .past-exam-stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

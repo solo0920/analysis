@@ -5754,7 +5754,8 @@
       year: "all",
       subject: "all",
       topic: "",
-      open: new Set()
+      open: new Set(),
+      answersOpen: false
     };
   }
 
@@ -6128,9 +6129,6 @@
     if (!selectedId || !questions.some(function (question) { return question.id === selectedId; })) {
       selectedId = questions[0].id;
       writtenFuzzyState.selectedId = selectedId;
-      if (writtenState) {
-        writtenState.open.add(selectedId);
-      }
     }
     container.innerHTML = questions.map(function (question) {
       return renderWrittenSidebarButton(question, selectedId);
@@ -6237,7 +6235,6 @@
     if (!question) {
       return;
     }
-    writtenState.open.add(question.id);
     writtenFuzzyState.selectedId = question.id;
     document.querySelectorAll("[data-written-open]").forEach(function (button) {
       const active = button.dataset.writtenOpen === question.id;
@@ -6404,6 +6401,41 @@
     const target = document.getElementById("written-topic-row");
     if (target) {
       target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  function writtenRefreshAnswersToggle() {
+    const button = document.querySelector("[data-written-answers-toggle]");
+    if (!button) {
+      return;
+    }
+    const open = Boolean(writtenState && writtenState.answersOpen);
+    button.textContent = open ? "收合解答" : "開啟解答";
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function writtenToggleAnswers() {
+    ensureWrittenState();
+    writtenState.answersOpen = !writtenState.answersOpen;
+    if (writtenState.answersOpen) {
+      writtenQuestions.forEach(function (question) {
+        writtenState.open.add(question.id);
+      });
+    } else {
+      writtenState.open.clear();
+    }
+    writtenRefreshAnswersToggle();
+    const detail = document.getElementById("written-search-detail");
+    const selectedId = writtenFuzzyState.selectedId;
+    if (!detail || !selectedId) {
+      return;
+    }
+    const question = writtenQuestions.find(function (item) {
+      return item.id === selectedId;
+    });
+    if (question) {
+      detail.innerHTML = renderWrittenCard(question);
+      refreshReviewButtons(detail);
     }
   }
 
@@ -6852,6 +6884,7 @@
       '      <div class="past-exam-hero-actions">',
       '        <a class="btn btn-primary" href="#/past-exams">回選擇題練習</a>',
       '        <button class="btn" type="button" data-written-topics-toggle aria-expanded="' + (writtenTopicsOpen ? "true" : "false") + '" aria-controls="written-filter-rows">' + (writtenTopicsOpen ? "收起題型排行" : "熱門題型排行") + "</button>",
+      '        <button class="btn written-answers-toggle" type="button" data-written-answers-toggle aria-expanded="' + (writtenState.answersOpen ? "true" : "false") + '" aria-controls="written-search-detail">' + (writtenState.answersOpen ? "收合解答" : "開啟解答") + "</button>",
       '      </div>',
       '    </div>',
       '  </section>',
@@ -7033,6 +7066,13 @@
       if (target) {
         target.scrollIntoView({ behavior: "smooth", block: "start" });
       }
+      return true;
+    }
+
+    const answersToggle = event.target.closest("[data-written-answers-toggle]");
+    if (answersToggle) {
+      event.preventDefault();
+      writtenToggleAnswers();
       return true;
     }
 

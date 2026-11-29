@@ -440,8 +440,8 @@ async function checkWrittenSearchSidebar(send, events, args) {
     if (!initial.sidebarInside) problems.push("sidebar does not contain questions");
     if (initial.listExists) problems.push("legacy written list exists");
     if (!initial.detailCard) problems.push("detail card missing");
-    if (!initial.answerVisible) problems.push("default answer hidden");
-    if (initial.toggleLabel !== "收起解答") problems.push("default answer toggle " + initial.toggleLabel);
+    if (initial.answerVisible) problems.push("default answer visible");
+    if (initial.toggleLabel !== "顯示參考解答") problems.push("default answer toggle " + initial.toggleLabel);
     if (initial.smallCount) problems.push("sidebar metadata count " + initial.smallCount);
     if (viewport.width > 900 && initial.cardHeight > 58) problems.push("sidebar card height " + initial.cardHeight);
     if (initial.sessionControls) problems.push("session controls " + initial.sessionControls);
@@ -552,7 +552,7 @@ async function checkWrittenSearchSidebar(send, events, args) {
     if (search.resultCount < 2) problems.push("search result count " + search.resultCount);
     if (search.activeCount !== 1) problems.push("search active count " + search.activeCount);
     if (!search.detailCard) problems.push("search detail missing");
-    if (!search.answerVisible) problems.push("search default answer hidden");
+    if (search.answerVisible) problems.push("search default answer visible");
     if (search.title !== "搜尋結果") problems.push("search title " + search.title);
     if (search.overflow > 1) problems.push("search overflow " + search.overflow);
     if (search.katexErrors) problems.push("search katex errors " + search.katexErrors);
@@ -584,8 +584,94 @@ async function checkWrittenSearchSidebar(send, events, args) {
     if (afterClear.title !== "題目列表") problems.push("clear title " + afterClear.title);
     if (afterClear.activeCount !== 1) problems.push("clear active count " + afterClear.activeCount);
     if (afterClear.detailCards !== 1) problems.push("clear detail count " + afterClear.detailCards);
-    if (!afterClear.answerVisible) problems.push("clear default answer hidden");
+    if (afterClear.answerVisible) problems.push("clear default answer visible");
     if (afterClear.overflow > 1) problems.push("clear overflow " + afterClear.overflow);
+
+    const answersBefore = await evaluate(send, `(() => {
+      const button = document.querySelector("[data-written-answers-toggle]");
+      const topics = document.querySelector("[data-written-topics-toggle]");
+      const detail = document.querySelector("#written-search-detail");
+      const bs = button ? getComputedStyle(button) : null;
+      const ts = topics ? getComputedStyle(topics) : null;
+      const detailId = detail && detail.querySelector(".written-card") ? detail.querySelector(".written-card").id : "";
+      return {
+        label: button ? button.textContent.trim() : "",
+        expanded: button ? button.getAttribute("aria-expanded") : "",
+        className: button ? button.className : "",
+        answers: detail ? detail.querySelectorAll(".written-answer").length : 0,
+        cardToggle: detail && detail.querySelector("[data-written-toggle]") ? detail.querySelector("[data-written-toggle]").textContent.trim() : "",
+        detailId,
+        height: button ? Math.round(button.getBoundingClientRect().height) : 0,
+        topicHeight: topics ? Math.round(topics.getBoundingClientRect().height) : 0,
+        font: bs ? [bs.fontSize, bs.fontWeight].join("|") : "",
+        topicFont: ts ? [ts.fontSize, ts.fontWeight].join("|") : "",
+        padding: bs ? [bs.paddingTop, bs.paddingRight, bs.paddingBottom, bs.paddingLeft].join("|") : "",
+        topicPadding: ts ? [ts.paddingTop, ts.paddingRight, ts.paddingBottom, ts.paddingLeft].join("|") : "",
+        color: bs ? [bs.color, bs.backgroundColor, bs.borderColor, bs.borderRadius].join("|") : "",
+        topicColor: ts ? [ts.color, ts.backgroundColor, ts.borderColor, ts.borderRadius].join("|") : ""
+      };
+    })()`);
+    if (answersBefore.label !== "開啟解答") problems.push("answers toggle label " + answersBefore.label);
+    if (answersBefore.expanded !== "false") problems.push("answers toggle initial expanded " + answersBefore.expanded);
+    if (answersBefore.answers) problems.push("answers initially visible");
+    if (answersBefore.cardToggle !== "顯示參考解答") problems.push("initial card toggle " + answersBefore.cardToggle);
+    if (answersBefore.className.split(/\s+/).indexOf("btn") === -1 || answersBefore.className.split(/\s+/).indexOf("btn-primary") !== -1) problems.push("answers toggle class " + answersBefore.className);
+    if (answersBefore.height !== answersBefore.topicHeight) problems.push("answers toggle height " + answersBefore.height + " != " + answersBefore.topicHeight);
+    if (answersBefore.font !== answersBefore.topicFont) problems.push("answers toggle font " + answersBefore.font + " != " + answersBefore.topicFont);
+    if (answersBefore.padding !== answersBefore.topicPadding) problems.push("answers toggle padding " + answersBefore.padding + " != " + answersBefore.topicPadding);
+    if (answersBefore.color !== answersBefore.topicColor) problems.push("answers toggle color " + answersBefore.color + " != " + answersBefore.topicColor);
+
+    await evaluate(send, `document.querySelector("[data-written-answers-toggle]").click()`);
+    const answersOpened = await waitFor(send, `document.querySelector("[data-written-answers-toggle]").textContent.trim() === "收合解答" && Boolean(document.querySelector("#written-search-detail .written-answer"))`, 5000);
+    const opened = await evaluate(send, `(() => {
+      const button = document.querySelector("[data-written-answers-toggle]");
+      const detail = document.querySelector("#written-search-detail");
+      return {
+        label: button ? button.textContent.trim() : "",
+        expanded: button ? button.getAttribute("aria-expanded") : "",
+        answers: detail ? detail.querySelectorAll(".written-answer").length : 0,
+        cardToggle: detail && detail.querySelector("[data-written-toggle]") ? detail.querySelector("[data-written-toggle]").textContent.trim() : "",
+        overflow: document.documentElement.scrollWidth - window.innerWidth
+      };
+    })()`);
+    if (!answersOpened) problems.push("answers did not open");
+    if (opened.label !== "收合解答") problems.push("opened label " + opened.label);
+    if (opened.expanded !== "true") problems.push("opened expanded " + opened.expanded);
+    if (!opened.answers) problems.push("opened answer missing");
+    if (opened.cardToggle !== "收起解答") problems.push("opened card toggle " + opened.cardToggle);
+    if (opened.overflow > 1) problems.push("opened overflow " + opened.overflow);
+
+    const nextQuestion = await evaluate(send, `(() => {
+      const buttons = document.querySelectorAll("#written-search-results [data-written-open]");
+      return buttons[1] ? buttons[1].dataset.writtenOpen : "";
+    })()`);
+    if (!nextQuestion) {
+      problems.push("second question missing");
+    } else {
+      await evaluate(send, `document.querySelectorAll("#written-search-results [data-written-open]")[1].click()`);
+      const selectedOpen = await waitFor(send, `document.querySelector("#written-search-detail .written-card") && document.querySelector("#written-search-detail .written-card").id === ${JSON.stringify("written-" + nextQuestion)} && Boolean(document.querySelector("#written-search-detail .written-answer"))`, 5000);
+      if (!selectedOpen) problems.push("new question not in answers-open mode");
+    }
+
+    await evaluate(send, `document.querySelector("[data-written-answers-toggle]").click()`);
+    const answersClosed = await waitFor(send, `document.querySelector("[data-written-answers-toggle]").textContent.trim() === "開啟解答" && !document.querySelector("#written-search-detail .written-answer")`, 5000);
+    const closed = await evaluate(send, `(() => {
+      const button = document.querySelector("[data-written-answers-toggle]");
+      const detail = document.querySelector("#written-search-detail");
+      return {
+        label: button ? button.textContent.trim() : "",
+        expanded: button ? button.getAttribute("aria-expanded") : "",
+        answers: detail ? detail.querySelectorAll(".written-answer").length : 0,
+        cardToggle: detail && detail.querySelector("[data-written-toggle]") ? detail.querySelector("[data-written-toggle]").textContent.trim() : "",
+        overflow: document.documentElement.scrollWidth - window.innerWidth
+      };
+    })()`);
+    if (!answersClosed) problems.push("answers did not close");
+    if (closed.label !== "開啟解答") problems.push("closed label " + closed.label);
+    if (closed.expanded !== "false") problems.push("closed expanded " + closed.expanded);
+    if (closed.answers) problems.push("closed answer still visible");
+    if (closed.cardToggle !== "顯示參考解答") problems.push("closed card toggle " + closed.cardToggle);
+    if (closed.overflow > 1) problems.push("closed overflow " + closed.overflow);
 
     if (problems.length) failures += 1;
     console.log((problems.length ? "FAIL" : "ok  ") + " written search sidebar " + viewport.width + "px " + viewport.theme +
