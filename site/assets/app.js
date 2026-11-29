@@ -1722,6 +1722,14 @@
     ].join("");
   }
 
+  function reviewRefreshTabs() {
+    document.querySelectorAll("[data-review-subject]").forEach(function (button) {
+      const active = button.dataset.reviewSubject === reviewState.subject;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
   function selectReviewSubject(subjectId) {
     if (!REVIEW_TAB_DEFS.some(function (tab) { return tab.id === subjectId; })) {
       return;
@@ -1736,7 +1744,8 @@
         reviewState.selectedKey = items.length ? items[0].key : "";
       }
     }
-    render();
+    reviewRefreshTabs();
+    updateReviewSearchDom();
   }
 
   function reviewSelectedItem() {

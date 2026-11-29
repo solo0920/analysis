@@ -818,6 +818,43 @@ async function checkReviewSearchScope(send, events, args) {
     const added = await waitFor(send, `!document.querySelector('[data-review-toggle=${JSON.stringify(addKey)}]')`, 5000);
     if (!added) problems.push("add from review search failed");
 
+    await evaluate(send, `window.scrollTo(0, 120)`);
+    await sleep(150);
+    await evaluate(send, `(() => {
+      const main = document.querySelector("#main");
+      window.__reviewTabRefs = {
+        page: document.querySelector(".page"),
+        tabs: document.querySelector(".review-subject-tabs"),
+        search: document.querySelector(".review-search-shell"),
+        kids: Array.from(main.children),
+        scrollY: window.scrollY
+      };
+    })()`);
+    await evaluate(send, `document.querySelector('[data-review-subject="macro"]').click()`);
+    const tabSwitched = await waitFor(send, `document.querySelector('[data-review-subject="macro"]').classList.contains("is-active") && document.querySelectorAll(".review-subject-tab.is-active").length === 1`, 5000);
+    const tabState = await evaluate(send, `(() => {
+      const refs = window.__reviewTabRefs || {};
+      const main = document.querySelector("#main");
+      return {
+        samePage: document.querySelector(".page") === refs.page,
+        sameTabs: document.querySelector(".review-subject-tabs") === refs.tabs,
+        sameSearch: document.querySelector(".review-search-shell") === refs.search,
+        sameMain: Array.from(main.children).every((el, index) => el === refs.kids[index]),
+        scrollY: window.scrollY,
+        initialScrollY: refs.scrollY,
+        active: document.querySelectorAll(".review-subject-tab.is-active").length,
+        pressed: document.querySelector('[data-review-subject="macro"]').getAttribute("aria-pressed")
+      };
+    })()`);
+    if (!tabSwitched) problems.push("review subject tab did not switch");
+    if (!tabState.samePage || !tabState.sameTabs || !tabState.sameSearch || !tabState.sameMain) problems.push("review subject tab replaced page DOM");
+    if (tabState.scrollY !== tabState.initialScrollY) problems.push("review subject tab scroll " + tabState.scrollY + " != " + tabState.initialScrollY);
+    if (tabState.active !== 1) problems.push("review subject active count " + tabState.active);
+    if (tabState.pressed !== "true") problems.push("review subject aria-pressed " + tabState.pressed);
+    await evaluate(send, `document.querySelector('[data-review-subject="all"]').click()`);
+    const tabRestored = await waitFor(send, `document.querySelector('[data-review-subject="all"]').classList.contains("is-active") && document.querySelectorAll(".review-subject-tab.is-active").length === 1`, 5000);
+    if (!tabRestored) problems.push("review subject tab did not restore all");
+
     await evaluate(send, `document.querySelector('[data-review-search-scope="saved"]').click()`);
     const savedActive = await waitFor(send, `document.querySelector('[data-review-search-scope="saved"]').classList.contains("is-active") && Boolean(document.querySelector('[data-review-select=${JSON.stringify(addKey)}]'))`, 5000);
     const savedState = await evaluate(send, `({
