@@ -360,7 +360,7 @@ p {
 .page {
   width: min(100% - 40px, var(--maxw));
   margin: 0 auto;
-  padding: 54px 0 88px;
+  padding: 0;
 }
 
 .page > * {
@@ -515,7 +515,7 @@ p {
 }
 
 .landing-page {
-  padding: 34px 0 10px;
+  padding: 0;
 }
 
 .landing-hero {
@@ -5225,8 +5225,6 @@ html.is-search-jump {
 
   .page {
     width: min(100% - 28px, var(--maxw));
-    padding-top: 34px;
-    padding-bottom: 62px;
   }
 
   .subject-hero {
