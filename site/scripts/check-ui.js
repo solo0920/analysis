@@ -129,6 +129,8 @@ function checkPage(send, events, route, selector, expectedCount) {
   const state = evaluate(send, `(() => {
     const target = document.querySelector(${JSON.stringify(selector)});
     const page = document.querySelector(".page");
+    const quickNav = document.querySelector(".subject-quick-nav");
+    const footer = document.querySelector(".site-footer");
     return {
       selector: Boolean(target),
       count: document.querySelectorAll(${JSON.stringify(selector)}).length,
@@ -136,6 +138,8 @@ function checkPage(send, events, route, selector, expectedCount) {
       overflow: document.documentElement.scrollWidth - window.innerWidth,
       paddingTop: page ? getComputedStyle(page).paddingTop : "",
       paddingBottom: page ? getComputedStyle(page).paddingBottom : "",
+      quickNavMarginBottom: quickNav ? getComputedStyle(quickNav).marginBottom : "",
+      footerMarginTop: footer ? getComputedStyle(footer).marginTop : "",
       title: document.title
     };
   })()`);
@@ -840,6 +844,8 @@ async function main() {
         if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
         if (state.overflow > 1) problems.push("overflow " + state.overflow);
         if (state.paddingTop !== "0px" || state.paddingBottom !== "0px") problems.push("page padding " + state.paddingTop + " / " + state.paddingBottom);
+        if (route.quickNums && state.quickNavMarginBottom !== "0px") problems.push("quick nav margin-bottom " + state.quickNavMarginBottom);
+        if (state.footerMarginTop !== "30px") problems.push("footer margin-top " + state.footerMarginTop);
         if (state.errors.length) problems.push("console errors: " + state.errors.join(" | "));
         const networkOnly = problems.length > 0 && problems.every(function (problem) {
           return problem.indexOf("console errors:") === 0 && /ERR_(CONNECTION_RESET|ABORTED|FAILED)/.test(problem);
