@@ -449,7 +449,7 @@ p {
 }
 
 .seo-fallback {
-  padding: 34px 0;
+  padding: 0;
 }
 
 .seo-fallback h1 {
@@ -6372,10 +6372,6 @@ html.is-search-jump {
 
 /* ----------------------------- Past exam practice ----------------------------- */
 
-.past-exam-page {
-  padding-top: 36px;
-}
-
 .past-exam-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
@@ -7609,11 +7605,6 @@ html.is-search-jump {
 }
 
 @media (max-width: 520px) {
-  .past-exam-page,
-  .written-page {
-    padding-top: 24px;
-  }
-
   .past-exam-hero {
     padding-top: 8px;
   }
@@ -7766,14 +7757,6 @@ html.is-search-jump {
 }
 
 /* ----------------------------- current events / written exams ----------------------------- */
-.macro-current-page {
-  padding-top: 34px;
-}
-
-.written-page {
-  padding-top: 36px;
-}
-
 .macro-current-hero {
   padding: 32px 34px;
   border: 1px solid var(--line);
@@ -8214,10 +8197,6 @@ html.is-search-jump {
   .macro-top20-essay {
     padding: 12px 14px;
   }
-}
-
-.forecast-page {
-  padding-top: 34px;
 }
 
 .forecast-hero {
@@ -8973,10 +8952,6 @@ html.is-search-jump {
 }
 
 @media (max-width: 680px) {
-  .forecast-page {
-    padding-top: 22px;
-  }
-
   .forecast-hero {
     padding: 22px 18px;
   }
@@ -12070,10 +12045,6 @@ html.is-routing body {
   outline-offset: 2px;
 }
 
-.review-page {
-  padding-top: 38px;
-}
-
 .review-hero {
   display: flex;
   align-items: flex-end;
@@ -12696,10 +12667,6 @@ html.is-routing body {
 }
 
 @media (max-width: 560px) {
-  .review-page {
-    padding-top: 26px;
-  }
-
   .review-detail-head,
   .review-detail-body,
   .review-detail-footer {

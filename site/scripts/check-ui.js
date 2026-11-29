@@ -128,11 +128,14 @@ function checkPage(send, events, route, selector, expectedCount) {
     .concat(events.filter((event) => event.method === "Runtime.consoleAPICalled" && event.params.type === "error").map((event) => (event.params.args || []).map((arg) => arg.value || arg.description || "").join(" ")));
   const state = evaluate(send, `(() => {
     const target = document.querySelector(${JSON.stringify(selector)});
+    const page = document.querySelector(".page");
     return {
       selector: Boolean(target),
       count: document.querySelectorAll(${JSON.stringify(selector)}).length,
       katexErrors: document.querySelectorAll(".katex-error").length,
       overflow: document.documentElement.scrollWidth - window.innerWidth,
+      paddingTop: page ? getComputedStyle(page).paddingTop : "",
+      paddingBottom: page ? getComputedStyle(page).paddingBottom : "",
       title: document.title
     };
   })()`);
@@ -836,6 +839,7 @@ async function main() {
         if (state.expectedCount !== null && state.count !== state.expectedCount) problems.push("count " + state.count + " != " + state.expectedCount);
         if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
         if (state.overflow > 1) problems.push("overflow " + state.overflow);
+        if (state.paddingTop !== "0px" || state.paddingBottom !== "0px") problems.push("page padding " + state.paddingTop + " / " + state.paddingBottom);
         if (state.errors.length) problems.push("console errors: " + state.errors.join(" | "));
         const networkOnly = problems.length > 0 && problems.every(function (problem) {
           return problem.indexOf("console errors:") === 0 && /ERR_(CONNECTION_RESET|ABORTED|FAILED)/.test(problem);
