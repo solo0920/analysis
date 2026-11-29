@@ -357,6 +357,7 @@
   }
   let sectionObserver = null;
   let toastTimer = null;
+  let suppressNextPageAnimation = false;
   let practiceState = null;
   let practiceTopicsOpen = false;
   let practiceYearLoading = false;
@@ -8991,6 +8992,15 @@
     }
   }
 
+  function scrollPageToTopInstant() {
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    void root.offsetHeight;
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = previous;
+  }
+
   function render() {
     const route = parseRoute();
     let html = "";
@@ -9058,6 +9068,11 @@
       window.MermaidLab.reset();
     }
     main.innerHTML = html;
+    if (suppressNextPageAnimation) {
+      const page = main.querySelector(".page");
+      if (page) page.classList.add("no-entry-animation");
+      suppressNextPageAnimation = false;
+    }
     refreshScrollableRegions();
     refreshReviewButtons(main);
     document.title = title;
@@ -10199,6 +10214,15 @@
   }
 
   function bindEvents() {
+    document.addEventListener("click", function (event) {
+      const target = event.target && event.target.closest ? event.target : null;
+      const quickLink = target ? target.closest(".subject-quick-nav a") : null;
+      if (!quickLink || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const href = quickLink.getAttribute("href") || "";
+      if (!href || href === location.hash) return;
+      suppressNextPageAnimation = true;
+    }, true);
+
     window.addEventListener("hashchange", function () {
       const nextRoute = parseRoute();
       if (!(nextRoute.parts[0] === "past-exams" && nextRoute.parts[1] !== "written")) {
@@ -10213,7 +10237,7 @@
       writtenState = null;
       render();
       updateReadingProgress();
-      window.scrollTo({ top: 0, behavior: "auto" });
+      scrollPageToTopInstant();
     });
 
     window.addEventListener("scroll", updateReadingProgress, { passive: true });
@@ -10546,7 +10570,7 @@
     buildSearchIndex();
     render();
     updateReadingProgress();
-    window.scrollTo({ top: 0, behavior: "auto" });
+    scrollPageToTopInstant();
   };
 
   function init() {

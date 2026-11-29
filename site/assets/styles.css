@@ -367,6 +367,12 @@ p {
   animation: rise-in 420ms ease both;
 }
 
+.page.no-entry-animation > * {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
 @keyframes rise-in {
   from {
     opacity: 0;

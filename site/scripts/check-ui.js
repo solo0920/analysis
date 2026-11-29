@@ -791,6 +791,72 @@ async function checkExamTopicRanking(send, events, args, names) {
   return failures;
 }
 
+async function checkQuickNavNoFlicker(send, events, args) {
+  let failed = 0;
+  for (const viewport of [
+    { width: 1280, height: 1000, mobile: false },
+    { width: 390, height: 900, mobile: true }
+  ]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: viewport.width,
+      height: viewport.height,
+      deviceScaleFactor: 1,
+      mobile: viewport.mobile
+    });
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/chapter/macro-01") });
+    const ready = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector(".subject-quick-nav-num.is-active"))`);
+    await sleep(300);
+    await evaluate(send, `window.scrollTo(0, 700)`);
+    await sleep(200);
+    await evaluate(send, `(() => {
+      window.__quickNavProbe = { scroll: [], opacity: [], started: performance.now() };
+      const tick = () => {
+        window.__quickNavProbe.scroll.push(window.scrollY);
+        const first = document.querySelector(".page > *");
+        window.__quickNavProbe.opacity.push(first ? Number(getComputedStyle(first).opacity) : null);
+        if (performance.now() - window.__quickNavProbe.started < 3000) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    })()`);
+    await evaluate(send, `document.querySelector('.subject-quick-nav-num[href="#/chapter/macro-02"]').click()`);
+    const switched = await waitFor(send, `(document.querySelector(".subject-quick-nav-num.is-active") || {}).textContent === "02"`);
+    await sleep(500);
+    const state = await evaluate(send, `(() => {
+      const page = document.querySelector(".page");
+      const first = page ? page.firstElementChild : null;
+      const probe = window.__quickNavProbe || { scroll: [], opacity: [] };
+      const opacities = probe.opacity.filter((value) => value !== null);
+      return {
+        active: (document.querySelector(".subject-quick-nav-num.is-active") || {}).textContent || "",
+        suppressed: Boolean(page && page.classList.contains("no-entry-animation")),
+        animation: first ? getComputedStyle(first).animationName : "",
+        opacity: first ? Number(getComputedStyle(first).opacity) : null,
+        minOpacity: opacities.length ? Math.min.apply(null, opacities) : null,
+        scrollY: window.scrollY,
+        midScroll: probe.scroll.filter((value) => value > 0 && value < 700).length,
+        katexErrors: document.querySelectorAll(".katex-error").length,
+        overflow: document.documentElement.scrollWidth - window.innerWidth
+      };
+    })()`);
+    const problems = [];
+    if (!ready) problems.push("chapter route not ready");
+    if (!switched || state.active !== "02") problems.push("quick nav did not switch to 02");
+    if (!state.suppressed) problems.push("entry animation class missing");
+    if (state.animation !== "none") problems.push("animation " + state.animation);
+    if (state.opacity !== 1) problems.push("opacity " + state.opacity);
+    if (state.minOpacity !== null && state.minOpacity < 0.99) problems.push("page faded to " + state.minOpacity);
+    if (state.scrollY !== 0) problems.push("scrollY " + state.scrollY);
+    if (state.midScroll > 0) problems.push("smooth scroll frames " + state.midScroll);
+    if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
+    if (state.overflow > 1) problems.push("overflow " + state.overflow);
+    if (problems.length) failed += 1;
+    console.log((problems.length ? "FAIL" : "ok  ") + " quick nav no-flicker " + viewport.width + "px" +
+      (problems.length ? " — " + problems.join("; ") : ""));
+  }
+  return failed;
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const connection = await connect(args.cdp);
@@ -886,6 +952,11 @@ async function main() {
     if (allResultScopes.length) {
       failed += await checkAllSearchResults(send, events, args, allResultScopes);
       failed += await checkExamTopicRanking(send, events, args, allResultScopes);
+    }
+    if (args.only.some(function (name) {
+      return name === "chapter" || name === "subject" || name.indexOf("quick-nav") !== -1;
+    })) {
+      failed += await checkQuickNavNoFlicker(send, events, args);
     }
     ws.close();
     if (failed) {
@@ -1255,6 +1326,11 @@ async function main() {
   failed += await checkAllSearchResults(send, events, args);
   failed += await checkExamTopicRanking(send, events, args);
   failed += await checkReviewSearchScope(send, events, args);
+  if (!args.only || args.only.some(function (name) {
+    return name === "chapter" || name === "subject" || name.indexOf("quick-nav") !== -1;
+  })) {
+    failed += await checkQuickNavNoFlicker(send, events, args);
+  }
 
   // 404 page only when testing a remote origin (local Python server has its own 404).
   if (args.remote) {
