@@ -109,7 +109,11 @@ const CONTENT_CHECKS = [
   { name: "macro-06-taylor", path: "/#/chapter/macro-06?section=5", selector: "#section-5 .section-subsections", contains: "泰勒法則參數", minKatex: 20 },
   { name: "macro-02-classical", path: "/#/chapter/macro-02", selector: "#section-5", contains: "古典模型", minKatex: 20 },
   { name: "investment-04-formula-stack", path: "/#/chapter/investment-04?section=2", selector: "#section-2 .section-subsection .formula-stack", contains: "E(Rp)", minFbox: 3 },
-  { name: "macro-01-formula-stack", path: "/#/chapter/macro-01?section=3", selector: "#section-3 > .formula-stack", contains: "GDP", minFbox: 6 }
+  { name: "macro-01-formula-stack", path: "/#/chapter/macro-01?section=3", selector: "#section-3 > .formula-stack", contains: "GDP", minFbox: 6 },
+  { name: "subject-quick-nav-macro", path: "/#/subject/macro", selector: ".subject-quick-nav", contains: "總體經濟學首頁", quickNums: 14 },
+  { name: "subject-quick-nav-investment", path: "/#/subject/investment", selector: ".subject-quick-nav", contains: "投資學首頁", quickNums: 16 },
+  { name: "subject-quick-nav-accounting", path: "/#/subject/accounting", selector: ".subject-quick-nav", contains: "會計學首頁", quickNums: 23 },
+  { name: "subject-quick-nav-law", path: "/#/subject/law", selector: ".subject-quick-nav", contains: "證券法規首頁", quickNums: 21 }
 ];
 
 function checkPage(send, events, route, selector, expectedCount) {
@@ -888,6 +892,7 @@ async function main() {
       contains: document.body.textContent.includes(${JSON.stringify(check.contains)}),
       katex: document.querySelectorAll(".katex").length,
       fbox: document.querySelectorAll(${JSON.stringify(check.selector + " .fbox")}).length,
+      quickNums: document.querySelectorAll(${JSON.stringify(check.selector + " .subject-quick-nav-num")}).length,
       katexErrors: document.querySelectorAll(".katex-error").length,
       overflow: document.documentElement.scrollWidth - window.innerWidth
     })`);
@@ -896,6 +901,7 @@ async function main() {
     if (!state.contains) problems.push("text missing: " + check.contains);
     if (check.minKatex && state.katex < check.minKatex) problems.push("katex count " + state.katex + " < " + check.minKatex);
     if (check.minFbox && state.fbox < check.minFbox) problems.push("fbox count " + state.fbox + " < " + check.minFbox);
+    if (check.quickNums && state.quickNums !== check.quickNums) problems.push("quick nav count " + state.quickNums + " != " + check.quickNums);
     if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
     if (state.overflow > 1) problems.push("overflow " + state.overflow);
     if (problems.length) failed += 1;

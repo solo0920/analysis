@@ -7700,6 +7700,30 @@
     ].join("");
   }
 
+  function subjectQuickHomeLabel(subject) {
+    return {
+      macro: "總體經濟學首頁",
+      investment: "投資學首頁",
+      accounting: "會計學首頁",
+      law: "證券法規首頁"
+    }[subject.id] || subject.name + "首頁";
+  }
+
+  function renderSubjectQuickNav(subject) {
+    return [
+      '<section class="subject-quick-nav" aria-label="快速切換章節">',
+      '  <span class="subject-quick-nav-label">快速切換章節</span>',
+      '  <div class="subject-quick-nav-list">',
+      '    <a class="subject-quick-nav-home is-active" href="#/subject/' + escapeHtml(subject.id) + '" aria-current="page">' + escapeHtml(subjectQuickHomeLabel(subject)) + "</a>",
+      subject.chapters.map(function (chapter) {
+        const label = "第 " + chapter.number + " 章 " + chapter.title;
+        return '<a class="subject-quick-nav-num" href="#/chapter/' + escapeHtml(chapter.id) + '" title="' + escapeHtml(label) + '" aria-label="' + escapeHtml(label) + '">' + padNumber(chapter.number) + "</a>";
+      }).join(""),
+      "  </div>",
+      "</section>"
+    ].join("");
+  }
+
   function renderSubject(subject) {
     const unitLabel = subjectUnitLabel(subject, true);
     const partGroups = subject.parts
@@ -7746,6 +7770,7 @@
       "      </div>",
       "    </div>",
       "  </section>",
+      renderSubjectQuickNav(subject),
       subject.id === "macro"
         ? '<div class="subject-cta-grid">' + renderModelAtlasCard(subject) + renderMacroEvolutionCta() + renderNobelCta() + "</div>"
         : "",
