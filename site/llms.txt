@@ -6,7 +6,7 @@
 
 - [首頁](https://analysis.ragdemo.win/)
 - [總體經濟學](https://analysis.ragdemo.win/#/subject/macro)：13 章、56 節，含模型總覽、學派演進圖與諾貝爾經濟學獎模型。
-- [投資學](https://analysis.ragdemo.win/#/subject/investment)：16 章、58 個學習重點，含公式總表與 50 種技術分析指標。
+- [投資學](https://analysis.ragdemo.win/#/subject/investment)：16 章、59 個學習重點，含公式總表與 50 種技術分析指標。
 - [會計學](https://analysis.ragdemo.win/#/subject/accounting)：23 章、65 個單元，含 IFRS 教學流程圖與財務分析。
 - [證券法規](https://analysis.ragdemo.win/#/subject/law)：21 章、52 節，含 15 部、1,507 條官方條文全文與深度導讀。
 - [考古題練習庫](https://analysis.ragdemo.win/#/past-exams)：107–115 年、29 次考試、3,710 題選擇題，逐選項解析。
@@ -31,7 +31,7 @@
 
 ## 內容範圍
 
-- 4 個科目、73 章、231 個學習單元、1,669 張名詞卡。
+- 4 個科目、73 章、237 個學習單元、1,742 張名詞卡。
 - 118 個學習單元的 KaTeX 公式、61 張章節教學圖、17 組諾貝爾經濟學獎模型。
 - 107–115 年 3,710 題選擇題與 348 題計算／申論題。
 - 法規 15 部、1,507 條官方條文；另有自律規範與主管機關連結。
