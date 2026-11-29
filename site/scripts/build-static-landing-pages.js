@@ -584,6 +584,24 @@ function writePage(relativePath, html) {
   return "site/" + relativePath + "/";
 }
 
+function subjectQuickNav(subject, slug, activeChapterId) {
+  const homeLabel = slug === "law" ? "證券法規首頁" : subject.name + "首頁";
+  const homeActive = !activeChapterId;
+  return [
+    '<section class="subject-quick-nav" aria-label="快速切換章節">',
+    '  <span class="subject-quick-nav-label">快速切換章節</span>',
+    '  <div class="subject-quick-nav-list">',
+    '    <a class="subject-quick-nav-home' + (homeActive ? " is-active" : "") + '" href="' + rootHref(2, "#/subject/" + slug) + '"' + (homeActive ? ' aria-current="page"' : "") + ">" + escapeHtml(homeLabel) + "</a>",
+    (subject.chapters || []).map(function (chapter) {
+      const chapterLabel = "第 " + chapter.number + " 章 " + cleanText(chapter.title);
+      const active = chapter.id === activeChapterId;
+      return '<a class="subject-quick-nav-num' + (active ? " is-active" : "") + '" href="' + rootHref(2, "#/chapter/" + chapter.id) + '" title="' + escapeHtml(chapterLabel) + '" aria-label="' + escapeHtml(chapterLabel) + '"' + (active ? ' aria-current="page"' : "") + ">" + escapeHtml(String(chapter.number || "").padStart(2, "0")) + "</a>";
+    }).join(""),
+    "  </div>",
+    "</section>"
+  ].join("");
+}
+
 function subjectPage(subject, slug) {
   const statsForSubject = subjectStats(subject);
   const questions = Number((stats.practice.subjects || {})[slug]) || 0;
@@ -617,20 +635,8 @@ function subjectPage(subject, slug) {
       "</article>"
     ].join("");
   }).join("");
-  const quickHomeLabel = slug === "law" ? "證券法規首頁" : subject.name + "首頁";
-  const quickNav = [
-    '<section class="subject-quick-nav" aria-label="快速切換章節">',
-    '  <span class="subject-quick-nav-label">快速切換章節</span>',
-    '  <div class="subject-quick-nav-list">',
-    '    <a class="subject-quick-nav-home is-active" href="' + rootHref(2, "#/subject/" + slug) + '" aria-current="page">' + escapeHtml(quickHomeLabel) + "</a>",
-    (subject.chapters || []).map(function (chapter) {
-      const chapterLabel = "第 " + chapter.number + " 章 " + cleanText(chapter.title);
-      return '<a class="subject-quick-nav-num" href="' + rootHref(2, "#/chapter/" + chapter.id) + '" title="' + escapeHtml(chapterLabel) + '" aria-label="' + escapeHtml(chapterLabel) + '">' + escapeHtml(String(chapter.number || "").padStart(2, "0")) + "</a>";
-    }).join(""),
-    "  </div>",
-    "</section>"
-  ].join("");
   const body = [
+    subjectQuickNav(subject, slug),
     '<section class="landing-hero">',
     '  <p class="eyebrow">科目總覽 · 證券投資分析人員考試</p>',
     "  <h1>" + escapeHtml(subject.name) + "</h1>",
@@ -647,7 +653,6 @@ function subjectPage(subject, slug) {
     '    <a class="btn" href="' + staticHref(2, "exam-forecast") + '">看考前猜題</a>',
     "  </div>",
     "</section>",
-    quickNav,
     '<section class="landing-section">',
     '  <div class="section-heading"><div><p class="eyebrow">章節範圍</p><h2>' + statsForSubject.chapters + " 章完整目錄</h2><p>點章節可直接進入互動版，閱讀名詞、考試重點、公式與考古題。</p></div></div>",
     '  <div class="landing-chapter-list">' + chapters + "</div>",
@@ -1014,6 +1019,7 @@ function chapterPage(subject, slug, chapter, index) {
     "</nav>"
   ].join("");
   const body = [
+    subjectQuickNav(subject, slug, chapter.id),
     '<section class="landing-hero">',
     '  <p class="eyebrow">' + escapeHtml(subject.name) + " · 第 " + chapterNumber + " 章</p>",
     "  <h1>" + escapeHtml(cleanText(chapter.title)) + "</h1>",

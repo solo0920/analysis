@@ -1478,6 +1478,12 @@ a.landing-item:hover {
   color: var(--accent-ink);
 }
 
+.subject-quick-nav-num.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
 .subject-quick-nav-home:focus-visible,
 .subject-quick-nav-num:focus-visible {
   outline: 2px solid var(--accent);

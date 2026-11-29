@@ -7709,15 +7709,17 @@
     }[subject.id] || subject.name + "首頁";
   }
 
-  function renderSubjectQuickNav(subject) {
+  function renderSubjectQuickNav(subject, activeChapterId) {
+    const homeActive = !activeChapterId;
     return [
       '<section class="subject-quick-nav" aria-label="快速切換章節">',
       '  <span class="subject-quick-nav-label">快速切換章節</span>',
       '  <div class="subject-quick-nav-list">',
-      '    <a class="subject-quick-nav-home is-active" href="#/subject/' + escapeHtml(subject.id) + '" aria-current="page">' + escapeHtml(subjectQuickHomeLabel(subject)) + "</a>",
+      '    <a class="subject-quick-nav-home' + (homeActive ? " is-active" : "") + '" href="#/subject/' + escapeHtml(subject.id) + '"' + (homeActive ? ' aria-current="page"' : "") + ">" + escapeHtml(subjectQuickHomeLabel(subject)) + "</a>",
       subject.chapters.map(function (chapter) {
         const label = "第 " + chapter.number + " 章 " + chapter.title;
-        return '<a class="subject-quick-nav-num" href="#/chapter/' + escapeHtml(chapter.id) + '" title="' + escapeHtml(label) + '" aria-label="' + escapeHtml(label) + '">' + padNumber(chapter.number) + "</a>";
+        const active = chapter.id === activeChapterId;
+        return '<a class="subject-quick-nav-num' + (active ? " is-active" : "") + '" href="#/chapter/' + escapeHtml(chapter.id) + '" title="' + escapeHtml(label) + '" aria-label="' + escapeHtml(label) + '"' + (active ? ' aria-current="page"' : "") + ">" + padNumber(chapter.number) + "</a>";
       }).join(""),
       "  </div>",
       "</section>"
@@ -7754,6 +7756,7 @@
 
     return [
       '<div class="page ' + escapeHtml(subject.colorClass) + '">',
+      renderSubjectQuickNav(subject),
       '  <section class="subject-hero">',
       "    <div>",
       '      <p class="eyebrow">' + escapeHtml(subject.name) + " · " + subject.chapters.length + " 章</p>",
@@ -7770,7 +7773,6 @@
       "      </div>",
       "    </div>",
       "  </section>",
-      renderSubjectQuickNav(subject),
       subject.id === "macro"
         ? '<div class="subject-cta-grid">' + renderModelAtlasCard(subject) + renderMacroEvolutionCta() + renderNobelCta() + "</div>"
         : "",
@@ -8522,6 +8524,7 @@
       '    <a href="#/subject/' + escapeHtml(subject.id) + '">' + escapeHtml(subject.name) + "</a><span>/</span>",
       "    <span>" + escapeHtml(chapterLabel(chapter)) + "</span>",
       "  </nav>",
+      renderSubjectQuickNav(subject, chapter.id),
       '  <header class="chapter-head">',
       "    <div>",
       '      <p class="eyebrow">' + escapeHtml(subject.name) + (chapterPartLabel(chapter) ? " · " + escapeHtml(chapterPartLabel(chapter)) : "") + " · " + escapeHtml(chapterLabel(chapter)) + "</p>",

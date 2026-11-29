@@ -113,7 +113,11 @@ const CONTENT_CHECKS = [
   { name: "subject-quick-nav-macro", path: "/#/subject/macro", selector: ".subject-quick-nav", contains: "總體經濟學首頁", quickNums: 14 },
   { name: "subject-quick-nav-investment", path: "/#/subject/investment", selector: ".subject-quick-nav", contains: "投資學首頁", quickNums: 16 },
   { name: "subject-quick-nav-accounting", path: "/#/subject/accounting", selector: ".subject-quick-nav", contains: "會計學首頁", quickNums: 23 },
-  { name: "subject-quick-nav-law", path: "/#/subject/law", selector: ".subject-quick-nav", contains: "證券法規首頁", quickNums: 21 }
+  { name: "subject-quick-nav-law", path: "/#/subject/law", selector: ".subject-quick-nav", contains: "證券法規首頁", quickNums: 21 },
+  { name: "chapter-quick-nav-macro", path: "/#/chapter/macro-07", selector: ".subject-quick-nav", contains: "總體經濟學首頁", quickNums: 14, quickActive: "07" },
+  { name: "chapter-quick-nav-investment", path: "/#/chapter/investment-05", selector: ".subject-quick-nav", contains: "投資學首頁", quickNums: 16, quickActive: "05" },
+  { name: "chapter-quick-nav-accounting", path: "/#/chapter/accounting-15", selector: ".subject-quick-nav", contains: "會計學首頁", quickNums: 23, quickActive: "15" },
+  { name: "chapter-quick-nav-law", path: "/#/chapter/law-10", selector: ".subject-quick-nav", contains: "證券法規首頁", quickNums: 21, quickActive: "10" }
 ];
 
 function checkPage(send, events, route, selector, expectedCount) {
@@ -893,6 +897,7 @@ async function main() {
       katex: document.querySelectorAll(".katex").length,
       fbox: document.querySelectorAll(${JSON.stringify(check.selector + " .fbox")}).length,
       quickNums: document.querySelectorAll(${JSON.stringify(check.selector + " .subject-quick-nav-num")}).length,
+      quickActive: (document.querySelector(${JSON.stringify(check.selector + " .subject-quick-nav-num.is-active")}) || {}).textContent || "",
       katexErrors: document.querySelectorAll(".katex-error").length,
       overflow: document.documentElement.scrollWidth - window.innerWidth
     })`);
@@ -902,6 +907,7 @@ async function main() {
     if (check.minKatex && state.katex < check.minKatex) problems.push("katex count " + state.katex + " < " + check.minKatex);
     if (check.minFbox && state.fbox < check.minFbox) problems.push("fbox count " + state.fbox + " < " + check.minFbox);
     if (check.quickNums && state.quickNums !== check.quickNums) problems.push("quick nav count " + state.quickNums + " != " + check.quickNums);
+    if (check.quickActive && state.quickActive !== check.quickActive) problems.push("quick active " + state.quickActive + " != " + check.quickActive);
     if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
     if (state.overflow > 1) problems.push("overflow " + state.overflow);
     if (problems.length) failed += 1;
