@@ -1424,14 +1424,6 @@ a.landing-item:hover {
   background: var(--surface-2);
 }
 
-.subject-quick-nav-label {
-  flex: 0 0 auto;
-  color: var(--muted);
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-}
-
 .subject-quick-nav-list {
   display: flex;
   flex-wrap: wrap;
@@ -1454,12 +1446,22 @@ a.landing-item:hover {
 
 .subject-quick-nav-home {
   padding: 0 12px;
-  border-color: var(--accent);
   border-radius: 999px;
-  background: var(--accent);
-  color: var(--on-accent);
   font-size: 0.76rem;
   font-weight: 800;
+}
+
+.subject-quick-nav-home:hover,
+.subject-quick-nav-home:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.subject-quick-nav-home.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .subject-quick-nav-num {
@@ -1493,10 +1495,6 @@ a.landing-item:hover {
 @media (max-width: 520px) {
   .subject-quick-nav {
     padding: 11px 12px;
-  }
-
-  .subject-quick-nav-label {
-    flex-basis: 100%;
   }
 
   .subject-quick-nav-num {

@@ -583,7 +583,7 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 
 2026-11-28 補齊 `110Q2-macro-24` IS-LM 政府支出乘數題幹：原題缺貨幣市場方程式與參數，依原圖補上 `M/P_0=l(r)+k(y)` 及 `c'`、`t'`、`i'`、`k'`、`l'`；解析改為完整推導 `dy/dg=1/[1-c'(1-t')+i'k'/l']=1/0.44=2.2727≈2.273`，最接近選項 A（2.275），並說明利率上升的排擠效果使乘數小於簡單乘數 2.5。答案維持 A；390px／1280px、深淺主題與 `file://` 正常，搜尋索引同步。
 
-2026-11-29 四科科目首頁與章節頁新增「快速切換章節」nav：`#/subject/macro`、`#/subject/investment`、`#/subject/accounting`、`#/subject/law` 的 hero 上方，以及各章節頁的章首上方，新增科目首頁按鈕與該科各章數字按鈕；總體經濟學 14 個、投資學 16 個（保留缺 12）、會計學 23 個、證券法規 21 個。原 `section` 改為語意化的 `nav`，並移除科目／章節頁的可見 breadcrumb，只保留快速切換導覽。數字按鈕使用兩位數、`title`／`aria-label` 顯示完整章名，科目首頁以 `aria-current="page"` 標示；章節頁會以 `is-active` 標示目前章號。390px 自動換行、0 水平溢出。`site/scripts/build-static-landing-pages.js` 同步在四個 `/subjects/<slug>/` 與全部靜態章節頁產生相同快速導覽。`check-ui.js` 新增四科科目頁與章節頁 quick nav 內容斷言（含 `NAV` 標籤與無 breadcrumb），60 組通過。
+2026-11-29 四科科目首頁與章節頁新增「快速切換章節」nav：`#/subject/macro`、`#/subject/investment`、`#/subject/accounting`、`#/subject/law` 的 hero 上方，以及各章節頁的章首上方，新增科目首頁按鈕與該科各章數字按鈕；總體經濟學 14 個、投資學 16 個（保留缺 12）、會計學 23 個、證券法規 21 個。原 `section` 改為語意化的 `nav`，移除可見「快速切換章節」文字與科目／章節頁 breadcrumb，只保留按鈕列；科目首頁按鈕只在科目頁以 accent 標示，章節頁只有目前章號 `is-active` 有顏色，其餘按鈕保持中性。數字按鈕使用兩位數、`title`／`aria-label` 顯示完整章名；章節頁目前章號另有 `aria-current="page"`。390px 自動換行、0 水平溢出。`site/scripts/build-static-landing-pages.js` 同步在四個 `/subjects/<slug>/` 與全部靜態章節頁產生相同快速導覽。`check-ui.js` 新增四科科目頁與章節頁 quick nav 內容斷言（含 `NAV` 標籤、無 label、無 breadcrumb、active 狀態），60 組通過。
 
 2026-11-29 搜尋面板新增「全部／章節名詞／考古題」範圍切換：按鈕位於搜尋輸入框上方，使用 `data-search-scope` 與 `aria-pressed`；精確搜尋、MiniSearch 與字元 bigram 全部套用同一份 `searchScopeAllows()` 過濾。章節名詞包含章、節、重點、小節、圖表與名詞；考古題只保留考古題；考前猜題只在全部顯示。無結果訊息與空查詢提示會顯示目前範圍；關閉再開啟保留上次選擇。實測「存續期間」全部 24 筆、章節名詞 21 筆、考古題 24 筆，切換後結果類型正確；`check-ui.js` 新增 search scope 回歸檢查，60 組通過。
 

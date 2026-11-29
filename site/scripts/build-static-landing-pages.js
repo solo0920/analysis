@@ -579,7 +579,6 @@ function subjectQuickNav(subject, slug, activeChapterId) {
   const homeActive = !activeChapterId;
   return [
     '<nav class="subject-quick-nav" aria-label="快速切換章節">',
-    '  <span class="subject-quick-nav-label">快速切換章節</span>',
     '  <div class="subject-quick-nav-list">',
     '    <a class="subject-quick-nav-home' + (homeActive ? " is-active" : "") + '" href="' + rootHref(2, "#/subject/" + slug) + '"' + (homeActive ? ' aria-current="page"' : "") + ">" + escapeHtml(homeLabel) + "</a>",
     (subject.chapters || []).map(function (chapter) {

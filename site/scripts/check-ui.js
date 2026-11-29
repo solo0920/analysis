@@ -110,14 +110,14 @@ const CONTENT_CHECKS = [
   { name: "macro-02-classical", path: "/#/chapter/macro-02", selector: "#section-5", contains: "古典模型", minKatex: 20 },
   { name: "investment-04-formula-stack", path: "/#/chapter/investment-04?section=2", selector: "#section-2 .section-subsection .formula-stack", contains: "E(Rp)", minFbox: 3 },
   { name: "macro-01-formula-stack", path: "/#/chapter/macro-01?section=3", selector: "#section-3 > .formula-stack", contains: "GDP", minFbox: 6 },
-  { name: "subject-quick-nav-macro", path: "/#/subject/macro", selector: ".subject-quick-nav", contains: "總體經濟學首頁", quickNums: 14 },
-  { name: "subject-quick-nav-investment", path: "/#/subject/investment", selector: ".subject-quick-nav", contains: "投資學首頁", quickNums: 16 },
-  { name: "subject-quick-nav-accounting", path: "/#/subject/accounting", selector: ".subject-quick-nav", contains: "會計學首頁", quickNums: 23 },
-  { name: "subject-quick-nav-law", path: "/#/subject/law", selector: ".subject-quick-nav", contains: "證券法規首頁", quickNums: 21 },
-  { name: "chapter-quick-nav-macro", path: "/#/chapter/macro-07", selector: ".subject-quick-nav", contains: "總體經濟學首頁", quickNums: 14, quickActive: "07" },
-  { name: "chapter-quick-nav-investment", path: "/#/chapter/investment-05", selector: ".subject-quick-nav", contains: "投資學首頁", quickNums: 16, quickActive: "05" },
-  { name: "chapter-quick-nav-accounting", path: "/#/chapter/accounting-15", selector: ".subject-quick-nav", contains: "會計學首頁", quickNums: 23, quickActive: "15" },
-  { name: "chapter-quick-nav-law", path: "/#/chapter/law-10", selector: ".subject-quick-nav", contains: "證券法規首頁", quickNums: 21, quickActive: "10" }
+  { name: "subject-quick-nav-macro", path: "/#/subject/macro", selector: ".subject-quick-nav", contains: "總體經濟學首頁", quickNums: 14, quickHomeActive: true },
+  { name: "subject-quick-nav-investment", path: "/#/subject/investment", selector: ".subject-quick-nav", contains: "投資學首頁", quickNums: 16, quickHomeActive: true },
+  { name: "subject-quick-nav-accounting", path: "/#/subject/accounting", selector: ".subject-quick-nav", contains: "會計學首頁", quickNums: 23, quickHomeActive: true },
+  { name: "subject-quick-nav-law", path: "/#/subject/law", selector: ".subject-quick-nav", contains: "證券法規首頁", quickNums: 21, quickHomeActive: true },
+  { name: "chapter-quick-nav-macro", path: "/#/chapter/macro-07", selector: ".subject-quick-nav", contains: "總體經濟學首頁", quickNums: 14, quickActive: "07", quickHomeActive: false },
+  { name: "chapter-quick-nav-investment", path: "/#/chapter/investment-05", selector: ".subject-quick-nav", contains: "投資學首頁", quickNums: 16, quickActive: "05", quickHomeActive: false },
+  { name: "chapter-quick-nav-accounting", path: "/#/chapter/accounting-15", selector: ".subject-quick-nav", contains: "會計學首頁", quickNums: 23, quickActive: "15", quickHomeActive: false },
+  { name: "chapter-quick-nav-law", path: "/#/chapter/law-10", selector: ".subject-quick-nav", contains: "證券法規首頁", quickNums: 21, quickActive: "10", quickHomeActive: false }
 ];
 
 function checkPage(send, events, route, selector, expectedCount) {
@@ -898,6 +898,8 @@ async function main() {
       fbox: document.querySelectorAll(${JSON.stringify(check.selector + " .fbox")}).length,
       quickNums: document.querySelectorAll(${JSON.stringify(check.selector + " .subject-quick-nav-num")}).length,
       quickActive: (document.querySelector(${JSON.stringify(check.selector + " .subject-quick-nav-num.is-active")}) || {}).textContent || "",
+      quickHomeActive: Boolean(document.querySelector(${JSON.stringify(check.selector + " .subject-quick-nav-home.is-active")})),
+      quickLabel: Boolean(document.querySelector(${JSON.stringify(check.selector + " .subject-quick-nav-label")})),
       quickTag: (document.querySelector(${JSON.stringify(check.selector)}) || {}).tagName || "",
       breadcrumb: Boolean(document.querySelector(".breadcrumb")),
       katexErrors: document.querySelectorAll(".katex-error").length,
@@ -910,6 +912,8 @@ async function main() {
     if (check.minFbox && state.fbox < check.minFbox) problems.push("fbox count " + state.fbox + " < " + check.minFbox);
     if (check.quickNums && state.quickNums !== check.quickNums) problems.push("quick nav count " + state.quickNums + " != " + check.quickNums);
     if (check.quickActive && state.quickActive !== check.quickActive) problems.push("quick active " + state.quickActive + " != " + check.quickActive);
+    if (typeof check.quickHomeActive === "boolean" && state.quickHomeActive !== check.quickHomeActive) problems.push("quick home active " + state.quickHomeActive + " != " + check.quickHomeActive);
+    if (check.quickNums && state.quickLabel) problems.push("quick nav label still present");
     if (check.quickNums && state.quickTag !== "NAV") problems.push("quick nav tag " + state.quickTag);
     if (check.quickNums && state.breadcrumb) problems.push("breadcrumb still present");
     if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
