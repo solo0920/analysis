@@ -182,6 +182,20 @@ sequenceDiagram
 
 方案 A 另由 `scripts/build-static-landing-pages.js` 從現有內容資料產生 82 個靜態頁：4 個科目頁（`/subjects/macro/` 等）、`/chapters/` 章節索引、73 個章節頁（`/chapters/<chapter-id>/`）與 `/past-exams/`、`/exam-forecast/`、`/macro-current/`、`/nobel/`。每頁有 self canonical、完整 metadata、`LearningResource`／`BreadcrumbList`／`FAQPage` JSON-LD、章節或主題清單，並連回 hash SPA 的互動頁；章節頁另有各節導讀、名詞、考試重點、公式、考古題題數與上一章／下一章。`sitemap.xml` 由同一腳本產生 83 個實體 URL，不列 fragment URL。
 
+### 4.2 站內路由動畫與 `no-entry-animation`
+
+一般 render 後，`.page > *` 會播放 `rise-in 420ms` 的淡入與 `translateY(10px)`。若使用者點擊站內 hash 路由連結（`a[href^="#/"]`，含 header、快速章節導覽、章節卡與 footer），`app.js` 會在 `hashchange` 前設定 `suppressNextPageAnimation`；`render()` 寫入 `#main` 後替換成含 `no-entry-animation` 的 `.page`：
+
+```css
+.page.no-entry-animation > * {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+```
+
+路由切換同時以 `scrollPageToTopInstant()` 將 `scrollY` 設為 `0`，不經過 CSS 平滑捲動。class 只存在於目前的 `.page`，下一次 render 會被替換；不寫入儲存空間，也不套用於靜態頁的完整載入。`data-scroll-to` 等 `preventDefault()` 的原頁錨點不會設定此標記。完整設計契約見 [`specs/006-site-design/spec.md`](../specs/006-site-design/spec.md)。
+
 ## 5. 資料契約與單一來源
 
 | 全域物件 | 定義檔案 | 用途 |

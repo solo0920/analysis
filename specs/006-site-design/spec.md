@@ -1,0 +1,101 @@
+# Feature Specification: 全站設計規範
+
+**Feature Branch**: `N/A（靜態網站，直接修改 main）`
+
+**Created**: 2026-11-29
+
+**Status**: Implemented
+
+**Input**: User description: 「`no-entry-animation` 寫入全站設計spec。」
+
+## Purpose
+
+本規格定義分析師備考站的全站設計契約，作為新增頁面、元件與互動時的共同基準。設計 token 的實際數值仍以 `site/assets/styles.css` 的 CSS 自訂屬性為單一來源；本規格負責約束「什麼情況可以使用哪種視覺與動態行為」，避免每個頁面各自實作。
+
+適用範圍：
+
+- `site/index.html` 載入的 SPA 頁面（hash route）。
+- `site/scripts/build-static-landing-pages.js` 產生的靜態頁。
+- 共用元件、導覽、章節頁、考古題、考前猜題、複習題與搜尋介面。
+
+## Design Scope
+
+### 1. 視覺 token
+
+- 顏色、字體、圓角、陰影與間距 MUST 使用 `:root`／`[data-theme]` 的 CSS 自訂屬性；不得在頁面模板硬編碼新的色碼或重複定義 token。
+- 深淺主題 MUST 透過 `data-theme` 切換，不得為單一頁面建立獨立主題。
+- 科目色 MUST 透過 `.subject-macro`、`.subject-investment`、`.subject-accounting`、`.subject-law` 的 `--accent` 系列套用。
+
+### 2. 版面
+
+- SPA 頁面容器 `.page` 的水平寬度為 `min(100% - 40px, var(--maxw))`；390px 以下為 `min(100% - 28px, var(--maxw))`。
+- `.page` 的上下 padding 為 `0`；頁面與 footer 之間保留 `.site-footer { margin-top: 30px; }`。
+- 頁面 MUST 在 390px 與 1280px 不出現水平溢出。
+- 靜態頁使用同一組 `.page`／`.landing-page` 版面契約，不得另建一套寬度。
+
+### 3. 狀態命名
+
+- `is-*`：目前狀態，例如 `.is-active`、`.is-visible`、`.is-loading`。
+- `no-*`：停用某項預設行為，例如 `.no-entry-animation`。
+- 狀態 class MUST 由程式或使用者互動加上／移除，不得寫死在內容資料中。
+
+## Motion Contract
+
+### 4. 預設頁面進場
+
+- `.page > *` 預設播放 `rise-in 420ms ease both`：`opacity 0 → 1`、`translateY(10px) → 0`。
+- 此動畫只用於一般頁面渲染；不得用來隱藏尚未載入的內容，也不得延長超過 420ms。
+- 搜尋面板等區域性元件的動畫 MUST 使用較短時間（目前 `.search-panel` 為 220ms），不得套用整頁 420ms。
+
+### 5. `no-entry-animation` 契約
+
+`no-entry-animation` 是「本次路由切換不播放頁面進場動畫」的專用狀態 class。
+
+- **FR-001**：class MUST 只加在 `.page` 元素上，不得加在 `html`、`body`、`#main` 或個別內容區塊。
+- **FR-002**：`.page.no-entry-animation > *` MUST 套用：
+  ```css
+  animation: none;
+  opacity: 1;
+  transform: none;
+  ```
+- **FR-003**：class MUST 只由 `site/assets/app.js` 的 `render()` 在寫入 `#main` 後加上；不得由內容資料、靜態 HTML、CSS inline style 或使用者輸入產生。
+- **FR-004**：class 為一次性路由狀態。`render()` 消耗 `suppressNextPageAnimation` 標記後，class 留在目前 `.page`，直到下一次 render 替換整個頁面；不得寫入 `localStorage`、`sessionStorage` 或跨頁保留。
+- **FR-005**：只有下列點擊才會設定 `suppressNextPageAnimation`：
+  - 站內 hash 路由連結 `a[href^="#/"]`（header、品牌、快速章節導覽、章節卡、footer）。
+  - 主要滑鼠鍵或鍵盤啟用。
+  - 沒有 Ctrl／Cmd／Shift／Alt。
+  - `event.defaultPrevented === false`。
+  - `href` 與目前 `location.hash` 不同。
+- **FR-006**：`data-scroll-to` 等會 `preventDefault()` 的原頁錨點、搜尋按鈕、主題切換、摺疊答案與考古題作答 MUST NOT 設定此標記。
+- **FR-007**：套用 `no-entry-animation` 時，路由切換 MUST 立即將 `scrollY` 設為 `0`；不得因 `html { scroll-behavior: smooth }` 產生中間捲動影格。
+- **FR-008**：`no-entry-animation` MUST NOT 使用 `display: none`、`visibility: hidden`、`height: 0`、`overflow: hidden` 或 `pointer-events: none` 來隱藏內容；它只停用動畫與固定最終視覺狀態。
+- **FR-009**：靜態頁的完整頁面載入不套用 `no-entry-animation`；靜態頁仍使用預設 `rise-in`。
+- **FR-010**：`prefers-reduced-motion: reduce` 時，全域動畫與過場時間 MUST 縮短至 `0.01ms`；`no-entry-animation` 不得覆寫此設定。
+
+### 6. 其他動態
+
+- 快速章節導覽 tooltip：hover／focus 後延遲 100ms 顯示，移出、scroll、resize 立即隱藏；不得使用原生 `title`。
+- 平滑捲動只用於 in-page 錨點與 `data-scroll-to`；路由切換一律使用 instant scroll。
+- 不得新增自動輪播、無限循環動畫或超過 420ms 的進場動畫。
+
+## Verification
+
+- **SC-001**：`check-ui.js` 的 `quick nav no-flicker` 與 `header nav no-flicker` MUST 驗證：切換後 `.page` 具有 `no-entry-animation`、第一個子元素 `animation-name === "none"`、`opacity === 1`、`scrollY === 0`，且無中間捲動影格。
+- **SC-002**：`check-ui.js` MUST 在 390px 與 1280px 驗證 0 水平溢出、0 `.katex-error`、0 console error。
+- **SC-003**：`bash site/scripts/verify.sh` MUST 通過內容、SEO、連結與版本驗證。
+- **SC-004**：`prefers-reduced-motion: reduce` 下不得出現大於 0.01ms 的動畫或平滑捲動。
+- **SC-005**：新增頁面若使用 `.page`，不須額外實作 `no-entry-animation`；路由連結會自動套用共用契約。
+- **SC-006**：若未來新增其他 `no-*` 狀態 class，MUST 在本規格登記其用途、作用範圍與測試方式。
+
+## Out of Scope
+
+- 不定義新的品牌色、字體或間距數值；token 仍以 `styles.css` 為準。
+- 不把 `no-entry-animation` 套用到靜態頁或非路由互動。
+- 不移除 `rise-in` 預設動畫，也不改變 420ms 時間，除非另立規格。
+- 不新增 JavaScript 動畫框架或第三方 motion library。
+
+## Assumptions
+
+- `.page > *` 的 `rise-in` 定義在 `site/assets/styles.css`。
+- `render()` 與路由點擊攔截集中在 `site/assets/app.js`。
+- `check-ui.js` 可在同一個 Chrome CDP page 中依序導覽 header 與快速章節導覽。
