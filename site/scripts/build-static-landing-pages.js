@@ -1003,7 +1003,6 @@ function chapterPage(subject, slug, chapter, index) {
   const body = [
     subjectQuickNav(subject, slug, chapter.id),
     '<section class="landing-hero">',
-    '  <p class="eyebrow">' + escapeHtml(subject.name) + " · 第 " + chapterNumber + " 章</p>",
     "  <h1>" + escapeHtml(cleanText(chapter.title)) + "</h1>",
     '  <p class="lede">' + escapeHtml(summary) + "</p>",
     '  <div class="landing-stats">',

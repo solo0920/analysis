@@ -8485,7 +8485,6 @@
       renderSubjectQuickNav(subject, chapter.id),
       '  <header class="chapter-head">',
       "    <div>",
-      '      <p class="eyebrow">' + escapeHtml(subject.name) + (chapterPartLabel(chapter) ? " · " + escapeHtml(chapterPartLabel(chapter)) : "") + " · " + escapeHtml(chapterLabel(chapter)) + "</p>",
       "      <h1>" + escapeHtml(chapter.title) + "</h1>",
       '      <p class="lede">' + renderInlineMath(chapter.summary) + "</p>",
       "    </div>",

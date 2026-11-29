@@ -135,6 +135,7 @@ function checkPage(send, events, route, selector, expectedCount) {
       selector: Boolean(target),
       count: document.querySelectorAll(${JSON.stringify(selector)}).length,
       katexErrors: document.querySelectorAll(".katex-error").length,
+      chapterEyebrow: document.querySelectorAll(".chapter-head .eyebrow").length,
       overflow: document.documentElement.scrollWidth - window.innerWidth,
       paddingTop: page ? getComputedStyle(page).paddingTop : "",
       paddingBottom: page ? getComputedStyle(page).paddingBottom : "",
@@ -908,6 +909,7 @@ async function main() {
         if (!ready || !state.selector) problems.push("selector missing");
         if (state.expectedCount !== null && state.count !== state.expectedCount) problems.push("count " + state.count + " != " + state.expectedCount);
         if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
+        if (route.name === "chapter" && state.chapterEyebrow) problems.push("chapter eyebrow " + state.chapterEyebrow);
         if (state.overflow > 1) problems.push("overflow " + state.overflow);
         if (state.paddingTop !== "0px" || state.paddingBottom !== "0px") problems.push("page padding " + state.paddingTop + " / " + state.paddingBottom);
         if (route.quickNums && state.quickNavMarginBottom !== "0px") problems.push("quick nav margin-bottom " + state.quickNavMarginBottom);
