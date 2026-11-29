@@ -421,7 +421,8 @@
     index: [],
     fuzzyDocuments: [],
     results: [],
-    active: -1
+    active: -1,
+    scope: "all"
   };
   let searchReturnFocus = null;
   const fuzzyState = {
@@ -9308,8 +9309,12 @@
     if (!fuzzyState.index) {
       return [];
     }
+    const resultLimit = typeof limit === "number" ? Math.max(0, limit) : 24;
+    if (!resultLimit) {
+      return [];
+    }
     return fuzzyState.index.search(query, {
-      limit: Math.max(0, limit || 24)
+      limit: Math.max(24, resultLimit)
     }).map(function (result) {
       return {
         id: result.id,
@@ -9322,10 +9327,10 @@
         fuzzy: true
       };
     }).filter(function (result) {
-      return Boolean(result.href);
+      return Boolean(result.href) && searchScopeAllows(result);
     }).sort(function (a, b) {
       return b.relevance - a.relevance;
-    });
+    }).slice(0, resultLimit);
   }
 
   function warmFuzzySearch() {
@@ -9670,13 +9675,52 @@
     }
   }
 
+  function searchScopeLabel(scope) {
+    return {
+      all: "全部",
+      core: "章節名詞",
+      past: "考古題"
+    }[scope] || "全部";
+  }
+
+  function searchScopeAllows(result) {
+    const scope = searchState.scope;
+    if (scope === "all") {
+      return true;
+    }
+    const type = result && result.type;
+    if (scope === "past") {
+      return type === "考古";
+    }
+    return ["章", "節", "重點", "小節", "圖表", "名詞"].indexOf(type) !== -1;
+  }
+
+  function syncSearchScopeButtons() {
+    document.querySelectorAll("[data-search-scope]").forEach(function (button) {
+      const active = button.dataset.searchScope === searchState.scope;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  function setSearchScope(scope) {
+    if (["all", "core", "past"].indexOf(scope) === -1 || scope === searchState.scope) {
+      return;
+    }
+    searchState.scope = scope;
+    syncSearchScopeButtons();
+    if (searchInput) {
+      renderSearchResults(searchInput.value);
+    }
+  }
+
   function performSearch(query) {
     const normalizedQuery = normalize(query);
     if (!normalizedQuery) {
       return [];
     }
 
-    return searchState.index.map(function (entry) {
+    return searchState.index.filter(searchScopeAllows).map(function (entry) {
       const titleIndex = entry.nTitle.indexOf(normalizedQuery);
       const subIndex = entry.nSub.indexOf(normalizedQuery);
       const textIndex = entry.nText.indexOf(normalizedQuery);
@@ -9742,7 +9786,7 @@
       return [];
     }
     const queryGrams = characterBigrams(normalizedQuery);
-    return searchState.index.map(function (entry) {
+    return searchState.index.filter(searchScopeAllows).map(function (entry) {
       const titleScore = characterFuzzyScore(queryGrams, entry.nTitle);
       const textScore = characterFuzzyScore(queryGrams, entry.nText);
       const score = Math.max(titleScore, textScore * 0.95);
@@ -9751,7 +9795,7 @@
       return item.score >= 0.45;
     }).sort(function (a, b) {
       return b.score - a.score || a.entry.title.localeCompare(b.entry.title, "zh-Hant");
-    }).slice(0, limit || 6).map(function (item) {
+    }).slice(0, typeof limit === "number" ? Math.max(0, limit) : 6).map(function (item) {
       return Object.assign({}, item.entry, {
         relevance: 40 + item.score * 60,
         fuzzy: true,
@@ -9849,7 +9893,11 @@
       const macroModelTotal = countMacroModels(macroModelGroups());
       const nobelTotal = countNobelModels(nobelGroupsWithDiagrams());
       const nobelYears = Array.isArray(nobelData.rows) ? nobelData.rows.length : 0;
+      const scopeNote = searchState.scope === "all"
+        ? ""
+        : '<div class="search-scope-note">目前範圍：' + searchScopeLabel(searchState.scope) + '，輸入關鍵字開始搜尋。</div>';
       searchResults.innerHTML = [
+        scopeNote,
         '<div class="search-group-label">快速前往</div>',
         '<a class="search-result" href="#/subject/macro"><span class="result-type">科目</span><span><strong>總體經濟學</strong><small>國民所得、貨幣、政策、成長與開放經濟</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/macro/evolution"><span class="result-type">圖解</span><span><strong>總體經濟學學派演進圖</strong><small>古典、凱因斯、貨幣、新古典、新凱因斯與現代研究前沿</small></span><span class="result-arrow">→</span></a>',
@@ -9898,7 +9946,13 @@
 
     if (!results.length) {
       const loading = canFuzzy && (fuzzyState.status === "loading" || fuzzyState.status === "idle");
-      searchResults.innerHTML = '<div class="search-empty">找不到「' + escapeHtml(trimmed) + '」相關的章節、名詞或考古題。<br>試試較短的關鍵字，例如 GDP、利率、匯率。' +
+      const scopeText = searchState.scope === "past"
+        ? "考古題"
+        : searchState.scope === "core"
+          ? "章節或名詞"
+          : "章節、名詞或考古題";
+      const examples = searchState.scope === "past" ? "存續期間、利率、匯率" : "GDP、利率、匯率";
+      searchResults.innerHTML = '<div class="search-empty">找不到「' + escapeHtml(trimmed) + '」相關的' + scopeText + '。<br>試試較短的關鍵字，例如 ' + examples + '。' +
         (loading ? '<br><span class="search-fuzzy-loading">正在建立模糊搜尋…</span>' : "") + "</div>";
       return;
     }
@@ -9984,6 +10038,7 @@
     document.body.classList.add("search-open");
     if (searchOpenButton) searchOpenButton.setAttribute("aria-expanded", "true");
     searchInput.value = "";
+    syncSearchScopeButtons();
     renderSearchResults("");
     preloadPastExamSearchIndex();
     warmFuzzySearch();
@@ -10217,6 +10272,12 @@
         }
       });
     }
+
+    document.querySelectorAll("[data-search-scope]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        setSearchScope(button.dataset.searchScope);
+      });
+    });
 
     if (searchInput) {
       searchInput.addEventListener("input", function () {

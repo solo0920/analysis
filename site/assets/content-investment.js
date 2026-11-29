@@ -351,22 +351,49 @@ window.INVESTMENT_SUBJECT = {
           title: "學習重點 1：CAPM 的假設與市場投資組合",
           body: [
             "CAPM 假設投資人理性、風險趨避、可自由借貸無風險資產、市場無摩擦且預期同質。在這些假設下，所有投資人會持有相同的風險性投資組合，即市場投資組合。",
-            "市場投資組合包含所有風險性資產，常用大盤指數代表。CAPM 認為只有系統風險會得到補償，非系統風險可透過分散消除。"
+            "市場投資組合包含所有風險性資產，常用大盤指數代表。CAPM 認為只有系統風險會得到補償，非系統風險可透過分散消除。",
+            "Beta 係數主要有兩種常見的推導途徑：統計學的線性迴歸（實務計算用），以及財務學的資本資產定價模型 CAPM（理論推導用）。"
+          ],
+          subsections: [
+            {
+              title: "一、統計學推導：線性迴歸斜率",
+              body: [
+                "在實務上，我們會將個股歷史報酬率 \\(R_i\\) 與大盤市場報酬率 \\(R_m\\) 畫在座標軸上，求出一條最適配的直線（特徵線）：\\(R_i=\\alpha+\\beta R_m+\\epsilon\\)。",
+                "1. 設定目標（最小平方法 OLS）：我們希望找出 \\(\\alpha\\) 和 \\(\\beta\\)，讓所有實際數據點到直線的垂直距離平方和（誤差平方和）最小：\\(\\min_{\\alpha,\\beta}\\sum (R_i-\\alpha-\\beta R_m)^2\\)。",
+                "2. 對 \\(\\alpha\\) 與 \\(\\beta\\) 取偏微分並令其為 0：對 \\(\\alpha\\) 微分可得 \\(\\alpha=\\bar{R}_i-\\beta\\bar{R}_m\\)；將 \\(\\alpha\\) 代入對 \\(\\beta\\) 微分後的式子整理，可得 \\(\\sum (R_m-\\bar{R}_m)(R_i-\\bar{R}_i)-\\beta\\sum (R_m-\\bar{R}_m)^2=0\\)。",
+                "3. 得出 Beta 公式：\\(\\beta=\\dfrac{\\sum (R_i-\\bar{R}_i)(R_m-\\bar{R}_m)}{\\sum (R_m-\\bar{R}_m)^2}=\\dfrac{\\operatorname{Cov}(R_i,R_m)}{\\operatorname{Var}(R_m)}\\)。白話意義：分子是「個股與大盤的共變異數（連動程度）」，分母是「大盤自身的變異數（大盤波動程度）」。"
+              ],
+              formula: "\\begin{gathered}\\boxed{R_i=\\alpha+\\beta R_m+\\epsilon}\\\\[8pt]\\boxed{\\min_{\\alpha,\\beta}\\sum (R_i-\\alpha-\\beta R_m)^2}\\\\[8pt]\\boxed{\\alpha=\\bar{R}_i-\\beta\\bar{R}_m}\\\\[8pt]\\boxed{\\sum (R_m-\\bar{R}_m)(R_i-\\bar{R}_i)-\\beta\\sum (R_m-\\bar{R}_m)^2=0}\\\\[8pt]\\boxed{\\beta=\\dfrac{\\sum (R_i-\\bar{R}_i)(R_m-\\bar{R}_m)}{\\sum (R_m-\\bar{R}_m)^2}=\\dfrac{\\operatorname{Cov}(R_i,R_m)}{\\operatorname{Var}(R_m)}}\\end{gathered}"
+            },
+            {
+              title: "二、財務理論推導：市場組合風險的邊際貢獻",
+              body: [
+                "在現代投資組合理論中，Beta 代表某資產對「整個市場投資組合」總風險的邊際貢獻度。",
+                "1. 市場組合的總變異數（風險）：假設市場投資組合 \\(M\\) 由許多資產組成，各資產權重為 \\(w_i\\)，市場報酬率變異數為 \\(\\sigma_m^2\\)：\\(\\sigma_m^2=\\operatorname{Cov}\\left(\\sum_i w_iR_i,R_m\\right)=\\sum_i w_i\\operatorname{Cov}(R_i,R_m)\\)。",
+                "2. 衡量單一資產對市場風險的貢獻比例：將等號兩邊同時除以 \\(\\sigma_m^2\\)，可得 \\(1=\\sum_i w_i\\dfrac{\\operatorname{Cov}(R_i,R_m)}{\\sigma_m^2}\\)。",
+                "3. 定義標準化系統性風險指標：上式中每一項乘上權重 \\(w_i\\) 的係數，正好衡量該資產相對於市場平均風險的倍數，因此將其定義為 \\(\\beta_i\\)：\\(\\beta_i=\\dfrac{\\operatorname{Cov}(R_i,R_m)}{\\sigma_m^2}=\\rho_{i,m}\\cdot\\dfrac{\\sigma_i}{\\sigma_m}\\)。其中 \\(\\rho_{i,m}\\) 為相關係數，\\(\\sigma_i\\) 與 \\(\\sigma_m\\) 分別為個股與大盤的標準差。"
+              ],
+              formula: "\\begin{gathered}\\boxed{\\sigma_m^2=\\operatorname{Cov}\\left(\\sum_i w_iR_i,R_m\\right)=\\sum_i w_i\\operatorname{Cov}(R_i,R_m)}\\\\[8pt]\\boxed{1=\\sum_i w_i\\dfrac{\\operatorname{Cov}(R_i,R_m)}{\\sigma_m^2}}\\\\[8pt]\\boxed{\\beta_i=\\dfrac{\\operatorname{Cov}(R_i,R_m)}{\\sigma_m^2}=\\rho_{i,m}\\cdot\\dfrac{\\sigma_i}{\\sigma_m}}\\end{gathered}"
+            }
           ],
           terms: [
             ["CAPM", "資本資產定價模型，用系統風險解釋資產預期報酬。"],
             ["市場投資組合", "包含所有風險性資產的理論投資組合，常以大盤指數代表。"],
             ["系統風險", "影響整體市場、無法分散的風險。"],
             ["β（Beta）", "資產報酬對市場報酬的敏感度，衡量系統風險。"],
+            ["特徵線", "以市場報酬解釋個股報酬的迴歸直線；斜率即為 β。"],
+            ["最小平方法（OLS）", "讓殘差平方和最小的參數估計方法；β 是特徵線的 OLS 斜率。"],
             ["效率市場", "價格已充分反映可得資訊的市場。"],
             ["無風險利率", "CAPM 中的無風險借貸利率，常以政府公債利率代表。"]
           ],
           points: [
             "CAPM 以 β 而非標準差衡量風險。",
             "市場投資組合是理論上的完全分散組合。",
-            "CAPM 的假設很嚴格，實務上常作為基準模型。"
+            "CAPM 的假設很嚴格，實務上常作為基準模型。",
+            "β 是特徵線斜率，也是 Cov(R_i,R_m) ÷ Var(R_m)。",
+            "CAPM 的 β 可視為個股對市場組合風險的邊際貢獻。"
           ],
-          memory: "CAPM 只看系統風險；市場組合是全部，β 是個股對市場的敏感度。",
+          memory: "Beta 兩種推導：迴歸斜率、市場風險邊際貢獻；分子共變異數、分母市場變異數。",
           formula: "E(Rᵢ) = R_f + βᵢ × [E(R_m) − R_f]"
         },
         {

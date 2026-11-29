@@ -333,9 +333,17 @@
         </div>
         <button class="icon-btn" id="search-close" type="button" aria-label="關閉搜尋">✕</button>
       </div>
+      <div class="search-scope-row">
+        <span class="search-scope-label">搜尋範圍</span>
+        <div class="search-scope" role="group" aria-label="搜尋範圍">
+          <button class="search-scope-btn is-active" type="button" data-search-scope="all" aria-pressed="true">全部</button>
+          <button class="search-scope-btn" type="button" data-search-scope="core" aria-pressed="false">章節名詞</button>
+          <button class="search-scope-btn" type="button" data-search-scope="past" aria-pressed="false">考古題</button>
+        </div>
+      </div>
       <label class="sr-only" for="search-input">輸入章節、名詞或考古題關鍵字</label>
       <input type="search" id="search-input" placeholder="例如：GDP、菲利浦曲線、存續期間、存貨、每股盈餘、CAPM、內線交易…" autocomplete="off">
-      <p class="search-hint">輸入關鍵字，按 Enter 開啟第一筆結果；3,710 題考古題索引會自動載入。按 Esc 關閉。</p>
+      <p class="search-hint">輸入關鍵字，按 Enter 開啟第一筆結果；可用上方切換全部、章節名詞或考古題範圍。3,710 題考古題索引會自動載入。按 Esc 關閉。</p>
       <p class="search-index-status" id="search-index-status" role="status" aria-live="polite">正在載入 3,710 題考古題索引…</p>
       <div class="search-results" id="search-results" aria-live="polite"></div>
     </div>

@@ -245,6 +245,7 @@ not_found_handling = "404-page"
 
 - 精確搜尋由 `app.js` 的 `performSearch()` 負責：正規化字串、對章節／單元／名詞／考前猜題與 3,710 題考古題的題幹、選項、答案做線性掃描與欄位評分。
 - 章節索引除標題、正文、表格與名詞外，也納入每個學習重點的 `subsections`（標題、正文、表格、公式）、`points`、`memory`、`formula`、`FORMULA_TEX` 註記、比率公式、圖表標題／圖說／變數／參數與章節解題策略；小節與圖表各自成為可點回該節的結果，因此「跨代利他」「兩期預算限制」這類只出現在小節正文的詞也能搜到。
+- 搜尋面板上方提供「全部／章節名詞／考古題」三個範圍按鈕；切換後精確搜尋、MiniSearch 與字元 bigram 結果都會依結果類型過濾。章節名詞包含章、節、重點、小節、圖表與名詞；考古題只保留考古題；考前猜題只在「全部」顯示。按鈕以 `aria-pressed` 表示目前範圍，關閉再開啟會保留上次選擇。
 - 章節搜尋結果會附帶 `highlight`；小節、名詞卡與圖表另附 `target`。點選後直接跳到對應位置或章節內容的第一個命中處，並以 `mark.search-highlight` 標示查詢字串；標記為白色底＋細邊框，淺色主題保留原字色，深色主題改深字以維持對比。標示最多 30 處，會跳過 KaTeX、SVG、`sr-only` 與既有標記，避免破壞公式與無障礙文字。
 - 3,710 題考古題索引預設在首頁完成 render 後以 `requestIdleCallback` 背景載入；第一次開啟搜尋面板也會觸發載入，不需要再按「載入考古題搜尋」。
 - 索引包含題目 ID、題幹全文、四個選項、答案、年度、科目與場次；原始索引約 1.45 MB，gzip 約 440 KB。題幹與選項可被搜尋，答案保留在索引資料中。
@@ -380,7 +381,7 @@ node site/scripts/check-ui.js
 node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 ```
 
-`check-ui.js` 會檢查 15 條路由（首頁、科目、章節、考古題、題庫模糊搜尋、計算／申論題、申論題模糊搜尋、複習題、複習題模糊搜尋、考前猜題、諾貝爾、模型總覽、總經時事）在 390／1280、深淺主題下的 selector、`.katex-error`、水平溢出與 console errors，並以 9 個內容斷言核對 2026 NKPC、已修正的會計例題、泰勒法則、古典學派新章與 investment-04／macro-01 的 boxed 公式堆疊；另以「跨代利他」檢查小節正文索引與「跨代莉他」錯字模糊搜尋，並檢查點選後跳到 `section-2-sub-1`、標示 `mark.search-highlight` 且仍在視窗內；另以題庫模糊搜尋實測「存續期間」可得到 12 筆結果，並檢查選擇題與計算／申論題切換年度／科目時 `#main` 子節點、搜尋框、篩選列與列表節點不變、沒有 route loader；練習模式另檢查「顯示答案／下一題／上一題」按鈕順序與下一題前進；選擇題另檢查 sidebar 題目列表、搜尋、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換、只有年度／科目兩列、無次別與精確篩選、115 年 252 題；計算／申論題另檢查未搜尋 348 題 sidebar、搜尋結果 sidebar、右側題卡、預設展開參考解答、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換與清除後恢復、只有年度／科目兩列、無次別與精確篩選；複習題另檢查「目前清單／全題庫」搜尋範圍、預設目前清單、全題庫加入一題後可在目前清單搜尋到、移除後恢復；另以「利率」實測選擇題 sidebar 52 筆、計算／申論題 sidebar 95 筆全部顯示，狀態「共 N 筆」等於實際題目數；並檢查兩頁「熱門題型排行」按鈕、題型 chips 依題數遞減、含利率／外匯／通膨、點選利率後清單數等於 chip 題數、全部題型恢復與收起後清除。
+`check-ui.js` 會檢查 15 條路由（首頁、科目、章節、考古題、題庫模糊搜尋、計算／申論題、申論題模糊搜尋、複習題、複習題模糊搜尋、考前猜題、諾貝爾、模型總覽、總經時事）在 390／1280、深淺主題下的 selector、`.katex-error`、水平溢出與 console errors，並以 9 個內容斷言核對 2026 NKPC、已修正的會計例題、泰勒法則、古典學派新章與 investment-04／macro-01 的 boxed 公式堆疊；另檢查搜尋範圍「全部／章節名詞／考古題」的結果類型與 `aria-pressed`，以「跨代利他」檢查小節正文索引與「跨代莉他」錯字模糊搜尋，並檢查點選後跳到 `section-2-sub-1`、標示 `mark.search-highlight` 且仍在視窗內；另以題庫模糊搜尋實測「存續期間」可得到 12 筆結果，並檢查選擇題與計算／申論題切換年度／科目時 `#main` 子節點、搜尋框、篩選列與列表節點不變、沒有 route loader；練習模式另檢查「顯示答案／下一題／上一題」按鈕順序與下一題前進；選擇題另檢查 sidebar 題目列表、搜尋、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換、只有年度／科目兩列、無次別與精確篩選、115 年 252 題；計算／申論題另檢查未搜尋 348 題 sidebar、搜尋結果 sidebar、右側題卡、預設展開參考解答、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換與清除後恢復、只有年度／科目兩列、無次別與精確篩選；複習題另檢查「目前清單／全題庫」搜尋範圍、預設目前清單、全題庫加入一題後可在目前清單搜尋到、移除後恢復；另以「利率」實測選擇題 sidebar 52 筆、計算／申論題 sidebar 95 筆全部顯示，狀態「共 N 筆」等於實際題目數；並檢查兩頁「熱門題型排行」按鈕、題型 chips 依題數遞減、含利率／外匯／通膨、點選利率後清單數等於 chip 題數、全部題型恢復與收起後清除。
 
 可用 `--only <route>` 只跑指定路由與其互動檢查，例如 `node site/scripts/check-ui.js --only written-exams`；其他路由的內容、搜尋、申論題 smoke test 不會執行。完整 60 組只在路由／全域版面變更時跑。分級與指令見 [`documents/qa-playbook.md`](../documents/qa-playbook.md)；測試範圍規範見 [`specs/004-targeted-testing/spec.md`](../specs/004-targeted-testing/spec.md)。`--base` 指向正式站時另檢查 404 頁。`check-ui.js` 不在 `verify.sh` 內（GitHub Actions runner 不保證有 Chrome），屬部署前手動檢查；部署後改用 `check-live.sh`。
 
@@ -581,6 +582,10 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 2026-11-28 補充 `107Q3-macro-written-7` 的期限貼水解答：明確定義 E2／E3／E4 分別為 1、2、3 年後開始的 1 年期預期利率，並把 2／3／4 年期的計算拆成「方程式→兩邊減期限貼水→求解」步驟；移除未渲染的 `**` 粗體。E2=2.5%、E3=2.8%、E4=3.7%，收益曲線結論不變。390px／1280px、深淺主題與 `file://` 正常。
 
 2026-11-28 補齊 `110Q2-macro-24` IS-LM 政府支出乘數題幹：原題缺貨幣市場方程式與參數，依原圖補上 `M/P_0=l(r)+k(y)` 及 `c'`、`t'`、`i'`、`k'`、`l'`；解析改為完整推導 `dy/dg=1/[1-c'(1-t')+i'k'/l']=1/0.44=2.2727≈2.273`，最接近選項 A（2.275），並說明利率上升的排擠效果使乘數小於簡單乘數 2.5。答案維持 A；390px／1280px、深淺主題與 `file://` 正常，搜尋索引同步。
+
+2026-11-29 搜尋面板新增「全部／章節名詞／考古題」範圍切換：按鈕位於搜尋輸入框上方，使用 `data-search-scope` 與 `aria-pressed`；精確搜尋、MiniSearch 與字元 bigram 全部套用同一份 `searchScopeAllows()` 過濾。章節名詞包含章、節、重點、小節、圖表與名詞；考古題只保留考古題；考前猜題只在全部顯示。無結果訊息與空查詢提示會顯示目前範圍；關閉再開啟保留上次選擇。實測「存續期間」全部 24 筆、章節名詞 21 筆、考古題 24 筆，切換後結果類型正確；`check-ui.js` 新增 search scope 回歸檢查，60 組通過。
+
+2026-11-29 在 `investment-05` 學習重點 1 加入 Beta 係數的兩種推導：新增「一、統計學推導：線性迴歸斜率」與「二、財務理論推導：市場組合風險的邊際貢獻」兩個子區塊，涵蓋特徵線、OLS 最小平方、偏微分、Cov/Var 公式、市場組合變異數與 β 的邊際貢獻。公式以 boxed 垂直堆疊呈現，並新增「特徵線」「最小平方法（OLS）」名詞卡與兩條考試重點。實測投資學 `investment-05` 第 1 節在 390／1280、深淺主題 0 `.katex-fallback`、0 `.katex-error`、0 頁面水平溢出。
 
 2026-11-29 將總體經濟學／投資學章節頁的公式改為 Image 1 教材式堆疊：新增 `boxedFormulaTex()`，把單一公式、`gathered`／`aligned` 多行公式與 `\qquad` 分隔公式轉成逐行 `\boxed{}`，外層用 `gathered` 垂直堆疊；`formula-stack` 移除原本的「KEY FORMULA」標籤、外框與底色，桌面字級 1.3rem、390px 1.12rem 並可橫向捲動。已含 `\boxed` 的公式維持原樣，`aligned` 的 `&` 續行會先併回上一行；會計學／證券法規公式維持原本呈現。實測投資學 15 章與總體經濟學 14 章共 128 個公式區塊，0 `.katex-fallback`、0 `.katex-error`，390／1280 頁面 0 水平溢出；`check-ui.js` 新增 investment-04 與 macro-01 的 `minFbox` 內容斷言，60 組通過。呈現規範已同步寫入 `specs/001-macroeconomics-content/spec.md`（FR-036／FR-037、SC-023）與 `specs/002-investment-studies-content/spec.md`（FR-016／FR-017、SC-009）。
 

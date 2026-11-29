@@ -920,6 +920,44 @@ async function main() {
   if (!searchReady || searchCount === 0) failed += 1;
   console.log((searchReady && searchCount ? "ok  " : "FAIL") + " search results " + searchCount);
 
+  // Search scope: 全部 / 章節名詞 / 考古題 must filter result types and keep aria-pressed in sync.
+  await evaluate(send, `(() => {
+    const input = document.querySelector("#search-input");
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+    setter.call(input, "存續期間");
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  })()`);
+  await waitFor(send, `document.querySelectorAll("#search-results .search-result").length > 0`, 8000);
+  const scopeState = async () => evaluate(send, `(() => {
+    const types = Array.from(document.querySelectorAll("#search-results .search-result .result-type")).map((node) => node.textContent);
+    return {
+      types: types,
+      count: types.length,
+      pressed: Array.from(document.querySelectorAll("[data-search-scope]")).map((button) => button.dataset.searchScope + ":" + button.getAttribute("aria-pressed"))
+    };
+  })()`);
+  const allScope = await scopeState();
+  await evaluate(send, `document.querySelector('[data-search-scope="core"]').click()`);
+  await waitFor(send, `document.querySelector('[data-search-scope="core"]').getAttribute("aria-pressed") === "true"`, 2000);
+  const coreScope = await scopeState();
+  await evaluate(send, `document.querySelector('[data-search-scope="past"]').click()`);
+  const pastScopeReady = await waitFor(send, `document.querySelector('[data-search-scope="past"]').getAttribute("aria-pressed") === "true" && Array.from(document.querySelectorAll("#search-results .search-result .result-type")).length > 0 && Array.from(document.querySelectorAll("#search-results .search-result .result-type")).every((node) => node.textContent === "考古")`, 12000);
+  const pastScope = await scopeState();
+  await evaluate(send, `document.querySelector('[data-search-scope="all"]').click()`);
+  await waitFor(send, `document.querySelector('[data-search-scope="all"]').getAttribute("aria-pressed") === "true"`, 2000);
+  const scopeProblems = [];
+  if (allScope.count === 0) scopeProblems.push("all empty");
+  if (!allScope.types.some((type) => type === "考古") || !allScope.types.some((type) => type !== "考古")) scopeProblems.push("all types " + allScope.types.join(","));
+  if (coreScope.count === 0) scopeProblems.push("core empty");
+  if (coreScope.types.some((type) => type === "考古" || type === "考前")) scopeProblems.push("core leaked " + coreScope.types.join(","));
+  if (!pastScopeReady || pastScope.count === 0) scopeProblems.push("past empty");
+  if (pastScope.types.some((type) => type !== "考古")) scopeProblems.push("past types " + pastScope.types.join(","));
+  if (allScope.pressed.join("|") !== "all:true|core:false|past:false") scopeProblems.push("all pressed " + allScope.pressed.join(","));
+  if (coreScope.pressed.join("|") !== "all:false|core:true|past:false") scopeProblems.push("core pressed " + coreScope.pressed.join(","));
+  if (pastScope.pressed.join("|") !== "all:false|core:false|past:true") scopeProblems.push("past pressed " + pastScope.pressed.join(","));
+  if (scopeProblems.length) failed += 1;
+  console.log((scopeProblems.length ? "FAIL" : "ok  ") + " search scope " + coreScope.count + "/" + pastScope.count + (scopeProblems.length ? " — " + scopeProblems.join("; ") : ""));
+
   // Regression: subsection bodies should be indexed, not only section titles and terms.
   await evaluate(send, `(() => {
     const input = document.querySelector("#search-input");
@@ -964,7 +1002,7 @@ async function main() {
   await evaluate(send, `(() => {
     const input = document.querySelector("#search-input");
     const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
-    setter.call(input, "有關");
+    setter.call(input, "M_{1A}");
     input.dispatchEvent(new Event("input", { bubbles: true }));
   })()`);
   const mathReady = await waitFor(send, `Array.from(document.querySelectorAll("#search-results .search-result")).some((el) => el.textContent.includes("M") && el.textContent.includes("敘述"))`, 10000);
