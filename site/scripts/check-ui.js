@@ -106,6 +106,7 @@ const CONTENT_CHECKS = [
   { name: "accounting-109Q3", path: "/#/past-exams/written?question=109Q3-accounting-written-1", selector: "#written-109Q3-accounting-written-1", contains: "11,067,062" },
   { name: "accounting-109Q1", path: "/#/past-exams/written?question=109Q1-accounting-written-1", selector: "#written-109Q1-accounting-written-1", contains: "97,000" },
   { name: "accounting-115Q1", path: "/#/chapter/accounting-02?section=5", selector: "#section-5 .section-solutions", contains: "51,000" },
+  { name: "investment-108Q3-attribution", path: "/#/past-exams/written?question=108Q3-investment-written-3", selector: "#written-108Q3-investment-written-3", contains: "BHB 的配置效果" },
   { name: "macro-06-taylor", path: "/#/chapter/macro-06?section=5", selector: "#section-5 .section-subsections", contains: "泰勒法則參數", minKatex: 20 },
   { name: "macro-02-classical", path: "/#/chapter/macro-02", selector: "#section-5", contains: "古典模型", minKatex: 20 },
   { name: "investment-04-formula-stack", path: "/#/chapter/investment-04?section=2", selector: "#section-2 .section-subsection .formula-stack", contains: "E(Rp)", minFbox: 3 },
