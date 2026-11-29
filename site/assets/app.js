@@ -3835,6 +3835,7 @@
       index: 0,
       selected: null,
       revealed: false,
+      answersOpen: false,
       answers: loadPracticeAnswers(),
       browsePage: 0,
       browseRevealed: new Set(),
@@ -3900,7 +3901,7 @@
     }
     const question = questions[practiceState.index];
     practiceState.selected = practiceState.answers.get(question.id) || null;
-    practiceState.revealed = practiceState.answers.has(question.id);
+    practiceState.revealed = practiceState.answers.has(question.id) || practiceState.answersOpen;
   }
 
   function practiceResetCursor(questions) {
@@ -4223,6 +4224,29 @@
     }).then(function () {
       practiceSetYearBusy(false);
     });
+  }
+
+  function practiceRefreshAnswersToggle() {
+    const button = document.querySelector("[data-practice-answers-toggle]");
+    if (!button || !practiceState) {
+      return;
+    }
+    button.textContent = practiceState.answersOpen ? "收合解答" : "開啟解答";
+    button.setAttribute("aria-expanded", practiceState.answersOpen ? "true" : "false");
+  }
+
+  function practiceToggleAnswers() {
+    ensurePracticeState();
+    practiceState.answersOpen = !practiceState.answersOpen;
+    practiceState.browseAll = practiceState.answersOpen;
+    if (practiceState.answersOpen) {
+      practiceState.revealed = true;
+    } else {
+      practiceState.revealed = false;
+      practiceState.browseRevealed.clear();
+    }
+    practiceRefreshAnswersToggle();
+    practiceRefreshPanel(true);
   }
 
   function practiceRefreshPanel(preserveScroll) {
@@ -5019,7 +5043,7 @@
   function renderPracticeBrowseCard(question) {
     const session = practiceSessionMap.get(question.sessionId) || {};
     const subject = practiceSubjectMap.get(question.subject) || { short: question.subject, colorClass: "" };
-    const revealed = practiceState.browseAll || practiceState.browseRevealed.has(question.id);
+    const revealed = practiceState.answersOpen || practiceState.browseAll || practiceState.browseRevealed.has(question.id);
     const options = question.options.map(function (text, index) {
       const letter = "ABCD"[index];
       const correct = revealed && question.answer.indexOf(letter) !== -1;
@@ -5061,7 +5085,7 @@
       practiceRefreshPanel(true);
       return;
     }
-    const revealed = practiceState.browseAll || practiceState.browseRevealed.has(question.id);
+    const revealed = practiceState.answersOpen || practiceState.browseAll || practiceState.browseRevealed.has(question.id);
     card.querySelectorAll(".past-exam-browse-answer, .past-exam-analysis").forEach(function (node) {
       node.remove();
     });
@@ -5103,7 +5127,7 @@
       '<div class="past-exam-toolbar">',
       renderPracticeModeToggle(),
       '<div class="past-exam-toolbar-actions">',
-      '  <button class="btn btn-small" type="button" data-practice-browse-all>' + (practiceState.browseAll ? "收起全部答案" : "展開全部答案") + "</button>",
+      '  <button class="btn btn-small" type="button" data-practice-browse-all>' + (practiceState.answersOpen ? "收起全部答案" : "展開全部答案") + "</button>",
       '  <span class="past-exam-score">已答 <strong>' + score.answered + "</strong> / " + questions.length + " · 答對 <strong>" + score.correct + "</strong></span>",
       "</div>",
       "</div>",
@@ -6884,7 +6908,7 @@
       '      <div class="past-exam-hero-actions">',
       '        <a class="btn btn-primary" href="#/past-exams">回選擇題練習</a>',
       '        <button class="btn" type="button" data-written-topics-toggle aria-expanded="' + (writtenTopicsOpen ? "true" : "false") + '" aria-controls="written-filter-rows">' + (writtenTopicsOpen ? "收起題型排行" : "熱門題型排行") + "</button>",
-      '        <button class="btn written-answers-toggle" type="button" data-written-answers-toggle aria-expanded="' + (writtenState.answersOpen ? "true" : "false") + '" aria-controls="written-search-detail">' + (writtenState.answersOpen ? "收合解答" : "開啟解答") + "</button>",
+      '        <button class="btn answers-toggle" type="button" data-written-answers-toggle aria-expanded="' + (writtenState.answersOpen ? "true" : "false") + '" aria-controls="written-search-detail">' + (writtenState.answersOpen ? "收合解答" : "開啟解答") + "</button>",
       '      </div>',
       '    </div>',
       '  </section>',
@@ -6981,6 +7005,7 @@
       '        <a class="btn" href="#/past-exams/written">計算／申論題</a>',
       '        <a class="btn" href="' + escapeHtml(officialUrl) + '" target="_blank" rel="noopener noreferrer">證基會考題下載</a>',
       '        <button class="btn" type="button" data-practice-topics-toggle aria-expanded="' + (practiceTopicsOpen ? "true" : "false") + '" aria-controls="past-exam-filter-rows">' + (practiceTopicsOpen ? "收起題型排行" : "熱門題型排行") + "</button>",
+      '        <button class="btn answers-toggle" type="button" data-practice-answers-toggle aria-expanded="' + (practiceState.answersOpen ? "true" : "false") + '" aria-controls="past-exam-panel">' + (practiceState.answersOpen ? "收合解答" : "開啟解答") + "</button>",
       "      </div>",
       "    </div>",
       "  </section>",
@@ -7403,11 +7428,17 @@
       return true;
     }
 
+    const answersToggle = event.target.closest("[data-practice-answers-toggle]");
+    if (answersToggle) {
+      event.preventDefault();
+      practiceToggleAnswers();
+      return true;
+    }
+
     const browseAllButton = event.target.closest("[data-practice-browse-all]");
     if (browseAllButton) {
       event.preventDefault();
-      practiceState.browseAll = !practiceState.browseAll;
-      practiceRefreshPanel(true);
+      practiceToggleAnswers();
       return true;
     }
 

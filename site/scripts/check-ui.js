@@ -372,6 +372,105 @@ async function checkPracticeSidebar(send, events, args) {
     if (!afterClear.panelQuestion) problems.push("clear practice panel missing");
     if (afterClear.overflow > 1) problems.push("clear overflow " + afterClear.overflow);
 
+    await evaluate(send, `(() => {
+      const collapse = document.querySelector("#past-exam-panel [data-practice-collapse]");
+      if (collapse) collapse.click();
+    })()`);
+    await waitFor(send, `!document.querySelector("#past-exam-panel .past-exam-feedback")`, 5000);
+    const practiceAnswersBefore = await evaluate(send, `(() => {
+      const button = document.querySelector("[data-practice-answers-toggle]");
+      const topics = document.querySelector("[data-practice-topics-toggle]");
+      const panel = document.querySelector("#past-exam-panel");
+      const bs = button ? getComputedStyle(button) : null;
+      const ts = topics ? getComputedStyle(topics) : null;
+      return {
+        label: button ? button.textContent.trim() : "",
+        expanded: button ? button.getAttribute("aria-expanded") : "",
+        className: button ? button.className : "",
+        feedback: panel ? panel.querySelectorAll(".past-exam-feedback").length : 0,
+        collapseButton: Boolean(panel && panel.querySelector("[data-practice-collapse]")),
+        height: button ? Math.round(button.getBoundingClientRect().height) : 0,
+        topicHeight: topics ? Math.round(topics.getBoundingClientRect().height) : 0,
+        font: bs ? [bs.fontSize, bs.fontWeight].join("|") : "",
+        topicFont: ts ? [ts.fontSize, ts.fontWeight].join("|") : "",
+        padding: bs ? [bs.paddingTop, bs.paddingRight, bs.paddingBottom, bs.paddingLeft].join("|") : "",
+        topicPadding: ts ? [ts.paddingTop, ts.paddingRight, ts.paddingBottom, ts.paddingLeft].join("|") : "",
+        color: bs ? [bs.color, bs.backgroundColor, bs.borderColor, bs.borderRadius].join("|") : "",
+        topicColor: ts ? [ts.color, ts.backgroundColor, ts.borderColor, ts.borderRadius].join("|") : ""
+      };
+    })()`);
+    if (practiceAnswersBefore.label !== "開啟解答") problems.push("practice answers label " + practiceAnswersBefore.label);
+    if (practiceAnswersBefore.expanded !== "false") problems.push("practice answers initial expanded " + practiceAnswersBefore.expanded);
+    if (practiceAnswersBefore.feedback) problems.push("practice answer initially visible");
+    if (practiceAnswersBefore.collapseButton) problems.push("practice collapse initially visible");
+    if (practiceAnswersBefore.className.split(/\s+/).indexOf("btn") === -1 || practiceAnswersBefore.className.split(/\s+/).indexOf("btn-primary") !== -1) problems.push("practice answers class " + practiceAnswersBefore.className);
+    if (practiceAnswersBefore.height !== practiceAnswersBefore.topicHeight) problems.push("practice answers height " + practiceAnswersBefore.height + " != " + practiceAnswersBefore.topicHeight);
+    if (practiceAnswersBefore.font !== practiceAnswersBefore.topicFont) problems.push("practice answers font " + practiceAnswersBefore.font + " != " + practiceAnswersBefore.topicFont);
+    if (practiceAnswersBefore.padding !== practiceAnswersBefore.topicPadding) problems.push("practice answers padding " + practiceAnswersBefore.padding + " != " + practiceAnswersBefore.topicPadding);
+    if (practiceAnswersBefore.color !== practiceAnswersBefore.topicColor) problems.push("practice answers color " + practiceAnswersBefore.color + " != " + practiceAnswersBefore.topicColor);
+
+    await evaluate(send, `document.querySelector("[data-practice-answers-toggle]").click()`);
+    const practiceAnswersOpened = await waitFor(send, `document.querySelector("[data-practice-answers-toggle]").textContent.trim() === "收合解答" && Boolean(document.querySelector("#past-exam-panel .past-exam-feedback")) && Boolean(document.querySelector("#past-exam-panel [data-practice-collapse]"))`, 5000);
+    if (!practiceAnswersOpened) problems.push("practice answers did not open");
+    const practiceOpened = await evaluate(send, `(() => {
+      const button = document.querySelector("[data-practice-answers-toggle]");
+      const panel = document.querySelector("#past-exam-panel");
+      return {
+        label: button ? button.textContent.trim() : "",
+        expanded: button ? button.getAttribute("aria-expanded") : "",
+        feedback: panel ? panel.querySelectorAll(".past-exam-feedback").length : 0,
+        collapseButton: Boolean(panel && panel.querySelector("[data-practice-collapse]")),
+        overflow: document.documentElement.scrollWidth - window.innerWidth
+      };
+    })()`);
+    if (practiceOpened.label !== "收合解答") problems.push("practice opened label " + practiceOpened.label);
+    if (practiceOpened.expanded !== "true") problems.push("practice opened expanded " + practiceOpened.expanded);
+    if (!practiceOpened.feedback) problems.push("practice opened feedback missing");
+    if (!practiceOpened.collapseButton) problems.push("practice opened collapse missing");
+    if (practiceOpened.overflow > 1) problems.push("practice opened overflow " + practiceOpened.overflow);
+
+    const practiceSecond = await evaluate(send, `(() => {
+      const buttons = document.querySelectorAll("#past-exam-search-results [data-past-open]");
+      return buttons[1] ? buttons[1].dataset.pastOpen : "";
+    })()`);
+    if (!practiceSecond) {
+      problems.push("practice second question missing");
+    } else {
+      await evaluate(send, `document.querySelectorAll("#past-exam-search-results [data-past-open]")[1].click()`);
+      const practiceSelectedOpen = await waitFor(send, `document.querySelector("#past-exam-search-results .past-exam-search-result.is-active") && document.querySelector("#past-exam-search-results .past-exam-search-result.is-active").dataset.pastOpen === ${JSON.stringify(practiceSecond)} && Boolean(document.querySelector("#past-exam-panel .past-exam-feedback"))`, 5000);
+      if (!practiceSelectedOpen) problems.push("practice new question not in answers-open mode");
+    }
+
+    await evaluate(send, `document.querySelector("[data-practice-answers-toggle]").click()`);
+    const practiceAnswersClosed = await waitFor(send, `document.querySelector("[data-practice-answers-toggle]").textContent.trim() === "開啟解答" && !document.querySelector("#past-exam-panel .past-exam-feedback")`, 5000);
+    if (!practiceAnswersClosed) problems.push("practice answers did not close");
+
+    await evaluate(send, `document.querySelector('[data-practice-mode="browse"]').click()`);
+    const browseReady = await waitFor(send, `Boolean(document.querySelector("#past-exam-panel .past-exam-browse-card"))`, 5000);
+    const browseBefore = await evaluate(send, `(() => {
+      const button = document.querySelector("[data-practice-answers-toggle]");
+      const toggle = document.querySelector("[data-practice-browse-all]");
+      return {
+        label: button ? button.textContent.trim() : "",
+        expanded: button ? button.getAttribute("aria-expanded") : "",
+        browseToggle: toggle ? toggle.textContent.trim() : "",
+        answers: document.querySelectorAll("#past-exam-panel .past-exam-browse-answer").length
+      };
+    })()`);
+    if (!browseReady) problems.push("browse mode not ready");
+    if (browseBefore.label !== "開啟解答") problems.push("browse answers label " + browseBefore.label);
+    if (browseBefore.expanded !== "false") problems.push("browse answers expanded " + browseBefore.expanded);
+    if (browseBefore.browseToggle !== "展開全部答案") problems.push("browse all toggle " + browseBefore.browseToggle);
+    if (browseBefore.answers) problems.push("browse answers initially visible");
+
+    await evaluate(send, `document.querySelector("[data-practice-answers-toggle]").click()`);
+    const browseOpened = await waitFor(send, `document.querySelector("[data-practice-answers-toggle]").textContent.trim() === "收合解答" && document.querySelectorAll("#past-exam-panel .past-exam-browse-answer").length > 0 && document.querySelector("[data-practice-browse-all]").textContent.trim() === "收起全部答案"`, 5000);
+    if (!browseOpened) problems.push("browse answers did not open");
+
+    await evaluate(send, `document.querySelector("[data-practice-answers-toggle]").click()`);
+    const browseClosed = await waitFor(send, `document.querySelector("[data-practice-answers-toggle]").textContent.trim() === "開啟解答" && document.querySelectorAll("#past-exam-panel .past-exam-browse-answer").length === 0 && document.querySelector("[data-practice-browse-all]").textContent.trim() === "展開全部答案"`, 5000);
+    if (!browseClosed) problems.push("browse answers did not close");
+
     if (problems.length) failures += 1;
     console.log((problems.length ? "FAIL" : "ok  ") + " practice sidebar " + viewport.width + "px " + viewport.theme +
       (problems.length ? " — " + problems.join("; ") : ""));
