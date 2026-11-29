@@ -583,6 +583,8 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 
 2026-11-28 補齊 `110Q2-macro-24` IS-LM 政府支出乘數題幹：原題缺貨幣市場方程式與參數，依原圖補上 `M/P_0=l(r)+k(y)` 及 `c'`、`t'`、`i'`、`k'`、`l'`；解析改為完整推導 `dy/dg=1/[1-c'(1-t')+i'k'/l']=1/0.44=2.2727≈2.273`，最接近選項 A（2.275），並說明利率上升的排擠效果使乘數小於簡單乘數 2.5。答案維持 A；390px／1280px、深淺主題與 `file://` 正常，搜尋索引同步。
 
+2026-11-29 移除快速章節導覽按鈕的原生 `title` tooltip：`.subject-quick-nav-num` 不再帶 `title` 屬性，滑鼠移過章號時不會在約 0.1 秒內彈出「第 N 章 …」的瀏覽器提示；章名仍保留在 `aria-label`，供螢幕閱讀器與鍵盤焦點使用。SPA 與靜態 `/subjects/<slug>/`、`/chapters/<slug>/` 同步移除。實測四科 quick nav 的 `[title]` 數量皆為 0、`[aria-label]` 數量等於章節按鈕數；`check-ui.js` 新增 quick nav 不得有 `title`、且 `aria-label` 數量必須完整的斷言，60 組與 `verify.sh` 196,774 項通過。
+
 2026-11-29 移除四科章節頁標題上方的 eyebrow：`#/chapter/<id>` 的 `.chapter-head` 不再輸出「科目 · 部分 · 第 N 章」小字，章節標題 `<h1>` 直接成為章首第一個元素；靜態 `/chapters/<slug>/` 的 `.landing-hero` 同步移除「科目 · 第 N 章」eyebrow。首頁、科目頁、考古題與考前猜題等其他頁面的 eyebrow 不受影響。實測總體、投資、會計、法規章節頁在 1280／390 的 `.chapter-head .eyebrow` 皆為 0、h1 正常、0 水平溢出；`check-ui.js` 新增 chapter 路由不得有 `.chapter-head .eyebrow` 斷言，60 組與 `verify.sh` 196,774 項通過。
 
 2026-11-29 快速章節導覽改為無閃爍切換：點擊 `.subject-quick-nav` 章號時，`app.js` 在 render 前標記下一頁，讓新的 `.page` 加上 `no-entry-animation`，以 `animation: none`／`opacity: 1`／`transform: none` 停用 `rise-in 420ms` 淡入與位移；路由變更改用 `scrollPageToTopInstant()`，以 `scroll-behavior: auto`＋強制 reflow＋`scrollTo(0,0)` 立即回到頁首，不再從目前位置平滑捲動。修飾鍵／中鍵點擊與同 hash 點擊不會標記，非快速導覽連結仍保留原本進場動畫；冷啟動分包未載入時仍允許顯示 route loader。實測 `#/chapter/macro-01` 於 scrollY 700 點 `02`：新頁 `animation-name` 為 `none`、`opacity` 全程 1、`scrollY` 立即 0、無中間捲動影格、active 為 `02`；390／1280 0 水平溢出。`check-ui.js` 新增 quick nav no-flicker 回歸檢查（2 個 viewport），60 組與 `verify.sh` 196,774 項通過；規格見 `specs/005-navigation-no-flicker/spec.md`。

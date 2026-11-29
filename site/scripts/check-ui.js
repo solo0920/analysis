@@ -129,7 +129,6 @@ function checkPage(send, events, route, selector, expectedCount) {
   const state = evaluate(send, `(() => {
     const target = document.querySelector(${JSON.stringify(selector)});
     const page = document.querySelector(".page");
-    const quickNav = document.querySelector(".subject-quick-nav");
     const footer = document.querySelector(".site-footer");
     return {
       selector: Boolean(target),
@@ -139,7 +138,6 @@ function checkPage(send, events, route, selector, expectedCount) {
       overflow: document.documentElement.scrollWidth - window.innerWidth,
       paddingTop: page ? getComputedStyle(page).paddingTop : "",
       paddingBottom: page ? getComputedStyle(page).paddingBottom : "",
-      quickNavMarginBottom: quickNav ? getComputedStyle(quickNav).marginBottom : "",
       footerMarginTop: footer ? getComputedStyle(footer).marginTop : "",
       title: document.title
     };
@@ -912,7 +910,6 @@ async function main() {
         if (route.name === "chapter" && state.chapterEyebrow) problems.push("chapter eyebrow " + state.chapterEyebrow);
         if (state.overflow > 1) problems.push("overflow " + state.overflow);
         if (state.paddingTop !== "0px" || state.paddingBottom !== "0px") problems.push("page padding " + state.paddingTop + " / " + state.paddingBottom);
-        if (route.quickNums && state.quickNavMarginBottom !== "0px") problems.push("quick nav margin-bottom " + state.quickNavMarginBottom);
         if (state.footerMarginTop !== "30px") problems.push("footer margin-top " + state.footerMarginTop);
         if (state.errors.length) problems.push("console errors: " + state.errors.join(" | "));
         const networkOnly = problems.length > 0 && problems.every(function (problem) {
@@ -984,6 +981,12 @@ async function main() {
       quickHomeActive: Boolean(document.querySelector(${JSON.stringify(check.selector + " .subject-quick-nav-home.is-active")})),
       quickLabel: Boolean(document.querySelector(${JSON.stringify(check.selector + " .subject-quick-nav-label")})),
       quickTag: (document.querySelector(${JSON.stringify(check.selector)}) || {}).tagName || "",
+      quickMarginBottom: (() => {
+        const nav = document.querySelector(${JSON.stringify(check.selector)});
+        return nav ? getComputedStyle(nav).marginBottom : "";
+      })(),
+      quickTitles: document.querySelectorAll(${JSON.stringify(check.selector + " .subject-quick-nav-num[title]")}).length,
+      quickAria: document.querySelectorAll(${JSON.stringify(check.selector + " .subject-quick-nav-num[aria-label]")}).length,
       breadcrumb: Boolean(document.querySelector(".breadcrumb")),
       katexErrors: document.querySelectorAll(".katex-error").length,
       overflow: document.documentElement.scrollWidth - window.innerWidth
@@ -998,6 +1001,9 @@ async function main() {
     if (typeof check.quickHomeActive === "boolean" && state.quickHomeActive !== check.quickHomeActive) problems.push("quick home active " + state.quickHomeActive + " != " + check.quickHomeActive);
     if (check.quickNums && state.quickLabel) problems.push("quick nav label still present");
     if (check.quickNums && state.quickTag !== "NAV") problems.push("quick nav tag " + state.quickTag);
+    if (check.quickNums && state.quickMarginBottom !== "0px") problems.push("quick nav margin-bottom " + state.quickMarginBottom);
+    if (check.quickNums && state.quickTitles) problems.push("quick nav title tooltip " + state.quickTitles);
+    if (check.quickNums && state.quickAria !== check.quickNums) problems.push("quick nav aria-label count " + state.quickAria + " != " + check.quickNums);
     if (check.quickNums && state.breadcrumb) problems.push("breadcrumb still present");
     if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
     if (state.overflow > 1) problems.push("overflow " + state.overflow);

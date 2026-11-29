@@ -7696,7 +7696,7 @@
       subject.chapters.map(function (chapter) {
         const label = "第 " + chapter.number + " 章 " + chapter.title;
         const active = chapter.id === activeChapterId;
-        return '<a class="subject-quick-nav-num' + (active ? " is-active" : "") + '" href="#/chapter/' + escapeHtml(chapter.id) + '" title="' + escapeHtml(label) + '" aria-label="' + escapeHtml(label) + '"' + (active ? ' aria-current="page"' : "") + ">" + padNumber(chapter.number) + "</a>";
+        return '<a class="subject-quick-nav-num' + (active ? " is-active" : "") + '" href="#/chapter/' + escapeHtml(chapter.id) + '" aria-label="' + escapeHtml(label) + '"' + (active ? ' aria-current="page"' : "") + ">" + padNumber(chapter.number) + "</a>";
       }).join(""),
       "  </div>",
       "</nav>"

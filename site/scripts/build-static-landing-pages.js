@@ -584,7 +584,7 @@ function subjectQuickNav(subject, slug, activeChapterId) {
     (subject.chapters || []).map(function (chapter) {
       const chapterLabel = "第 " + chapter.number + " 章 " + cleanText(chapter.title);
       const active = chapter.id === activeChapterId;
-      return '<a class="subject-quick-nav-num' + (active ? " is-active" : "") + '" href="' + rootHref(2, "#/chapter/" + chapter.id) + '" title="' + escapeHtml(chapterLabel) + '" aria-label="' + escapeHtml(chapterLabel) + '"' + (active ? ' aria-current="page"' : "") + ">" + escapeHtml(String(chapter.number || "").padStart(2, "0")) + "</a>";
+      return '<a class="subject-quick-nav-num' + (active ? " is-active" : "") + '" href="' + rootHref(2, "#/chapter/" + chapter.id) + '" aria-label="' + escapeHtml(chapterLabel) + '"' + (active ? ' aria-current="page"' : "") + ">" + escapeHtml(String(chapter.number || "").padStart(2, "0")) + "</a>";
     }).join(""),
     "  </div>",
     "</nav>"
