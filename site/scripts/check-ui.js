@@ -928,6 +928,7 @@ async function main() {
     input.dispatchEvent(new Event("input", { bubbles: true }));
   })()`);
   await waitFor(send, `document.querySelectorAll("#search-results .search-result").length > 0`, 8000);
+  await waitFor(send, `Array.from(document.querySelectorAll("#search-results .search-result .result-type")).some((node) => node.textContent === "考古")`, 15000);
   const scopeState = async () => evaluate(send, `(() => {
     const types = Array.from(document.querySelectorAll("#search-results .search-result .result-type")).map((node) => node.textContent);
     return {
