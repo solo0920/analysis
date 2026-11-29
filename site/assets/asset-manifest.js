@@ -156,7 +156,7 @@ window.__ASSET_MANIFEST__ = {
   "diagrams-nobel.js": "cc6893365ef8",
   "katex/katex.min.js": "103a53763cc0",
   "mermaid-lab.js": "03e9b189e710",
-  "quick-nav-tooltip.js": "e22d2f78335a",
+  "quick-nav-tooltip.js": "12056948dd53",
   "vendor/minisearch.min.js": "a08813aaa076",
   "vendor/pele-flow.min.js": "07725f188947"
 };

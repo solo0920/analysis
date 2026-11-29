@@ -903,14 +903,14 @@ async function checkQuickNavTooltip(send, events, args) {
               hiddenAfter: !tip() || tip().hidden
             });
           }, 150);
-        }, 550);
-      }, 150);
+        }, 160);
+      }, 40);
     })`);
     const problems = [];
     if (!ready) problems.push("subject quick nav not ready");
     if (!state.expected) problems.push("data-tooltip missing");
-    if (state.early) problems.push("tooltip shown before 600ms");
-    if (!state.late) problems.push("tooltip not shown after 600ms");
+    if (state.early) problems.push("tooltip shown before 100ms");
+    if (!state.late) problems.push("tooltip not shown after 100ms");
     if (state.text !== state.expected) problems.push("tooltip text mismatch");
     if (!state.inViewport) problems.push("tooltip outside viewport");
     if (!state.hiddenAfter) problems.push("tooltip remained after pointerout");

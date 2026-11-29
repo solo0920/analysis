@@ -1,8 +1,8 @@
-// 快速章節導覽的自訂 tooltip：延遲 600ms 才顯示，避免原生 title 立即彈出。
+// 快速章節導覽的自訂 tooltip：延遲 100ms 才顯示，避免原生 title 的語言環境延遲差異。
 (function () {
   "use strict";
 
-  const DELAY = 600;
+  const DELAY = 100;
   const GAP = 8;
   const MARGIN = 8;
   let timer = 0;
