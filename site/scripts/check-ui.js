@@ -898,6 +898,8 @@ async function main() {
       fbox: document.querySelectorAll(${JSON.stringify(check.selector + " .fbox")}).length,
       quickNums: document.querySelectorAll(${JSON.stringify(check.selector + " .subject-quick-nav-num")}).length,
       quickActive: (document.querySelector(${JSON.stringify(check.selector + " .subject-quick-nav-num.is-active")}) || {}).textContent || "",
+      quickTag: (document.querySelector(${JSON.stringify(check.selector)}) || {}).tagName || "",
+      breadcrumb: Boolean(document.querySelector(".breadcrumb")),
       katexErrors: document.querySelectorAll(".katex-error").length,
       overflow: document.documentElement.scrollWidth - window.innerWidth
     })`);
@@ -908,6 +910,8 @@ async function main() {
     if (check.minFbox && state.fbox < check.minFbox) problems.push("fbox count " + state.fbox + " < " + check.minFbox);
     if (check.quickNums && state.quickNums !== check.quickNums) problems.push("quick nav count " + state.quickNums + " != " + check.quickNums);
     if (check.quickActive && state.quickActive !== check.quickActive) problems.push("quick active " + state.quickActive + " != " + check.quickActive);
+    if (check.quickNums && state.quickTag !== "NAV") problems.push("quick nav tag " + state.quickTag);
+    if (check.quickNums && state.breadcrumb) problems.push("breadcrumb still present");
     if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
     if (state.overflow > 1) problems.push("overflow " + state.overflow);
     if (problems.length) failed += 1;

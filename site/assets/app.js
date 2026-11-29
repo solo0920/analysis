@@ -3261,11 +3261,6 @@
   function renderMacroEvolutionPage() {
     return [
       '<div class="page subject-macro">',
-      '  <nav class="breadcrumb" aria-label="麵包屑">',
-      '    <a href="#/">首頁</a><span>/</span>',
-      '    <a href="#/subject/macro">總體經濟學</a><span>/</span>',
-      "    <span>學派演進圖</span>",
-      "  </nav>",
       renderMacroEvolution({ headingTag: "h1" }),
       '  <div class="chapter-actions">',
       '    <a class="btn" href="#/subject/macro">← 回總體經濟學</a>',
@@ -3629,11 +3624,6 @@
     const coreLibraryCount = formulaLibraryEntryCount(investmentFormulaLibrary());
     return [
       '<div class="page subject-investment">',
-      '  <nav class="breadcrumb" aria-label="麵包屑">',
-      '    <a href="#/">首頁</a><span>/</span>',
-      '    <a href="#/subject/investment">投資學</a><span>/</span>',
-      "    <span>公式總表</span>",
-      "  </nav>",
       renderPageHead("投資學 · 公式與比率", "投資學公式總表", "比例分析 " + ratioCount + " 條、核心公式 " + coreLibraryCount + " 條與選擇權評價 " + optionCount + " 項集中在一頁；技術分析 50 指標另設獨立頁面，公式與對應章節共用同一份資料。"),
       ratioCount ? renderInvestmentRatioOverview() : "",
       '<section class="formula-library-block" id="formula-library">',
@@ -3659,11 +3649,6 @@
     const technicalCount = formulaLibraryEntryCount(investmentTechnicalIndicators());
     return [
       '<div class="page subject-investment">',
-      '  <nav class="breadcrumb" aria-label="麵包屑">',
-      '    <a href="#/">首頁</a><span>/</span>',
-      '    <a href="#/subject/investment">投資學</a><span>/</span>',
-      "    <span>技術分析 50 指標</span>",
-      "  </nav>",
       renderPageHead("投資學 · 技術分析", "技術分析 50 指標", "依趨勢、動能、波動率與通道、成交量與資金流、支撐壓力與複合指標分類，共 " + technicalCount + " 種；公式以一般股票日線資料為基礎，參數與平滑方式可能因軟體而異。"),
       '<section class="formula-library-block" id="technical-indicators">',
       '  <div class="section-heading">',
@@ -5277,11 +5262,6 @@
     const meta = macroCurrentData.meta || {};
     return [
       '<div class="page macro-current-page">',
-      '  <nav class="breadcrumb" aria-label="麵包屑">',
-      '    <a href="#/">首頁</a><span>/</span>',
-      '    <a href="#/exam-forecast">考前猜題</a><span>/</span>',
-      '    <span>重要時事與總經政策</span>',
-      '  </nav>',
       '  <section class="macro-current-hero">',
       '    <p class="eyebrow">考前猜題 · 近二年時事</p>',
       '    <h1>' + escapeHtml(meta.title || "近二年重要國際金融時事與總經政策") + '</h1>',
@@ -5644,9 +5624,6 @@
     }).join("");
     return [
       '<div class="page forecast-page">',
-      '  <nav class="breadcrumb" aria-label="麵包屑">',
-      '    <a href="#/">首頁</a><span>/</span><span>考前猜題</span>',
-      "  </nav>",
       '  <section class="forecast-hero">',
       '    <p class="eyebrow">考前猜題 · ' + escapeHtml(meta.examPeriod || "2026 年 12 月") + "</p>",
       "    <h1>" + escapeHtml(meta.title || "考前猜題") + "</h1>",
@@ -7712,7 +7689,7 @@
   function renderSubjectQuickNav(subject, activeChapterId) {
     const homeActive = !activeChapterId;
     return [
-      '<section class="subject-quick-nav" aria-label="快速切換章節">',
+      '<nav class="subject-quick-nav" aria-label="快速切換章節">',
       '  <span class="subject-quick-nav-label">快速切換章節</span>',
       '  <div class="subject-quick-nav-list">',
       '    <a class="subject-quick-nav-home' + (homeActive ? " is-active" : "") + '" href="#/subject/' + escapeHtml(subject.id) + '"' + (homeActive ? ' aria-current="page"' : "") + ">" + escapeHtml(subjectQuickHomeLabel(subject)) + "</a>",
@@ -7722,7 +7699,7 @@
         return '<a class="subject-quick-nav-num' + (active ? " is-active" : "") + '" href="#/chapter/' + escapeHtml(chapter.id) + '" title="' + escapeHtml(label) + '" aria-label="' + escapeHtml(label) + '"' + (active ? ' aria-current="page"' : "") + ">" + padNumber(chapter.number) + "</a>";
       }).join(""),
       "  </div>",
-      "</section>"
+      "</nav>"
     ].join("");
   }
 
@@ -7854,10 +7831,6 @@
 
     return [
       '<div class="page mermaid-lab">',
-      '  <nav class="breadcrumb" aria-label="麵包屑">',
-      '    <a href="#/">首頁</a><span>/</span>',
-      "    <span>Mermaid × Pele 圖表</span>",
-      "  </nav>",
       '  <header class="page-head">',
       '    <p class="eyebrow">Mermaid × Pele · 第 2–5 步完成</p>',
       "    <h1>" + entries.length + " 張 Mermaid 圖表的 SVG／MMD 對照</h1>",
@@ -7936,11 +7909,6 @@
 
     return [
       '<div class="page subject-macro">',
-      '  <nav class="breadcrumb" aria-label="麵包屑">',
-      '    <a href="#/">首頁</a><span>/</span>',
-      '    <a href="#/subject/macro">' + escapeHtml(subject.name) + "</a><span>/</span>",
-      "    <span>模型總覽</span>",
-      "  </nav>",
       '  <header class="chapter-head models-head">',
       "    <div>",
       '      <p class="eyebrow">總體模型總覽</p>',
@@ -8001,11 +7969,6 @@
 
     return [
       '<div class="page subject-macro nobel-page">',
-      '  <nav class="breadcrumb" aria-label="麵包屑">',
-      '    <a href="#/">首頁</a><span>/</span>',
-      '    <a href="#/subject/macro">總體經濟學</a><span>/</span>',
-      "    <span>歷年諾貝爾經濟學獎</span>",
-      "  </nav>",
       '  <header class="chapter-head nobel-head">',
       "    <div>",
       '      <p class="eyebrow">諾貝爾經濟學獎 · ' + escapeHtml(period) + "</p>",
@@ -8519,11 +8482,6 @@
 
     return [
       '<div class="page ' + escapeHtml(subject.colorClass) + '" data-chapter-id="' + escapeHtml(chapter.id) + '">',
-      '  <nav class="breadcrumb" aria-label="麵包屑">',
-      '    <a href="#/">首頁</a><span>/</span>',
-      '    <a href="#/subject/' + escapeHtml(subject.id) + '">' + escapeHtml(subject.name) + "</a><span>/</span>",
-      "    <span>" + escapeHtml(chapterLabel(chapter)) + "</span>",
-      "  </nav>",
       renderSubjectQuickNav(subject, chapter.id),
       '  <header class="chapter-head">',
       "    <div>",

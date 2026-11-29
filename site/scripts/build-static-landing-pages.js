@@ -411,15 +411,6 @@ function footerHtml(depth, subjectBase) {
   ].join("");
 }
 
-function breadcrumbHtml(depth, label) {
-  return [
-    '<nav class="breadcrumb" aria-label="麵包屑">',
-    '  <a href="' + rootHref(depth) + '">首頁</a><span>/</span>',
-    "  <span>" + escapeHtml(label) + "</span>",
-    "</nav>"
-  ].join("");
-}
-
 function faqHtml(faqs) {
   if (!Array.isArray(faqs) || !faqs.length) {
     return "";
@@ -567,7 +558,6 @@ function pageHtml(options) {
     "  </div>",
     "</header>",
     '<main class="page landing-page">',
-    options.breadcrumb || breadcrumbHtml(depth, options.label),
     options.body,
     "</main>",
     footerHtml(depth, options.subjectBase || "../subjects/"),
@@ -588,7 +578,7 @@ function subjectQuickNav(subject, slug, activeChapterId) {
   const homeLabel = slug === "law" ? "證券法規首頁" : subject.name + "首頁";
   const homeActive = !activeChapterId;
   return [
-    '<section class="subject-quick-nav" aria-label="快速切換章節">',
+    '<nav class="subject-quick-nav" aria-label="快速切換章節">',
     '  <span class="subject-quick-nav-label">快速切換章節</span>',
     '  <div class="subject-quick-nav-list">',
     '    <a class="subject-quick-nav-home' + (homeActive ? " is-active" : "") + '" href="' + rootHref(2, "#/subject/" + slug) + '"' + (homeActive ? ' aria-current="page"' : "") + ">" + escapeHtml(homeLabel) + "</a>",
@@ -598,7 +588,7 @@ function subjectQuickNav(subject, slug, activeChapterId) {
       return '<a class="subject-quick-nav-num' + (active ? " is-active" : "") + '" href="' + rootHref(2, "#/chapter/" + chapter.id) + '" title="' + escapeHtml(chapterLabel) + '" aria-label="' + escapeHtml(chapterLabel) + '"' + (active ? ' aria-current="page"' : "") + ">" + escapeHtml(String(chapter.number || "").padStart(2, "0")) + "</a>";
     }).join(""),
     "  </div>",
-    "</section>"
+    "</nav>"
   ].join("");
 }
 
@@ -979,13 +969,6 @@ function chapterPage(subject, slug, chapter, index) {
       answer: "本頁先列名詞與考試重點；完整公式、圖表與逐選項解析請進入互動版章節頁。"
     }
   ];
-  const breadcrumb = [
-    '<nav class="breadcrumb" aria-label="麵包屑">',
-    '  <a href="' + rootHref(2) + '">首頁</a><span>/</span>',
-    '  <a href="' + subjectPage + '">' + escapeHtml(subject.name) + '</a><span>/</span>',
-    "  <span>" + escapeHtml(chapterName) + "</span>",
-    "</nav>"
-  ].join("");
   const sectionCards = sections.map(function (section, sectionIndex) {
     const firstSub = Array.isArray(section.subsections) ? section.subsections[0] : null;
     const termCount = Array.isArray(section.terms) ? section.terms.length : 0;
@@ -1079,7 +1062,6 @@ function chapterPage(subject, slug, chapter, index) {
       faqs: faqs,
       resourceType: "章節備考筆記",
       subjectBase: "../../subjects/",
-      breadcrumb: breadcrumb,
       breadcrumbs: [
         { name: "首頁", item: BASE_URL + "/" },
         { name: subject.name, item: BASE_URL + "/subjects/" + slug + "/" },
