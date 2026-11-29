@@ -856,6 +856,70 @@ async function checkQuickNavNoFlicker(send, events, args) {
   return failed;
 }
 
+async function checkHeaderNavNoFlicker(send, events, args) {
+  let failed = 0;
+  for (const viewport of [
+    { width: 1280, height: 1000, mobile: false },
+    { width: 390, height: 900, mobile: true }
+  ]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: viewport.width,
+      height: viewport.height,
+      deviceScaleFactor: 1,
+      mobile: viewport.mobile
+    });
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/chapter/macro-01") });
+    const ready = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector("#main-nav a[data-nav='investment']")) && Boolean(document.querySelector(".chapter-head h1"))`);
+    await sleep(300);
+    await evaluate(send, `window.scrollTo(0, 700)`);
+    await sleep(200);
+    await evaluate(send, `(() => {
+      window.__headerNavProbe = { scroll: [], opacity: [], started: performance.now() };
+      const tick = () => {
+        window.__headerNavProbe.scroll.push(window.scrollY);
+        const first = document.querySelector(".page > *");
+        window.__headerNavProbe.opacity.push(first ? Number(getComputedStyle(first).opacity) : null);
+        if (performance.now() - window.__headerNavProbe.started < 1200) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    })()`);
+    await evaluate(send, `document.querySelector("#main-nav a[data-nav='investment']").click()`);
+    const switched = await waitFor(send, `document.querySelector(".subject-hero h1") && document.querySelector(".subject-hero h1").textContent === "投資學"`);
+    await sleep(500);
+    const state = await evaluate(send, `(() => {
+      const page = document.querySelector(".page");
+      const first = page ? page.firstElementChild : null;
+      const probe = window.__headerNavProbe || { scroll: [], opacity: [] };
+      const opacities = probe.opacity.filter((value) => value !== null);
+      return {
+        title: document.querySelector(".subject-hero h1") ? document.querySelector(".subject-hero h1").textContent : "",
+        suppressed: Boolean(page && page.classList.contains("no-entry-animation")),
+        animation: first ? getComputedStyle(first).animationName : "",
+        opacity: first ? Number(getComputedStyle(first).opacity) : null,
+        minOpacity: opacities.length ? Math.min.apply(null, opacities) : null,
+        scrollY: window.scrollY,
+        midScroll: probe.scroll.filter((value) => value > 0 && value < 700).length,
+        overflow: document.documentElement.scrollWidth - window.innerWidth
+      };
+    })()`);
+    const problems = [];
+    if (!ready) problems.push("chapter route not ready");
+    if (!switched || state.title !== "投資學") problems.push("header nav did not switch to investment");
+    if (!state.suppressed) problems.push("entry animation class missing");
+    if (state.animation !== "none") problems.push("animation " + state.animation);
+    if (state.opacity !== 1) problems.push("opacity " + state.opacity);
+    if (state.minOpacity !== null && state.minOpacity < 0.99) problems.push("page faded to " + state.minOpacity);
+    if (state.scrollY !== 0) problems.push("scrollY " + state.scrollY);
+    if (state.midScroll > 0) problems.push("smooth scroll frames " + state.midScroll);
+    if (state.overflow > 1) problems.push("overflow " + state.overflow);
+    if (problems.length) failed += 1;
+    console.log((problems.length ? "FAIL" : "ok  ") + " header nav no-flicker " + viewport.width + "px" +
+      (problems.length ? " — " + problems.join("; ") : ""));
+  }
+  return failed;
+}
+
 async function checkQuickNavTooltip(send, events, args) {
   let failed = 0;
   for (const viewport of [
@@ -1021,6 +1085,7 @@ async function main() {
       return name === "chapter" || name === "subject" || name.indexOf("quick-nav") !== -1;
     })) {
       failed += await checkQuickNavNoFlicker(send, events, args);
+      failed += await checkHeaderNavNoFlicker(send, events, args);
       failed += await checkQuickNavTooltip(send, events, args);
     }
     ws.close();
@@ -1406,6 +1471,7 @@ async function main() {
     return name === "chapter" || name === "subject" || name.indexOf("quick-nav") !== -1;
   })) {
     failed += await checkQuickNavNoFlicker(send, events, args);
+    failed += await checkHeaderNavNoFlicker(send, events, args);
     failed += await checkQuickNavTooltip(send, events, args);
   }
 

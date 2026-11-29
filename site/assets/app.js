@@ -10215,12 +10215,12 @@
   function bindEvents() {
     document.addEventListener("click", function (event) {
       const target = event.target && event.target.closest ? event.target : null;
-      const quickLink = target ? target.closest(".subject-quick-nav a") : null;
-      if (!quickLink || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const href = quickLink.getAttribute("href") || "";
+      const routeLink = target ? target.closest('a[href^="#/"]') : null;
+      if (!routeLink || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const href = routeLink.getAttribute("href") || "";
       if (!href || href === location.hash) return;
       suppressNextPageAnimation = true;
-    }, true);
+    });
 
     window.addEventListener("hashchange", function () {
       const nextRoute = parseRoute();
