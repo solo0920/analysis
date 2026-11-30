@@ -213,11 +213,22 @@ p {
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   border-bottom: 1px solid transparent;
   backdrop-filter: blur(16px) saturate(1.15);
-  transition: border-color 180ms ease, background 180ms ease;
+  transition: border-color 180ms ease, background 180ms ease, transform 220ms ease;
+  will-change: transform;
+}
+
+.site-header.is-header-hidden {
+  transform: translateY(-100%);
 }
 
 .site-header.is-scrolled {
   border-bottom-color: var(--line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
+  }
 }
 
 .header-inner {

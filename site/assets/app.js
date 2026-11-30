@@ -40,6 +40,7 @@
 
   const main = document.getElementById("main");
   const header = document.querySelector(".site-header");
+  let lastHeaderScrollY = 0;
   const readingProgress = document.getElementById("reading-progress");
   const themeToggle = document.getElementById("theme-toggle");
   const menuToggle = document.getElementById("menu-toggle");
@@ -8718,9 +8719,20 @@
     if (!header || !readingProgress) {
       return;
     }
-    header.classList.toggle("is-scrolled", window.scrollY > 8);
+    const scrollY = window.scrollY;
+    const delta = scrollY - lastHeaderScrollY;
+    const menuOpen = Boolean(mainNav && mainNav.classList.contains("is-open"));
+    const overlayOpen = document.body.classList.contains("search-open") || document.body.classList.contains("settings-open");
+    const headerFocused = header.contains(document.activeElement);
+    if (scrollY < 80 || delta < -4 || menuOpen || overlayOpen || headerFocused) {
+      header.classList.remove("is-header-hidden");
+    } else if (delta > 4 && scrollY > 120) {
+      header.classList.add("is-header-hidden");
+    }
+    lastHeaderScrollY = scrollY;
+    header.classList.toggle("is-scrolled", scrollY > 8);
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    const percent = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    const percent = max > 0 ? Math.min(100, Math.max(0, (scrollY / max) * 100)) : 0;
     readingProgress.style.width = percent + "%";
   }
 
@@ -10053,6 +10065,9 @@
       : searchOpenButton;
     searchOverlay.hidden = false;
     setSearchBackgroundInert(true);
+    if (header) {
+      header.classList.remove("is-header-hidden");
+    }
     document.body.classList.add("search-open");
     if (searchOpenButton) searchOpenButton.setAttribute("aria-expanded", "true");
     searchInput.value = "";
@@ -10232,6 +10247,12 @@
   }
 
   function bindEvents() {
+    if (header) {
+      header.addEventListener("focusin", function () {
+        header.classList.remove("is-header-hidden");
+      });
+    }
+
     document.addEventListener("click", function (event) {
       const target = event.target && event.target.closest ? event.target : null;
       const routeLink = target ? target.closest('a[href^="#/"]') : null;
