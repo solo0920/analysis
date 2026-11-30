@@ -470,7 +470,8 @@ window.INVESTMENT_SUBJECT = {
             "單因子模型把股票報酬率寫成市場報酬與個股殘差的線性組合：\\(R_i=\\alpha_i+\\beta_iR_M+\\epsilon_i\\)。其中 \\(R_i\\) 為股票 i 的報酬率、\\(R_M\\) 為市場報酬率、\\(\\beta_i\\) 為股票對市場變動的敏感度、\\(\\epsilon_i\\) 為個股殘差。",
             "核心觀念是：股票報酬率的波動，來自市場因素與個股本身因素兩個部分。將報酬率方程式兩邊同時減去期望值，可得 \\(R_i-E(R_i)=\\beta_i[R_M-E(R_M)]+\\epsilon_i\\)，也就是「個股報酬偏差＝β × 市場報酬偏差＋殘差」。",
             "對兩邊取變異數，總風險 \\(\\sigma_i^2\\) 可拆成市場風險、殘差風險與共變異數項；在單因子模型假設 \\(\\operatorname{Cov}(R_M,\\epsilon_i)=0\\) 下，共變異數項為 0，得到 \\(\\sigma_i^2=\\beta_i^2\\sigma_M^2+\\sigma_{\\epsilon i}^2\\)。",
-            "把同樣的分解套用到投資組合，可進一步看出非系統風險如何隨證券數增加而被分散；以下推導組合殘差 \\(\\epsilon_p\\) 的變異數。"
+            "把同樣的分解套用到投資組合，可進一步看出非系統風險如何隨證券數增加而被分散；以下推導組合殘差 \\(\\epsilon_p\\) 的變異數。",
+            "更進一步，兩資產報酬的共變異數也只來自共同因子；以下推導 \\(\\operatorname{Cov}(R_A,R_B)\\)，並說明 F 為市場報酬時的情況。"
           ],
           subsections: [
             {
@@ -543,7 +544,7 @@ window.INVESTMENT_SUBJECT = {
                 "其中 \\(\\alpha_p=\\sum_i w_i\\alpha_i\\)、\\(\\beta_p=\\sum_i w_i\\beta_i\\)、\\(\\epsilon_p=\\sum_i w_i\\epsilon_i\\)。組合的殘差項是各證券殘差的加權平均。",
                 "模型假設：\\(E(\\epsilon_i)=0\\)、\\(\\operatorname{Cov}(\\epsilon_i,R_M)=0\\)，且不同公司的特有風險彼此獨立，\\(\\operatorname{Cov}(\\epsilon_i,\\epsilon_j)=0\\ (i\\ne j)\\)。"
               ],
-              formula: "\\begin{gathered}\\boxed{R_p=\\sum_{i=1}^{n}w_iR_i=\\alpha_p+\\beta_pR_M+\\epsilon_p}\\\\[8pt]\\boxed{\\alpha_p=\\sum_{i=1}^{n}w_i\\alpha_i,\\quad \\beta_p=\\sum_{i=1}^{n}w_i\\beta_i}\\\\[8pt]\\boxed{\\epsilon_p=\\sum_{i=1}^{n}w_i\\epsilon_i}\\end{gathered}",
+              formula: "\\begin{gathered}\\boxed{R_p=\\sum_{i=1}^{n}w_iR_i=\\alpha_p+\\beta_pR_M+\\epsilon_p}\\\\[8pt]\\boxed{\\alpha_p=\\sum_{i=1}^{n}w_i\\alpha_i,\\quad \\beta_p=\\sum_{i=1}^{n}w_i\\beta_i}\\\\[8pt]\\boxed{\\epsilon_p=\\sum_{i=1}^{n}w_i\\epsilon_i}\\end{gathered}"
             },
             {
               title: "六、組合非系統風險的變異數",
@@ -552,7 +553,7 @@ window.INVESTMENT_SUBJECT = {
                 "利用變異數展開式：\\(\\sigma_{\\epsilon p}^2=\\sum_i w_i^2\\operatorname{Var}(\\epsilon_i)+\\sum_i\\sum_{j\\ne i}w_iw_j\\operatorname{Cov}(\\epsilon_i,\\epsilon_j)\\)。",
                 "因為不同公司的特有風險彼此獨立，\\(\\operatorname{Cov}(\\epsilon_i,\\epsilon_j)=0\\ (i\\ne j)\\)，交叉項全部消失，得到 \\(\\sigma_{\\epsilon p}^2=\\sum_i w_i^2\\sigma_{\\epsilon i}^2\\)。"
               ],
-              formula: "\\begin{gathered}\\boxed{\\sigma_{\\epsilon p}^2=\\operatorname{Var}\\left(\\sum_{i=1}^{n}w_i\\epsilon_i\\right)}\\\\[8pt]\\boxed{\\operatorname{Cov}(\\epsilon_i,\\epsilon_j)=0,\\quad i\\ne j}\\\\[8pt]\\boxed{\\sigma_{\\epsilon p}^2=\\sum_{i=1}^{n}w_i^2\\sigma_{\\epsilon i}^2}\\end{gathered}",
+              formula: "\\begin{gathered}\\boxed{\\sigma_{\\epsilon p}^2=\\operatorname{Var}\\left(\\sum_{i=1}^{n}w_i\\epsilon_i\\right)}\\\\[8pt]\\boxed{\\operatorname{Cov}(\\epsilon_i,\\epsilon_j)=0,\\quad i\\ne j}\\\\[8pt]\\boxed{\\sigma_{\\epsilon p}^2=\\sum_{i=1}^{n}w_i^2\\sigma_{\\epsilon i}^2}\\end{gathered}"
             },
             {
               title: "七、分散化效果：等權重",
@@ -562,6 +563,27 @@ window.INVESTMENT_SUBJECT = {
                 "權重以平方出現（\\(w_i^2\\)），所以分散得越平均，非系統風險越小。"
               ],
               formula: "\\begin{gathered}\\boxed{\\sigma_{\\epsilon p}^2=\\sum_{i=1}^{n}\\dfrac{1}{n^2}\\sigma_{\\epsilon i}^2=\\dfrac{1}{n}\\cdot\\dfrac{1}{n}\\sum_{i=1}^{n}\\sigma_{\\epsilon i}^2=\\dfrac{\\overline{\\sigma_\\epsilon^2}}{n}}\\\\[8pt]\\boxed{n\\to\\infty\\ \\Rightarrow\\ \\sigma_{\\epsilon p}^2\\to0}\\\\[8pt]\\boxed{\\sigma_p^2=\\beta_p^2\\sigma_M^2+\\sigma_{\\epsilon p}^2\\to\\beta_p^2\\sigma_M^2}\\end{gathered}"
+            },
+            {
+              title: "八、資產 A、B 的共變異數",
+              body: [
+                "假設資產 A、B 的報酬由同一個共同因子 F 驅動：\\(R_A=\\alpha_A+\\beta_AF+\\epsilon_A\\)、\\(R_B=\\alpha_B+\\beta_BF+\\epsilon_B\\)。",
+                "基本假設：\\(E(\\epsilon_A)=E(\\epsilon_B)=0\\)、\\(\\operatorname{Cov}(F,\\epsilon_A)=\\operatorname{Cov}(F,\\epsilon_B)=0\\)、\\(\\operatorname{Cov}(\\epsilon_A,\\epsilon_B)=0\\)；\\(\\alpha_A,\\alpha_B,\\beta_A,\\beta_B\\) 為常數。",
+                "由共變異數定義，常數項不影響共變異數，故 \\(\\operatorname{Cov}(R_A,R_B)=\\operatorname{Cov}(\\beta_AF+\\epsilon_A,\\beta_BF+\\epsilon_B)\\)。利用雙線性展開：\\(=\\beta_A\\beta_B\\operatorname{Cov}(F,F)+\\beta_A\\operatorname{Cov}(F,\\epsilon_B)+\\beta_B\\operatorname{Cov}(\\epsilon_A,F)+\\operatorname{Cov}(\\epsilon_A,\\epsilon_B)\\)。",
+                "代入假設，後三項都為 0，只剩 \\(\\beta_A\\beta_B\\sigma_F^2\\)：\\(\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\sigma_F^2\\)。兩資產的共變動完全來自對共同因子的敏感度。"
+              ],
+              formula: "\\begin{gathered}\\boxed{R_A=\\alpha_A+\\beta_AF+\\epsilon_A}\\\\[8pt]\\boxed{R_B=\\alpha_B+\\beta_BF+\\epsilon_B}\\\\[8pt]\\boxed{\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\operatorname{Cov}(F,F)}\\\\[8pt]\\boxed{\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\sigma_F^2}\\end{gathered}"
+            },
+            {
+              title: "九、變異數、相關係數與市場因子",
+              body: [
+                "對照單一資產的變異數：\\(\\sigma_A^2=\\beta_A^2\\sigma_F^2+\\sigma_{\\epsilon_A}^2\\)。變異數多了個別風險 \\(\\sigma_{\\epsilon_A}^2\\)，但共變異數沒有，因為殘差彼此不相關。",
+                "相關係數為 \\(\\rho_{AB}=\\dfrac{\\beta_A\\beta_B\\sigma_F^2}{\\sigma_A\\sigma_B}\\)。若 F 就是市場報酬 \\(F=R_M\\)，則 \\(\\sigma_F^2=\\sigma_M^2\\)，\\(\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\sigma_M^2\\)。",
+                "β 的定義與迴歸斜率一致：\\(\\beta_A=\\dfrac{\\operatorname{Cov}(R_A,R_M)}{\\sigma_M^2}\\)。若使用超額報酬 \\(R_M-R_f\\)，因 \\(R_f\\) 為常數，變異數仍為 \\(\\sigma_M^2\\)。",
+                "參數節省：N 個資產的共變異數矩陣只需估計 N 個 β、N 個殘差變異數與 1 個 \\(\\sigma_F^2\\)，共 \\(2N+1\\) 個參數，而非 \\(N(N+1)/2\\) 個。",
+                "提醒：共變異數公式用的是變異數 \\(\\sigma_M^2\\)，不是標準差 \\(\\sigma_M\\)；兩者符號容易混淆。"
+              ],
+              formula: "\\begin{gathered}\\boxed{\\sigma_A^2=\\beta_A^2\\sigma_F^2+\\sigma_{\\epsilon_A}^2}\\\\[8pt]\\boxed{\\rho_{AB}=\\dfrac{\\beta_A\\beta_B\\sigma_F^2}{\\sigma_A\\sigma_B}}\\\\[8pt]\\boxed{\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\sigma_M^2,\\quad \\sigma_F^2=\\sigma_M^2}\\\\[8pt]\\boxed{\\beta_A=\\dfrac{\\operatorname{Cov}(R_A,R_M)}{\\sigma_M^2}}\\end{gathered}"
             }
           ],
           terms: [
@@ -600,6 +622,18 @@ window.INVESTMENT_SUBJECT = {
             [
               "分散化效果（Diversification Effect）",
               "透過增加證券數降低非系統風險；等權重下組合殘差變異數為平均殘差變異數除以 n。"
+            ],
+            [
+              "共同因子（Common Factor）",
+              "驅動多個資產報酬的共同來源；單因子模型中以 F 表示。"
+            ],
+            [
+              "因子敏感度（Factor Loading）",
+              "資產報酬對共同因子變動的敏感度，即 \\(\\beta\\)。"
+            ],
+            [
+              "共變異數矩陣（Covariance Matrix）",
+              "蒐集各資產兩兩共變異數的矩陣；單因子模型下只需估計 2N+1 個參數。"
             ]
           ],
           points: [
@@ -610,9 +644,12 @@ window.INVESTMENT_SUBJECT = {
             "系統風險無法分散，非系統風險可以透過分散降低。",
             "組合報酬的殘差項是加權平均：\\(\\epsilon_p=\\sum_i w_i\\epsilon_i\\)。",
             "在 \\(\\operatorname{Cov}(\\epsilon_i,\\epsilon_j)=0\\) 下，\\(\\sigma_{\\epsilon p}^2=\\sum_i w_i^2\\sigma_{\\epsilon i}^2\\)。",
-            "等權重時 \\(\\sigma_{\\epsilon p}^2=\\overline{\\sigma_\\epsilon^2}/n\\)，\\(n\\to\\infty\\) 時趨近 0。"
+            "等權重時 \\(\\sigma_{\\epsilon p}^2=\\overline{\\sigma_\\epsilon^2}/n\\)，\\(n\\to\\infty\\) 時趨近 0。",
+            "共變異數只保留共同因子項：\\(\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\sigma_F^2\\)。",
+            "變異數包含殘差變異數，共變異數不含，因為 \\(\\operatorname{Cov}(\\epsilon_A,\\epsilon_B)=0\\)。",
+            "\\(F=R_M\\) 時 \\(\\sigma_F^2=\\sigma_M^2\\)；共變異數矩陣參數由 \\(N(N+1)/2\\) 降為 \\(2N+1\\)。"
           ],
-          memory: "單一資產：總風險＝Beta 平方×市場變異數＋殘差變異數；組合非系統風險是加權平方和，等權重下隨證券數增加而下降。",
+          memory: "共變異數只看共同因子：Beta 乘積乘因子變異數；變異數才加上殘差變異數。F 為市場報酬時，因子變異數就是市場變異數。",
           formula: "\\sigma_i^2=\\beta_i^2\\sigma_M^2+\\sigma_{\\epsilon i}^2"
         }
       ]
