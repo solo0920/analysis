@@ -1505,7 +1505,7 @@ a.landing-item:hover {
 
 .quick-nav-tooltip {
   position: fixed;
-  z-index: 250;
+  z-index: 350;
   max-width: min(360px, calc(100vw - 16px));
   padding: 8px 12px;
   border: 1px solid var(--line-strong);
@@ -7062,6 +7062,113 @@ html.is-search-jump {
 .past-exam-answers-reset.is-restore {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+body.scope-editor-open {
+  overflow: hidden;
+}
+
+.scope-editor-overlay {
+  z-index: 320;
+  place-items: center;
+  padding: 20px;
+}
+
+.scope-editor-panel {
+  width: min(100%, 640px);
+  max-height: 86vh;
+  padding: 24px;
+}
+
+.scope-editor-panel:focus {
+  outline: none;
+}
+
+.scope-editor-question {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.scope-editor-stem {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.scope-editor-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.scope-editor-label {
+  flex: 0 0 40px;
+  padding-top: 9px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.scope-editor-subjects {
+  flex: 1;
+}
+
+.scope-editor-chapters {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+}
+
+.scope-editor-panel .subject-quick-nav-num {
+  cursor: pointer;
+}
+
+.scope-editor-hint {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.6;
+}
+
+.scope-editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 560px) {
+  .scope-editor-overlay {
+    padding: 12px;
+  }
+
+  .scope-editor-panel {
+    max-height: 90vh;
+    padding: 20px;
+  }
+
+  .scope-editor-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .scope-editor-label {
+    flex-basis: auto;
+    padding-top: 0;
+  }
+
+  .scope-editor-subjects,
+  .scope-editor-chapters {
+    width: 100%;
+  }
 }
 
 .past-exam-origin {

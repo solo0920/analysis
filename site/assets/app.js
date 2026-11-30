@@ -200,6 +200,7 @@
     practiceSubjects.forEach(function (subject) {
       practiceSubjectMap.set(subject.id, subject);
     });
+    practiceQuestions.forEach(applyPracticeQuestionOverride);
     practiceQuestions.forEach(function (question) {
       const subjectId = question.subject;
       practiceSubjectQuestionTotals.set(subjectId, (practiceSubjectQuestionTotals.get(subjectId) || 0) + 1);
@@ -331,6 +332,10 @@
     }, 0);
   }
 
+  const PRACTICE_OVERRIDES_KEY = "analyst-past-exam-overrides-v1";
+  const practiceOriginalScopes = new WeakMap();
+  const practiceOverrides = loadPracticeOverrides();
+
   hydrateData();
 
   if (!content || !Array.isArray(content.subjects) || !main) {
@@ -365,6 +370,9 @@
   let practiceState = null;
   let practiceAnswersCleared = false;
   const practiceClearedAnswerIds = new Set();
+  let scopeEditor = null;
+  let scopeEditorState = null;
+  let scopeEditorReturnFocus = null;
   let practiceTopicsOpen = false;
   let practiceYearLoading = false;
   let pastFuzzyQuery = "";
@@ -3825,6 +3833,136 @@
     }
   }
 
+  function loadPracticeOverrides() {
+    const overrides = {};
+    try {
+      const raw = window.localStorage.getItem(PRACTICE_OVERRIDES_KEY);
+      const saved = raw ? JSON.parse(raw) : null;
+      if (!saved || typeof saved !== "object" || Array.isArray(saved)) {
+        return overrides;
+      }
+      Object.keys(saved).forEach(function (questionId) {
+        const entry = saved[questionId];
+        if (!entry || typeof entry !== "object") {
+          return;
+        }
+        if (typeof entry.subject !== "string" || typeof entry.chapterId !== "string") {
+          return;
+        }
+        overrides[questionId] = {
+          subject: entry.subject,
+          chapterId: entry.chapterId
+        };
+      });
+    } catch (error) {
+      /* localStorage 可能被停用；不影響本次瀏覽。 */
+    }
+    return overrides;
+  }
+
+  function savePracticeOverrides() {
+    try {
+      if (Object.keys(practiceOverrides).length) {
+        window.localStorage.setItem(PRACTICE_OVERRIDES_KEY, JSON.stringify(practiceOverrides));
+      } else {
+        window.localStorage.removeItem(PRACTICE_OVERRIDES_KEY);
+      }
+    } catch (error) {
+      /* localStorage 可能被停用；不影響本次瀏覽。 */
+    }
+  }
+
+  function contentChapterEntry(chapterId) {
+    if (!chapterId || !content || !Array.isArray(content.subjects)) {
+      return null;
+    }
+    for (let i = 0; i < content.subjects.length; i += 1) {
+      const subject = content.subjects[i];
+      const chapters = Array.isArray(subject.chapters) ? subject.chapters : [];
+      for (let j = 0; j < chapters.length; j += 1) {
+        if (chapters[j].id === chapterId) {
+          return { chapter: chapters[j], subjectId: subject.id };
+        }
+      }
+    }
+    return null;
+  }
+
+  function practicePrimaryChapterId(question) {
+    if (!question) {
+      return "";
+    }
+    const sourceIds = Array.isArray(question.sourceIds) && question.sourceIds.length
+      ? question.sourceIds
+      : (question.sourceId ? [question.sourceId] : []);
+    return sourceIds[0] || "";
+  }
+
+  function practiceOriginalScope(question) {
+    let original = practiceOriginalScopes.get(question);
+    if (original) {
+      return original;
+    }
+    original = {
+      subject: question.subject,
+      sourceId: question.sourceId,
+      sourceIds: Array.isArray(question.sourceIds) ? question.sourceIds.slice() : null,
+      sourceRefs: Array.isArray(question.sourceRefs)
+        ? question.sourceRefs.map(function (ref) { return Object.assign({}, ref); })
+        : null
+    };
+    practiceOriginalScopes.set(question, original);
+    return original;
+  }
+
+  function validPracticeOverride(questionId) {
+    const entry = practiceOverrides[questionId];
+    if (!entry || !practiceSubjectMap.has(entry.subject)) {
+      return null;
+    }
+    const found = contentChapterEntry(entry.chapterId);
+    if (!found || found.subjectId !== entry.subject) {
+      return null;
+    }
+    return entry;
+  }
+
+  function applyPracticeQuestionOverride(question) {
+    const original = practiceOriginalScope(question);
+    const override = validPracticeOverride(question.id);
+    if (!override) {
+      question.subject = original.subject;
+      if (original.sourceId === undefined) {
+        delete question.sourceId;
+      } else {
+        question.sourceId = original.sourceId;
+      }
+      if (original.sourceIds) {
+        question.sourceIds = original.sourceIds.slice();
+      } else {
+        delete question.sourceIds;
+      }
+      if (original.sourceRefs) {
+        question.sourceRefs = original.sourceRefs.map(function (ref) { return Object.assign({}, ref); });
+      } else {
+        delete question.sourceRefs;
+      }
+      return;
+    }
+    const originalRefs = original.sourceRefs || [];
+    const sameRef = originalRefs.find(function (ref) {
+      return ref && ref.chapterId === override.chapterId;
+    });
+    const template = sameRef || originalRefs[0] || {};
+    question.subject = override.subject;
+    question.sourceId = override.chapterId;
+    question.sourceIds = [override.chapterId];
+    question.sourceRefs = [Object.assign({}, template, {
+      chapterId: override.chapterId,
+      sectionIndex: sameRef && typeof sameRef.sectionIndex === "number" ? sameRef.sectionIndex : 1
+    })];
+  }
+
   function loadPracticeFilterState() {
     try {
       const raw = window.localStorage.getItem(PRACTICE_FILTER_KEY);
@@ -4871,6 +5009,267 @@
     return '<button class="btn btn-small past-exam-answers-reset' + (practiceAnswersCleared ? " is-restore" : "") + '" type="button" data-practice-answers-reset aria-pressed="' + practiceAnswersCleared + '"' + (disabled ? " disabled" : "") + ' title="' + title + '">' + (practiceAnswersCleared ? "恢復已答" : "全部未答") + "</button>";
   }
 
+  function renderPracticeEditScopeButton() {
+    return '<button class="btn btn-small" type="button" data-practice-edit-scope title="編輯此題的科目與章節">編輯題目</button>';
+  }
+
+  function scopeEditorSubjectButtons() {
+    const subjects = content && Array.isArray(content.subjects) ? content.subjects : [];
+    return subjects.map(function (subject) {
+      const active = scopeEditorState && subject.id === scopeEditorState.subject;
+      return '<button class="past-exam-chip scope-editor-subject' + (active ? " is-active" : "") + '" type="button" data-scope-subject="' + escapeHtml(subject.id) + '" aria-pressed="' + active + '">' + escapeHtml(subject.name) + "</button>";
+    }).join("");
+  }
+
+  function scopeEditorChapterButtons() {
+    if (!scopeEditorState || !content || !Array.isArray(content.subjects)) {
+      return "";
+    }
+    const subject = content.subjects.find(function (item) {
+      return item.id === scopeEditorState.subject;
+    });
+    const chapters = subject && Array.isArray(subject.chapters) ? subject.chapters : [];
+    return chapters.map(function (chapter) {
+      const active = chapter.id === scopeEditorState.chapterId;
+      const label = chapterLabel(chapter) + " " + chapter.title;
+      return '<button class="subject-quick-nav-num scope-editor-chapter' + (active ? " is-active" : "") + '" type="button" data-scope-chapter="' + escapeHtml(chapter.id) + '" data-tooltip="' + escapeHtml(label) + '" aria-label="' + escapeHtml(label) + '" aria-pressed="' + active + '">' + escapeHtml(padNumber(chapter.number)) + "</button>";
+    }).join("");
+  }
+
+  function scopeEditorMarkup(question) {
+    const session = practiceSessionMap.get(question.sessionId) || {};
+    const subject = practiceSubjectMap.get(scopeEditorState.subject) || {};
+    const meta = [
+      session.label || (question.year + " 年第 " + question.session + " 次"),
+      subject.short || subject.name || scopeEditorState.subject,
+      "第 " + question.number + " 題"
+    ].filter(Boolean).join(" · ");
+    const stem = String(question.stem || "");
+    const preview = stem.length > 110 ? stem.slice(0, 110) + "…" : stem;
+    return [
+      '<div class="search-panel scope-editor-panel" role="dialog" aria-modal="true" aria-labelledby="scope-editor-title" tabindex="-1">',
+      '  <div class="search-head">',
+      "    <div>",
+      '      <p class="eyebrow">編輯題目</p>',
+      '      <h2 id="scope-editor-title">設定題目範圍</h2>',
+      "    </div>",
+      '    <button class="icon-btn" type="button" data-scope-close aria-label="關閉編輯題目">✕</button>',
+      "  </div>",
+      '  <p class="scope-editor-question">' + escapeHtml(meta) + "</p>",
+      '  <p class="scope-editor-stem">' + escapeHtml(preview) + "</p>",
+      '  <div class="scope-editor-row">',
+      '    <span class="scope-editor-label">科目</span>',
+      '    <div class="past-exam-chips scope-editor-subjects" id="scope-editor-subjects">' + scopeEditorSubjectButtons() + "</div>",
+      "  </div>",
+      '  <div class="scope-editor-row">',
+      '    <span class="scope-editor-label">章節</span>',
+      '    <nav class="subject-quick-nav scope-editor-chapters" aria-label="章節">',
+      '      <div class="subject-quick-nav-list" id="scope-editor-chapters">' + scopeEditorChapterButtons() + "</div>",
+      "    </nav>",
+      "  </div>",
+      '  <p class="scope-editor-hint">儲存後會套用到此瀏覽器的考古題分類、章節範圍與統計，不會修改原始題庫。</p>',
+      '  <div class="scope-editor-actions">',
+      '    <button class="btn" type="button" data-scope-cancel>取消</button>',
+      '    <button class="btn btn-primary" type="button" data-scope-save>儲存</button>',
+      "  </div>",
+      "</div>"
+    ].join("");
+  }
+
+  function refreshScopeEditor() {
+    if (!scopeEditor || !scopeEditorState) {
+      return;
+    }
+    const subjects = scopeEditor.querySelector("#scope-editor-subjects");
+    const chapters = scopeEditor.querySelector("#scope-editor-chapters");
+    if (subjects) {
+      subjects.innerHTML = scopeEditorSubjectButtons();
+    }
+    if (chapters) {
+      chapters.innerHTML = scopeEditorChapterButtons();
+    }
+  }
+
+  function syncScopeEditorSelection() {
+    if (!scopeEditor || !scopeEditorState) {
+      return;
+    }
+    scopeEditor.querySelectorAll("[data-scope-subject]").forEach(function (button) {
+      const active = button.dataset.scopeSubject === scopeEditorState.subject;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    scopeEditor.querySelectorAll("[data-scope-chapter]").forEach(function (button) {
+      const active = button.dataset.scopeChapter === scopeEditorState.chapterId;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  function openPracticeScopeEditor() {
+    if (!practiceState) {
+      return;
+    }
+    const questions = practiceFilteredQuestions();
+    const question = questions[practiceState.index];
+    if (!question) {
+      return;
+    }
+    closePracticeScopeEditor();
+    let subjectId = practiceSubjectMap.has(question.subject) ? question.subject : "";
+    if (!subjectId && content && Array.isArray(content.subjects) && content.subjects.length) {
+      subjectId = content.subjects[0].id;
+    }
+    const currentChapter = contentChapterEntry(practicePrimaryChapterId(question));
+    let chapterId = currentChapter && currentChapter.subjectId === subjectId ? currentChapter.chapter.id : "";
+    if (!chapterId && content && Array.isArray(content.subjects)) {
+      const subject = content.subjects.find(function (item) { return item.id === subjectId; });
+      chapterId = subject && subject.chapters && subject.chapters[0] ? subject.chapters[0].id : "";
+    }
+    scopeEditorState = {
+      questionId: question.id,
+      subject: subjectId,
+      chapterId: chapterId
+    };
+    scopeEditorReturnFocus = document.activeElement;
+    scopeEditor = document.createElement("div");
+    scopeEditor.className = "search-overlay scope-editor-overlay";
+    scopeEditor.innerHTML = scopeEditorMarkup(question);
+    document.body.appendChild(scopeEditor);
+    document.body.classList.add("scope-editor-open");
+    scopeEditor.addEventListener("click", handleScopeEditorClick);
+    scopeEditor.addEventListener("keydown", handleScopeEditorKeydown);
+    const panel = scopeEditor.querySelector(".scope-editor-panel");
+    if (panel) {
+      panel.focus({ preventScroll: true });
+    }
+  }
+
+  function closePracticeScopeEditor() {
+    if (!scopeEditor) {
+      return;
+    }
+    scopeEditor.remove();
+    scopeEditor = null;
+    scopeEditorState = null;
+    document.body.classList.remove("scope-editor-open");
+    const target = scopeEditorReturnFocus;
+    scopeEditorReturnFocus = null;
+    if (target && target.isConnected && typeof target.focus === "function") {
+      target.focus({ preventScroll: true });
+    }
+  }
+
+  function handleScopeEditorClick(event) {
+    const target = event.target && event.target.closest ? event.target : null;
+    if (!target || !scopeEditor || !scopeEditorState) {
+      return;
+    }
+    const subjectButton = target.closest("[data-scope-subject]");
+    if (subjectButton) {
+      const nextSubject = subjectButton.dataset.scopeSubject || "";
+      if (nextSubject && nextSubject !== scopeEditorState.subject) {
+        scopeEditorState.subject = nextSubject;
+        const subject = content.subjects.find(function (item) { return item.id === nextSubject; });
+        scopeEditorState.chapterId = subject && subject.chapters && subject.chapters[0] ? subject.chapters[0].id : "";
+        refreshScopeEditor();
+        const active = scopeEditor.querySelector('[data-scope-subject="' + nextSubject + '"]');
+        if (active) {
+          active.focus({ preventScroll: true });
+        }
+      }
+      return;
+    }
+    const chapterButton = target.closest("[data-scope-chapter]");
+    if (chapterButton) {
+      scopeEditorState.chapterId = chapterButton.dataset.scopeChapter || "";
+      syncScopeEditorSelection();
+      return;
+    }
+    if (target.closest("[data-scope-save]")) {
+      event.preventDefault();
+      savePracticeScopeEditor();
+      return;
+    }
+    if (target.closest("[data-scope-cancel]") || target.closest("[data-scope-close]") || event.target === scopeEditor) {
+      event.preventDefault();
+      closePracticeScopeEditor();
+    }
+  }
+
+  function handleScopeEditorKeydown(event) {
+    if (!scopeEditor) {
+      return;
+    }
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closePracticeScopeEditor();
+      return;
+    }
+    if (event.key !== "Tab") {
+      return;
+    }
+    const panel = scopeEditor.querySelector(".scope-editor-panel");
+    const focusables = Array.from(scopeEditor.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')).filter(function (element) {
+      return element.offsetParent !== null;
+    });
+    if (!focusables.length) {
+      return;
+    }
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === panel)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  function savePracticeScopeEditor() {
+    if (!practiceState || !scopeEditorState) {
+      return;
+    }
+    const questionId = scopeEditorState.questionId;
+    const subjectId = scopeEditorState.subject;
+    const chapterId = scopeEditorState.chapterId;
+    const chapterEntry = contentChapterEntry(chapterId);
+    if (!chapterEntry || chapterEntry.subjectId !== subjectId) {
+      toast("請選擇章節");
+      return;
+    }
+    const question = practiceQuestions.find(function (item) {
+      return item.id === questionId;
+    });
+    if (!question) {
+      closePracticeScopeEditor();
+      return;
+    }
+    const original = practiceOriginalScope(question);
+    const originalChapterId = practicePrimaryChapterId(original);
+    const isOriginal = subjectId === original.subject && chapterId === originalChapterId;
+    if (isOriginal) {
+      delete practiceOverrides[questionId];
+    } else {
+      practiceOverrides[questionId] = { subject: subjectId, chapterId: chapterId };
+    }
+    savePracticeOverrides();
+    closePracticeScopeEditor();
+    hydrateData();
+    practiceSyncTopic();
+    practiceLoadCurrent(practiceFilteredQuestions());
+    const rows = document.getElementById("past-exam-filter-rows");
+    if (rows) {
+      rows.innerHTML = renderPracticeFilters();
+    }
+    practiceSyncFilterChips();
+    practiceRefreshTopicRow();
+    practiceRefreshPastSearch(true);
+    practiceRefreshPanel(true);
+    toast(isOriginal ? "已恢復官方題目範圍" : "已儲存題目範圍");
+  }
+
   function practiceTopicBaseQuestions() {
     if (!practiceState) {
       return [];
@@ -5146,6 +5545,7 @@
       renderPracticeModeToggle(),
       '<div class="past-exam-toolbar-actions">',
       '  <span class="past-exam-score">已答 <strong>' + score.answered + "</strong> / " + questions.length + " · 答對 <strong>" + score.correct + "</strong></span>",
+      renderPracticeEditScopeButton(),
       renderPracticeAnswersResetButton(),
       "</div>",
       "</div>",
@@ -7466,6 +7866,13 @@
       return true;
     }
 
+    const editScopeButton = event.target.closest("[data-practice-edit-scope]");
+    if (editScopeButton) {
+      event.preventDefault();
+      openPracticeScopeEditor();
+      return true;
+    }
+
     const modeButton = event.target.closest("[data-practice-mode]");
     if (modeButton) {
       event.preventDefault();
@@ -8866,7 +9273,7 @@
       "      <li>若發現錯誤，請以主管機關公告與正式教材為最終依據。</li>",
       "    </ul>",
       "    <h2>進度與隱私</h2>",
-      "    <p>章節完成進度、考古題作答紀錄與考古題年度／科目篩選只儲存在瀏覽器的 localStorage；「複習題」清單儲存在瀏覽器 IndexedDB（<code>analyst-review-db</code>），都不會傳送到任何伺服器。清除瀏覽器資料、到「複習題」按清空，或按下方按鈕，即可重置。</p>",
+      "    <p>章節完成進度、考古題作答紀錄、考古題年度／科目篩選與題目科目／章節編輯只儲存在瀏覽器的 localStorage；「複習題」清單儲存在瀏覽器 IndexedDB（<code>analyst-review-db</code>），都不會傳送到任何伺服器。清除瀏覽器資料、到「複習題」按清空，或按下方按鈕，即可重置。</p>",
       '    <p><button class="btn btn-small" type="button" data-action="reset-progress">清除章節進度</button> <button class="btn btn-small" type="button" data-action="reset-practice-progress">清除考古題紀錄</button></p>',
       "    <h2>免責聲明</h2>",
       "    <p>" + escapeHtml(content.meta.disclaimer) + "</p>",
@@ -10547,6 +10954,7 @@
         writtenFuzzyQuery = "";
       }
       closeSearch();
+      closePracticeScopeEditor();
       hydrateData();
       practiceState = null;
       writtenState = null;
@@ -10879,6 +11287,7 @@
   /* ----------------------------- init ----------------------------- */
 
   window.__softRefreshApp = function () {
+    closePracticeScopeEditor();
     hydrateData();
     practiceState = null;
     writtenState = null;
