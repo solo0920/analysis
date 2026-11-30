@@ -4875,12 +4875,12 @@
       '  <span class="past-exam-filter-label">年度</span>',
       '  <div class="past-exam-chips">' + yearButtons + "</div>",
       "</div>",
-      '<div class="past-exam-filter-row">',
+      '<div class="past-exam-filter-row past-exam-filter-row-subject">',
       '  <span class="past-exam-filter-label">科目</span>',
       '  <div class="past-exam-chips">' + subjectButtons + "</div>",
+      '  <div class="past-exam-filter-summary" id="past-exam-filter-summary">' + practiceSummaryHtml() + "</div>",
       "</div>",
-      renderPracticeTopicRow(),
-      '<div class="past-exam-filter-summary" id="past-exam-filter-summary">' + practiceSummaryHtml() + "</div>"
+      renderPracticeTopicRow()
     ].join("");
   }
 

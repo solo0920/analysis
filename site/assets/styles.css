@@ -6900,6 +6900,23 @@ html.is-search-jump {
   color: var(--ink);
 }
 
+.past-exam-filter-row-subject {
+  align-items: center;
+}
+
+.past-exam-filter-row-subject .past-exam-chips {
+  flex: 1 1 auto;
+}
+
+.past-exam-filter-row-subject .past-exam-filter-summary {
+  flex: 0 0 auto;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border-top: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
 .past-exam-panel {
   margin-top: 26px;
 }
@@ -12986,5 +13003,17 @@ html.is-routing body {
 @media (max-width: 900px) {
   .exam-search-detail > .past-exam-search-shell {
     margin-bottom: 10px;
+  }
+}
+
+
+@media (max-width: 900px) {
+  .past-exam-filter-row-subject {
+    align-items: stretch;
+  }
+
+  .past-exam-filter-row-subject .past-exam-filter-summary {
+    margin: 2px 0 0 auto;
+    white-space: normal;
   }
 }
