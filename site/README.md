@@ -625,6 +625,8 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 
 2026-11-29 搜尋結果加入深層連結與字串標示：章節結果的 `href` 會附上 `highlight`（查詢字串），小節、名詞卡與圖表另附 `target`（DOM ID）；點選後由路由跳到目標位置，將可見文字中的查詢字串包成 `mark.search-highlight`（白色底＋細邊框；淺色主題保留原字色，深色主題改深字），最多標示 30 處，並跳過 KaTeX、SVG、`sr-only` 與既有標記。章節層級結果會在 `.chapter-content` 內找第一個命中處；搜尋跳轉暫時套用 `html.is-search-jump` 關閉平滑捲動，讓長章節也能立即定位。`#/chapter/investment-17?section=2` 搜尋「資訊比率」實測跳到表格列並標示，`macro-03` 的「跨代利他」與「跨期預算限制」分別跳到小節與名詞卡。390px／1280px、深淺主題、`file://` 實測標記在視窗內、0 水平溢出、0 console errors；`check-ui.js` 新增 search deep-link highlight 檢查。
 
+2026-11-30 將 `#/past-exams` 的題庫模糊搜尋框從上方篩選卡移到右側題目詳情區最上方（`.exam-search-detail` 內、題目面板之前），篩選列、左側題目列表、練習／瀏覽模式與作答狀態維持不變；搜尋框在桌面與 390px 都位於詳情頂端，實測「存續期間」全部年度 67 筆、0 水平溢出、0 console error。
+
 2026-11-28 在 `#/review` 新增全題目模糊搜尋：上方搜尋框沿用 MiniSearch 前綴／錯字容忍、精確子字串與中文字元 bigram 補位，索引全部選擇題、計算／申論題、考前猜題與整合題；搜尋結果顯示題號、科目與題幹摘要，可直接預覽並按「加入複習題」，已加入的題目顯示勾選。複習題清單為空時仍可使用搜尋；切換科目 tabs 會同步縮小搜尋範圍。`#/review` 路由會載入完整選擇題與計算／申論題分包以支援全題目搜尋，索引只存在記憶體。390px／1280px、深淺主題實測「存款」得到 148 題、可預覽與加入，0 console error；`check-ui.js` 增為 15 條路由。
 
 2026-11-28 把 `#/past-exams` 的題庫模糊搜尋與年度／科目／次別整合在同一張篩選卡（單一 section）：沿用右上角搜尋的精確子字串、MiniSearch 前綴／錯字容忍與中文字元 bigram 補位，只索引目前已載入的選擇題題庫（全部年度時 3,710 題）；年度、科目、次別與原有「範圍內精確篩選」都會套用為 filter，結果列在卡片下方並依相關度排序，點選可直接載入練習面板，Enter 開第一筆、Esc 清除。切換篩選改為原地更新：不觸發 hash 路由、不呼叫 `render()`、不替換 `#main`、不顯示 `#route-loader`，年度分包以 `window.__loadPastYear()` 背景載入並保留搜尋字串、DOM 節點與捲動位置；年度切換保留科目、重設次別、清除精確關鍵字，`history.replaceState()` 同步 `?year=`。390px／1280px、深淺主題與 `file://` 實測「存續期間」在 115 年 3 筆、全部年度 58 筆，「存續其間」5 筆；切換 113 年時 `#main` 子節點 0 次變更、route loader 0 次、scrollY 不變，單一 section、0 `.katex-error`、0 水平溢出；`check-ui.js` 增為 14 條路由、56 組檢查並加入題庫搜尋與無閃爍 smoke test；互動規格見 `specs/003-past-exam-practice/spec.md`。

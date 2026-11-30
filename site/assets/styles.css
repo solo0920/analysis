@@ -12978,3 +12978,13 @@ html.is-routing body {
     margin-top: 16px;
   }
 }
+
+.exam-search-detail > .past-exam-search-shell {
+  margin-bottom: 14px;
+}
+
+@media (max-width: 900px) {
+  .exam-search-detail > .past-exam-search-shell {
+    margin-bottom: 10px;
+  }
+}
