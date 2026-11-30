@@ -6790,7 +6790,7 @@ html.is-search-jump {
 }
 
 .past-exam-filter-rows {
-  padding-top: 16px;
+  padding-top: 0;
 }
 
 .past-exam-filter-rows.is-loading {
