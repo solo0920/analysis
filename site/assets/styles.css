@@ -7672,12 +7672,6 @@ body.scope-editor-open {
   font-size: 0.82rem;
 }
 
-.past-exam-browse-foot {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 16px;
-}
-
 .past-exam-empty {
   padding: 42px 24px;
   border: 1px dashed var(--line-strong);

@@ -5502,8 +5502,7 @@
       '<button class="btn" type="button" data-practice-prev ' + (practiceState.index === 0 ? "disabled" : "") + ">上一題</button>",
       revealed ? '<button class="btn btn-small" type="button" data-practice-retry>重新作答</button>' : "",
       revealed && nextDisabled ? '<button class="btn btn-small" type="button" data-practice-restart>回到第一題</button>' : "",
-      reviewButtonHtml(reviewQuestionKey(question)),
-      '<button class="btn btn-small" type="button" data-practice-reset-range>清除本範圍紀錄</button>'
+      reviewButtonHtml(reviewQuestionKey(question))
     ].join("");
 
     return [
@@ -5640,8 +5639,7 @@
       "</div>",
       "</div>",
       '<div class="past-exam-browse-list">' + pageQuestions.map(renderPracticeBrowseCard).join("") + "</div>",
-      pagination,
-      '<div class="past-exam-browse-foot"><button class="btn btn-small" type="button" data-practice-reset-range>清除本範圍紀錄</button></div>'
+      pagination
     ].join("");
   }
 
@@ -7941,22 +7939,6 @@
       event.preventDefault();
       practiceState.index = 0;
       practiceLoadCurrent(practiceFilteredQuestions());
-      practiceRefreshPanel();
-      return true;
-    }
-
-    const resetRangeButton = event.target.closest("[data-practice-reset-range]");
-    if (resetRangeButton) {
-      event.preventDefault();
-      if (!window.confirm("確定要清除目前篩選範圍的作答紀錄嗎？")) {
-        return true;
-      }
-      practiceFilteredQuestions().forEach(function (question) {
-        practiceState.answers.delete(question.id);
-        practiceClearedAnswerIds.delete(question.id);
-      });
-      savePracticeAnswers();
-      practiceResetCursor(practiceFilteredQuestions());
       practiceRefreshPanel();
       return true;
     }
