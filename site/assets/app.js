@@ -8672,7 +8672,7 @@
       "      <li>若發現錯誤，請以主管機關公告與正式教材為最終依據。</li>",
       "    </ul>",
       "    <h2>進度與隱私</h2>",
-      "    <p>章節完成進度與考古題作答紀錄只儲存在瀏覽器的 localStorage；「複習題」清單儲存在瀏覽器 IndexedDB（<code>analyst-review-db</code>），都不會傳送到任何伺服器。清除瀏覽器資料、到「複習題」按清空，或按下方按鈕，即可重置。</p>",
+      "    <p>章節完成進度、考古題作答紀錄與考古題年度／科目篩選只儲存在瀏覽器的 localStorage；「複習題」清單儲存在瀏覽器 IndexedDB（<code>analyst-review-db</code>），都不會傳送到任何伺服器。清除瀏覽器資料、到「複習題」按清空，或按下方按鈕，即可重置。</p>",
       '    <p><button class="btn btn-small" type="button" data-action="reset-progress">清除章節進度</button> <button class="btn btn-small" type="button" data-action="reset-practice-progress">清除考古題紀錄</button></p>',
       "    <h2>免責聲明</h2>",
       "    <p>" + escapeHtml(content.meta.disclaimer) + "</p>",
