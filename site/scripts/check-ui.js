@@ -1630,6 +1630,60 @@ async function checkAnswersReset(send, events, args) {
   return failed;
 }
 
+async function checkDDMCorrection(send, events, args) {
+  let failed = 0;
+  for (const viewport of [
+    { width: 1280, height: 1000, mobile: false, theme: "light" },
+    { width: 390, height: 900, mobile: true, theme: "dark" }
+  ]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: viewport.width,
+      height: viewport.height,
+      deviceScaleFactor: 1,
+      mobile: viewport.mobile
+    });
+    const problems = [];
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/past-exams?question=109Q1-investment-31") });
+    const ready = await waitFor(send, `document.readyState === "complete" && document.querySelectorAll("#past-exam-panel [data-practice-option]").length === 4`);
+    await evaluate(send, `document.documentElement.setAttribute("data-theme", ${JSON.stringify(viewport.theme)})`);
+    const options = await evaluate(send, `Array.from(document.querySelectorAll("#past-exam-panel [data-practice-option] .past-exam-option-text")).map((node) => node.textContent.trim())`);
+    if (!ready) problems.push("DDM question not ready");
+    if (!options[1] || options[1] !== "94.66 元") problems.push("option B " + JSON.stringify(options[1]));
+    if (options.some(function (text) { return text.indexOf("95.48") !== -1; })) problems.push("old option text remains");
+
+    await evaluate(send, `document.querySelector("[data-practice-submit]").click()`);
+    const revealed = await waitFor(send, `Boolean(document.querySelector("#past-exam-panel .past-exam-analysis-summary"))`);
+    await sleep(300);
+    const state = await evaluate(send, `(() => {
+      const panel = document.querySelector("#past-exam-panel");
+      const summary = panel ? panel.querySelector(".past-exam-analysis-summary") : null;
+      const correct = panel ? panel.querySelector(".past-exam-analysis-list li.is-correct") : null;
+      return {
+        summaryText: summary ? summary.textContent.replace(/\\s+/g, " ").trim() : "",
+        correctText: correct ? correct.textContent.replace(/\\s+/g, " ").trim() : "",
+        displayMath: panel ? panel.querySelectorAll(".katex-display").length : 0,
+        katexErrors: panel ? panel.querySelectorAll(".katex-error").length : 0,
+        summaryScroll: summary ? summary.scrollWidth - summary.clientWidth : 0,
+        panelScroll: panel ? panel.scrollWidth - panel.clientWidth : 0,
+        overflow: document.documentElement.scrollWidth - window.innerWidth
+      };
+    })()`);
+    if (!revealed) problems.push("analysis not revealed");
+    if (state.summaryText.indexOf("Two-stage DDM") === -1 || state.summaryText.indexOf("94.66") === -1) problems.push("analysis summary " + state.summaryText.slice(0, 120));
+    if (state.summaryText.indexOf("95.48") !== -1) problems.push("old analysis value remains");
+    if (state.correctText.indexOf("94.66") === -1) problems.push("correct option analysis " + state.correctText);
+    if (state.displayMath < 3) problems.push("display math " + state.displayMath);
+    if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
+    if (state.summaryScroll > 1 || state.panelScroll > 1) problems.push("analysis overflow " + state.summaryScroll + "/" + state.panelScroll);
+    if (state.overflow > 1) problems.push("page overflow " + state.overflow);
+    if (problems.length) failed += 1;
+    console.log((problems.length ? "FAIL" : "ok  ") + " 109Q1 investment DDM " + viewport.width + "px " + viewport.theme +
+      (problems.length ? " — " + problems.join("; ") : ""));
+  }
+  return failed;
+}
+
 async function checkQuestionScopeEditor(send, events, args) {
   let failed = 0;
   for (const viewport of [
@@ -1841,6 +1895,7 @@ async function main() {
       failed += await checkChapterExamScope(send, events, args);
       failed += await checkAnswersReset(send, events, args);
       failed += await checkQuestionScopeEditor(send, events, args);
+      failed += await checkDDMCorrection(send, events, args);
     } else if (args.only.indexOf("chapter") !== -1) {
       failed += await checkChapterExamScope(send, events, args);
       failed += await checkAnswersReset(send, events, args);
@@ -2178,6 +2233,7 @@ async function main() {
   failed += await checkChapterExamScope(send, events, args);
   failed += await checkAnswersReset(send, events, args);
   failed += await checkQuestionScopeEditor(send, events, args);
+  failed += await checkDDMCorrection(send, events, args);
 
   // Written-exam fuzzy search and in-place filters.
   events.length = 0;
