@@ -70,6 +70,7 @@ PDI &= PI - T_p = C + S
   "investment-05::學習重點 1：CAPM 的假設與市場投資組合": { tex: String.raw`E(R_i)=R_f+\beta_i[E(R_m)-R_f]`, note: "R_f 為無風險利率、E(R_m) 為市場期望報酬、β_i 為系統風險；CAPM 假設投資人可自由借貸且市場無摩擦。" },
   "investment-05::學習重點 2：證券市場線與必要報酬率": { tex: String.raw`\begin{gathered}\beta_i=\frac{\operatorname{Cov}(R_i,R_m)}{\operatorname{Var}(R_m)}\\\alpha=\text{實際報酬}-\text{CAPM 必要報酬}\end{gathered}`, note: "β_i=Cov(R_i,R_m)/Var(R_m)；α 為實際報酬減 CAPM 必要報酬，正 α 代表風險調整後超額報酬。" },
   "investment-05::學習重點 4：套利定價理論與股價變動因素": { tex: String.raw`E(R_i)=R_f+\beta_{i1}\lambda_1+\beta_{i2}\lambda_2+\cdots+\beta_{ik}\lambda_k`, note: "β 為因子敏感度、λ 為因子風險溢酬；k 為因子數。" },
+  "investment-05::學習重點 5：總風險分解（單因子模型）": { tex: String.raw`\sigma_i^2=\beta_i^2\sigma_M^2+\sigma_{\epsilon i}^2`, note: "總風險＝系統風險＋非系統風險；單因子模型假設 Cov(R_M,ε_i)=0。" },
 
   "investment-07::學習重點 1：債券價格與現金流": { tex: String.raw`P = \sum_{t=1}^{n}\frac{C}{(1+y)^t}+\frac{F}{(1+y)^n}`, note: "C 為每期票息、F 為面額、y 為每期殖利率、n 為期數。" },
   "investment-07::學習重點 2：債券收益率衡量": { tex: String.raw`\text{當期收益率}=\frac{\text{每年票面利息}}{\text{目前價格}}`, note: "當期收益率只考慮票息，不考慮資本利得；YTM 為持有至到期的內部報酬率，假設票息按 YTM 再投資。" },

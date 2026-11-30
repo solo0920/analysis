@@ -463,6 +463,114 @@ window.INVESTMENT_SUBJECT = {
           ],
           memory: "CAPM 看一個市場 β，APT 看多個因子；股價等於未來現金流折現，分子看獲利成長，分母看利率與風險。",
           formula: "E(Rᵢ) = R_f + βᵢ₁λ₁ + βᵢ₂λ₂ + … + βᵢₖλₖ（λ 為因子風險溢酬）"
+        },
+        {
+          title: "學習重點 5：總風險分解（單因子模型）",
+          body: [
+            "單因子模型把股票報酬率寫成市場報酬與個股殘差的線性組合：\\(R_i=\\alpha_i+\\beta_iR_M+\\epsilon_i\\)。其中 \\(R_i\\) 為股票 i 的報酬率、\\(R_M\\) 為市場報酬率、\\(\\beta_i\\) 為股票對市場變動的敏感度、\\(\\epsilon_i\\) 為個股殘差。",
+            "核心觀念是：股票報酬率的波動，來自市場因素與個股本身因素兩個部分。將報酬率方程式兩邊同時減去期望值，可得 \\(R_i-E(R_i)=\\beta_i[R_M-E(R_M)]+\\epsilon_i\\)，也就是「個股報酬偏差＝β × 市場報酬偏差＋殘差」。",
+            "對兩邊取變異數，總風險 \\(\\sigma_i^2\\) 可拆成市場風險、殘差風險與共變異數項；在單因子模型假設 \\(\\operatorname{Cov}(R_M,\\epsilon_i)=0\\) 下，共變異數項為 0，得到 \\(\\sigma_i^2=\\beta_i^2\\sigma_M^2+\\sigma_{\\epsilon i}^2\\)。"
+          ],
+          subsections: [
+            {
+              title: "一、從單因子模型開始",
+              body: [
+                "單因子模型（Single-Index Model）：\\(R_i=\\alpha_i+\\beta_iR_M+\\epsilon_i\\)。\\(\\alpha_i\\) 是固定報酬項，\\(\\beta_i\\) 是股票對市場變動的敏感度，\\(\\epsilon_i\\) 是個股殘差（非系統性因素）。",
+                "兩邊同時減去期望值：\\(R_i-E(R_i)=\\beta_i[R_M-E(R_M)]+\\epsilon_i\\)。白話來說，個股報酬偏離期望值的部分，等於 β 乘上市場報酬偏離期望值的部分，再加上個股殘差。"
+              ],
+              table: {
+                title: "單因子模型符號",
+                columns: [
+                  "符號",
+                  "意義"
+                ],
+                rows: [
+                  [
+                    "\\(R_i\\)",
+                    "股票 i 的報酬率"
+                  ],
+                  [
+                    "\\(\\alpha_i\\)",
+                    "股票的固定報酬項"
+                  ],
+                  [
+                    "\\(\\beta_i\\)",
+                    "股票對市場變動的敏感度"
+                  ],
+                  [
+                    "\\(R_M\\)",
+                    "市場報酬率"
+                  ],
+                  [
+                    "\\(\\epsilon_i\\)",
+                    "個股殘差（非系統性因素）"
+                  ]
+                ]
+              },
+              formula: "\\begin{gathered}\\boxed{R_i=\\alpha_i+\\beta_iR_M+\\epsilon_i}\\\\[8pt]\\boxed{R_i-E(R_i)=\\beta_i[R_M-E(R_M)]+\\epsilon_i}\\end{gathered}"
+            },
+            {
+              title: "二、兩邊取變異數與共變異數項",
+              body: [
+                "利用變異數公式 \\(\\operatorname{Var}(X+Y)=\\operatorname{Var}(X)+\\operatorname{Var}(Y)+2\\operatorname{Cov}(X,Y)\\)，對報酬偏差式取變異數：\\(\\sigma_i^2=\\beta_i^2\\sigma_M^2+\\sigma_{\\epsilon i}^2+2\\beta_i\\operatorname{Cov}(R_M,\\epsilon_i)\\)。",
+                "單因子模型假設市場報酬與個股殘差不相關，即 \\(\\operatorname{Cov}(R_M,\\epsilon_i)=0\\)，所以最後一項消失：\\(2\\beta_i\\operatorname{Cov}(R_M,\\epsilon_i)=0\\)，得到總風險分解公式。"
+              ],
+              formula: "\\begin{gathered}\\boxed{\\sigma_i^2=\\beta_i^2\\sigma_M^2+\\sigma_{\\epsilon i}^2+2\\beta_i\\operatorname{Cov}(R_M,\\epsilon_i)}\\\\[8pt]\\boxed{\\operatorname{Cov}(R_M,\\epsilon_i)=0}\\\\[8pt]\\boxed{\\sigma_i^2=\\beta_i^2\\sigma_M^2+\\sigma_{\\epsilon i}^2}\\end{gathered}"
+            },
+            {
+              title: "三、系統風險與非系統風險",
+              body: [
+                "系統風險 \\(\\beta_i^2\\sigma_M^2\\)：來自整體市場波動，無法透過分散投資完全消除。",
+                "非系統風險 \\(\\sigma_{\\epsilon i}^2\\)：來自個別公司的因素，可以透過分散投資降低。",
+                "因此，單因子模型把總風險寫成「系統風險＋非系統風險」：\\(\\sigma_i^2=\\beta_i^2\\sigma_M^2+\\sigma_{\\epsilon i}^2\\)。"
+              ],
+              formula: "\\boxed{\\underbrace{\\sigma_i^2}_{\\text{總風險}}=\\underbrace{\\beta_i^2\\sigma_M^2}_{\\text{系統風險}}+\\underbrace{\\sigma_{\\epsilon i}^2}_{\\text{非系統風險}}}"
+            },
+            {
+              title: "四、數值驗證與考試易混淆",
+              body: [
+                "已知 \\(\\beta_i=1.4\\)、市場變異數 \\(\\sigma_M^2=0.09\\)、殘差變異數 \\(\\sigma_{\\epsilon i}^2=0.10\\)。總風險為 \\(1.4^2\\times0.09+0.10=0.1764+0.10=0.2764\\)。",
+                "考試最容易混淆的是 Beta 必須平方。因為 \\(\\operatorname{Var}(aX)=a^2\\operatorname{Var}(X)\\)，所以 Beta 是 1.4 時，系統風險要用 \\(1.4^2\\)，而不是直接乘以 1.4。",
+                "記憶重點：報酬率用 Beta 乘市場報酬率；變異數用 Beta 平方乘市場變異數；單因子模型下，總風險＝系統風險＋非系統風險。"
+              ],
+              formula: "\\begin{gathered}\\boxed{\\sigma_i^2=1.4^2\\times0.09+0.10}\\\\\\boxed{\\sigma_i^2=0.1764+0.10=0.2764}\\end{gathered}"
+            }
+          ],
+          terms: [
+            [
+              "單因子模型（Single-Index Model）",
+              "以市場報酬與個股殘差解釋股票報酬率的模型。"
+            ],
+            [
+              "總風險（Total Risk）",
+              "股票報酬率的變異數 \\(\\sigma_i^2\\)，包含系統與非系統風險。"
+            ],
+            [
+              "系統風險（Systematic Risk）",
+              "由整體市場波動造成，無法透過分散投資完全消除；以 \\(\\beta_i^2\\sigma_M^2\\) 衡量。"
+            ],
+            [
+              "非系統風險（Unsystematic Risk）",
+              "個別公司因素造成，可透過分散投資降低；以 \\(\\sigma_{\\epsilon i}^2\\) 衡量。"
+            ],
+            [
+              "殘差（Residual）",
+              "單因子模型無法由市場報酬解釋的個股報酬部分 \\(\\epsilon_i\\)。"
+            ],
+            [
+              "市場變異數",
+              "市場報酬率的變異數 \\(\\sigma_M^2\\)。"
+            ]
+          ],
+          points: [
+            "單因子模型：\\(R_i=\\alpha_i+\\beta_iR_M+\\epsilon_i\\)。",
+            "取變異數後，總風險＝系統風險＋非系統風險：\\(\\sigma_i^2=\\beta_i^2\\sigma_M^2+\\sigma_{\\epsilon i}^2\\)。",
+            "關鍵假設是 \\(\\operatorname{Cov}(R_M,\\epsilon_i)=0\\)，所以共變異數項消失。",
+            "變異數計算要用 Beta 平方：\\(\\operatorname{Var}(aX)=a^2\\operatorname{Var}(X)\\)。",
+            "系統風險無法分散，非系統風險可以透過分散降低。"
+          ],
+          memory: "報酬用 Beta，變異數用 Beta 平方；總風險＝系統風險＋非系統風險。",
+          formula: "\\sigma_i^2=\\beta_i^2\\sigma_M^2+\\sigma_{\\epsilon i}^2"
         }
       ]
     },
@@ -848,52 +956,52 @@ window.INVESTMENT_SUBJECT = {
           formula: "買權到期內在價值 = max(S_T − K, 0)；賣權到期內在價值 = max(K − S_T, 0)（未扣權利金；損益 = 到期內在價值 − 權利金）"
         },
         {
-          "title": "學習重點 3：二項式選擇權定價",
-          "body": [
+          title: "學習重點 3：二項式選擇權定價",
+          body: [
             "二項式定價模型假設每一期標的物價格只有兩種可能：上漲（Up）或下跌（Down），利用無套利原則及風險中立評價法，計算選擇權理論價格。",
             "以下以一期模型說明；多期模型則從到期日往回逐期遞推，美式選擇權還要在每個節點比較立即履約與繼續持有。"
           ],
-          "subsections": [
+          subsections: [
             {
-              "title": "基本公式：股價與到期價值",
-              "body": [
+              title: "基本公式：股價與到期價值",
+              body: [
                 "假設目前股價為 \\(S_0\\)，一期後股價可能上漲至 \\(S_u\\)，或下跌至 \\(S_d\\)，其中 \\(S_u=S_0u\\)、\\(S_d=S_0d\\)，且 \\(u>1\\)、\\(0<d<1\\)。",
                 "買權到期價值：\\(C_u=\\max(S_u-K,0)\\)、\\(C_d=\\max(S_d-K,0)\\)。",
                 "賣權到期價值：\\(P_u=\\max(K-S_u,0)\\)、\\(P_d=\\max(K-S_d,0)\\)。"
               ],
-              "formula": "\\begin{gathered}S_u=S_0u\\\\S_d=S_0d\\\\C_u=\\max(S_u-K,0)\\\\C_d=\\max(S_d-K,0)\\\\P_u=\\max(K-S_u,0)\\\\P_d=\\max(K-S_d,0)\\end{gathered}"
+              formula: "\\begin{gathered}S_u=S_0u\\\\S_d=S_0d\\\\C_u=\\max(S_u-K,0)\\\\C_d=\\max(S_d-K,0)\\\\P_u=\\max(K-S_u,0)\\\\P_d=\\max(K-S_d,0)\\end{gathered}"
             },
             {
-              "title": "風險中立定價公式",
-              "body": [
+              title: "風險中立定價公式",
+              body: [
                 "風險中立機率為 \\(q=\\frac{e^{r\\Delta t}-d}{u-d}\\)，其中 \\(r\\) 為連續複利無風險利率、\\(\\Delta t\\) 為一期的年數。",
                 "買權價格 \\(C_0=e^{-r\\Delta t}[qC_u+(1-q)C_d]\\)；賣權價格 \\(P_0=e^{-r\\Delta t}[qP_u+(1-q)P_d]\\)。",
                 "無套利條件為 \\(d<e^{r\\Delta t}<u\\)，因此 \\(0<q<1\\)。"
               ],
-              "formula": "\\begin{gathered}\\boxed{q=\\frac{e^{r\\Delta t}-d}{u-d}}\\\\\\boxed{C_0=e^{-r\\Delta t}[qC_u+(1-q)C_d]}\\\\\\boxed{P_0=e^{-r\\Delta t}[qP_u+(1-q)P_d]}\\end{gathered}"
+              formula: "\\begin{gathered}\\boxed{q=\\frac{e^{r\\Delta t}-d}{u-d}}\\\\\\boxed{C_0=e^{-r\\Delta t}[qC_u+(1-q)C_d]}\\\\\\boxed{P_0=e^{-r\\Delta t}[qP_u+(1-q)P_d]}\\end{gathered}"
             },
             {
-              "title": "計算範例",
-              "body": [
+              title: "計算範例",
+              body: [
                 "假設現股價格 \\(S_0=100\\)、履約價格 \\(K=100\\)、上漲因子 \\(u=1.2\\)、下跌因子 \\(d=0.8\\)、一期無風險利率 \\(r=5\\%\\)（連續複利）、到期時間 \\(\\Delta t=1\\) 年。",
                 "步驟一：到期股價 \\(S_u=100(1.2)=120\\)、\\(S_d=100(0.8)=80\\)。步驟二：買權到期價值 \\(C_u=\\max(120-100,0)=20\\)、\\(C_d=\\max(80-100,0)=0\\)。",
                 "步驟三：風險中立機率 \\(q=\\frac{e^{0.05}-0.8}{1.2-0.8}\\approx0.6282\\)。步驟四：買權理論價格 \\(C_0=e^{-0.05}[0.6282(20)+0.3718(0)]\\approx11.95\\)。"
               ],
-              "formula": "\\begin{aligned}C_0&=e^{-0.05}[0.6282(20)+0.3718(0)]\\\\&\\approx\\boxed{11.95}\\end{aligned}"
+              formula: "\\begin{aligned}C_0&=e^{-0.05}[0.6282(20)+0.3718(0)]\\\\&\\approx\\boxed{11.95}\\end{aligned}"
             },
             {
-              "title": "二項式與 Black–Scholes 比較",
-              "body": [
+              title: "二項式與 Black–Scholes 比較",
+              body: [
                 "兩者都以無套利與風險中立評價為核心，但股價假設、計算方式與可處理的選擇權類型不同。"
               ],
-              "table": {
-                "title": "比較表",
-                "columns": [
+              table: {
+                title: "比較表",
+                columns: [
                   "比較項目",
                   "二項式模型",
                   "Black–Scholes 模型"
                 ],
-                "rows": [
+                rows: [
                   [
                     "股價假設",
                     "每期上漲或下跌",
@@ -920,18 +1028,18 @@ window.INVESTMENT_SUBJECT = {
                     "歐式選擇權快速估價"
                   ]
                 ],
-                "note": "二項式模型在期數增加時可逼近 Black–Scholes；美式選擇權是二項式模型的重要優勢。"
+                note: "二項式模型在期數增加時可逼近 Black–Scholes；美式選擇權是二項式模型的重要優勢。"
               }
             },
             {
-              "title": "考試重點與美式選擇權",
-              "body": [
+              title: "考試重點與美式選擇權",
+              body: [
                 "二項式模型的核心是「風險中立機率 × 到期價值的期望值，再以無風險利率折現」。",
                 "若為美式選擇權，每個節點還必須比較「立即履約價值」與「繼續持有價值」，取兩者較大者；這是基本 BS 公式無法直接處理的部分。"
               ]
             }
           ],
-          "terms": [
+          terms: [
             [
               "二項式選擇權定價模型",
               "假設每期股價只有上漲或下跌兩種可能，以風險中立機率折現到期期望值的定價模型。"
@@ -949,14 +1057,14 @@ window.INVESTMENT_SUBJECT = {
               "\\(d<e^{r\\Delta t}<u\\)，確保風險中立機率 q 介於 0 與 1。"
             ]
           ],
-          "points": [
+          points: [
             "風險中立機率 q 必須介於 0 與 1；無套利條件為 d < e^{rΔt} < u。",
             "二項式價格＝折現後的風險中立期望值。",
             "美式選擇權要在每個節點比較立即履約與繼續持有價值。",
             "多期模型由到期日往後逐期遞推；期數越多，越接近連續時間模型。"
           ],
-          "memory": "二項式：先算 u、d 與到期價值，再算 q，最後折現；美式每個節點取 max(履約, 持有)。",
-          "formula": "q=(e^(rΔt)−d)/(u−d)；C0=e^(−rΔt)[qCu+(1−q)Cd]；P0=e^(−rΔt)[qPu+(1−q)Pd]"
+          memory: "二項式：先算 u、d 與到期價值，再算 q，最後折現；美式每個節點取 max(履約, 持有)。",
+          formula: "q=(e^(rΔt)−d)/(u−d)；C0=e^(−rΔt)[qCu+(1−q)Cd]；P0=e^(−rΔt)[qPu+(1−q)Pd]"
         },
         {
           title: "學習重點 4：Black–Scholes 定價與 Greeks",
@@ -986,17 +1094,17 @@ window.INVESTMENT_SUBJECT = {
           },
           subsections: [
             {
-              "title": "BS 公式重點：現貨項、履約成本項與風險中立機率",
-              "body": [
+              title: "BS 公式重點：現貨項、履約成本項與風險中立機率",
+              body: [
                 "買權公式 \\(C=S_0N(d_1)-Ke^{-rT}N(d_2)\\) 可拆成兩塊：\\(S_0N(d_1)\\) 是「標的物價值項」，代表買權所連結的現貨價值；\\(Ke^{-rT}N(d_2)\\) 是「履約成本項」，代表到期支付履約價的折現成本。買權價格就是「現貨項 − 履約成本」。",
                 "賣權公式 \\(P=Ke^{-rT}N(-d_2)-S_0N(-d_1)\\) 方向相反：先把履約價折現項放在前面，再減去標的物價值項。也就是「履約價折現 − 標的物價值」。",
                 "重要觀念：\\(N(d_1)\\)、\\(N(d_2)\\) 不是單純直覺下的獲利機率，而是 BS 模型在「風險中立定價」下的累積標準常態分配函數值，分別對應不同的定價項。\\(N(d_2)\\) 可解讀為風險中立下買權到期為價內（履約）的機率；\\(N(d_1)\\) 則是現貨項的權重，也等於買權 Delta。",
                 "賣權使用 \\(N(-d_1)\\)、\\(N(-d_2)\\)，可用 \\(N(-x)=1-N(x)\\) 轉換。折現只作用在履約價 \\(K\\) 上；\\(S_0\\) 已經是現在的現貨價格，不需要再折現。"
               ],
-              "table": {
-                "title": "Call／Put 公式拆解",
-                "columns": ["項目", "買權 Call", "賣權 Put"],
-                "rows": [
+              table: {
+                title: "Call／Put 公式拆解",
+                columns: ["項目", "買權 Call", "賣權 Put"],
+                rows: [
                   ["公式", "\\(C=S_0N(d_1)-Ke^{-rT}N(d_2)\\)", "\\(P=Ke^{-rT}N(-d_2)-S_0N(-d_1)\\)"],
                   ["第一項（正號）", "標的物價值項 \\(S_0N(d_1)\\)", "履約價折現項 \\(Ke^{-rT}N(-d_2)\\)"],
                   ["第二項（負號）", "履約成本項 \\(Ke^{-rT}N(d_2)\\)", "標的物價值項 \\(S_0N(-d_1)\\)"],
@@ -1004,69 +1112,69 @@ window.INVESTMENT_SUBJECT = {
                   ["一句話直覺", "現貨項 − 履約成本", "履約價折現 − 標的物價值"],
                   ["折現位置", "只有履約價 \\(K\\) 乘上 \\(e^{-rT}\\)", "只有履約價 \\(K\\) 乘上 \\(e^{-rT}\\)"]
                 ],
-                "note": "\\(N(d_1)\\)、\\(N(d_2)\\) 是風險中立測度下的累積標準常態值，不是單純的獲利機率；兩者分別對應不同定價項，不能互換。"
+                note: "\\(N(d_1)\\)、\\(N(d_2)\\) 是風險中立測度下的累積標準常態值，不是單純的獲利機率；兩者分別對應不同定價項，不能互換。"
               },
-              "formula": "\\begin{gathered}\\boxed{C=S_0N(d_1)-Ke^{-rT}N(d_2)}\\\\\\boxed{P=Ke^{-rT}N(-d_2)-S_0N(-d_1)}\\end{gathered}"
+              formula: "\\begin{gathered}\\boxed{C=S_0N(d_1)-Ke^{-rT}N(d_2)}\\\\\\boxed{P=Ke^{-rT}N(-d_2)-S_0N(-d_1)}\\end{gathered}"
             },
             {
-              "title": "Delta（Δ）：現貨價格敏感度",
-              "body": [
+              title: "Delta（Δ）：現貨價格敏感度",
+              body: [
                 "定義：\\(\\Delta=\\partial V/\\partial S_0\\)。",
                 "買權推導：對 \\(C=S_0N(d_1)-Ke^{-rT}N(d_2)\\) 微分，得 \\(\\Delta_C=N(d_1)+S_0\\phi(d_1)\\frac{\\partial d_1}{\\partial S_0}-Ke^{-rT}\\phi(d_2)\\frac{\\partial d_2}{\\partial S_0}\\)。因 \\(\\partial d_1/\\partial S_0=\\partial d_2/\\partial S_0=1/(S_0\\sigma\\sqrt T)\\)，且 \\(S_0\\phi(d_1)=Ke^{-rT}\\phi(d_2)\\)，後兩項抵消，得 \\(\\Delta_C=N(d_1)\\)。",
                 "賣權由平價 \\(P=C+Ke^{-rT}-S_0\\) 得 \\(\\Delta_P=\\Delta_C-1=N(d_1)-1=-N(-d_1)\\)。",
                 "意義：買權 Delta 介於 \\(0\\) 與 \\(1\\)；賣權 Delta 介於 \\(-1\\) 與 \\(0\\)。"
               ],
-              "formula": "\\begin{gathered}\\boxed{\\Delta_C=N(d_1)}\\\\\\boxed{\\Delta_P=N(d_1)-1=-N(-d_1)}\\end{gathered}"
+              formula: "\\begin{gathered}\\boxed{\\Delta_C=N(d_1)}\\\\\\boxed{\\Delta_P=N(d_1)-1=-N(-d_1)}\\end{gathered}"
             },
             {
-              "title": "Gamma（Γ）：Delta 的敏感度",
-              "body": [
+              title: "Gamma（Γ）：Delta 的敏感度",
+              body: [
                 "定義：\\(\\Gamma=\\partial^2V/\\partial S_0^2=\\partial\\Delta/\\partial S_0\\)。",
                 "由買權 Delta \\(\\Delta_C=N(d_1)\\) 再對 \\(S_0\\) 微分，得 \\(\\Gamma_C=\\phi(d_1)\\frac{\\partial d_1}{\\partial S_0}=\\frac{\\phi(d_1)}{S_0\\sigma\\sqrt T}\\)。",
                 "賣權的 Delta 也含 \\(N(d_1)\\)，故 \\(\\Gamma_P=\\Gamma_C\\)。Gamma 衡量股價變動時 Delta 的變化程度；在標準 BS 模型下買權與賣權的 Gamma 相同且為正。"
               ],
-              "formula": "\\boxed{\\Gamma_C=\\Gamma_P=\\frac{\\phi(d_1)}{S_0\\sigma\\sqrt T}}"
+              formula: "\\boxed{\\Gamma_C=\\Gamma_P=\\frac{\\phi(d_1)}{S_0\\sigma\\sqrt T}}"
             },
             {
-              "title": "Vega（ν）：波動性敏感度",
-              "body": [
+              title: "Vega（ν）：波動性敏感度",
+              body: [
                 "定義：\\(\\nu=\\partial V/\\partial\\sigma\\)。",
                 "對買權公式微分：\\(\\frac{\\partial C}{\\partial\\sigma}=S_0\\phi(d_1)\\frac{\\partial d_1}{\\partial\\sigma}-Ke^{-rT}\\phi(d_2)\\frac{\\partial d_2}{\\partial\\sigma}\\)。因 \\(d_2=d_1-\\sigma\\sqrt T\\)，所以 \\(\\frac{\\partial d_2}{\\partial\\sigma}=\\frac{\\partial d_1}{\\partial\\sigma}-\\sqrt T\\)。",
                 "利用 \\(S_0\\phi(d_1)=Ke^{-rT}\\phi(d_2)\\)，含 \\(\\partial d_1/\\partial\\sigma\\) 的項目抵消，得 \\(\\nu_C=S_0\\phi(d_1)\\sqrt T\\)；平價右邊不含 \\(\\sigma\\)，故賣權 Vega 相同。波動性上升會提高買權與賣權價值，兩者 Vega 同為正。"
               ],
-              "formula": "\\boxed{\\nu_C=\\nu_P=S_0\\phi(d_1)\\sqrt T}"
+              formula: "\\boxed{\\nu_C=\\nu_P=S_0\\phi(d_1)\\sqrt T}"
             },
             {
-              "title": "Theta（Θ）：時間敏感度",
-              "body": [
+              title: "Theta（Θ）：時間敏感度",
+              body: [
                 "定義：Theta 衡量選擇權價格隨日曆時間經過的變化。\\(T\\) 是剩餘到期時間，因此 \\(\\Theta=-\\partial V/\\partial T\\)。",
                 "在無股利 BS 模型下，買權 \\(\\Theta_C=-\\frac{S_0\\phi(d_1)\\sigma}{2\\sqrt T}-rKe^{-rT}N(d_2)\\)；賣權 \\(\\Theta_P=-\\frac{S_0\\phi(d_1)\\sigma}{2\\sqrt T}+rKe^{-rT}N(-d_2)\\)。",
                 "意義：買權 Theta 在此模型下為負；賣權 Theta 則不一定為負，深度價內賣權可能因履約價折現效果而為正。"
               ],
-              "formula": "\\begin{gathered}\\boxed{\\Theta_C=-\\frac{S_0\\phi(d_1)\\sigma}{2\\sqrt T}-rKe^{-rT}N(d_2)}\\\\\\boxed{\\Theta_P=-\\frac{S_0\\phi(d_1)\\sigma}{2\\sqrt T}+rKe^{-rT}N(-d_2)}\\end{gathered}"
+              formula: "\\begin{gathered}\\boxed{\\Theta_C=-\\frac{S_0\\phi(d_1)\\sigma}{2\\sqrt T}-rKe^{-rT}N(d_2)}\\\\\\boxed{\\Theta_P=-\\frac{S_0\\phi(d_1)\\sigma}{2\\sqrt T}+rKe^{-rT}N(-d_2)}\\end{gathered}"
             },
             {
-              "title": "Rho（ρ）：利率敏感度",
-              "body": [
+              title: "Rho（ρ）：利率敏感度",
+              body: [
                 "定義：\\(\\rho=\\partial V/\\partial r\\)。",
                 "對 \\(r\\) 微分，買權 \\(\\rho_C=KTe^{-rT}N(d_2)\\)；賣權 \\(\\rho_P=-KTe^{-rT}N(-d_2)\\)。",
                 "意義：利率上升使履約價現值 \\(Ke^{-rT}\\) 下降，對買權有利、對賣權不利，因此買權 Rho 為正、賣權 Rho 為負。"
               ],
-              "formula": "\\begin{gathered}\\boxed{\\rho_C=KTe^{-rT}N(d_2)}\\\\\\boxed{\\rho_P=-KTe^{-rT}N(-d_2)}\\end{gathered}"
+              formula: "\\begin{gathered}\\boxed{\\rho_C=KTe^{-rT}N(d_2)}\\\\\\boxed{\\rho_P=-KTe^{-rT}N(-d_2)}\\end{gathered}"
             },
             {
-              "title": "Greeks 公式總表（考試必背）",
-              "body": [
+              title: "Greeks 公式總表（考試必背）",
+              body: [
                 "其中 \\(\\phi\\) 是標準常態機率密度函數，\\(N\\) 是標準常態累積分配函數。"
               ],
-              "table": {
-                "title": "Greeks 公式總表",
-                "columns": [
+              table: {
+                title: "Greeks 公式總表",
+                columns: [
                   "Greek",
                   "買權 Call",
                   "賣權 Put"
                 ],
-                "rows": [
+                rows: [
                   [
                     "Delta \\(\\Delta\\)",
                     "\\(N(d_1)\\)",
@@ -1093,12 +1201,12 @@ window.INVESTMENT_SUBJECT = {
                     "\\(-KTe^{-rT}N(-d_2)\\)"
                   ]
                 ],
-                "note": "記憶：Delta 一階股價、Gamma 二階股價、Vega 波動性、Theta 剩餘到期時間微分後取負號、Rho 利率。無股利、連續複利、歐式 BS；若支付股利需加入股利殖利率調整。"
+                note: "記憶：Delta 一階股價、Gamma 二階股價、Vega 波動性、Theta 剩餘到期時間微分後取負號、Rho 利率。無股利、連續複利、歐式 BS；若支付股利需加入股利殖利率調整。"
               }
             },
             {
-              "title": "Greeks 數例",
-              "body": [
+              title: "Greeks 數例",
+              body: [
                 "數例：\\(S_0=100\\)、\\(K=100\\)、\\(r=5\\%\\)、\\(\\sigma=20\\%\\)、\\(T=1\\)。則 \\(d_1=0.35\\)、\\(d_2=0.15\\)、\\(N(d_1)=0.6368\\)、\\(N(d_2)=0.5596\\)、\\(\\phi(d_1)=0.3752\\)；買權 \\(C\\approx10.45\\)、賣權 \\(P\\approx5.57\\)，且 \\(C-P=4.88=S_0-Ke^{-rT}\\)。",
                 "Greeks 數值：\\(\\Delta_C\\approx0.6368\\)、\\(\\Delta_P\\approx-0.3632\\)；\\(\\Gamma\\approx0.01876\\)；\\(\\nu\\approx37.52\\)（波動率變動 1.00）；\\(\\Theta_C\\approx-6.41\\)／年、\\(\\Theta_P\\approx-1.66\\)／年；\\(\\rho_C\\approx53.23\\)、\\(\\rho_P\\approx-41.89\\)（利率變動 1.00）。"
               ]
@@ -1449,30 +1557,30 @@ window.INVESTMENT_SUBJECT = {
           formula: ""
         },
         {
-          "title": "學習重點 3：杜邦分析與盈餘品質",
-          "body": [
+          title: "學習重點 3：杜邦分析與盈餘品質",
+          body: [
             "杜邦分析（DuPont Analysis）是將股東權益報酬率（ROE）拆解成不同的財務指標，藉此判斷企業獲利能力來自淨利率、資產運用效率，還是財務槓桿。",
             "三階段適合快速判斷 ROE 的來源；五階段則能進一步區分稅負、利息及營業獲利對 ROE 的影響。考試作答時，應注意使用一致的會計口徑，資產與股東權益通常採用平均餘額。",
             "盈餘品質分析比較淨利與營業現金流，觀察應計項目、一次性收益與會計政策。若淨利成長但現金流未跟上，需注意應收帳款或存貨異常。"
           ],
-          "subsections": [
+          subsections: [
             {
-              "title": "一、三階段杜邦分析（Three-Step DuPont）",
-              "body": [
+              title: "一、三階段杜邦分析（Three-Step DuPont）",
+              body: [
                 "將 ROE 拆解為三個因素：",
                 "淨利率（Net Profit Margin）：\\(\\dfrac{稅後淨利}{營業收入}\\)，衡量企業的獲利能力與成本控制。",
                 "總資產週轉率（Total Asset Turnover）：\\(\\dfrac{營業收入}{平均總資產}\\)，衡量企業運用資產創造營收的效率。",
                 "權益乘數（Equity Multiplier）：\\(\\dfrac{平均總資產}{平均股東權益}\\)，衡量財務槓桿程度；數值愈高，通常財務風險也愈高。",
                 "三者相乘等於 ROE。"
               ],
-              "formula": "\\boxed{ROE=\\underbrace{\\frac{稅後淨利}{營業收入}}_{\\text{淨利率}}\\times\\underbrace{\\frac{營業收入}{平均總資產}}_{\\text{總資產週轉率}}\\times\\underbrace{\\frac{平均總資產}{平均股東權益}}_{\\text{權益乘數}}}",
-              "table": {
-                "title": "三階段分析重點",
-                "columns": [
+              formula: "\\boxed{ROE=\\underbrace{\\frac{稅後淨利}{營業收入}}_{\\text{淨利率}}\\times\\underbrace{\\frac{營業收入}{平均總資產}}_{\\text{總資產週轉率}}\\times\\underbrace{\\frac{平均總資產}{平均股東權益}}_{\\text{權益乘數}}}",
+              table: {
+                title: "三階段分析重點",
+                columns: [
                   "指標變化",
                   "可能代表的意義"
                 ],
-                "rows": [
+                rows: [
                   [
                     "淨利率上升",
                     "成本降低、產品售價提高或獲利能力改善"
@@ -1489,8 +1597,8 @@ window.INVESTMENT_SUBJECT = {
               }
             },
             {
-              "title": "二、五階段杜邦分析（Five-Step DuPont）",
-              "body": [
+              title: "二、五階段杜邦分析（Five-Step DuPont）",
+              body: [
                 "五階段杜邦分析進一步把淨利率拆開，分析企業的營業獲利、利息負擔、所得稅負擔，並保留資產效率及財務槓桿兩項因素。",
                 "① 稅負負擔（Tax Burden）：\\(\\dfrac{稅後淨利}{稅前淨利}\\)，反映所得稅對企業稅後獲利的影響。",
                 "② 利息負擔（Interest Burden）：\\(\\dfrac{稅前淨利}{EBIT}\\)，反映利息等非營業項目對獲利的影響；在一般情況下，利息費用愈高，此比率愈低。",
@@ -1499,21 +1607,21 @@ window.INVESTMENT_SUBJECT = {
                 "⑤ 權益乘數（Equity Multiplier）：\\(\\dfrac{平均總資產}{平均股東權益}\\)，衡量財務槓桿對股東權益報酬率的影響。",
                 "其中 EBIT 為息稅前利益（Earnings Before Interest and Taxes）。五者相乘等於 ROE。"
               ],
-              "formula": "\\boxed{ROE=\\underbrace{\\frac{稅後淨利}{稅前淨利}}_{\\text{稅負負擔}}\\times\\underbrace{\\frac{稅前淨利}{EBIT}}_{\\text{利息負擔}}\\times\\underbrace{\\frac{EBIT}{營業收入}}_{\\text{EBIT 利潤率}}\\times\\underbrace{\\frac{營業收入}{平均總資產}}_{\\text{總資產週轉率}}\\times\\underbrace{\\frac{平均總資產}{平均股東權益}}_{\\text{權益乘數}}}"
+              formula: "\\boxed{ROE=\\underbrace{\\frac{稅後淨利}{稅前淨利}}_{\\text{稅負負擔}}\\times\\underbrace{\\frac{稅前淨利}{EBIT}}_{\\text{利息負擔}}\\times\\underbrace{\\frac{EBIT}{營業收入}}_{\\text{EBIT 利潤率}}\\times\\underbrace{\\frac{營業收入}{平均總資產}}_{\\text{總資產週轉率}}\\times\\underbrace{\\frac{平均總資產}{平均股東權益}}_{\\text{權益乘數}}}"
             },
             {
-              "title": "三、三階段與五階段比較",
-              "body": [
+              title: "三、三階段與五階段比較",
+              body: [
                 "三階段與五階段的差異整理如下："
               ],
-              "table": {
-                "title": "三階段與五階段杜邦比較",
-                "columns": [
+              table: {
+                title: "三階段與五階段杜邦比較",
+                columns: [
                   "比較項目",
                   "三階段杜邦",
                   "五階段杜邦"
                 ],
-                "rows": [
+                rows: [
                   [
                     "第一項",
                     "淨利率",
@@ -1553,15 +1661,15 @@ window.INVESTMENT_SUBJECT = {
               }
             },
             {
-              "title": "四、考試記憶口訣",
-              "body": [
+              title: "四、考試記憶口訣",
+              body: [
                 "三階段：利、轉、槓。淨利率 × 資產週轉率 × 權益乘數。",
                 "五階段：稅、息、營、轉、槓。稅負負擔 × 利息負擔 × EBIT 利潤率 × 資產週轉率 × 權益乘數。",
                 "核心觀念：三階段適合快速判斷 ROE 的來源；五階段則能進一步區分稅負、利息及營業獲利對 ROE 的影響。考試作答時，應注意使用一致的會計口徑，資產與股東權益通常採用平均餘額。"
               ]
             }
           ],
-          "terms": [
+          terms: [
             [
               "杜邦分析",
               "將 ROE 拆解為淨利率、總資產週轉率與權益乘數，進一步判斷報酬來源。"
@@ -1611,7 +1719,7 @@ window.INVESTMENT_SUBJECT = {
               "營業現金流減資本支出，代表可分配現金。"
             ]
           ],
-          "points": [
+          points: [
             "三階段杜邦：ROE = 淨利率 × 總資產週轉率 × 權益乘數。",
             "五階段杜邦：ROE = 稅負負擔 × 利息負擔 × EBIT 利潤率 × 總資產週轉率 × 權益乘數。",
             "ROE 上升可能來自本業改善、資產效率提高或財務槓桿上升，不能只看結果。",
@@ -1620,8 +1728,8 @@ window.INVESTMENT_SUBJECT = {
             "淨利與營業現金流差距擴大是盈餘品質警訊。",
             "杜邦分析可比較不同公司或不同年度的報酬來源。"
           ],
-          "memory": "三階段：利、轉、槓；五階段：稅、息、營、轉、槓。現金沒進來，盈餘要打問號。",
-          "formula": ""
+          memory: "三階段：利、轉、槓；五階段：稅、息、營、轉、槓。現金沒進來，盈餘要打問號。",
+          formula: ""
         }
       ]
     },
