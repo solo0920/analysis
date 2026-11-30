@@ -652,6 +652,51 @@ window.INVESTMENT_SUBJECT = {
           ],
           memory: "共變異數只看共同因子：Beta 乘積乘因子變異數；變異數才加上殘差變異數。F 為市場報酬時，因子變異數就是市場變異數。",
           formula: "\\sigma_i^2=\\beta_i^2\\sigma_M^2+\\sigma_{\\epsilon i}^2"
+        },
+        {
+          title: "學習重點 6：APT、Fama-French 與 Barra 多因子模型比較",
+          body: [
+            "本節把 APT、Fama-French 三／五因子與 Barra 多因子風險模型放在同一張表比較，從理論預期報酬、實證時間序列迴歸到華爾街的橫截面矩陣運算，理解三者的結構差異。",
+            "共同點：三者都把報酬拆成多個系統性因子；差異在於因子是否由理論指定、如何估計因子報酬，以及模型是學術實證或機構風險管理用途。"
+          ],
+          terms: [
+            ["APT（套利定價理論）", "以多個未指定因子與無套利條件解釋預期報酬的理論模型。"],
+            ["Fama-French 三因子", "以市場、規模（SMB）與價值（HML）因子解釋報酬的實證模型。"],
+            ["Fama-French 五因子", "在三因子外加入獲利（RMW）與投資（CMA）因子。"],
+            ["Barra 多因子風險模型", "以產業與風格因子矩陣估計股票風險與報酬來源的機構模型。"],
+            ["因子曝險（Exposure）", "股票對某一因子的敏感度，Barra 以矩陣 \\(\\mathbf{X}\\) 表示。"],
+            ["時間序列迴歸", "用歷史報酬估計固定 Beta 的迴歸方法，Fama-French 常用。"],
+            ["橫截面迴歸", "每一期用全市場股票反推因子報酬的迴歸方法，Barra 常用。"]
+          ],
+          points: [
+            "APT 只給出多因子架構，未指定因子名稱；CAPM 是只有市場因子的特例。",
+            "Fama-French 用 SMB、HML（五因子再加 RMW、CMA）把因子具體化，並以時間序列迴歸估計 Beta。",
+            "Barra 用產業＋風格因子與橫截面矩陣運算，能拆解基金報酬的產業、風格與選股貢獻。",
+            "考試比較三者時，先看「因子怎麼來、Beta 怎麼估、模型用途」三個維度。"
+          ],
+          memory: "APT 開門不指定因子；Fama-French 用 SMB/HML 填因子；Barra 用 \\(\\mathbf{X}\\mathbf{f}+\\mathbf{u}\\) 拆產業、風格與選股。",
+          table: {
+            title: "APT、Fama-French 與 Barra 多因子模型比較",
+            columns: ["比較維度", "APT（套利定價理論）", "Fama-French（三／五因子）", "Barra（多因子風險模型）"],
+            rows: [
+              ["英文全名", "Arbitrage Pricing Theory", "Fama-French Three/Five-Factor Model", "MSCI Barra Risk Model"],
+              ["名稱由來", "理論名稱（無套利定價原理）", "學者姓氏（Eugene Fama & Kenneth French）", "金融公司名（Barr Rosenberg 創立，現屬 MSCI）"],
+              ["提出時間", "1976 年", "1992–1993 年（三因子）\n2015 年（五因子）", "1975 年創立（1980–90 年代成為機構主流）"],
+              ["核心數學公式", "理論預期報酬形式：\n\\(E(R_i)=R_f+\\sum_{k=1}^{K}\\beta_{ik}\\lambda_k\\)", "實證時間序列迴歸（三因子）：\n\\(R_i-R_f=\\alpha_i+\\beta_{i,M}(R_m-R_f)+\\beta_{i,S}\\text{SMB}+\\beta_{i,V}\\text{HML}+\\epsilon_i\\)", "橫截面矩陣分解：\n\\(r_i=\\sum_{c}X_{ic}f_c+\\sum_{s}X_{is}f_s+u_i\\)\n矩陣簡寫：\\(\\mathbf{r}=\\mathbf{X}\\mathbf{f}+\\mathbf{u}\\)"],
+              ["公式變數白話翻譯", "• \\(F_k/\\lambda_k\\)：未知的 K 個共同風險因子溢酬（可能為通膨、利率、GDP 等，理論未指定）\n• \\(\\beta_{ik}\\)：資產對第 k 個因子的敏感度", "• \\(R_m-R_f\\)：市場因子（大盤超額報酬）\n• SMB：規模因子（小型股減大型股）\n• HML：價值因子（高淨值市價比減低淨值市價比）\n• 五因子再加 RMW（獲利）與 CMA（投資）", "• \\(X_{ic},X_{is}\\)：股票 i 在國家／產業（c）與風格（s，如動能、波動、流動性）的因子曝險\n• \\(f_c,f_s\\)：當期各因子報酬率\n• \\(u_i\\)：個股專屬特質報酬（殘差）"],
+              ["數學運算方向", "推導均衡定價關係（無套利條件）", "時間序列迴歸：用過去 36–60 個月歷史報酬估計固定 Beta", "橫截面迴歸：每一期用全市場數千檔股票的財務與技術指標，即時反推當期因子報酬"]
+            ]
+          },
+          subsections: [
+            {
+              title: "一、三個公式背後的數學演進",
+              body: [
+                "1. APT 的 \\(\\sum \\beta_{ik}\\lambda_k\\)：用總和符號打開多因子的大門，但因子名稱是空白的。",
+                "2. Fama-French 的 SMB + HML：直接把空白填上具體可計算的投資組合差額（Small Minus Big、High Minus Low），讓學者與量化投資人能用同一套公式驗證績效。",
+                "3. Barra 的矩陣 \\(\\mathbf{r}=\\mathbf{X}\\mathbf{f}+\\mathbf{u}\\)：因子多達 30–60 個（產業虛擬變數與多種風格），改用線性代數的因子曝險矩陣 \\(\\mathbf{X}\\) 運算，能即時追蹤基金經理人是靠選股 \\(u_i\\) 還是靠產業／風格曝險 \\(\\mathbf{X}\\mathbf{f}\\) 賺錢。"
+              ]
+            }
+          ]
         }
       ]
     },

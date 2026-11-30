@@ -111,6 +111,7 @@ const CONTENT_CHECKS = [
   { name: "investment-05-systematic-highlight", path: "/#/chapter/investment-05?section=1", selector: "#section-1 .text-highlight", contains: "CAPM 認為只有系統風險會得到補償，非系統風險可透過分散消除。", minMarks: 1 },
   { name: "investment-17-ir", path: "/#/chapter/investment-17?section=3", selector: "#section-3", contains: "每承擔一單位追蹤誤差", minKatex: 15, minFbox: 2 },
   { name: "investment-17-m2", path: "/#/chapter/investment-17?section=4", selector: "#section-4", contains: "Modigliani", minKatex: 15, minFbox: 4 },
+  { name: "investment-05-multifactor-comparison", path: "/#/chapter/investment-05?section=6", selector: "#section-6", contains: "Barra", minKatex: 8 },
   { name: "macro-06-taylor", path: "/#/chapter/macro-06?section=5", selector: "#section-5 .section-subsections", contains: "泰勒法則參數", minKatex: 20 },
   { name: "macro-02-classical", path: "/#/chapter/macro-02", selector: "#section-5", contains: "古典模型", minKatex: 20 },
   { name: "investment-04-formula-stack", path: "/#/chapter/investment-04?section=2", selector: "#section-2 .section-subsection .formula-stack", contains: "E(Rp)", minFbox: 3 },
