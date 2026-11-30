@@ -2642,6 +2642,15 @@ a.landing-item:hover {
   line-height: 1.9;
 }
 
+.text-highlight {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #a4d84c;
+  color: #14231d;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
 .subheading {
   display: flex;
   align-items: center;

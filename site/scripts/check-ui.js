@@ -108,6 +108,7 @@ const CONTENT_CHECKS = [
   { name: "accounting-115Q1", path: "/#/chapter/accounting-02?section=5", selector: "#section-5 .section-solutions", contains: "51,000" },
   { name: "investment-108Q3-attribution", path: "/#/past-exams/written?question=108Q3-investment-written-3", selector: "#written-108Q3-investment-written-3", contains: "BHB 的配置效果" },
   { name: "investment-05-risk-decomposition", path: "/#/chapter/investment-05?section=5", selector: "#section-5", contains: "0.2764", minKatex: 120, minFbox: 26 },
+  { name: "investment-05-systematic-highlight", path: "/#/chapter/investment-05?section=1", selector: "#section-1 .text-highlight", contains: "CAPM 認為只有系統風險會得到補償，非系統風險可透過分散消除。", minMarks: 1 },
   { name: "investment-17-ir", path: "/#/chapter/investment-17?section=3", selector: "#section-3", contains: "每承擔一單位追蹤誤差", minKatex: 15, minFbox: 2 },
   { name: "investment-17-m2", path: "/#/chapter/investment-17?section=4", selector: "#section-4", contains: "Modigliani", minKatex: 15, minFbox: 4 },
   { name: "macro-06-taylor", path: "/#/chapter/macro-06?section=5", selector: "#section-5 .section-subsections", contains: "泰勒法則參數", minKatex: 20 },
@@ -1950,6 +1951,7 @@ async function main() {
       contains: document.body.textContent.includes(${JSON.stringify(check.contains)}),
       katex: document.querySelectorAll(".katex").length,
       fbox: document.querySelectorAll(${JSON.stringify(check.selector + " .fbox")}).length,
+      marks: document.querySelectorAll(".text-highlight").length,
       quickNums: document.querySelectorAll(${JSON.stringify(check.selector + " .subject-quick-nav-num")}).length,
       quickActive: (document.querySelector(${JSON.stringify(check.selector + " .subject-quick-nav-num.is-active")}) || {}).textContent || "",
       quickHomeActive: Boolean(document.querySelector(${JSON.stringify(check.selector + " .subject-quick-nav-home.is-active")})),
@@ -1971,6 +1973,7 @@ async function main() {
     if (!state.contains) problems.push("text missing: " + check.contains);
     if (check.minKatex && state.katex < check.minKatex) problems.push("katex count " + state.katex + " < " + check.minKatex);
     if (check.minFbox && state.fbox < check.minFbox) problems.push("fbox count " + state.fbox + " < " + check.minFbox);
+    if (check.minMarks && state.marks < check.minMarks) problems.push("highlight count " + state.marks + " < " + check.minMarks);
     if (check.quickNums && state.quickNums !== check.quickNums) problems.push("quick nav count " + state.quickNums + " != " + check.quickNums);
     if (check.quickActive && state.quickActive !== check.quickActive) problems.push("quick active " + state.quickActive + " != " + check.quickActive);
     if (typeof check.quickHomeActive === "boolean" && state.quickHomeActive !== check.quickHomeActive) problems.push("quick home active " + state.quickHomeActive + " != " + check.quickHomeActive);

@@ -2896,6 +2896,48 @@
     ].join("");
   }
 
+  function renderHighlightedInlineMath(text, highlights) {
+    const source = String(text == null ? "" : text);
+    const phrases = Array.isArray(highlights)
+      ? highlights.map(function (phrase) { return String(phrase || ""); }).filter(Boolean)
+      : [];
+    if (!phrases.length) {
+      return renderInlineMath(source);
+    }
+    let parts = [{ text: source, highlighted: false }];
+    phrases.forEach(function (phrase) {
+      const next = [];
+      parts.forEach(function (part) {
+        if (part.highlighted) {
+          next.push(part);
+          return;
+        }
+        let rest = part.text;
+        let index = rest.indexOf(phrase);
+        if (index === -1) {
+          next.push(part);
+          return;
+        }
+        while (index !== -1) {
+          if (index > 0) {
+            next.push({ text: rest.slice(0, index), highlighted: false });
+          }
+          next.push({ text: phrase, highlighted: true });
+          rest = rest.slice(index + phrase.length);
+          index = rest.indexOf(phrase);
+        }
+        if (rest) {
+          next.push({ text: rest, highlighted: false });
+        }
+      });
+      parts = next;
+    });
+    return parts.map(function (part) {
+      const html = renderInlineMath(part.text);
+      return part.highlighted ? '<mark class="text-highlight">' + html + "</mark>" : html;
+    }).join("");
+  }
+
   function renderSectionSubsections(section, sectionIndex, stackFormulas) {
     const subsections = Array.isArray(section.subsections) ? section.subsections : [];
     if (!subsections.length) {
@@ -2904,13 +2946,14 @@
     const formulaClass = stackFormulas ? "formula formula-katex formula-stack" : "formula formula-katex";
     return '<div class="section-subsections">' + subsections.map(function (sub, index) {
       const body = Array.isArray(sub.body) ? sub.body : [];
+      const highlights = Array.isArray(sub.highlights) ? sub.highlights : [];
       const diagram = sub.diagramKey ? diagrams[sub.diagramKey] : null;
       const subsectionId = sectionIndex ? "section-" + sectionIndex + "-sub-" + (index + 1) : "";
       return [
         '<section class="section-subsection"' + (subsectionId ? ' id="' + subsectionId + '"' : "") + ">",
         '  <h3 class="section-subsection-title">' + escapeHtml(sub.title || "補充 " + (index + 1)) + "</h3>",
         body.length ? '  <div class="section-body">' + body.map(function (text) {
-          return "<p>" + renderInlineMath(text) + "</p>";
+          return "<p>" + renderHighlightedInlineMath(text, highlights) + "</p>";
         }).join("") + "</div>" : "",
         sub.table ? renderSectionTable(sub.table) : "",
         sub.formula ? '  <div class="' + formulaClass + '" role="note">' + renderKatex(stackFormulas ? boxedFormulaTex(sub.formula) : sub.formula, true) + "</div>" : "",
@@ -2926,6 +2969,7 @@
     const kicker = focus ? "學習重點 " : "";
     const stackFormulas = Boolean(subject && (subject.id === "macro" || subject.id === "investment"));
     const formulaClass = stackFormulas ? "formula formula-katex formula-stack" : "formula formula-katex";
+    const sectionHighlights = Array.isArray(section.highlights) ? section.highlights : [];
     // 少數章節只需要單一比較表，不再輸出名詞速查、公式總表、解題方法與考古題。
     if (section.layout === "table-only") {
       const paragraphs = Array.isArray(section.body) ? section.body : [];
@@ -2934,7 +2978,7 @@
         '  <div class="section-kicker">' + kicker + padNumber(index + 1) + "</div>",
         "  <h2>" + escapeHtml(sectionDisplayTitle(section)) + "</h2>",
         '  <div class="section-body">' + paragraphs.map(function (paragraph) {
-          return "<p>" + renderInlineMath(paragraph) + "</p>";
+          return "<p>" + renderHighlightedInlineMath(paragraph, sectionHighlights) + "</p>";
         }).join("") + "</div>",
         renderSectionTable(section.table),
         "</section>"
@@ -2982,7 +3026,7 @@
       '  <div class="section-kicker">' + kicker + padNumber(index + 1) + "</div>",
       "  <h2>" + escapeHtml(sectionDisplayTitle(section)) + "</h2>",
       '  <div class="section-body">' + section.body.map(function (paragraph) {
-        return "<p>" + renderInlineMath(paragraph) + "</p>";
+        return "<p>" + renderHighlightedInlineMath(paragraph, sectionHighlights) + "</p>";
       }).join("") + "</div>",
       renderSectionTable(section.table),
       renderSectionSubsections(section, index + 1, stackFormulas),
