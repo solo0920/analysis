@@ -88,6 +88,8 @@
   }
 
   function practiceYearForQuery(query) {
+    // 章節考古題範圍要跨 107–115 年，直接載入完整選擇題庫。
+    if (query.get("chapter")) return "all";
     const explicit = query.get("year");
     if (explicit === "all") return "all";
     if (/^\d{3}$/.test(explicit || "") && manifest["content-past-exams-year-" + explicit + ".js"]) return explicit;

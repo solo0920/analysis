@@ -3845,7 +3845,7 @@
   }
 
   function savePracticeFilterState() {
-    if (!practiceState) {
+    if (!practiceState || practiceState.chapter) {
       return;
     }
     try {
@@ -3858,6 +3858,70 @@
     }
   }
 
+  function questionChapterIds(question) {
+    if (!question) {
+      return [];
+    }
+    const sourceIds = Array.isArray(question.sourceIds) && question.sourceIds.length
+      ? question.sourceIds
+      : (question.sourceId ? [question.sourceId] : []);
+    const refIds = Array.isArray(question.sourceRefs)
+      ? question.sourceRefs.map(function (ref) { return ref && ref.chapterId; }).filter(Boolean)
+      : [];
+    return Array.from(new Set(sourceIds.concat(refIds)));
+  }
+
+  function questionBelongsToChapter(question, chapterId) {
+    return Boolean(chapterId) && questionChapterIds(question).indexOf(chapterId) !== -1;
+  }
+
+  function practiceChapterScopeChapter() {
+    if (!practiceState || !practiceState.chapter) {
+      return null;
+    }
+    return getChapter(practiceState.chapter);
+  }
+
+  function writtenChapterScopeChapter() {
+    if (!writtenState || !writtenState.chapter) {
+      return null;
+    }
+    return getChapter(writtenState.chapter);
+  }
+
+  function chapterScopeSummarySuffix(chapter) {
+    return chapter ? " · 本章：" + chapterLabel(chapter) + " " + chapter.title : "";
+  }
+
+  function renderChapterScopeBar(chapter, kind) {
+    if (!chapter) {
+      return "";
+    }
+    const written = kind === "written";
+    const count = written ? writtenChapterStatsFor(chapter.id).count : practiceChapterStatsFor(chapter.id).count;
+    const otherHref = written
+      ? "#/past-exams?chapter=" + encodeURIComponent(chapter.id)
+      : "#/past-exams/written?chapter=" + encodeURIComponent(chapter.id);
+    const allHref = written ? "#/past-exams/written" : "#/past-exams?year=all&subject=all";
+    const summaryId = written ? "written-filter-summary" : "past-exam-filter-summary";
+    return [
+      '<div class="past-exam-chapter-scope" id="' + (written ? "written-chapter-scope" : "past-exam-chapter-scope") + '">',
+      '  <div class="past-exam-chapter-scope-main">',
+      '    <div class="past-exam-chapter-scope-copy">',
+      '      <span class="past-exam-chapter-scope-eyebrow">本章考古題</span>',
+      '      <strong>' + escapeHtml(chapterLabel(chapter) + " " + chapter.title) + '</strong>',
+      '      <span>' + count + ' 題' + (written ? "申論／計算題" : "選擇題") + ' · 107–115 年 · 跨章節題目會重複計入</span>',
+      "    </div>",
+      '    <div class="past-exam-chapter-scope-actions">',
+      '      <a class="past-exam-chapter-scope-link" href="' + escapeHtml(otherHref) + '" data-chapter-scope-other>' + (written ? "改看本章選擇題 →" : "改看本章申論題 →") + "</a>",
+      '      <a class="past-exam-chapter-scope-link is-subtle" href="' + escapeHtml(allHref) + '" data-chapter-scope-all>' + (written ? "顯示全部申論題" : "顯示全部選擇題") + " →</a>",
+      "    </div>",
+      "  </div>",
+      '  <div class="past-exam-filter-summary" id="' + summaryId + '">' + (written ? writtenSummaryText() : practiceSummaryHtml()) + "</div>",
+      "</div>"
+    ].join("");
+  }
+
   function ensurePracticeState() {
     if (practiceState) {
       return;
@@ -3865,6 +3929,13 @@
     const route = parseRoute();
     const requestedYear = route.query.get("year");
     const questionId = route.query.get("question") || "";
+    const requestedChapter = route.query.get("chapter") || "";
+    const requestedSubject = route.query.get("subject") || "";
+    const scopedChapter = requestedChapter ? getChapter(requestedChapter) : null;
+    const chapterId = scopedChapter ? scopedChapter.id : "";
+    const explicitSubject = requestedSubject === "all"
+      ? "all"
+      : (practiceSubjectMap.has(requestedSubject) ? requestedSubject : "");
     let targetYear = /^\d{3}$/.test(requestedYear || "") ? Number(requestedYear) : null;
     if (!targetYear && requestedYear !== "all") {
       const match = questionId.match(/^(\d{3})/);
@@ -3878,7 +3949,9 @@
     const savedYearAvailable = Boolean(saved) && (saved.year === "all" || typeof saved.year === "number") && practiceYearDataReady(saved.year);
     const targetYearAvailable = targetYear !== null && practiceYearDataReady(targetYear);
     let resolvedYear = latestYear;
-    if (requestedYear === "all") {
+    if (chapterId) {
+      resolvedYear = "all";
+    } else if (requestedYear === "all") {
       resolvedYear = "all";
     } else if (targetYearAvailable) {
       resolvedYear = targetYear;
@@ -3888,9 +3961,15 @@
     const savedSubjectAvailable = Boolean(saved) &&
       saved.subject !== "all" &&
       practiceSubjectMap.has(saved.subject);
+    const chapterSubject = chapterId && practiceSubjectMap.has(scopedChapter.subjectId)
+      ? scopedChapter.subjectId
+      : "all";
     practiceState = {
+      chapter: chapterId,
       year: resolvedYear,
-      subject: savedSubjectAvailable && !questionId ? saved.subject : "all",
+      subject: chapterId
+        ? chapterSubject
+        : (explicitSubject || (savedSubjectAvailable && !questionId ? saved.subject : "all")),
       topic: "",
       fuzzyQuery: pastFuzzyQuery,
       mode: "practice",
@@ -3914,6 +3993,7 @@
     if (!question) {
       return;
     }
+    practiceState.chapter = "";
     practiceState.year = question.year;
     practiceState.subject = question.subject;
     practiceState.topic = "";
@@ -3932,6 +4012,9 @@
       return [];
     }
     return practiceQuestions.filter(function (question) {
+      if (practiceState.chapter && !questionBelongsToChapter(question, practiceState.chapter)) {
+        return false;
+      }
       if (practiceState.year !== "all" && question.year !== practiceState.year) {
         return false;
       }
@@ -4088,11 +4171,14 @@
     const writtenStats = writtenChapterStatsFor(chapter.id);
     const choiceRate = practicePercentText(choiceStats.count, practiceSubjectQuestionCount(chapter.subjectId));
     const writtenRate = practicePercentText(writtenStats.count, writtenSubjectQuestionCount(chapter.subjectId));
+    const chapterQuery = encodeURIComponent(chapter.id);
+    const choiceHref = "#/past-exams?chapter=" + chapterQuery;
+    const writtenHref = "#/past-exams/written?chapter=" + chapterQuery;
     const lawData = chapter.subjectId === "law" ? getLawArticleData(chapter.id) : null;
     const lawOfficial = lawData && Array.isArray(lawData.official) ? lawData.official : [];
     const examNote = chapter.subjectId === "law"
-      ? "以 107–115 年選擇題與計算／申論題的章節出處統計；頻率分別以該科選擇題數與申論題數為分母；跨章節題目會重複計入各章。題目已依條號列在下方「" + (lawOfficial.length ? "法條與考古題" : "本章考古題") + "」，可直接展開題目與完整參考解答。"
-      : "以 107–115 年選擇題與計算／申論題的章節出處統計；頻率分別以該科選擇題數與申論題數為分母；跨章節題目會重複計入各章。選擇題已列於各節「相關考古題」，申論／計算題列於本章「本章申論／計算題」；題目預設收合，點選後展開，再點「完整參考解答」查看答案。";
+      ? "以 107–115 年選擇題與計算／申論題的章節出處統計；頻率分別以該科選擇題數與申論題數為分母；跨章節題目會重複計入各章。點選右側題數可直接在考古題練習庫查看本章題目；選擇題已依條號列在下方「" + (lawOfficial.length ? "法條與考古題" : "本章考古題") + "」，可直接展開題目與完整參考解答。"
+      : "以 107–115 年選擇題與計算／申論題的章節出處統計；頻率分別以該科選擇題數與申論題數為分母；跨章節題目會重複計入各章。點選右側題數可直接在考古題練習庫查看本章題目；選擇題已列於各節「相關考古題」，申論／計算題列於本章「本章申論／計算題」；題目預設收合，點選後展開，再點「完整參考解答」查看答案。";
     return [
       '<section class="chapter-exam-sources" id="chapter-exam-sources" aria-labelledby="chapter-exam-sources-heading">',
       '  <div class="chapter-exam-sources-head">',
@@ -4101,8 +4187,8 @@
       '      <h2 id="chapter-exam-sources-heading">本章出題紀錄</h2>',
       "    </div>",
       '    <div class="chapter-exam-totals">',
-      '      <div class="chapter-exam-total"><strong>' + choiceStats.count + "</strong><span>選擇題 · " + choiceRate + "</span></div>",
-      '      <div class="chapter-exam-total"><strong>' + writtenStats.count + "</strong><span>申論題 · " + writtenRate + "</span></div>",
+      '      <a class="chapter-exam-total" href="' + escapeHtml(choiceHref) + '" title="在考古題練習庫查看本章 ' + choiceStats.count + ' 題選擇題" aria-label="在考古題練習庫查看本章 ' + choiceStats.count + ' 題選擇題"><strong>' + choiceStats.count + '</strong><span>選擇題 · ' + choiceRate + ' <span class="chapter-exam-total-arrow" aria-hidden="true">→</span></span></a>',
+      '      <a class="chapter-exam-total" href="' + escapeHtml(writtenHref) + '" title="在考古題練習庫查看本章 ' + writtenStats.count + ' 題申論／計算題" aria-label="在考古題練習庫查看本章 ' + writtenStats.count + ' 題申論／計算題"><strong>' + writtenStats.count + '</strong><span>申論題 · ' + writtenRate + ' <span class="chapter-exam-total-arrow" aria-hidden="true">→</span></span></a>',
       "    </div>",
       "  </div>",
       '  <p class="chapter-exam-note">' + escapeHtml(examNote) + "</p>",
@@ -4122,8 +4208,9 @@
     const total = questions.length;
     const searchCount = pastFuzzyQuery.trim() ? (pastFuzzyState.total || 0) : total;
     const topicSuffix = practiceState.topic ? " · 題型「" + escapeHtml(topicLabel(practiceState.topic)) + "」" : "";
+    const chapterSuffix = escapeHtml(chapterScopeSummarySuffix(practiceChapterScopeChapter()));
     return '<span id="past-exam-search-status" role="status" aria-live="polite"><strong>' + searchCount + "</strong>/" + total + "</span> 題 · " +
-      sessionCount + " 次考試 · " + escapeHtml(yearLabel) + " · " + escapeHtml(subjectLabel) + topicSuffix;
+      sessionCount + " 次考試 · " + escapeHtml(yearLabel) + " · " + escapeHtml(subjectLabel) + topicSuffix + chapterSuffix;
   }
 
   function practiceSummaryHtml() {
@@ -4321,6 +4408,9 @@
 
   function pastFuzzyMatchesFilters(question) {
     if (!practiceState || !question) {
+      return false;
+    }
+    if (practiceState.chapter && !questionBelongsToChapter(question, practiceState.chapter)) {
       return false;
     }
     if (practiceState.year !== "all" && Number(question.year) !== Number(practiceState.year)) {
@@ -4552,8 +4642,8 @@
     if (!questions.length) {
       const label = searching ? "找不到「" + escapeHtml(query) + "」" : "目前沒有符合的題目";
       const hint = searching
-        ? "試試較短的關鍵字，或放寬年度與科目篩選。"
-        : "換一個年度或科目再試。";
+        ? "試試較短的關鍵字，或清除本章範圍後再搜尋。"
+        : (practiceState && practiceState.chapter ? "本章目前沒有符合的題目，可顯示全部選擇題後再找。" : "換一個年度或科目再試。");
       container.innerHTML = [
         '<div class="past-exam-search-empty">',
         "  <strong>" + label + "</strong>",
@@ -4764,6 +4854,9 @@
       return [];
     }
     return practiceQuestions.filter(function (question) {
+      if (practiceState.chapter && !questionBelongsToChapter(question, practiceState.chapter)) {
+        return false;
+      }
       if (practiceState.year !== "all" && question.year !== practiceState.year) {
         return false;
       }
@@ -4867,6 +4960,9 @@
 
   function renderPracticeFilters() {
     ensurePracticeState();
+    if (practiceState.chapter) {
+      return renderChapterScopeBar(practiceChapterScopeChapter(), "choice") + renderPracticeTopicRow();
+    }
     const years = Array.from(new Set(practiceSessions.map(function (session) {
       return session.year;
     }))).sort(function (a, b) { return b - a; });
@@ -5158,6 +5254,15 @@
   }
 
   function renderPracticeEmpty() {
+    if (practiceState && practiceState.chapter) {
+      return [
+        '<div class="past-exam-empty">',
+        "  <h2>本章目前沒有符合的題目</h2>",
+        "  <p>清除本章範圍後，可改用年度、科目或關鍵字尋找其他題目。</p>",
+        '  <a class="btn btn-primary" href="#/past-exams">顯示全部選擇題</a>',
+        "</div>"
+      ].join("");
+    }
     return [
       '<div class="past-exam-empty">',
       "  <h2>目前篩選沒有題目</h2>",
@@ -5794,9 +5899,13 @@
     if (writtenState) {
       return;
     }
+    const route = parseRoute();
+    const requestedChapter = route.query.get("chapter") || "";
+    const scopedChapter = requestedChapter ? getChapter(requestedChapter) : null;
     writtenState = {
+      chapter: scopedChapter ? scopedChapter.id : "",
       year: "all",
-      subject: "all",
+      subject: scopedChapter ? scopedChapter.subjectId : "all",
       topic: "",
       open: new Set(),
       answersOpen: false
@@ -5857,6 +5966,9 @@
   function writtenFilteredQuestions() {
     ensureWrittenState();
     return writtenQuestions.filter(function (question) {
+      if (writtenState.chapter && !questionBelongsToChapter(question, writtenState.chapter)) {
+        return false;
+      }
       if (writtenState.year !== "all" && question.year !== writtenState.year) {
         return false;
       }
@@ -5879,8 +5991,9 @@
     const subject = writtenState.subject === "all" ? null : writtenSubjectEntry(writtenState.subject);
     const subjectLabel = subject ? (subject.short || subject.name) : "全部科目";
     const topicSuffix = writtenState.topic ? " · 題型「" + escapeHtml(topicLabel(writtenState.topic)) + "」" : "";
+    const chapterSuffix = escapeHtml(chapterScopeSummarySuffix(writtenChapterScopeChapter()));
     return "<strong>" + questions.length + "</strong> 題 · " + sessionCount + " 次考試 · " +
-      escapeHtml(yearLabel) + " · " + escapeHtml(subjectLabel) + topicSuffix + " · 完整參考解答";
+      escapeHtml(yearLabel) + " · " + escapeHtml(subjectLabel) + topicSuffix + chapterSuffix + " · 完整參考解答";
   }
 
   function writtenFuzzyScopeText() {
@@ -5889,11 +6002,14 @@
     const subject = writtenState.subject === "all" ? null : writtenSubjectEntry(writtenState.subject);
     const subjectLabel = subject ? (subject.short || subject.name) : "全部科目";
     const topicSuffix = writtenState.topic ? " · 題型「" + topicLabel(writtenState.topic) + "」" : "";
-    return yearLabel + " · " + subjectLabel + topicSuffix;
+    return yearLabel + " · " + subjectLabel + topicSuffix + chapterScopeSummarySuffix(writtenChapterScopeChapter());
   }
 
   function writtenMatchesMetadata(question) {
     if (!writtenState || !question) {
+      return false;
+    }
+    if (writtenState.chapter && !questionBelongsToChapter(question, writtenState.chapter)) {
       return false;
     }
     if (writtenState.year !== "all" && Number(question.year) !== Number(writtenState.year)) {
@@ -6155,8 +6271,8 @@
     if (!questions.length) {
       const label = searching ? "找不到「" + escapeHtml(query) + "」" : "目前沒有符合的題目";
       const hint = searching
-        ? "試試較短的關鍵字，或放寬年度與科目篩選。"
-        : "換一個年度或科目再試。";
+        ? "試試較短的關鍵字，或清除本章範圍後再搜尋。"
+        : (writtenState.chapter ? "本章目前沒有符合的題目，可顯示全部申論題後再找。" : "換一個年度或科目再試。");
       container.innerHTML = [
         '<div class="past-exam-search-empty">',
         "  <strong>" + label + "</strong>",
@@ -6351,6 +6467,9 @@
   function writtenTopicBaseQuestions() {
     ensureWrittenState();
     return writtenQuestions.filter(function (question) {
+      if (writtenState.chapter && !questionBelongsToChapter(question, writtenState.chapter)) {
+        return false;
+      }
       if (writtenState.year !== "all" && question.year !== writtenState.year) {
         return false;
       }
@@ -6485,6 +6604,9 @@
 
   function renderWrittenFilters() {
     ensureWrittenState();
+    if (writtenState.chapter) {
+      return renderChapterScopeBar(writtenChapterScopeChapter(), "written") + renderWrittenTopicRow();
+    }
     const years = Array.from(new Set(writtenQuestions.map(function (question) { return question.year; }))).sort(function (a, b) { return b - a; });
     const subjects = writtenSubjectList();
     return [
@@ -6901,6 +7023,7 @@
   function renderWrittenExams(questionId) {
     ensureWrittenState();
     if (questionId) {
+      writtenState.chapter = "";
       writtenState.year = "all";
       writtenState.subject = "all";
       writtenState.topic = "";
@@ -7042,16 +7165,18 @@
       '      <section class="past-exam-panel" id="past-exam-panel">' + renderPracticePanel() + "</section>",
       "    </div>",
       "  </div>",
-      '  <section class="past-exam-overview">',
-      '    <div class="section-heading">',
-      "      <div>",
-      '        <p class="eyebrow">年度一覽</p>',
-      "        <h2>依考試年份挑選</h2>",
-      "        <p>先選年度，再縮小到科目；練習紀錄只存在你的瀏覽器。</p>",
-      "      </div>",
-      "    </div>",
-      renderPastExamYearOverview(),
-      "  </section>",
+      practiceState.chapter ? "" : [
+        '  <section class="past-exam-overview">',
+        '    <div class="section-heading">',
+        "      <div>",
+        '        <p class="eyebrow">年度一覽</p>',
+        "        <h2>依考試年份挑選</h2>",
+        "        <p>先選年度，再縮小到科目；練習紀錄只存在你的瀏覽器。</p>",
+        "      </div>",
+        "    </div>",
+        renderPastExamYearOverview(),
+        "  </section>"
+      ].join(""),
       '  <div class="notice past-exam-notice"><strong>範圍與來源：</strong>' + escapeHtml(meta.sourceNote || "") + ' <a href="#/sources">資料來源</a></div>',
       '  <div class="notice"><strong>作答說明：</strong>' + escapeHtml(meta.disclaimer || "") + "</div>",
       "</div>"
@@ -7272,6 +7397,13 @@
       practiceRefreshSummary();
       practiceRefreshPanel(true);
       savePracticeFilterState();
+      if (parseRoute().query.has("subject")) {
+        try {
+          window.history.replaceState(null, "", "#/past-exams?year=" + practiceState.year);
+        } catch (error) {
+          /* file:// 或舊瀏覽器可能不允許 replaceState；不影響本次篩選。 */
+        }
+      }
       return true;
     }
 
