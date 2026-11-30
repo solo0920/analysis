@@ -216,7 +216,7 @@ not_found_handling = "404-page"
 - `#/investment/formulas`：投資學公式總表（比例分析 32 條、核心公式 66 條、選擇權評價優先順序 7 項）
 - `#/investment/technical`：技術分析 50 指標（5 類；舊網址 `#/investment/technical-indicators` 也可開啟）
 - `#/subject/accounting`：會計學第 1–23 章章節地圖
-- `#/past-exams`：歷屆考古題練習庫（107–115 年、29 次、3,710 題選擇題）；左側 sidebar 未搜尋時顯示目前篩選題目、搜尋後顯示結果，右側顯示練習／瀏覽面板；「熱門題型排行」按鈕展開依題數排序的題型 chips，點選可篩選
+- `#/past-exams`：歷屆考古題練習庫（107–115 年、29 次、3,710 題選擇題）；左側 sidebar 未搜尋時顯示目前篩選題目、搜尋後顯示結果，右側顯示練習／瀏覽面板；年度與科目選擇會記住到下一個變更（`analyst-past-exam-filter-v1`）；「熱門題型排行」按鈕展開依題數排序的題型 chips，點選可篩選
 - `#/past-exams/written`：107–115 年計算／申論題（348 題；可依年度／科目篩選；全部完整參考解答）；左側 sidebar 未搜尋時顯示全部題目、搜尋後顯示結果，右側顯示選取題卡並預設展開參考解答；「熱門題型排行」按鈕展開題型 chips，點選可篩選
 - `#/macro-current`：近二年重要國際金融時事與臺灣總經政策（15 個主題；12 個主題含 KaTeX 公式；20 則美國重大經濟新聞摘要已整合至主題卡，另有 8 大主題與 5 題綜合申論；入口與麵包屑皆在考前猜題下）
 - `#/exam-forecast`：2026 年 12 月四科單一題庫（97 題組／118 個部分、74 個題組含「本題公式」、21 組多部分題組、6 組整合、38 條整合公式、2 組敏感度；分頁只有全部／總體／投資／會計／法規；標題下方有「近二年時事 · 總經政策」入口卡片）
@@ -635,6 +635,8 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 
 2026-11-30 將 `#/past-exams` 的題庫模糊搜尋框從上方篩選卡移到右側題目詳情區最上方（`.exam-search-detail` 內、題目面板之前），篩選列、左側題目列表、練習／瀏覽模式與作答狀態維持不變；搜尋框在桌面與 390px 都位於詳情頂端，實測「存續期間」全部年度 67 筆、0 水平溢出、0 console error。
 
+2026-11-30 `#/past-exams` 的年度與科目選擇改為持久化：點選年度 chip／年度卡或科目 chip 時寫入 `localStorage` 的 `analyst-past-exam-filter-v1`（`{ year, subject }`），重新載入或切換路由再回到考古題頁時自動還原；`bootstrap.js` 會依記住的年度載入對應分包，若年度不存在或尚未收錄則回到最新年度，科目不存在時回到全部科目。年度 deep link `?year=` 與題目 deep link `?question=` 仍優先於記住的篩選；只有使用者實際變更篩選才更新儲存值，預設最新年度不會被固定。`check-ui.js` 新增「113 年＋會計 → 切換路由 → 重新載入 → 改 114 年 → 再切換路由」的持久化回歸檢查，並在測試後清除篩選鍵避免影響其他檢查；另以 `{ year: 999, subject: "bogus" }` 驗證無效值會回到最新年度與全部科目。
+
 2026-11-28 在 `#/review` 新增全題目模糊搜尋：上方搜尋框沿用 MiniSearch 前綴／錯字容忍、精確子字串與中文字元 bigram 補位，索引全部選擇題、計算／申論題、考前猜題與整合題；搜尋結果顯示題號、科目與題幹摘要，可直接預覽並按「加入複習題」，已加入的題目顯示勾選。複習題清單為空時仍可使用搜尋；切換科目 tabs 會同步縮小搜尋範圍。`#/review` 路由會載入完整選擇題與計算／申論題分包以支援全題目搜尋，索引只存在記憶體。390px／1280px、深淺主題實測「存款」得到 148 題、可預覽與加入，0 console error；`check-ui.js` 增為 15 條路由。
 
 2026-11-28 把 `#/past-exams` 的題庫模糊搜尋與年度／科目／次別整合在同一張篩選卡（單一 section）：沿用右上角搜尋的精確子字串、MiniSearch 前綴／錯字容忍與中文字元 bigram 補位，只索引目前已載入的選擇題題庫（全部年度時 3,710 題）；年度、科目、次別與原有「範圍內精確篩選」都會套用為 filter，結果列在卡片下方並依相關度排序，點選可直接載入練習面板，Enter 開第一筆、Esc 清除。切換篩選改為原地更新：不觸發 hash 路由、不呼叫 `render()`、不替換 `#main`、不顯示 `#route-loader`，年度分包以 `window.__loadPastYear()` 背景載入並保留搜尋字串、DOM 節點與捲動位置；年度切換保留科目、重設次別、清除精確關鍵字，`history.replaceState()` 同步 `?year=`。390px／1280px、深淺主題與 `file://` 實測「存續期間」在 115 年 3 筆、全部年度 58 筆，「存續其間」5 筆；切換 113 年時 `#main` 子節點 0 次變更、route loader 0 次、scrollY 不變，單一 section、0 `.katex-error`、0 水平溢出；`check-ui.js` 增為 14 條路由、56 組檢查並加入題庫搜尋與無閃爍 smoke test；互動規格見 `specs/003-past-exam-practice/spec.md`。
@@ -803,7 +805,7 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 - 模型圖是概念示意，用於理解曲線方向與移動，不提供互動拖曳、數值模擬或實證估計。
 - 模型總覽頁是唯讀聚合視圖，不是另一份內容或線上編輯器；更新來源仍是 `diagrams-macro*.js`，變更後重新載入即可在章節頁與總覽頁看到同步結果。
 - 窄螢幕下模型圖保留最小寬度，可在圖表區塊內水平滑動，並顯示「圖表較寬」提示；頁面本身不會水平溢出。
-- 章節進度存在 `localStorage`，鍵名為 `analyst-prep-progress-v2`；考古題作答存在 `analyst-past-exam-progress-v1`；複習題存在 IndexedDB 的 `analyst-review-db`（不可用時退回 `analyst-review-questions-v1`）；主題鍵名為 `analyst-theme`；全站風格鍵名為 `analyst-site-style`。投資學章節已重建，因此不使用舊版 `v1` 章節進度，避免舊章節 ID 對應到新章節。
+- 章節進度存在 `localStorage`，鍵名為 `analyst-prep-progress-v2`；考古題作答存在 `analyst-past-exam-progress-v1`；考古題年度／科目篩選存在 `analyst-past-exam-filter-v1`；複習題存在 IndexedDB 的 `analyst-review-db`（不可用時退回 `analyst-review-questions-v1`）；主題鍵名為 `analyst-theme`；全站風格鍵名為 `analyst-site-style`。投資學章節已重建，因此不使用舊版 `v1` 章節進度，避免舊章節 ID 對應到新章節。
 - 不做即時行情、會員或後端同步；考古題練習是靜態題庫，答案與得分只存在瀏覽器，換裝置不會同步。
 - 考古題收錄 107–115 年選擇題；107–108 年解答由使用者提供的逐題轉錄檔匯入，並與公開解答 PDF 及原始 JPG 解答抽查核對。計算／申論題提供本站參考解答（非官方）並整合進各科章節；不提供自動評分，也不宣稱解答為官方答案。
 - 諾貝爾年表以使用者提供的《諾貝爾經濟學獎歷年學說》為表格來源；58 屆年份與得主已於 2026-10-20 對照諾貝爾獎官方 API（0 筆不一致），2026 屆官方公告為 Hall 與 Woodford「for microeconomic foundations of macroeconomic stabilisation」。2019–2020 屆公式與學說方向、2021 LATE 公式與 2022–2024 學說方向已對照官方科學背景（2019、2020 網站公式為概念式），2025 屆公式已依官方科學背景修正，2026 屆公式與學說已對照官方 popular information 與科學背景；2019–2026 代表原始論文書目已核對；2019–2026 每年至少一篇代表論文完成全文抽查（2026 為 Hall；Woodford 2003 專書未逐條），其他屆公式、全文、學說摘述與模型圖仍待原始文獻逐條核對，未完成前不宣稱所有公式經官方認證。

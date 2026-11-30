@@ -340,6 +340,7 @@
   const PROGRESS_KEY = "analyst-prep-progress-v2";
   const THEME_KEY = "analyst-theme";
   const PRACTICE_PROGRESS_KEY = "analyst-past-exam-progress-v1";
+  const PRACTICE_FILTER_KEY = "analyst-past-exam-filter-v1";
   const REVIEW_DB_NAME = "analyst-review-db";
   const REVIEW_DB_VERSION = 1;
   const REVIEW_STORE_NAME = "questions";
@@ -3822,6 +3823,41 @@
     }
   }
 
+  function loadPracticeFilterState() {
+    try {
+      const raw = window.localStorage.getItem(PRACTICE_FILTER_KEY);
+      if (!raw) {
+        return null;
+      }
+      const saved = JSON.parse(raw);
+      if (!saved || typeof saved !== "object") {
+        return null;
+      }
+      return {
+        year: saved.year === "all"
+          ? "all"
+          : (/^\d{3}$/.test(String(saved.year || "")) ? Number(saved.year) : null),
+        subject: typeof saved.subject === "string" && saved.subject ? saved.subject : "all"
+      };
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function savePracticeFilterState() {
+    if (!practiceState) {
+      return;
+    }
+    try {
+      window.localStorage.setItem(PRACTICE_FILTER_KEY, JSON.stringify({
+        year: practiceState.year,
+        subject: practiceState.subject
+      }));
+    } catch (error) {
+      /* localStorage 可能被停用；不影響本次篩選。 */
+    }
+  }
+
   function ensurePracticeState() {
     if (practiceState) {
       return;
@@ -3838,9 +3874,23 @@
       return session.year;
     }))).sort(function (a, b) { return b - a; });
     const latestYear = years.length ? years[0] : "all";
+    const saved = loadPracticeFilterState();
+    const savedYearAvailable = Boolean(saved) && (saved.year === "all" || typeof saved.year === "number") && practiceYearDataReady(saved.year);
+    const targetYearAvailable = targetYear !== null && practiceYearDataReady(targetYear);
+    let resolvedYear = latestYear;
+    if (requestedYear === "all") {
+      resolvedYear = "all";
+    } else if (targetYearAvailable) {
+      resolvedYear = targetYear;
+    } else if (savedYearAvailable) {
+      resolvedYear = saved.year;
+    }
+    const savedSubjectAvailable = Boolean(saved) &&
+      saved.subject !== "all" &&
+      practiceSubjectMap.has(saved.subject);
     practiceState = {
-      year: requestedYear === "all" ? "all" : (targetYear || latestYear),
-      subject: "all",
+      year: resolvedYear,
+      subject: savedSubjectAvailable && !questionId ? saved.subject : "all",
       topic: "",
       fuzzyQuery: pastFuzzyQuery,
       mode: "practice",
@@ -4156,6 +4206,7 @@
       practiceRefreshPastSearch(true);
       practiceRefreshSummary();
       practiceRefreshPanel(true);
+      savePracticeFilterState();
       if (options && options.scrollToPanel) {
         practiceScrollToPanel();
       }
@@ -4188,6 +4239,7 @@
       }
       hydrateData();
       practiceApplyYearState();
+      savePracticeFilterState();
       if (options && options.scrollToPanel) {
         practiceScrollToPanel();
       }
@@ -7187,6 +7239,7 @@
       practiceRefreshPastSearch(true);
       practiceRefreshSummary();
       practiceRefreshPanel(true);
+      savePracticeFilterState();
       practiceScrollToPanel();
       return true;
     }
@@ -7218,6 +7271,7 @@
       practiceRefreshPastSearch(true);
       practiceRefreshSummary();
       practiceRefreshPanel(true);
+      savePracticeFilterState();
       return true;
     }
 
@@ -7448,6 +7502,7 @@
         practiceRefreshPastSearch(true);
         practiceRefreshSummary();
         practiceRefreshPanel(true);
+        savePracticeFilterState();
       }
       return true;
     }

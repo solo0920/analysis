@@ -197,6 +197,68 @@ async function checkPracticeNext(send, events, args) {
   return failures;
 }
 
+async function checkPracticeFilterPersistence(send, events, args) {
+  let failures = 0;
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 1280,
+    height: 1000,
+    deviceScaleFactor: 1,
+    mobile: false
+  });
+  events.length = 0;
+  await send("Page.navigate", { url: urlFor(args.base, "/#/past-exams?year=115") });
+  const ready = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector('[data-practice-year="115"]'))`);
+  const problems = [];
+  if (!ready) problems.push("page not ready");
+
+  await evaluate(send, `(() => {
+    localStorage.removeItem("analyst-past-exam-filter-v1");
+    document.querySelector('[data-practice-subject="all"]').click();
+  })()`);
+  await evaluate(send, `document.querySelector('[data-practice-year="113"]').click()`);
+  const yearReady = await waitFor(send, `document.querySelector('[data-practice-year="113"]') && document.querySelector('[data-practice-year="113"]').classList.contains("is-active") && !document.querySelector("#past-exam-filter-rows").classList.contains("is-loading")`, 10000);
+  await evaluate(send, `document.querySelector('[data-practice-subject="accounting"]').click()`);
+  const subjectReady = await waitFor(send, `document.querySelector('[data-practice-subject="accounting"]') && document.querySelector('[data-practice-subject="accounting"]').classList.contains("is-active") && document.querySelector("#past-exam-filter-summary").textContent.includes("會計")`, 5000);
+  const saved = await evaluate(send, `(() => {
+    try { return JSON.parse(localStorage.getItem("analyst-past-exam-filter-v1") || "null"); } catch (error) { return null; }
+  })()`);
+  if (!yearReady) problems.push("year 113 not applied");
+  if (!subjectReady) problems.push("accounting not applied");
+  if (!saved || Number(saved.year) !== 113) problems.push("stored year " + JSON.stringify(saved && saved.year));
+  if (!saved || saved.subject !== "accounting") problems.push("stored subject " + JSON.stringify(saved && saved.subject));
+
+  await evaluate(send, `location.hash = "#/"`);
+  const homeReady = await waitFor(send, `Boolean(document.querySelector(".hero"))`, 5000);
+  await evaluate(send, `location.hash = "#/past-exams"`);
+  const restored = await waitFor(send, `document.querySelector('[data-practice-year="113"]') && document.querySelector('[data-practice-year="113"]').classList.contains("is-active") && document.querySelector('[data-practice-subject="accounting"]') && document.querySelector('[data-practice-subject="accounting"]').classList.contains("is-active") && document.querySelector("#past-exam-filter-summary").textContent.includes("113 年") && document.querySelector("#past-exam-filter-summary").textContent.includes("會計")`, 10000);
+  if (!homeReady) problems.push("home route did not open");
+  if (!restored) problems.push("filters not restored after navigation");
+
+  await send("Page.reload", { ignoreCache: true });
+  const reloaded = await waitFor(send, `document.readyState === "complete" && document.querySelector('[data-practice-year="113"]') && document.querySelector('[data-practice-year="113"]').classList.contains("is-active") && document.querySelector('[data-practice-subject="accounting"]') && document.querySelector('[data-practice-subject="accounting"]').classList.contains("is-active") && document.querySelector("#past-exam-filter-summary").textContent.includes("113 年") && document.querySelector("#past-exam-filter-summary").textContent.includes("會計")`, 15000);
+  if (!reloaded) problems.push("filters not restored after reload");
+
+  await evaluate(send, `document.querySelector('[data-practice-year="114"]').click()`);
+  const changed = await waitFor(send, `document.querySelector('[data-practice-year="114"]') && document.querySelector('[data-practice-year="114"]').classList.contains("is-active") && !document.querySelector("#past-exam-filter-rows").classList.contains("is-loading")`, 10000);
+  await evaluate(send, `location.hash = "#/"`);
+  await waitFor(send, `Boolean(document.querySelector(".hero"))`, 5000);
+  await evaluate(send, `location.hash = "#/past-exams"`);
+  const changedRestored = await waitFor(send, `document.querySelector('[data-practice-year="114"]') && document.querySelector('[data-practice-year="114"]').classList.contains("is-active") && document.querySelector('[data-practice-subject="accounting"]') && document.querySelector('[data-practice-subject="accounting"]').classList.contains("is-active")`, 10000);
+  if (!changed) problems.push("year 114 not applied");
+  if (!changedRestored) problems.push("changed filters not restored");
+
+  await evaluate(send, `localStorage.setItem("analyst-past-exam-filter-v1", JSON.stringify({ year: 999, subject: "bogus" }))`);
+  await send("Page.reload", { ignoreCache: true });
+  const fallback = await waitFor(send, `document.readyState === "complete" && document.querySelector('[data-practice-year="115"]') && document.querySelector('[data-practice-year="115"]').classList.contains("is-active") && document.querySelector('[data-practice-subject="all"]') && document.querySelector('[data-practice-subject="all"]').classList.contains("is-active") && document.querySelector("#past-exam-filter-summary").textContent.includes("115 年") && document.querySelector("#past-exam-filter-summary").textContent.includes("全部科目")`, 15000);
+  if (!fallback) problems.push("invalid stored filters did not fall back to latest year");
+
+  await evaluate(send, `localStorage.removeItem("analyst-past-exam-filter-v1")`);
+  if (problems.length) failures += 1;
+  console.log((problems.length ? "FAIL" : "ok  ") + " practice filter persistence" +
+    (problems.length ? " — " + problems.join("; ") : ""));
+  return failures;
+}
+
 async function checkPracticeSidebar(send, events, args) {
   let failures = 0;
   for (const viewport of [
@@ -924,7 +986,10 @@ async function checkAllSearchResults(send, events, args, names) {
     if (!ready) problems.push("page not ready");
     if (!capped) problems.push("result count not above 12");
     if (state.count <= 12) problems.push("only " + state.count + " results");
-    if (state.status !== "共 " + state.count + " 筆") problems.push("status " + state.status);
+    const statusOk = config.name === "past"
+      ? new RegExp("^" + state.count + "/\\d+$").test(state.status)
+      : state.status === "共 " + state.count + " 筆";
+    if (!statusOk) problems.push("status " + state.status);
     if (state.status.indexOf("顯示前") !== -1) problems.push("status still capped");
     if (state.overflow > 1) problems.push("overflow " + state.overflow);
     if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
@@ -1286,6 +1351,7 @@ async function main() {
     }
     if (args.only.indexOf("past-exams") !== -1 || args.only.indexOf("past-search") !== -1 || args.only.indexOf("past-exam") !== -1) {
       failed += await checkPracticeSidebar(send, events, args);
+      failed += await checkPracticeFilterPersistence(send, events, args);
     }
     if (args.only.indexOf("past-exam") !== -1) {
       failed += await checkPracticeNext(send, events, args);
@@ -1542,10 +1608,9 @@ async function main() {
   const pastSearchState = await evaluate(send, `({
     count: document.querySelectorAll("#past-exam-search-results [data-past-open]").length,
     status: document.querySelector("#past-exam-search-status").textContent,
-    scope: document.querySelector("#past-exam-search-scope").textContent,
     sections: document.querySelectorAll(".past-exam-page > .past-exam-filter-shell").length,
-    merged: Boolean(document.querySelector("#past-exam-filters #past-exam-search-input")) &&
-      Boolean(document.querySelector("#past-exam-filters #past-exam-filter-rows")),
+    merged: Boolean(document.querySelector("#past-exam-filters #past-exam-filter-rows")) &&
+      Boolean(document.querySelector(".exam-search-detail #past-exam-search-input")),
     katexErrors: document.querySelectorAll(".katex-error").length,
     overflow: document.documentElement.scrollWidth - window.innerWidth
   })`);
@@ -1611,6 +1676,7 @@ async function main() {
     (filterProblems.length ? " — " + filterProblems.join("; ") : ""));
 
   failed += await checkPracticeSidebar(send, events, args);
+  failed += await checkPracticeFilterPersistence(send, events, args);
 
   // Written-exam fuzzy search and in-place filters.
   events.length = 0;

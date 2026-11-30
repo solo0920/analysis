@@ -70,13 +70,31 @@
     };
   }
 
+  const PRACTICE_FILTER_KEY = "analyst-past-exam-filter-v1";
+
+  function storedPracticeFilterYear() {
+    try {
+      const raw = window.localStorage.getItem(PRACTICE_FILTER_KEY);
+      if (!raw) return "";
+      const saved = JSON.parse(raw);
+      const year = saved && saved.year;
+      if (year === "all") return "all";
+      const normalized = String(year || "");
+      if (!/^\d{3}$/.test(normalized)) return "";
+      return manifest["content-past-exams-year-" + normalized + ".js"] ? normalized : "";
+    } catch (error) {
+      return "";
+    }
+  }
+
   function practiceYearForQuery(query) {
     const explicit = query.get("year");
     if (explicit === "all") return "all";
-    if (/^\d{3}$/.test(explicit || "")) return explicit;
+    if (/^\d{3}$/.test(explicit || "") && manifest["content-past-exams-year-" + explicit + ".js"]) return explicit;
     const question = query.get("question") || "";
     const match = question.match(/^(\d{3})/);
-    return match ? match[1] : "115";
+    if (match && manifest["content-past-exams-year-" + match[1] + ".js"]) return match[1];
+    return storedPracticeFilterYear() || "115";
   }
 
   function requiredBundlesFor(parts, query) {
