@@ -3843,14 +3843,10 @@
       }
       Object.keys(saved).forEach(function (questionId) {
         const entry = saved[questionId];
-        if (!entry || typeof entry !== "object") {
-          return;
-        }
-        if (typeof entry.subject !== "string" || typeof entry.chapterId !== "string") {
+        if (!entry || typeof entry !== "object" || typeof entry.chapterId !== "string") {
           return;
         }
         overrides[questionId] = {
-          subject: entry.subject,
           chapterId: entry.chapterId
         };
       });
@@ -3915,21 +3911,21 @@
     return original;
   }
 
-  function validPracticeOverride(questionId) {
-    const entry = practiceOverrides[questionId];
-    if (!entry || !practiceSubjectMap.has(entry.subject)) {
+  function validPracticeOverride(question, original) {
+    const entry = practiceOverrides[question.id];
+    if (!entry || typeof entry.chapterId !== "string") {
       return null;
     }
     const found = contentChapterEntry(entry.chapterId);
-    if (!found || found.subjectId !== entry.subject) {
+    if (!found || found.subjectId !== original.subject) {
       return null;
     }
-    return entry;
+    return { chapterId: entry.chapterId };
   }
 
   function applyPracticeQuestionOverride(question) {
     const original = practiceOriginalScope(question);
-    const override = validPracticeOverride(question.id);
+    const override = validPracticeOverride(question, original);
     if (!override) {
       question.subject = original.subject;
       if (original.sourceId === undefined) {
@@ -3954,7 +3950,7 @@
       return ref && ref.chapterId === override.chapterId;
     });
     const template = sameRef || originalRefs[0] || {};
-    question.subject = override.subject;
+    question.subject = original.subject;
     question.sourceId = override.chapterId;
     question.sourceIds = [override.chapterId];
     question.sourceRefs = [Object.assign({}, template, {
@@ -5013,21 +5009,20 @@
     return '<button class="btn btn-small" type="button" data-practice-edit-scope title="編輯此題的科目與章節">編輯題目</button>';
   }
 
-  function scopeEditorSubjectButtons() {
-    const subjects = content && Array.isArray(content.subjects) ? content.subjects : [];
-    return subjects.map(function (subject) {
-      const active = scopeEditorState && subject.id === scopeEditorState.subject;
-      return '<button class="past-exam-chip scope-editor-subject' + (active ? " is-active" : "") + '" type="button" data-scope-subject="' + escapeHtml(subject.id) + '" aria-pressed="' + active + '">' + escapeHtml(subject.name) + "</button>";
-    }).join("");
+  function scopeEditorSubject() {
+    if (!scopeEditorState || !content || !Array.isArray(content.subjects)) {
+      return null;
+    }
+    return content.subjects.find(function (item) {
+      return item.id === scopeEditorState.subject;
+    }) || null;
   }
 
   function scopeEditorChapterButtons() {
-    if (!scopeEditorState || !content || !Array.isArray(content.subjects)) {
+    if (!scopeEditorState) {
       return "";
     }
-    const subject = content.subjects.find(function (item) {
-      return item.id === scopeEditorState.subject;
-    });
+    const subject = scopeEditorSubject();
     const chapters = subject && Array.isArray(subject.chapters) ? subject.chapters : [];
     return chapters.map(function (chapter) {
       const active = chapter.id === scopeEditorState.chapterId;
@@ -5038,10 +5033,12 @@
 
   function scopeEditorMarkup(question) {
     const session = practiceSessionMap.get(question.sessionId) || {};
-    const subject = practiceSubjectMap.get(scopeEditorState.subject) || {};
+    const practiceSubject = practiceSubjectMap.get(scopeEditorState.subject) || {};
+    const contentSubject = scopeEditorSubject();
+    const subjectName = contentSubject ? contentSubject.name : (practiceSubject.name || "章節");
     const meta = [
       session.label || (question.year + " 年第 " + question.session + " 次"),
-      subject.short || subject.name || scopeEditorState.subject,
+      practiceSubject.short || practiceSubject.name || scopeEditorState.subject,
       "第 " + question.number + " 題"
     ].filter(Boolean).join(" · ");
     const stem = String(question.stem || "");
@@ -5058,16 +5055,12 @@
       '  <p class="scope-editor-question">' + escapeHtml(meta) + "</p>",
       '  <p class="scope-editor-stem">' + escapeHtml(preview) + "</p>",
       '  <div class="scope-editor-row">',
-      '    <span class="scope-editor-label">科目</span>',
-      '    <div class="past-exam-chips scope-editor-subjects" id="scope-editor-subjects">' + scopeEditorSubjectButtons() + "</div>",
-      "  </div>",
-      '  <div class="scope-editor-row">',
-      '    <span class="scope-editor-label">章節</span>',
-      '    <nav class="subject-quick-nav scope-editor-chapters" aria-label="章節">',
+      '    <span class="scope-editor-label">' + escapeHtml(subjectName) + "</span>",
+      '    <nav class="subject-quick-nav scope-editor-chapters" aria-label="' + escapeHtml(subjectName) + '章節">',
       '      <div class="subject-quick-nav-list" id="scope-editor-chapters">' + scopeEditorChapterButtons() + "</div>",
       "    </nav>",
       "  </div>",
-      '  <p class="scope-editor-hint">儲存後會套用到此瀏覽器的考古題分類、章節範圍與統計，不會修改原始題庫。</p>',
+      '  <p class="scope-editor-hint">儲存後會套用此題的章節分類、章節範圍與統計，不會修改原始題庫或考試科目。</p>',
       '  <div class="scope-editor-actions">',
       '    <button class="btn" type="button" data-scope-cancel>取消</button>',
       '    <button class="btn btn-primary" type="button" data-scope-save>儲存</button>',
@@ -5076,29 +5069,10 @@
     ].join("");
   }
 
-  function refreshScopeEditor() {
-    if (!scopeEditor || !scopeEditorState) {
-      return;
-    }
-    const subjects = scopeEditor.querySelector("#scope-editor-subjects");
-    const chapters = scopeEditor.querySelector("#scope-editor-chapters");
-    if (subjects) {
-      subjects.innerHTML = scopeEditorSubjectButtons();
-    }
-    if (chapters) {
-      chapters.innerHTML = scopeEditorChapterButtons();
-    }
-  }
-
   function syncScopeEditorSelection() {
     if (!scopeEditor || !scopeEditorState) {
       return;
     }
-    scopeEditor.querySelectorAll("[data-scope-subject]").forEach(function (button) {
-      const active = button.dataset.scopeSubject === scopeEditorState.subject;
-      button.classList.toggle("is-active", active);
-      button.setAttribute("aria-pressed", active ? "true" : "false");
-    });
     scopeEditor.querySelectorAll("[data-scope-chapter]").forEach(function (button) {
       const active = button.dataset.scopeChapter === scopeEditorState.chapterId;
       button.classList.toggle("is-active", active);
@@ -5116,12 +5090,20 @@
       return;
     }
     closePracticeScopeEditor();
-    let subjectId = practiceSubjectMap.has(question.subject) ? question.subject : "";
+    const original = practiceOriginalScope(question);
+    let subjectId = practiceSubjectMap.has(original.subject) ? original.subject : "";
+    if (!subjectId && practiceSubjectMap.has(question.subject)) {
+      subjectId = question.subject;
+    }
     if (!subjectId && content && Array.isArray(content.subjects) && content.subjects.length) {
       subjectId = content.subjects[0].id;
     }
-    const currentChapter = contentChapterEntry(practicePrimaryChapterId(question));
-    let chapterId = currentChapter && currentChapter.subjectId === subjectId ? currentChapter.chapter.id : "";
+    const effectiveChapter = contentChapterEntry(practicePrimaryChapterId(question));
+    const originalChapter = contentChapterEntry(practicePrimaryChapterId(original));
+    let chapterId = effectiveChapter && effectiveChapter.subjectId === subjectId ? effectiveChapter.chapter.id : "";
+    if (!chapterId && originalChapter && originalChapter.subjectId === subjectId) {
+      chapterId = originalChapter.chapter.id;
+    }
     if (!chapterId && content && Array.isArray(content.subjects)) {
       const subject = content.subjects.find(function (item) { return item.id === subjectId; });
       chapterId = subject && subject.chapters && subject.chapters[0] ? subject.chapters[0].id : "";
@@ -5163,21 +5145,6 @@
   function handleScopeEditorClick(event) {
     const target = event.target && event.target.closest ? event.target : null;
     if (!target || !scopeEditor || !scopeEditorState) {
-      return;
-    }
-    const subjectButton = target.closest("[data-scope-subject]");
-    if (subjectButton) {
-      const nextSubject = subjectButton.dataset.scopeSubject || "";
-      if (nextSubject && nextSubject !== scopeEditorState.subject) {
-        scopeEditorState.subject = nextSubject;
-        const subject = content.subjects.find(function (item) { return item.id === nextSubject; });
-        scopeEditorState.chapterId = subject && subject.chapters && subject.chapters[0] ? subject.chapters[0].id : "";
-        refreshScopeEditor();
-        const active = scopeEditor.querySelector('[data-scope-subject="' + nextSubject + '"]');
-        if (active) {
-          active.focus({ preventScroll: true });
-        }
-      }
       return;
     }
     const chapterButton = target.closest("[data-scope-chapter]");
@@ -5232,13 +5199,7 @@
       return;
     }
     const questionId = scopeEditorState.questionId;
-    const subjectId = scopeEditorState.subject;
     const chapterId = scopeEditorState.chapterId;
-    const chapterEntry = contentChapterEntry(chapterId);
-    if (!chapterEntry || chapterEntry.subjectId !== subjectId) {
-      toast("請選擇章節");
-      return;
-    }
     const question = practiceQuestions.find(function (item) {
       return item.id === questionId;
     });
@@ -5247,12 +5208,17 @@
       return;
     }
     const original = practiceOriginalScope(question);
+    const chapterEntry = contentChapterEntry(chapterId);
+    if (!chapterEntry || chapterEntry.subjectId !== original.subject) {
+      toast("請選擇章節");
+      return;
+    }
     const originalChapterId = practicePrimaryChapterId(original);
-    const isOriginal = subjectId === original.subject && chapterId === originalChapterId;
+    const isOriginal = chapterId === originalChapterId;
     if (isOriginal) {
       delete practiceOverrides[questionId];
     } else {
-      practiceOverrides[questionId] = { subject: subjectId, chapterId: chapterId };
+      practiceOverrides[questionId] = { chapterId: chapterId };
     }
     savePracticeOverrides();
     closePracticeScopeEditor();
@@ -5267,7 +5233,7 @@
     practiceRefreshTopicRow();
     practiceRefreshPastSearch(true);
     practiceRefreshPanel(true);
-    toast(isOriginal ? "已恢復官方題目範圍" : "已儲存題目範圍");
+    toast(isOriginal ? "已恢復官方章節" : "已儲存章節分類");
   }
 
   function practiceTopicBaseQuestions() {

@@ -1657,15 +1657,12 @@ async function checkQuestionScopeEditor(send, events, args) {
       await sleep(200);
       const initial = await evaluate(send, `(() => {
         const panel = document.querySelector(".scope-editor-panel");
-        const activeSubject = document.querySelector("[data-scope-subject].is-active");
-        const inactiveSubject = document.querySelector("[data-scope-subject]:not(.is-active)");
         const activeChapter = document.querySelector("[data-scope-chapter].is-active");
         const inactiveChapter = document.querySelector("[data-scope-chapter]:not(.is-active)");
         const rect = panel ? panel.getBoundingClientRect() : null;
         return {
-          subjects: Array.from(document.querySelectorAll("[data-scope-subject]")).map((button) => button.textContent.trim()),
-          activeSubject: activeSubject ? activeSubject.textContent.trim() : "",
-          subjectBg: Boolean(activeSubject && inactiveSubject && getComputedStyle(activeSubject).backgroundColor !== getComputedStyle(inactiveSubject).backgroundColor),
+          subjectButtons: document.querySelectorAll("[data-scope-subject]").length,
+          label: document.querySelector(".scope-editor-label") ? document.querySelector(".scope-editor-label").textContent.trim() : "",
           chapterCount: document.querySelectorAll("[data-scope-chapter]").length,
           activeChapter: activeChapter ? activeChapter.dataset.scopeChapter : "",
           chapterBg: Boolean(activeChapter && inactiveChapter && getComputedStyle(activeChapter).backgroundColor !== getComputedStyle(inactiveChapter).backgroundColor),
@@ -1681,9 +1678,8 @@ async function checkQuestionScopeEditor(send, events, args) {
         };
       })()`);
       if (!opened) problems.push("scope editor not open");
-      if (initial.subjects.length !== 4) problems.push("subject options " + initial.subjects.length);
-      if (initial.activeSubject !== "投資學") problems.push("active subject " + initial.activeSubject);
-      if (!initial.subjectBg) problems.push("active subject has no background");
+      if (initial.subjectButtons) problems.push("subject buttons still present " + initial.subjectButtons);
+      if (initial.label !== "投資學") problems.push("subject label " + initial.label);
       if (initial.chapterCount !== 16) problems.push("investment chapter count " + initial.chapterCount);
       if (initial.activeChapter !== "investment-17") problems.push("active chapter " + initial.activeChapter);
       if (!initial.chapterBg) problems.push("active chapter has no background");
@@ -1695,18 +1691,7 @@ async function checkQuestionScopeEditor(send, events, args) {
       if (!initial.inViewport) problems.push("dialog outside viewport");
       if (initial.overflow > 1) problems.push("dialog overflow " + initial.overflow);
 
-      await evaluate(send, `document.querySelector('[data-scope-subject="accounting"]').click()`);
-      await sleep(150);
-      const switched = await evaluate(send, `({
-        activeSubject: document.querySelector("[data-scope-subject].is-active") ? document.querySelector("[data-scope-subject].is-active").textContent.trim() : "",
-        chapterCount: document.querySelectorAll("[data-scope-chapter]").length,
-        activeChapter: document.querySelector("[data-scope-chapter].is-active") ? document.querySelector("[data-scope-chapter].is-active").dataset.scopeChapter : ""
-      })`);
-      if (switched.activeSubject !== "會計學") problems.push("switched subject " + switched.activeSubject);
-      if (switched.chapterCount !== 23) problems.push("accounting chapter count " + switched.chapterCount);
-      if (switched.activeChapter !== "accounting-01") problems.push("switched chapter " + switched.activeChapter);
-
-      await evaluate(send, `document.querySelector('[data-scope-chapter="accounting-05"]').click()`);
+      await evaluate(send, `document.querySelector('[data-scope-chapter="investment-05"]').click()`);
       await evaluate(send, `document.querySelector("[data-scope-save]").click()`);
       const closed = await waitFor(send, `!document.querySelector(".scope-editor-panel") && !document.body.classList.contains("scope-editor-open")`);
       await sleep(500);
@@ -1718,18 +1703,18 @@ async function checkQuestionScopeEditor(send, events, args) {
       if (!closed) problems.push("scope editor did not close after save");
       if (saved.count !== 27) problems.push("old chapter count " + saved.count);
       if (saved.editedVisible) problems.push("edited question still in old chapter");
-      if (!saved.override || !saved.override[firstId] || saved.override[firstId].subject !== "accounting" || saved.override[firstId].chapterId !== "accounting-05") {
+      if (!saved.override || !saved.override[firstId] || saved.override[firstId].chapterId !== "investment-05" || Object.prototype.hasOwnProperty.call(saved.override[firstId], "subject")) {
         problems.push("override not saved " + JSON.stringify(saved.override));
       }
 
-      await send("Page.navigate", { url: urlFor(args.base, "/#/past-exams?chapter=accounting-05") });
+      await send("Page.navigate", { url: urlFor(args.base, "/#/past-exams?chapter=investment-05") });
       const movedReady = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector(${JSON.stringify(editedSelector)}))`);
       const moved = await evaluate(send, `({
         meta: document.querySelector(${JSON.stringify(editedSelector)}) ? document.querySelector(${JSON.stringify(editedSelector)}).title : "",
         origin: document.querySelector("#past-exam-panel .past-exam-origin") ? document.querySelector("#past-exam-panel .past-exam-origin").textContent.replace(/\\s+/g, " ").trim() : ""
       })`);
       if (!movedReady) problems.push("edited question missing from new chapter");
-      if (moved.meta.indexOf("會計") === -1 || moved.meta.indexOf("第 5 章") === -1) problems.push("moved meta " + moved.meta);
+      if (moved.meta.indexOf("投資學") === -1 || moved.meta.indexOf("CAPM") === -1) problems.push("moved meta " + moved.meta);
 
       await send("Page.reload", { ignoreCache: true });
       const reloadedReady = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector(${JSON.stringify(editedSelector)}))`);
@@ -1740,23 +1725,20 @@ async function checkQuestionScopeEditor(send, events, args) {
       await evaluate(send, `document.querySelector("[data-practice-edit-scope]").click()`);
       await waitFor(send, `Boolean(document.querySelector(".scope-editor-panel"))`);
       const reopened = await evaluate(send, `({
-        subject: document.querySelector("[data-scope-subject].is-active") ? document.querySelector("[data-scope-subject].is-active").textContent.trim() : "",
+        label: document.querySelector(".scope-editor-label") ? document.querySelector(".scope-editor-label").textContent.trim() : "",
         chapter: document.querySelector("[data-scope-chapter].is-active") ? document.querySelector("[data-scope-chapter].is-active").dataset.scopeChapter : ""
       })`);
-      if (reopened.subject !== "會計學" || reopened.chapter !== "accounting-05") problems.push("reopened scope " + reopened.subject + " / " + reopened.chapter);
+      if (reopened.label !== "投資學" || reopened.chapter !== "investment-05") problems.push("reopened scope " + reopened.label + " / " + reopened.chapter);
 
-      await evaluate(send, `document.querySelector('[data-scope-subject="investment"]').click()`);
-      await sleep(100);
+      await evaluate(send, `document.querySelector('[data-scope-chapter="investment-03"]').click()`);
       await evaluate(send, `document.querySelector("[data-scope-cancel]").click()`);
       const cancelled = await waitFor(send, `!document.querySelector(".scope-editor-panel")`);
       const afterCancel = await evaluate(send, `(() => { try { return JSON.parse(localStorage.getItem("analyst-past-exam-overrides-v1") || "null"); } catch (error) { return null; } })()`);
       if (!cancelled) problems.push("cancel did not close dialog");
-      if (!afterCancel || !afterCancel[firstId] || afterCancel[firstId].chapterId !== "accounting-05") problems.push("cancel changed override " + JSON.stringify(afterCancel));
+      if (!afterCancel || !afterCancel[firstId] || afterCancel[firstId].chapterId !== "investment-05") problems.push("cancel changed override " + JSON.stringify(afterCancel));
 
       await evaluate(send, `document.querySelector("[data-practice-edit-scope]").click()`);
       await waitFor(send, `Boolean(document.querySelector(".scope-editor-panel"))`);
-      await evaluate(send, `document.querySelector('[data-scope-subject="investment"]').click()`);
-      await sleep(100);
       await evaluate(send, `document.querySelector('[data-scope-chapter="investment-17"]').click()`);
       await evaluate(send, `document.querySelector("[data-scope-save]").click()`);
       await waitFor(send, `!document.querySelector(".scope-editor-panel")`);
