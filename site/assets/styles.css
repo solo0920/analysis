@@ -6762,7 +6762,7 @@ html.is-search-jump {
 }
 
 .past-exam-filter-shell {
-  margin-top: 28px;
+  margin-top: 0;
   padding: 20px 22px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
