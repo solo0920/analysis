@@ -4066,9 +4066,11 @@
     const yearLabel = practiceState.year === "all" ? "全部年度" : practiceState.year + " 年";
     const subject = practiceState.subject === "all" ? null : practiceSubjectMap.get(practiceState.subject);
     const subjectLabel = subject ? (subject.short || subject.name) : "全部科目";
+    const total = questions.length;
+    const searchCount = pastFuzzyQuery.trim() ? (pastFuzzyState.total || 0) : total;
     const topicSuffix = practiceState.topic ? " · 題型「" + escapeHtml(topicLabel(practiceState.topic)) + "」" : "";
-    return "<strong>" + questions.length + "</strong> 題 · " + sessionCount + " 次考試 · " +
-      escapeHtml(yearLabel) + " · " + escapeHtml(subjectLabel) + topicSuffix;
+    return '<span id="past-exam-search-status" role="status" aria-live="polite"><strong>' + searchCount + "</strong>/" + total + "</span> 題 · " +
+      sessionCount + " 次考試 · " + escapeHtml(yearLabel) + " · " + escapeHtml(subjectLabel) + topicSuffix;
   }
 
   function practiceSummaryHtml() {
@@ -4114,13 +4116,6 @@
       button.setAttribute("aria-pressed", active ? "true" : "false");
     });
     practiceSyncTopicChips();
-  }
-
-  function practiceRefreshSearchScope() {
-    const scope = document.getElementById("past-exam-search-scope");
-    if (scope) {
-      scope.textContent = "搜尋範圍：" + pastFuzzyScopeText();
-    }
   }
 
   function practiceSetYearBusy(busy) {
@@ -4178,7 +4173,6 @@
     practiceState.index = 0;
     practiceState.browsePage = 0;
     practiceSyncFilterChips();
-    practiceRefreshSearchScope();
     if (pastFuzzyQuery.trim()) {
       pastFuzzyState.pending = true;
       pastFuzzyState.results = [];
@@ -4222,7 +4216,6 @@
       practiceState.browsePage = previous.browsePage;
       practiceLoadCurrent(practiceFilteredQuestions());
       practiceSyncFilterChips();
-      practiceRefreshSearchScope();
       practiceRefreshPastSearch(true);
       practiceRefreshSummary();
       practiceRefreshPanel(true);
@@ -4269,17 +4262,6 @@
     if (preserveScroll) {
       window.scrollTo({ top: scrollY, behavior: "auto" });
     }
-  }
-
-  function pastFuzzyScopeText() {
-    if (!practiceState) {
-      return "全部年度 · 全部科目";
-    }
-    const yearLabel = practiceState.year === "all" ? "全部年度" : practiceState.year + " 年";
-    const subject = practiceState.subject === "all" ? null : practiceSubjectMap.get(practiceState.subject);
-    const subjectLabel = subject ? (subject.short || subject.name) : "全部科目";
-    const topicSuffix = practiceState.topic ? " · 題型「" + topicLabel(practiceState.topic) + "」" : "";
-    return yearLabel + " · " + subjectLabel + topicSuffix;
   }
 
   function pastFuzzyMatchesFilters(question) {
@@ -4452,9 +4434,6 @@
       '  <input id="past-exam-search-input" class="past-exam-search-input" type="search" data-past-search-input value="' + escapeHtml(query) + '" placeholder="模糊搜尋題庫：題幹、選項或關鍵字…" autocomplete="off" enterkeyhint="search" aria-controls="past-exam-search-results" aria-describedby="past-exam-search-hint">',
       '  <button class="past-exam-search-clear" type="button" data-past-search-clear aria-label="清除題庫搜尋"' + (query ? "" : " hidden") + '>✕</button>',
       "</div>",
-      '<div class="past-exam-search-meta">',
-      '  <span id="past-exam-search-scope">搜尋範圍：' + escapeHtml(pastFuzzyScopeText()) + "</span>",
-      "</div>",
       '<p class="past-exam-search-hint" id="past-exam-search-hint">與右上角搜尋相同的模糊比對；只搜目前已載入的選擇題題庫，並套用下方年度與科目篩選。按 Enter 開啟第一筆，Esc 清除。</p>'
     ].join("");
   }
@@ -4488,8 +4467,6 @@
     const layout = document.getElementById("past-exam-search-layout");
     const panel = document.getElementById("past-exam-search-results-panel");
     const container = document.getElementById("past-exam-search-results");
-    const status = document.getElementById("past-exam-search-status");
-    const title = document.getElementById("past-exam-sidebar-title");
     const clear = document.querySelector("[data-past-search-clear]");
     if (clear) {
       clear.hidden = !pastFuzzyQuery;
@@ -4505,9 +4482,6 @@
     if (panel) {
       panel.hidden = false;
     }
-    if (title) {
-      title.textContent = searching ? "搜尋結果" : "題目列表";
-    }
     let questions;
     let total;
     if (searching) {
@@ -4519,17 +4493,7 @@
       questions = practiceState ? practiceFilteredQuestions() : [];
       total = questions.length;
     }
-    if (status) {
-      if (searching && pastFuzzyState.pending) {
-        status.textContent = "正在比對題庫…";
-      } else if (!questions.length) {
-        status.textContent = "沒有符合的題目";
-      } else {
-        status.textContent = searching
-          ? "共 " + total + " 筆"
-          : "共 " + total + " 題";
-      }
-    }
+    practiceRefreshSummary();
     if (!questions.length) {
       const label = searching ? "找不到「" + escapeHtml(query) + "」" : "目前沒有符合的題目";
       const hint = searching
@@ -4573,10 +4537,6 @@
     const input = document.getElementById("past-exam-search-input");
     if (input && input.value !== pastFuzzyQuery) {
       input.value = pastFuzzyQuery;
-    }
-    const scope = document.getElementById("past-exam-search-scope");
-    if (scope) {
-      scope.textContent = "搜尋範圍：" + pastFuzzyScopeText();
     }
     practiceRefreshSummary();
     if (!pastFuzzyQuery.trim()) {
@@ -4715,10 +4675,6 @@
     const input = document.getElementById("past-exam-search-input");
     if (input) {
       input.value = pastFuzzyQuery;
-    }
-    const scope = document.getElementById("past-exam-search-scope");
-    if (scope) {
-      scope.textContent = "搜尋範圍：" + pastFuzzyScopeText();
     }
     practiceRefreshSummary();
     if (pastFuzzyQuery.trim()) {
@@ -7024,13 +6980,6 @@
       "  </section>",
       '  <div class="exam-search-layout" id="past-exam-search-layout">',
       '    <aside class="past-exam-search-results-panel exam-search-sidebar" id="past-exam-search-results-panel" role="region" aria-label="選擇題題目列表">',
-      '      <div class="past-exam-search-results-head">',
-      '        <p class="eyebrow" id="past-exam-sidebar-title">題目列表</p>',
-      '        <div class="past-exam-search-results-meta">',
-      '          <span id="past-exam-search-status" role="status" aria-live="polite"></span>',
-      '          <button class="past-exam-search-jump" type="button" data-past-search-filter-jump>調整篩選 ↑</button>',
-      "        </div>",
-      "      </div>",
       '      <div class="past-exam-search-results" id="past-exam-search-results"></div>',
       "    </aside>",
       '    <div class="exam-search-detail">',
@@ -7190,16 +7139,6 @@
     if (questionOpen) {
       event.preventDefault();
       practiceSelectQuestion(questionOpen.dataset.pastOpen);
-      return true;
-    }
-
-    const filterJump = event.target.closest("[data-past-search-filter-jump]");
-    if (filterJump) {
-      event.preventDefault();
-      const target = document.getElementById("past-exam-filter-rows");
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
       return true;
     }
 

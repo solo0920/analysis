@@ -625,6 +625,8 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 
 2026-11-29 搜尋結果加入深層連結與字串標示：章節結果的 `href` 會附上 `highlight`（查詢字串），小節、名詞卡與圖表另附 `target`（DOM ID）；點選後由路由跳到目標位置，將可見文字中的查詢字串包成 `mark.search-highlight`（白色底＋細邊框；淺色主題保留原字色，深色主題改深字），最多標示 30 處，並跳過 KaTeX、SVG、`sr-only` 與既有標記。章節層級結果會在 `.chapter-content` 內找第一個命中處；搜尋跳轉暫時套用 `html.is-search-jump` 關閉平滑捲動，讓長章節也能立即定位。`#/chapter/investment-17?section=2` 搜尋「資訊比率」實測跳到表格列並標示，`macro-03` 的「跨代利他」與「跨期預算限制」分別跳到小節與名詞卡。390px／1280px、深淺主題、`file://` 實測標記在視窗內、0 水平溢出、0 console errors；`check-ui.js` 新增 search deep-link highlight 檢查。
 
+2026-11-30 移除考古題側欄的「題目列表／搜尋結果」標題列與「調整篩選」按鈕，將即時搜尋筆數合併到篩選摘要，格式改為「搜尋筆數/目前範圍題數 題 · 考試次別 · 年度 · 科目」；例：證券法規 910 題、搜尋「存續期間」6 筆時顯示 `6/910 題 · 29 次考試 · 全部年度 · 證券法規`。`#past-exam-search-status` 仍保留為 `role=status`／`aria-live`；搜尋範圍 meta 列移除。桌面與 390px 實測 0 水平溢出、0 console error。
+
 2026-11-30 將考古題篩選摘要（題數／考試次別／年度／科目）移到「科目」篩選列右側，桌面與 390px 都靠右對齊；原本獨立的摘要列移除，年度列、科目 chips、題型排行與搜尋結果不變。
 
 2026-11-30 將 `#/past-exams` 的題庫模糊搜尋框從上方篩選卡移到右側題目詳情區最上方（`.exam-search-detail` 內、題目面板之前），篩選列、左側題目列表、練習／瀏覽模式與作答狀態維持不變；搜尋框在桌面與 390px 都位於詳情頂端，實測「存續期間」全部年度 67 筆、0 水平溢出、0 console error。

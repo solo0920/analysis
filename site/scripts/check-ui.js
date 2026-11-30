@@ -227,7 +227,6 @@ async function checkPracticeSidebar(send, events, args) {
       return {
         layoutVisible: Boolean(layout && !layout.hidden && getComputedStyle(layout).display !== "none"),
         sidebarInside: Boolean(sidebar && sidebar.contains(document.querySelector("#past-exam-search-results"))),
-        title: document.querySelector("#past-exam-sidebar-title") ? document.querySelector("#past-exam-sidebar-title").textContent.trim() : "",
         status: document.querySelector("#past-exam-search-status") ? document.querySelector("#past-exam-search-status").textContent.trim() : "",
         resultCount: results.length,
         activeCount: active.length,
@@ -251,8 +250,7 @@ async function checkPracticeSidebar(send, events, args) {
     if (!ready) problems.push("page not ready");
     if (!initial.layoutVisible) problems.push("layout hidden");
     if (!initial.sidebarInside) problems.push("sidebar does not contain questions");
-    if (initial.title !== "題目列表") problems.push("sidebar title " + initial.title);
-    if (!initial.status.includes("共")) problems.push("sidebar status " + initial.status);
+    if (!/^\d+\/\d+$/.test(initial.status)) problems.push("sidebar status " + initial.status);
     if (!initial.resultCount) problems.push("question list empty");
     if (initial.activeCount !== 1) problems.push("active question count " + initial.activeCount);
     if (!initial.panelQuestion) problems.push("practice panel missing");
@@ -336,14 +334,14 @@ async function checkPracticeSidebar(send, events, args) {
     })()`);
     const searchReady = await waitFor(send, `document.querySelectorAll("#past-exam-search-results [data-past-open]").length > 0`, 10000);
     const search = await evaluate(send, `({
-      title: document.querySelector("#past-exam-sidebar-title") ? document.querySelector("#past-exam-sidebar-title").textContent.trim() : "",
+      status: document.querySelector("#past-exam-search-status") ? document.querySelector("#past-exam-search-status").textContent.trim() : "",
       count: document.querySelectorAll("#past-exam-search-results [data-past-open]").length,
       panelQuestion: Boolean(document.querySelector("#past-exam-panel .past-exam-stem")),
       overflow: document.documentElement.scrollWidth - window.innerWidth,
       katexErrors: document.querySelectorAll(".katex-error").length
     })`);
     if (!searchReady) problems.push("search results missing");
-    if (search.title !== "搜尋結果") problems.push("search title " + search.title);
+    if (!/^\d+\/\d+$/.test(search.status)) problems.push("search status " + search.status);
     if (!search.count) problems.push("search count 0");
     if (!search.panelQuestion) problems.push("search practice panel missing");
     if (search.overflow > 1) problems.push("search overflow " + search.overflow);
@@ -362,7 +360,7 @@ async function checkPracticeSidebar(send, events, args) {
     }
 
     await evaluate(send, `document.querySelector("[data-past-search-clear]").click()`);
-    const restored = await waitFor(send, `document.querySelector("#past-exam-sidebar-title") && document.querySelector("#past-exam-sidebar-title").textContent.trim() === "題目列表" && document.querySelectorAll("#past-exam-search-results [data-past-open]").length > 0`, 5000);
+    const restored = await waitFor(send, `document.querySelector("#past-exam-search-status") && /^\\d+\\/\\d+$/.test(document.querySelector("#past-exam-search-status").textContent.trim()) && document.querySelectorAll("#past-exam-search-results [data-past-open]").length > 0`, 5000);
     const afterClear = await evaluate(send, `({
       inputValue: document.querySelector("#past-exam-search-input").value,
       activeCount: document.querySelectorAll("#past-exam-search-results .past-exam-search-result.is-active").length,
