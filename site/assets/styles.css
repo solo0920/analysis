@@ -13028,3 +13028,10 @@ html.is-routing body {
     white-space: normal;
   }
 }
+
+/* Keep the question sidebar aligned with the detail column when the header
+   auto-hides; the sticky offset must not reserve the hidden header height. */
+body.header-hidden .exam-search-sidebar {
+  top: 9px;
+  max-height: calc(100vh - 18px);
+}

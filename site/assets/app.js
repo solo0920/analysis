@@ -41,6 +41,8 @@
   const main = document.getElementById("main");
   const header = document.querySelector(".site-header");
   let lastHeaderScrollY = 0;
+  let lastHeaderInputWasKeyboard = false;
+  let headerKeyboardFocus = false;
   const readingProgress = document.getElementById("reading-progress");
   const themeToggle = document.getElementById("theme-toggle");
   const menuToggle = document.getElementById("menu-toggle");
@@ -8723,12 +8725,16 @@
     const delta = scrollY - lastHeaderScrollY;
     const menuOpen = Boolean(mainNav && mainNav.classList.contains("is-open"));
     const overlayOpen = document.body.classList.contains("search-open") || document.body.classList.contains("settings-open");
-    const headerFocused = header.contains(document.activeElement);
+    const headerFocused = headerKeyboardFocus && header.contains(document.activeElement);
     if (scrollY < 80 || delta < -4 || menuOpen || overlayOpen || headerFocused) {
       header.classList.remove("is-header-hidden");
     } else if (delta > 4 && scrollY > 120) {
       header.classList.add("is-header-hidden");
     }
+    document.body.classList.toggle(
+      "header-hidden",
+      header.classList.contains("is-header-hidden")
+    );
     lastHeaderScrollY = scrollY;
     header.classList.toggle("is-scrolled", scrollY > 8);
     const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -10068,6 +10074,7 @@
     if (header) {
       header.classList.remove("is-header-hidden");
     }
+    document.body.classList.remove("header-hidden");
     document.body.classList.add("search-open");
     if (searchOpenButton) searchOpenButton.setAttribute("aria-expanded", "true");
     searchInput.value = "";
@@ -10249,9 +10256,27 @@
   function bindEvents() {
     if (header) {
       header.addEventListener("focusin", function () {
+        headerKeyboardFocus = lastHeaderInputWasKeyboard;
         header.classList.remove("is-header-hidden");
+        document.body.classList.remove("header-hidden");
+      });
+      header.addEventListener("focusout", function (event) {
+        if (!header.contains(event.relatedTarget)) {
+          headerKeyboardFocus = false;
+        }
       });
     }
+    document.addEventListener("keydown", function () {
+      lastHeaderInputWasKeyboard = true;
+    }, true);
+    document.addEventListener("pointerdown", function () {
+      lastHeaderInputWasKeyboard = false;
+      headerKeyboardFocus = false;
+    }, true);
+    document.addEventListener("wheel", function () {
+      lastHeaderInputWasKeyboard = false;
+      headerKeyboardFocus = false;
+    }, { capture: true, passive: true });
 
     document.addEventListener("click", function (event) {
       const target = event.target && event.target.closest ? event.target : null;
