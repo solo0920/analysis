@@ -363,6 +363,8 @@
   let toastTimer = null;
   let suppressNextPageAnimation = false;
   let practiceState = null;
+  let practiceAnswersCleared = false;
+  const practiceClearedAnswerIds = new Set();
   let practiceTopicsOpen = false;
   let practiceYearLoading = false;
   let pastFuzzyQuery = "";
@@ -4028,6 +4030,16 @@
     });
   }
 
+  function practiceVisibleAnswer(question) {
+    if (!practiceState || !question) {
+      return null;
+    }
+    if (practiceAnswersCleared && practiceClearedAnswerIds.has(question.id)) {
+      return null;
+    }
+    return practiceState.answers.get(question.id) || null;
+  }
+
   function practiceLoadCurrent(questions) {
     if (!practiceState) {
       return;
@@ -4045,8 +4057,9 @@
       practiceState.index = questions.length - 1;
     }
     const question = questions[practiceState.index];
-    practiceState.selected = practiceState.answers.get(question.id) || null;
-    practiceState.revealed = practiceState.answers.has(question.id) || practiceState.answersOpen;
+    const answer = practiceVisibleAnswer(question);
+    practiceState.selected = answer;
+    practiceState.revealed = Boolean(answer) || practiceState.answersOpen;
   }
 
   function practiceResetCursor(questions) {
@@ -4077,9 +4090,10 @@
     let answered = 0;
     let correct = 0;
     questions.forEach(function (question) {
-      if (practiceState.answers.has(question.id)) {
+      const answer = practiceVisibleAnswer(question);
+      if (answer) {
         answered += 1;
-        if (practiceIsCorrect(question, practiceState.answers.get(question.id))) {
+        if (practiceIsCorrect(question, answer)) {
           correct += 1;
         }
       }
@@ -4849,6 +4863,14 @@
     ].join("");
   }
 
+  function renderPracticeAnswersResetButton() {
+    const disabled = !practiceAnswersCleared && (!practiceState || practiceState.answers.size === 0);
+    const title = practiceAnswersCleared
+      ? "恢復先前的已答紀錄"
+      : "暫時隱藏所有已答紀錄，重新作答";
+    return '<button class="btn btn-small past-exam-answers-reset' + (practiceAnswersCleared ? " is-restore" : "") + '" type="button" data-practice-answers-reset aria-pressed="' + practiceAnswersCleared + '"' + (disabled ? " disabled" : "") + ' title="' + title + '">' + (practiceAnswersCleared ? "恢復已答" : "全部未答") + "</button>";
+  }
+
   function practiceTopicBaseQuestions() {
     if (!practiceState) {
       return [];
@@ -5122,7 +5144,10 @@
     return [
       '<div class="past-exam-toolbar">',
       renderPracticeModeToggle(),
-      '<div class="past-exam-score">已答 <strong>' + score.answered + "</strong> / " + questions.length + " · 答對 <strong>" + score.correct + "</strong></div>",
+      '<div class="past-exam-toolbar-actions">',
+      '  <span class="past-exam-score">已答 <strong>' + score.answered + "</strong> / " + questions.length + " · 答對 <strong>" + score.correct + "</strong></span>",
+      renderPracticeAnswersResetButton(),
+      "</div>",
       "</div>",
       '<article class="past-exam-card">',
       '  <div class="past-exam-card-head">',
@@ -5245,6 +5270,7 @@
       '<div class="past-exam-toolbar-actions">',
       '  <button class="btn btn-small" type="button" data-practice-browse-all>' + (practiceState.answersOpen ? "收起全部答案" : "展開全部答案") + "</button>",
       '  <span class="past-exam-score">已答 <strong>' + score.answered + "</strong> / " + questions.length + " · 答對 <strong>" + score.correct + "</strong></span>",
+      renderPracticeAnswersResetButton(),
       "</div>",
       "</div>",
       '<div class="past-exam-browse-list">' + pageQuestions.map(renderPracticeBrowseCard).join("") + "</div>",
@@ -7407,6 +7433,39 @@
       return true;
     }
 
+    const answersResetButton = event.target.closest("[data-practice-answers-reset]");
+    if (answersResetButton) {
+      event.preventDefault();
+      if (!practiceAnswersCleared) {
+        practiceClearedAnswerIds.clear();
+        practiceState.answers.forEach(function (value, id) {
+          practiceClearedAnswerIds.add(id);
+        });
+        if (!practiceClearedAnswerIds.size) {
+          toast("目前沒有已答題目");
+          return true;
+        }
+        practiceAnswersCleared = true;
+        practiceState.answersOpen = false;
+        practiceState.browseAll = false;
+        practiceState.browseRevealed.clear();
+        practiceState.selected = null;
+        practiceState.revealed = false;
+        practiceRefreshAnswersToggle();
+        practiceRefreshPanel(true);
+        toast("已將 " + practiceClearedAnswerIds.size + " 題回復為未答");
+      } else {
+        practiceAnswersCleared = false;
+        practiceClearedAnswerIds.clear();
+        practiceState.selected = null;
+        practiceState.revealed = false;
+        practiceLoadCurrent(practiceFilteredQuestions());
+        practiceRefreshPanel(true);
+        toast("已恢復先前的作答紀錄");
+      }
+      return true;
+    }
+
     const modeButton = event.target.closest("[data-practice-mode]");
     if (modeButton) {
       event.preventDefault();
@@ -7445,6 +7504,7 @@
         if (question) {
           if (practiceState.selected) {
             practiceState.answers.set(question.id, practiceState.selected);
+            practiceClearedAnswerIds.delete(question.id);
             savePracticeAnswers();
           }
           practiceState.revealed = true;
@@ -7494,6 +7554,7 @@
       const question = practiceFilteredQuestions()[practiceState.index];
       if (question) {
         practiceState.answers.delete(question.id);
+        practiceClearedAnswerIds.delete(question.id);
         savePracticeAnswers();
         practiceState.selected = null;
         practiceState.revealed = false;
@@ -7519,6 +7580,7 @@
       }
       practiceFilteredQuestions().forEach(function (question) {
         practiceState.answers.delete(question.id);
+        practiceClearedAnswerIds.delete(question.id);
       });
       savePracticeAnswers();
       practiceResetCursor(practiceFilteredQuestions());
@@ -7603,7 +7665,7 @@
       }
       practiceState.mode = "practice";
       const firstUnanswered = questions.findIndex(function (question) {
-        return !practiceState.answers.has(question.id);
+        return !practiceVisibleAnswer(question);
       });
       practiceState.index = firstUnanswered >= 0 ? firstUnanswered : 0;
       practiceLoadCurrent(questions);
@@ -10399,6 +10461,8 @@
     }
     if (practiceState) {
       practiceState.answers.clear();
+      practiceAnswersCleared = false;
+      practiceClearedAnswerIds.clear();
       practiceState.selected = null;
       practiceState.revealed = false;
       practiceState.browseRevealed.clear();

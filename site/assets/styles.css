@@ -7055,6 +7055,15 @@ html.is-search-jump {
   color: var(--ink);
 }
 
+.past-exam-answers-reset {
+  white-space: nowrap;
+}
+
+.past-exam-answers-reset.is-restore {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .past-exam-origin {
   display: flex;
   min-width: 0;

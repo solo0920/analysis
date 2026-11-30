@@ -1431,6 +1431,205 @@ async function checkQuickNavTooltip(send, events, args) {
   return failed;
 }
 
+async function probeHoverTooltip(send, selector) {
+  return evaluate(send, `new Promise((resolve) => {
+    const link = document.querySelector(${JSON.stringify(selector)});
+    if (!link) {
+      resolve({ missing: true });
+      return;
+    }
+    const expected = link.getAttribute("title") || link.getAttribute("data-tooltip") || "";
+    const tip = () => document.getElementById("quick-nav-tooltip");
+    const fire = (type, relatedTarget) => link.dispatchEvent(new PointerEvent(type, {
+      bubbles: true,
+      pointerType: "mouse",
+      relatedTarget: relatedTarget || null
+    }));
+    fire("pointerover");
+    setTimeout(() => {
+      const early = Boolean(tip() && !tip().hidden);
+      const titleDuring = link.getAttribute("title");
+      setTimeout(() => {
+        const node = tip();
+        const rect = node ? node.getBoundingClientRect() : null;
+        const late = Boolean(node && !node.hidden && node.classList.contains("is-visible"));
+        const inViewport = Boolean(rect &&
+          rect.left >= 0 && rect.right <= window.innerWidth &&
+          rect.top >= 0 && rect.bottom <= window.innerHeight);
+        const text = node ? node.textContent : "";
+        fire("pointerout", document.body);
+        setTimeout(() => {
+          resolve({
+            expected,
+            early,
+            late,
+            text,
+            inViewport,
+            titleDuring,
+            titleAfter: link.getAttribute("title"),
+            dataAfter: link.getAttribute("data-tooltip"),
+            hiddenAfter: !tip() || tip().hidden
+          });
+        }, 80);
+      }, 150);
+    }, 40);
+  })`);
+}
+
+function tooltipProbeProblems(label, state) {
+  const problems = [];
+  if (state.missing) return [label + " missing"];
+  if (!state.expected) problems.push(label + " tooltip text missing");
+  if (state.early) problems.push(label + " tooltip shown before 100ms");
+  if (!state.late) problems.push(label + " tooltip not shown after 100ms");
+  if (state.text !== state.expected) problems.push(label + " tooltip text mismatch");
+  if (!state.inViewport) problems.push(label + " tooltip outside viewport");
+  if (state.titleDuring !== null) problems.push(label + " native title kept during hover");
+  if (state.titleAfter !== state.expected) problems.push(label + " title not restored");
+  if (state.dataAfter !== null) problems.push(label + " data-tooltip not cleared");
+  if (!state.hiddenAfter) problems.push(label + " tooltip remained after pointerout");
+  return problems;
+}
+
+async function centerTooltipTarget(send, selector) {
+  await evaluate(send, `(() => {
+    const node = document.querySelector(${JSON.stringify(selector)});
+    if (node) node.scrollIntoView({ block: "center", behavior: "instant" });
+    return Boolean(node);
+  })()`);
+  await sleep(350);
+}
+
+async function checkHoverTooltipDelay(send, events, args) {
+  let failed = 0;
+  for (const viewport of [
+    { width: 1280, height: 1000, mobile: false },
+    { width: 390, height: 900, mobile: true }
+  ]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: viewport.width,
+      height: viewport.height,
+      deviceScaleFactor: 1,
+      mobile: viewport.mobile
+    });
+    const problems = [];
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/past-exams?chapter=investment-17") });
+    const choiceReady = await waitFor(send, `document.readyState === "complete" && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 28`);
+    if (!choiceReady) problems.push("choice sidebar not ready");
+    await sleep(500);
+    await centerTooltipTarget(send, "#past-exam-search-results [data-past-open]");
+    problems.push.apply(problems, tooltipProbeProblems("choice sidebar", await probeHoverTooltip(send, "#past-exam-search-results [data-past-open]")));
+
+    await send("Page.navigate", { url: urlFor(args.base, "/#/past-exams/written?chapter=investment-17") });
+    const writtenReady = await waitFor(send, `document.readyState === "complete" && document.querySelectorAll("#written-search-results [data-written-open]").length === 5`);
+    if (!writtenReady) problems.push("written sidebar not ready");
+    await sleep(500);
+    await centerTooltipTarget(send, "#written-search-results [data-written-open]");
+    problems.push.apply(problems, tooltipProbeProblems("written sidebar", await probeHoverTooltip(send, "#written-search-results [data-written-open]")));
+
+    await send("Page.navigate", { url: urlFor(args.base, "/#/chapter/investment-17") });
+    const chapterReady = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector("#chapter-exam-sources .chapter-exam-total"))`);
+    if (!chapterReady) problems.push("chapter totals not ready");
+    await sleep(500);
+    await centerTooltipTarget(send, "#chapter-exam-sources .chapter-exam-total");
+    problems.push.apply(problems, tooltipProbeProblems("chapter total", await probeHoverTooltip(send, "#chapter-exam-sources .chapter-exam-total")));
+
+    if (problems.length) failed += 1;
+    console.log((problems.length ? "FAIL" : "ok  ") + " hover tooltip delay " + viewport.width + "px" +
+      (problems.length ? " — " + problems.join("; ") : ""));
+  }
+  return failed;
+}
+
+async function checkAnswersReset(send, events, args) {
+  let failed = 0;
+  for (const viewport of [
+    { width: 1280, height: 1000, mobile: false, theme: "light" },
+    { width: 390, height: 900, mobile: true, theme: "dark" }
+  ]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: viewport.width,
+      height: viewport.height,
+      deviceScaleFactor: 1,
+      mobile: viewport.mobile
+    });
+    const problems = [];
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/past-exams?chapter=investment-17") });
+    const ready = await waitFor(send, `document.readyState === "complete" && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 28`);
+    await evaluate(send, `document.documentElement.setAttribute("data-theme", ${JSON.stringify(viewport.theme)})`);
+    const firstId = await evaluate(send, `document.querySelector("#past-exam-search-results [data-past-open]") ? document.querySelector("#past-exam-search-results [data-past-open]").dataset.pastOpen : ""`);
+    if (!ready || !firstId) problems.push("choice scope not ready");
+    if (firstId) {
+      await evaluate(send, `localStorage.setItem("analyst-past-exam-progress-v1", JSON.stringify({ ${JSON.stringify(firstId)}: "A" }))`);
+      await send("Page.reload", { ignoreCache: true });
+      await waitFor(send, `document.readyState === "complete" && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 28`);
+      await sleep(200);
+      const snapshot = () => evaluate(send, `(() => {
+        const button = document.querySelector("[data-practice-answers-reset]");
+        const actions = document.querySelector(".past-exam-toolbar-actions");
+        return {
+          button: button ? button.textContent.trim() : "",
+          pressed: button ? button.getAttribute("aria-pressed") : "",
+          disabled: button ? button.disabled : null,
+          score: document.querySelector(".past-exam-score") ? document.querySelector(".past-exam-score").textContent : "",
+          selected: Array.from(document.querySelectorAll(".past-exam-option[aria-pressed=true]")).map((node) => node.dataset.practiceOption),
+          feedback: Boolean(document.querySelector(".past-exam-feedback")),
+          submit: Boolean(document.querySelector("[data-practice-submit]")),
+          saved: (() => { try { return localStorage.getItem("analyst-past-exam-progress-v1"); } catch (error) { return ""; } })(),
+          actionsRight: actions ? Math.round(actions.getBoundingClientRect().right) : null,
+          buttonRight: button ? Math.round(button.getBoundingClientRect().right) : null,
+          overflow: document.documentElement.scrollWidth - window.innerWidth
+        };
+      })()`);
+      const initial = await snapshot();
+      if (initial.button !== "全部未答") problems.push("initial button " + initial.button);
+      if (initial.pressed !== "false" || initial.disabled) problems.push("initial toggle state " + initial.pressed + " / " + initial.disabled);
+      if (initial.score.indexOf("已答 1 / 28") === -1) problems.push("initial score " + initial.score);
+      if (initial.selected.join(",") !== "A") problems.push("initial selected " + initial.selected.join(","));
+      if (!initial.feedback) problems.push("initial answer not revealed");
+      if (initial.buttonRight !== initial.actionsRight) problems.push("initial button not at far right");
+
+      await evaluate(send, `document.querySelector("[data-practice-answers-reset]").click()`);
+      await sleep(200);
+      const cleared = await snapshot();
+      if (cleared.button !== "恢復已答") problems.push("cleared button " + cleared.button);
+      if (cleared.pressed !== "true") problems.push("cleared aria-pressed " + cleared.pressed);
+      if (cleared.score.indexOf("已答 0 / 28") === -1 || cleared.score.indexOf("答對 0") === -1) problems.push("cleared score " + cleared.score);
+      if (cleared.selected.length) problems.push("cleared still selected " + cleared.selected.join(","));
+      if (cleared.feedback) problems.push("cleared feedback still visible");
+      if (!cleared.submit) problems.push("cleared submit missing");
+      if (cleared.saved !== JSON.stringify({ [firstId]: "A" })) problems.push("cleared storage changed " + cleared.saved);
+
+      await evaluate(send, `location.hash = "#/chapter/investment-17"`);
+      await waitFor(send, `location.hash === "#/chapter/investment-17" && Boolean(document.querySelector("#chapter-exam-sources .chapter-exam-total"))`);
+      await evaluate(send, `location.hash = "#/past-exams?chapter=investment-17"`);
+      await waitFor(send, `document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 28`);
+      await sleep(200);
+      const afterRoute = await snapshot();
+      if (afterRoute.button !== "恢復已答") problems.push("route clear state lost " + afterRoute.button);
+      if (afterRoute.score.indexOf("已答 0 / 28") === -1) problems.push("route cleared score " + afterRoute.score);
+
+      await evaluate(send, `document.querySelector("[data-practice-answers-reset]").click()`);
+      await sleep(200);
+      const restored = await snapshot();
+      if (restored.button !== "全部未答") problems.push("restored button " + restored.button);
+      if (restored.pressed !== "false") problems.push("restored aria-pressed " + restored.pressed);
+      if (restored.score.indexOf("已答 1 / 28") === -1) problems.push("restored score " + restored.score);
+      if (restored.selected.join(",") !== "A") problems.push("restored selected " + restored.selected.join(","));
+      if (!restored.feedback) problems.push("restored answer not revealed");
+      if (restored.buttonRight !== restored.actionsRight) problems.push("restored button not at far right");
+      if (restored.overflow > 1) problems.push("answers reset overflow " + restored.overflow);
+    }
+    await evaluate(send, `localStorage.removeItem("analyst-past-exam-progress-v1")`);
+    if (problems.length) failed += 1;
+    console.log((problems.length ? "FAIL" : "ok  ") + " answers reset " + viewport.width + "px " + viewport.theme +
+      (problems.length ? " — " + problems.join("; ") : ""));
+  }
+  return failed;
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const connection = await connect(args.cdp);
@@ -1511,8 +1710,10 @@ async function main() {
       failed += await checkPracticeSidebar(send, events, args);
       failed += await checkPracticeFilterPersistence(send, events, args);
       failed += await checkChapterExamScope(send, events, args);
+      failed += await checkAnswersReset(send, events, args);
     } else if (args.only.indexOf("chapter") !== -1) {
       failed += await checkChapterExamScope(send, events, args);
+      failed += await checkAnswersReset(send, events, args);
     }
     if (args.only.indexOf("past-exam") !== -1) {
       failed += await checkPracticeNext(send, events, args);
@@ -1537,6 +1738,11 @@ async function main() {
       failed += await checkQuickNavNoFlicker(send, events, args);
       failed += await checkHeaderNavNoFlicker(send, events, args);
       failed += await checkQuickNavTooltip(send, events, args);
+    }
+    if (args.only.some(function (name) {
+      return name === "chapter" || name === "past-exams" || name === "past-search" || name === "past-exam" || name.indexOf("quick-nav") !== -1;
+    })) {
+      failed += await checkHoverTooltipDelay(send, events, args);
     }
     ws.close();
     if (failed) {
@@ -1839,6 +2045,7 @@ async function main() {
   failed += await checkPracticeSidebar(send, events, args);
   failed += await checkPracticeFilterPersistence(send, events, args);
   failed += await checkChapterExamScope(send, events, args);
+  failed += await checkAnswersReset(send, events, args);
 
   // Written-exam fuzzy search and in-place filters.
   events.length = 0;
@@ -1924,6 +2131,7 @@ async function main() {
     failed += await checkQuickNavNoFlicker(send, events, args);
     failed += await checkHeaderNavNoFlicker(send, events, args);
     failed += await checkQuickNavTooltip(send, events, args);
+    failed += await checkHoverTooltipDelay(send, events, args);
   }
 
   // 404 page only when testing a remote origin (local Python server has its own 404).
