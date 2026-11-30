@@ -469,7 +469,8 @@ window.INVESTMENT_SUBJECT = {
           body: [
             "單因子模型把股票報酬率寫成市場報酬與個股殘差的線性組合：\\(R_i=\\alpha_i+\\beta_iR_M+\\epsilon_i\\)。其中 \\(R_i\\) 為股票 i 的報酬率、\\(R_M\\) 為市場報酬率、\\(\\beta_i\\) 為股票對市場變動的敏感度、\\(\\epsilon_i\\) 為個股殘差。",
             "核心觀念是：股票報酬率的波動，來自市場因素與個股本身因素兩個部分。將報酬率方程式兩邊同時減去期望值，可得 \\(R_i-E(R_i)=\\beta_i[R_M-E(R_M)]+\\epsilon_i\\)，也就是「個股報酬偏差＝β × 市場報酬偏差＋殘差」。",
-            "對兩邊取變異數，總風險 \\(\\sigma_i^2\\) 可拆成市場風險、殘差風險與共變異數項；在單因子模型假設 \\(\\operatorname{Cov}(R_M,\\epsilon_i)=0\\) 下，共變異數項為 0，得到 \\(\\sigma_i^2=\\beta_i^2\\sigma_M^2+\\sigma_{\\epsilon i}^2\\)。"
+            "對兩邊取變異數，總風險 \\(\\sigma_i^2\\) 可拆成市場風險、殘差風險與共變異數項；在單因子模型假設 \\(\\operatorname{Cov}(R_M,\\epsilon_i)=0\\) 下，共變異數項為 0，得到 \\(\\sigma_i^2=\\beta_i^2\\sigma_M^2+\\sigma_{\\epsilon i}^2\\)。",
+            "把同樣的分解套用到投資組合，可進一步看出非系統風險如何隨證券數增加而被分散；以下推導組合殘差 \\(\\epsilon_p\\) 的變異數。"
           ],
           subsections: [
             {
@@ -534,6 +535,33 @@ window.INVESTMENT_SUBJECT = {
                 "記憶重點：報酬率用 Beta 乘市場報酬率；變異數用 Beta 平方乘市場變異數；單因子模型下，總風險＝系統風險＋非系統風險。"
               ],
               formula: "\\begin{gathered}\\boxed{\\sigma_i^2=1.4^2\\times0.09+0.10}\\\\\\boxed{\\sigma_i^2=0.1764+0.10=0.2764}\\end{gathered}"
+            },
+            {
+              title: "五、投資組合報酬的分解",
+              body: [
+                "設投資組合有 n 檔證券，權重為 \\(w_i\\)，且 \\(\\sum_{i=1}^{n}w_i=1\\)。將每檔證券的單因子模型加權平均：\\(R_p=\\sum_{i=1}^{n}w_iR_i=\\alpha_p+\\beta_pR_M+\\epsilon_p\\)。",
+                "其中 \\(\\alpha_p=\\sum_i w_i\\alpha_i\\)、\\(\\beta_p=\\sum_i w_i\\beta_i\\)、\\(\\epsilon_p=\\sum_i w_i\\epsilon_i\\)。組合的殘差項是各證券殘差的加權平均。",
+                "模型假設：\\(E(\\epsilon_i)=0\\)、\\(\\operatorname{Cov}(\\epsilon_i,R_M)=0\\)，且不同公司的特有風險彼此獨立，\\(\\operatorname{Cov}(\\epsilon_i,\\epsilon_j)=0\\ (i\\ne j)\\)。"
+              ],
+              formula: "\\begin{gathered}\\boxed{R_p=\\sum_{i=1}^{n}w_iR_i=\\alpha_p+\\beta_pR_M+\\epsilon_p}\\\\[8pt]\\boxed{\\alpha_p=\\sum_{i=1}^{n}w_i\\alpha_i,\\quad \\beta_p=\\sum_{i=1}^{n}w_i\\beta_i}\\\\[8pt]\\boxed{\\epsilon_p=\\sum_{i=1}^{n}w_i\\epsilon_i}\\end{gathered}",
+            },
+            {
+              title: "六、組合非系統風險的變異數",
+              body: [
+                "組合的非系統誤差項為 \\(\\epsilon_p=\\sum_i w_i\\epsilon_i\\)。取變異數：\\(\\sigma_{\\epsilon p}^2=\\operatorname{Var}(\\epsilon_p)=\\operatorname{Var}\\left(\\sum_i w_i\\epsilon_i\\right)\\)。",
+                "利用變異數展開式：\\(\\sigma_{\\epsilon p}^2=\\sum_i w_i^2\\operatorname{Var}(\\epsilon_i)+\\sum_i\\sum_{j\\ne i}w_iw_j\\operatorname{Cov}(\\epsilon_i,\\epsilon_j)\\)。",
+                "因為不同公司的特有風險彼此獨立，\\(\\operatorname{Cov}(\\epsilon_i,\\epsilon_j)=0\\ (i\\ne j)\\)，交叉項全部消失，得到 \\(\\sigma_{\\epsilon p}^2=\\sum_i w_i^2\\sigma_{\\epsilon i}^2\\)。"
+              ],
+              formula: "\\begin{gathered}\\boxed{\\sigma_{\\epsilon p}^2=\\operatorname{Var}\\left(\\sum_{i=1}^{n}w_i\\epsilon_i\\right)}\\\\[8pt]\\boxed{\\operatorname{Cov}(\\epsilon_i,\\epsilon_j)=0,\\quad i\\ne j}\\\\[8pt]\\boxed{\\sigma_{\\epsilon p}^2=\\sum_{i=1}^{n}w_i^2\\sigma_{\\epsilon i}^2}\\end{gathered}",
+            },
+            {
+              title: "七、分散化效果：等權重",
+              body: [
+                "若採等權重 \\(w_i=\\dfrac{1}{n}\\)，則 \\(\\sigma_{\\epsilon p}^2=\\sum_{i=1}^{n}\\dfrac{1}{n^2}\\sigma_{\\epsilon i}^2=\\dfrac{1}{n}\\cdot\\dfrac{1}{n}\\sum_{i=1}^{n}\\sigma_{\\epsilon i}^2=\\dfrac{\\overline{\\sigma_\\epsilon^2}}{n}\\)，其中 \\(\\overline{\\sigma_\\epsilon^2}\\) 是平均殘差變異數。",
+                "當 \\(n\\to\\infty\\) 時，\\(\\sigma_{\\epsilon p}^2\\to0\\)。這表示非系統風險可以透過分散投資消除，組合總風險最終只剩系統風險：\\(\\sigma_p^2=\\beta_p^2\\sigma_M^2+\\sigma_{\\epsilon p}^2\\to\\beta_p^2\\sigma_M^2\\)。",
+                "權重以平方出現（\\(w_i^2\\)），所以分散得越平均，非系統風險越小。"
+              ],
+              formula: "\\begin{gathered}\\boxed{\\sigma_{\\epsilon p}^2=\\sum_{i=1}^{n}\\dfrac{1}{n^2}\\sigma_{\\epsilon i}^2=\\dfrac{1}{n}\\cdot\\dfrac{1}{n}\\sum_{i=1}^{n}\\sigma_{\\epsilon i}^2=\\dfrac{\\overline{\\sigma_\\epsilon^2}}{n}}\\\\[8pt]\\boxed{n\\to\\infty\\ \\Rightarrow\\ \\sigma_{\\epsilon p}^2\\to0}\\\\[8pt]\\boxed{\\sigma_p^2=\\beta_p^2\\sigma_M^2+\\sigma_{\\epsilon p}^2\\to\\beta_p^2\\sigma_M^2}\\end{gathered}"
             }
           ],
           terms: [
@@ -560,6 +588,18 @@ window.INVESTMENT_SUBJECT = {
             [
               "市場變異數",
               "市場報酬率的變異數 \\(\\sigma_M^2\\)。"
+            ],
+            [
+              "投資組合殘差（Portfolio Residual）",
+              "\\(\\epsilon_p=\\sum_i w_i\\epsilon_i\\)，組合中個股殘差的加權平均。"
+            ],
+            [
+              "等權重（Equal Weighting）",
+              "每檔證券權重相同，\\(w_i=1/n\\)。"
+            ],
+            [
+              "分散化效果（Diversification Effect）",
+              "透過增加證券數降低非系統風險；等權重下組合殘差變異數為平均殘差變異數除以 n。"
             ]
           ],
           points: [
@@ -567,9 +607,12 @@ window.INVESTMENT_SUBJECT = {
             "取變異數後，總風險＝系統風險＋非系統風險：\\(\\sigma_i^2=\\beta_i^2\\sigma_M^2+\\sigma_{\\epsilon i}^2\\)。",
             "關鍵假設是 \\(\\operatorname{Cov}(R_M,\\epsilon_i)=0\\)，所以共變異數項消失。",
             "變異數計算要用 Beta 平方：\\(\\operatorname{Var}(aX)=a^2\\operatorname{Var}(X)\\)。",
-            "系統風險無法分散，非系統風險可以透過分散降低。"
+            "系統風險無法分散，非系統風險可以透過分散降低。",
+            "組合報酬的殘差項是加權平均：\\(\\epsilon_p=\\sum_i w_i\\epsilon_i\\)。",
+            "在 \\(\\operatorname{Cov}(\\epsilon_i,\\epsilon_j)=0\\) 下，\\(\\sigma_{\\epsilon p}^2=\\sum_i w_i^2\\sigma_{\\epsilon i}^2\\)。",
+            "等權重時 \\(\\sigma_{\\epsilon p}^2=\\overline{\\sigma_\\epsilon^2}/n\\)，\\(n\\to\\infty\\) 時趨近 0。"
           ],
-          memory: "報酬用 Beta，變異數用 Beta 平方；總風險＝系統風險＋非系統風險。",
+          memory: "單一資產：總風險＝Beta 平方×市場變異數＋殘差變異數；組合非系統風險是加權平方和，等權重下隨證券數增加而下降。",
           formula: "\\sigma_i^2=\\beta_i^2\\sigma_M^2+\\sigma_{\\epsilon i}^2"
         }
       ]
