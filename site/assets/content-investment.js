@@ -2045,7 +2045,7 @@ window.INVESTMENT_SUBJECT = {
               body: [
                 "步驟 4：將調整後投組報酬 \\(R_p^*\\) 減去市場報酬 \\(R_m\\)，得到 \\(M^2=R_p^*-R_m\\)。"
               ],
-              formula: "M^2=\\dfrac{\\sigma_m}{\\sigma_p}(R_p-R_f)+R_f-R_m=SR_p\\cdot\\sigma_m+R_f-R_m"
+              formula: "\\begin{gathered}M^2=\\dfrac{\\sigma_m}{\\sigma_p}(R_p-R_f)+R_f-R_m\\\\M^2=SR_p\\cdot\\sigma_m+R_f-R_m\\end{gathered}"
             },
             {
               title: "五、判讀與意義",
