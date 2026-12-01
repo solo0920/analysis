@@ -108,6 +108,7 @@ const CONTENT_CHECKS = [
   { name: "accounting-115Q1", path: "/#/chapter/accounting-02?section=5", selector: "#section-5 .section-solutions", contains: "51,000" },
   { name: "investment-108Q3-attribution", path: "/#/past-exams/written?question=108Q3-investment-written-3", selector: "#written-108Q3-investment-written-3", contains: "BHB 的配置效果" },
   { name: "investment-05-risk-decomposition", path: "/#/chapter/investment-05?section=5", selector: "#section-5", contains: "0.2764", minKatex: 120, minFbox: 26 },
+  { name: "investment-05-apt", path: "/#/chapter/investment-05?section=4", selector: "#section-4", contains: "無套利", minKatex: 30, minFbox: 6 },
   { name: "investment-05-systematic-highlight", path: "/#/chapter/investment-05?section=1", selector: "#section-1 .text-highlight", contains: "CAPM 認為只有系統風險會得到補償，非系統風險可透過分散消除。", minMarks: 1 },
   { name: "investment-05-capm-assumptions", path: "/#/chapter/investment-05?section=1", selector: "#section-1", contains: "同質預期", minKatex: 20, minFbox: 16 },
   { name: "investment-17-ir", path: "/#/chapter/investment-17?section=3", selector: "#section-3", contains: "每承擔一單位追蹤誤差", minKatex: 15, minFbox: 2 },
