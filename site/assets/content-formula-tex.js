@@ -71,7 +71,8 @@ PDI &= PI - T_p = C + S
   "investment-05::學習重點 2：證券市場線與必要報酬率": { tex: String.raw`\begin{gathered}\beta_i=\frac{\operatorname{Cov}(R_i,R_m)}{\operatorname{Var}(R_m)}\\\alpha=\text{實際報酬}-\text{CAPM 必要報酬}\end{gathered}`, note: "β_i=Cov(R_i,R_m)/Var(R_m)；α 為實際報酬減 CAPM 必要報酬，正 α 代表風險調整後超額報酬。" },
   "investment-05::學習重點 4：套利定價理論與股價變動因素": { tex: String.raw`E(R_i)=R_f+\beta_{i1}\lambda_1+\beta_{i2}\lambda_2+\cdots+\beta_{ik}\lambda_k`, note: "β 為因子敏感度、λ 為因子風險溢酬；k 為因子數。" },
   "investment-05::學習重點 5：總風險分解（單因子模型）": { tex: String.raw`\sigma_i^2=\beta_i^2\sigma_M^2+\sigma_{\epsilon i}^2`, note: "總風險＝系統風險＋非系統風險；單因子模型假設 Cov(R_M,ε_i)=0。" },
-  "investment-05::學習重點 7：單因子模型 R² 與非系統風險（考試精簡版）": { tex: String.raw`\begin{gathered}\sigma_i^2=\beta_i^2\sigma_m^2+\sigma_{e_i}^2\\R_i^2=\frac{\beta_i^2\sigma_m^2}{\sigma_i^2}\\1-R_i^2=\frac{\sigma_{e_i}^2}{\sigma_i^2}\end{gathered}`, note: "R_i^2 為判定係數（市場解釋力）、1-R_i^2 為非系統風險比例；單因子模型假設 Cov(R_m,e_i)=0。" },
+  "investment-05::學習重點 7：投資組合殘差變異數公式": { tex: String.raw`\begin{gathered}\sigma_{e_p}^2=\mathbf{w}'D\mathbf{w}\\\sigma_{e_p}^2=\sum_{i=1}^{N}w_i^2\sigma_{e_i}^2\\\sigma_{e_p}^2=\frac{\overline{\sigma_e^2}}{N}\end{gathered}`, note: "D 為殘差共變異數矩陣；殘差互不相關時 D 為對角矩陣；等權重時組合殘差變異數為平均殘差變異數除以 N。" },
+  "investment-05::學習重點 8：單因子模型 R² 與非系統風險（考試精簡版）": { tex: String.raw`\begin{gathered}\sigma_i^2=\beta_i^2\sigma_m^2+\sigma_{e_i}^2\\R_i^2=\frac{\beta_i^2\sigma_m^2}{\sigma_i^2}\\1-R_i^2=\frac{\sigma_{e_i}^2}{\sigma_i^2}\end{gathered}`, note: "R_i^2 為判定係數（市場解釋力）、1-R_i^2 為非系統風險比例；單因子模型假設 Cov(R_m,e_i)=0。" },
 
   "investment-07::學習重點 1：債券價格與現金流": { tex: String.raw`P = \sum_{t=1}^{n}\frac{C}{(1+y)^t}+\frac{F}{(1+y)^n}`, note: "C 為每期票息、F 為面額、y 為每期殖利率、n 為期數。" },
   "investment-07::學習重點 2：債券收益率衡量": { tex: String.raw`\text{當期收益率}=\frac{\text{每年票面利息}}{\text{目前價格}}`, note: "當期收益率只考慮票息，不考慮資本利得；YTM 為持有至到期的內部報酬率，假設票息按 YTM 再投資。" },

@@ -699,7 +699,84 @@ window.INVESTMENT_SUBJECT = {
           ]
         },
         {
-          title: "學習重點 7：單因子模型 R² 與非系統風險（考試精簡版）",
+          title: "學習重點 7：投資組合殘差變異數公式",
+          body: [
+            "把每檔股票的殘差 \\(e_i\\) 依權重 \\(w_i\\) 加總，就得到投資組合殘差 \\(e_p=\\sum_i w_ie_i\\)。組合殘差變異數的一般式要考慮所有兩兩共變異數；只有在殘差互不相關時，才能化簡成平方和。",
+            "本節從一般式、矩陣形式一路推到單因子模型的標準式與等權重特例，並用三檔股票數值例驗證；最後說明殘差相關時為什麼分散效果會打折。"
+          ],
+          subsections: [
+            {
+              title: "一、一般式（殘差可相關）",
+              body: [
+                "對 \\(e_p=\\sum_i w_ie_i\\) 取變異數，利用變異數的雙線性展開，會出現所有 \\(i,j\\) 的配對：\\(\\sigma_{e_p}^2=\\operatorname{Var}\\left(\\sum_i w_ie_i\\right)=\\sum_{i=1}^{N}\\sum_{j=1}^{N}w_iw_j\\sigma_{e_ie_j}\\)。",
+                "其中 \\(\\sigma_{e_ie_j}\\) 是第 i 檔與第 j 檔殘差的共變異數；當 \\(i=j\\) 時就是個股殘差變異數 \\(\\sigma_{e_i}^2\\)。",
+                "把所有殘差共變異數排成 \\(N\\times N\\) 矩陣 \\(D\\)，一般式可寫成矩陣形式 \\(\\sigma_{e_p}^2=\\mathbf{w}'D\\mathbf{w}\\)，其中 \\(\\mathbf{w}\\) 是權重向量。"
+              ],
+              formula: "\\begin{gathered}\\boxed{\\sigma_{e_p}^2=\\operatorname{Var}\\left(\\sum_i w_ie_i\\right)=\\sum_{i=1}^{N}\\sum_{j=1}^{N}w_iw_j\\sigma_{e_ie_j}}\\\\[8pt]\\boxed{\\sigma_{e_p}^2=\\mathbf{w}'D\\mathbf{w}}\\end{gathered}"
+            },
+            {
+              title: "二、單因子模型標準式（殘差互不相關）",
+              body: [
+                "單因子模型假設不同股票的殘差彼此不相關：\\(\\operatorname{Cov}(e_i,e_j)=0\\ (i\\ne j)\\)。此時 \\(D\\) 是對角矩陣，所有交叉項為 0，一般式只剩 \\(i=j\\) 的平方項：\\(\\sigma_{e_p}^2=\\sum_{i=1}^{N}w_i^2\\sigma_{e_i}^2\\)。",
+                "開根號即得組合殘差標準差：\\(\\sigma_{e_p}=\\sqrt{\\sum_{i=1}^{N}w_i^2\\sigma_{e_i}^2}\\)。注意權重以平方出現，所以是「權重平方和」而不是權重和。"
+              ],
+              formula: "\\begin{gathered}\\boxed{\\operatorname{Cov}(e_i,e_j)=0,\\quad i\\ne j}\\\\[8pt]\\boxed{\\sigma_{e_p}^2=\\sum_{i=1}^{N}w_i^2\\sigma_{e_i}^2}\\\\[8pt]\\boxed{\\sigma_{e_p}=\\sqrt{\\sum_{i=1}^{N}w_i^2\\sigma_{e_i}^2}}\\end{gathered}"
+            },
+            {
+              title: "三、等權重特例",
+              body: [
+                "若每檔股票權重相同 \\(w_i=1/N\\)，則 \\(\\sigma_{e_p}^2=\\sum_{i=1}^{N}\\dfrac{1}{N^2}\\sigma_{e_i}^2=\\dfrac{1}{N^2}\\sum_{i=1}^{N}\\sigma_{e_i}^2\\)。",
+                "把 \\(\\sum_i\\sigma_{e_i}^2\\) 除以 N 定義為平均殘差變異數 \\(\\overline{\\sigma_e^2}\\)，可得 \\(\\sigma_{e_p}^2=\\dfrac{\\overline{\\sigma_e^2}}{N}\\)。當 \\(N\\to\\infty\\) 時，組合殘差變異數趨近 0。"
+              ],
+              formula: "\\begin{gathered}\\boxed{\\sigma_{e_p}^2=\\frac{1}{N^2}\\sum_{i=1}^{N}\\sigma_{e_i}^2=\\frac{\\overline{\\sigma_e^2}}{N}}\\\\[8pt]\\boxed{N\\to\\infty\\ \\Rightarrow\\ \\sigma_{e_p}^2\\to0}\\end{gathered}"
+            },
+            {
+              title: "四、與總變異數的關係",
+              body: [
+                "單因子模型下，組合總變異數同樣拆成系統風險與非系統風險：\\(\\sigma_p^2=\\beta_p^2\\sigma_m^2+\\sum_i w_i^2\\sigma_{e_i}^2\\)，其中後半段就是 \\(\\sigma_{e_p}^2\\)。",
+                "多因子模型只是把系統風險項換成 \\(\\mathbf{b}_p'\\Sigma_F\\mathbf{b}_p\\)，其中 \\(\\mathbf{b}_p\\) 是組合的因子曝險向量、\\(\\Sigma_F\\) 是因子共變異數矩陣；殘差項 \\(\\sigma_{e_p}^2\\) 的公式不變。"
+              ],
+              formula: "\\begin{gathered}\\boxed{\\sigma_p^2=\\underbrace{\\beta_p^2\\sigma_m^2}_{\\text{系統風險}}+\\underbrace{\\sum_i w_i^2\\sigma_{e_i}^2}_{\\sigma_{e_p}^2}}\\\\[8pt]\\boxed{\\sigma_p^2=\\mathbf{b}_p'\\Sigma_F\\mathbf{b}_p+\\sigma_{e_p}^2}\\end{gathered}"
+            },
+            {
+              title: "五、數值例",
+              body: [
+                "三檔股票權重 \\(w=(0.5,0.3,0.2)\\)，殘差標準差 \\(\\sigma_e=(20\\%,15\\%,10\\%)\\)。先平方換成變異數：\\(0.04\\)、\\(0.0225\\)、\\(0.01\\)。",
+                "組合殘差變異數為 \\(0.5^2\\times0.04+0.3^2\\times0.0225+0.2^2\\times0.01=0.01+0.002025+0.0004=0.012425\\)。",
+                "開根號得組合殘差標準差 \\(\\sigma_{e_p}=\\sqrt{0.012425}\\approx0.1115=11.15\\%\\)。"
+              ],
+              formula: "\\begin{gathered}\\boxed{\\sigma_{e_p}^2=0.5^2(0.04)+0.3^2(0.0225)+0.2^2(0.01)}\\\\[8pt]\\boxed{\\sigma_{e_p}^2=0.01+0.002025+0.0004=0.012425}\\\\[8pt]\\boxed{\\sigma_{e_p}\\approx11.15\\%}\\end{gathered}"
+            },
+            {
+              title: "六、殘差相關時的修正",
+              body: [
+                "若同產業或同類股的殘差會一起波動，就不能假設 \\(\\operatorname{Cov}(e_i,e_j)=0\\)，必須把交叉項加回來：\\(\\sigma_{e_p}^2=\\sum_i w_i^2\\sigma_{e_i}^2+\\sum_{i\\ne j}w_iw_j\\sigma_{e_ie_j}\\)。",
+                "此時即使 \\(N\\to\\infty\\)，第一項會趨近 0，但第二項會收斂到平均殘差共變異數 \\(\\bar\\sigma_{e_ie_j}\\)，不一定為 0。也就是說，殘差相關會讓分散投資的效果打折，組合仍承擔共同殘差風險。"
+              ],
+              formula: "\\begin{gathered}\\boxed{\\sigma_{e_p}^2=\\sum_i w_i^2\\sigma_{e_i}^2+\\sum_{i\\ne j}w_iw_j\\sigma_{e_ie_j}}\\\\[8pt]\\boxed{N\\to\\infty\\ \\Rightarrow\\ \\sigma_{e_p}^2\\to\\bar\\sigma_{e_ie_j}}\\end{gathered}"
+            }
+          ],
+          terms: [
+            ["組合殘差（Portfolio Residual）", "\\(e_p=\\sum_i w_ie_i\\)，各股票殘差依權重加總。"],
+            ["殘差共變異數矩陣（Residual Covariance Matrix）", "\\(D\\)，收集所有 \\(\\sigma_{e_ie_j}\\) 的 \\(N\\times N\\) 矩陣。"],
+            ["殘差互不相關", "\\(\\operatorname{Cov}(e_i,e_j)=0\\ (i\\ne j)\\)，此時 \\(D\\) 為對角矩陣。"],
+            ["平均殘差變異數", "\\(\\overline{\\sigma_e^2}\\)，所有個股殘差變異數的平均。"],
+            ["平均殘差共變異數", "\\(\\bar\\sigma_{e_ie_j}\\)，殘差相關時組合分散效果的極限。"],
+            ["因子共變異數矩陣（Factor Covariance Matrix）", "\\(\\Sigma_F\\)，多因子模型中用來計算系統風險 \\(\\mathbf{b}_p'\\Sigma_F\\mathbf{b}_p\\)。"]
+          ],
+          points: [
+            "一般式：\\(\\sigma_{e_p}^2=\\sum_i\\sum_j w_iw_j\\sigma_{e_ie_j}=\\mathbf{w}'D\\mathbf{w}\\)。",
+            "殘差互不相關時 \\(D\\) 為對角矩陣，交叉項消失：\\(\\sigma_{e_p}^2=\\sum_i w_i^2\\sigma_{e_i}^2\\)。",
+            "等權重時 \\(\\sigma_{e_p}^2=\\overline{\\sigma_e^2}/N\\)，\\(N\\to\\infty\\) 趨近 0。",
+            "殘差相關時 \\(N\\to\\infty\\) 只收斂到平均殘差共變異數，不會趨近 0。",
+            "多因子模型只把系統項換成 \\(\\mathbf{b}_p'\\Sigma_F\\mathbf{b}_p\\)，殘差項公式不變。",
+            "數值例：\\(\\sigma_{e_p}^2=0.012425\\)、\\(\\sigma_{e_p}\\approx11.15\\%\\)。"
+          ],
+          memory: "殘差獨立用平方和；殘差相關加交叉項；等權重除以 N；多因子只換系統項。",
+          formula: "\\begin{gathered}\\boxed{\\sigma_{e_p}^2=\\mathbf{w}'D\\mathbf{w}}\\\\[8pt]\\boxed{\\sigma_{e_p}^2=\\sum_i w_i^2\\sigma_{e_i}^2}\\\\[8pt]\\boxed{\\sigma_{e_p}^2=\\frac{\\overline{\\sigma_e^2}}{N}}\\end{gathered}"
+        },
+        {
+          title: "學習重點 8：單因子模型 R² 與非系統風險（考試精簡版）",
           body: [
             "模型：\\(R_i=\\alpha_i+\\beta_iR_m+e_i\\)，並假設 \\(\\operatorname{Cov}(R_m,e_i)=0\\)。單因子模型把個股報酬拆成市場報酬與個股殘差兩部分，因此總風險也能拆成系統風險與非系統風險。",
             "本節用判定係數 \\(R_i^2\\) 衡量「市場解釋了多少總風險」，並以 \\(1-R_i^2\\) 表示非系統風險占總風險的比例。兩者相加等於 1，是考試最常考的關係。"
