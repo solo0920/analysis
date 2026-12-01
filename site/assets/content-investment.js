@@ -352,7 +352,7 @@ window.INVESTMENT_SUBJECT = {
           body: [
             "CAPM 假設投資人理性、風險趨避、可自由借貸無風險資產、市場無摩擦且預期同質。在這些假設下，所有投資人會持有相同的風險性投資組合，即市場投資組合。",
             "市場投資組合包含所有風險性資產，常用大盤指數代表。CAPM 認為只有系統風險會得到補償，非系統風險可透過分散消除。",
-            "Beta 係數主要有兩種常見的推導途徑：統計學的線性迴歸（實務計算用），以及財務學的資本資產定價模型 CAPM（理論推導用）。"
+            "Beta 係數主要有兩種推導途徑：統計學的市場模型（單因子線性迴歸，實務計算用），以及財務學的邊際風險貢獻（CAPM 均衡角度）。以下以 \\(p\\) 代表個股或子投資組合。"
           ],
           highlights: ["CAPM 認為只有系統風險會得到補償，非系統風險可透過分散消除。"],
           subsections: [
@@ -385,24 +385,36 @@ window.INVESTMENT_SUBJECT = {
               formula: "\\begin{gathered}\\boxed{E(R_i)=R_f+\\beta_i[E(R_m)-R_f]}\\\\[8pt]\\boxed{\\beta_i=\\dfrac{\\operatorname{Cov}(R_i,R_m)}{\\operatorname{Var}(R_m)}}\\end{gathered}"
             },
             {
-              title: "四、統計學推導：線性迴歸斜率",
+              title: "四、統計學推導：市場模型與共變異數展開",
               body: [
-                "在實務上，我們會將個股歷史報酬率 \\(R_i\\) 與大盤市場報酬率 \\(R_m\\) 畫在座標軸上，求出一條最適配的直線（特徵線）：\\(R_i=\\alpha+\\beta R_m+\\epsilon\\)。",
-                "1. 設定目標（最小平方法 OLS）：我們希望找出 \\(\\alpha\\) 和 \\(\\beta\\)，讓所有實際數據點到直線的垂直距離平方和（誤差平方和）最小：\\(\\min_{\\alpha,\\beta}\\sum (R_i-\\alpha-\\beta R_m)^2\\)。",
-                "2. 對 \\(\\alpha\\) 與 \\(\\beta\\) 取偏微分並令其為 0：對 \\(\\alpha\\) 微分可得 \\(\\alpha=\\bar{R}_i-\\beta\\bar{R}_m\\)；將 \\(\\alpha\\) 代入對 \\(\\beta\\) 微分後的式子整理，可得 \\(\\sum (R_m-\\bar{R}_m)(R_i-\\bar{R}_i)-\\beta\\sum (R_m-\\bar{R}_m)^2=0\\)。",
-                "3. 得出 Beta 公式：\\(\\beta=\\dfrac{\\sum (R_i-\\bar{R}_i)(R_m-\\bar{R}_m)}{\\sum (R_m-\\bar{R}_m)^2}=\\dfrac{\\operatorname{Cov}(R_i,R_m)}{\\operatorname{Var}(R_m)}\\)。白話意義：分子是「個股與大盤的共變異數（連動程度）」，分母是「大盤自身的變異數（大盤波動程度）」。"
+                "在計量金融中，我們將投資組合報酬 \\(R_p\\) 對市場報酬 \\(R_m\\) 做單因子線性迴歸，稱為市場模型（Market Model）：\\(R_p=\\alpha_p+\\beta_pR_m+\\epsilon_p\\)。其中 \\(\\epsilon_p\\) 為殘差項，代表與市場無關的非系統性風險，且 \\(\\operatorname{Cov}(R_m,\\epsilon_p)=0\\)。",
+                "1. 對等號兩邊同時取與 \\(R_m\\) 的共變異數：\\(\\operatorname{Cov}(R_p,R_m)=\\operatorname{Cov}(\\alpha_p+\\beta_pR_m+\\epsilon_p,R_m)\\)。",
+                "2. 利用共變異數的線性性質展開：\\(\\operatorname{Cov}(R_p,R_m)=\\operatorname{Cov}(\\alpha_p,R_m)+\\beta_p\\operatorname{Cov}(R_m,R_m)+\\operatorname{Cov}(\\epsilon_p,R_m)\\)。",
+                "3. 化簡各項：常數 \\(\\alpha_p\\) 與任何變數的共變異數為 0；\\(\\operatorname{Cov}(R_m,R_m)=\\operatorname{Var}(R_m)=\\sigma_m^2\\)；殘差與解釋變數不相關，故 \\(\\operatorname{Cov}(\\epsilon_p,R_m)=0\\)。",
+                "4. 整理得 \\(\\beta_p=\\dfrac{\\operatorname{Cov}(R_p,R_m)}{\\sigma_m^2}\\)。這與 OLS 樣本斜率 \\(\\hat{\\beta}_p=\\dfrac{\\sum_t(R_{p,t}-\\bar{R}_p)(R_{m,t}-\\bar{R}_m)}{\\sum_t(R_{m,t}-\\bar{R}_m)^2}\\) 的母體形式相同；實務上對 \\(\\min_{\\alpha,\\beta}\\sum_t(R_{p,t}-\\alpha-\\beta R_{m,t})^2\\) 求最小，也會得到同一斜率。"
               ],
-              formula: "\\begin{gathered}\\boxed{R_i=\\alpha+\\beta R_m+\\epsilon}\\\\[8pt]\\boxed{\\min_{\\alpha,\\beta}\\sum (R_i-\\alpha-\\beta R_m)^2}\\\\[8pt]\\boxed{\\alpha=\\bar{R}_i-\\beta\\bar{R}_m}\\\\[8pt]\\boxed{\\sum (R_m-\\bar{R}_m)(R_i-\\bar{R}_i)-\\beta\\sum (R_m-\\bar{R}_m)^2=0}\\\\[8pt]\\boxed{\\beta=\\dfrac{\\sum (R_i-\\bar{R}_i)(R_m-\\bar{R}_m)}{\\sum (R_m-\\bar{R}_m)^2}=\\dfrac{\\operatorname{Cov}(R_i,R_m)}{\\operatorname{Var}(R_m)}}\\end{gathered}"
+              formula: "\\begin{gathered}\\boxed{R_p=\\alpha_p+\\beta_pR_m+\\epsilon_p}\\\\[8pt]\\boxed{\\operatorname{Cov}(R_p,R_m)=\\operatorname{Cov}(\\alpha_p+\\beta_pR_m+\\epsilon_p,R_m)}\\\\[8pt]\\boxed{\\operatorname{Cov}(R_p,R_m)=\\operatorname{Cov}(\\alpha_p,R_m)+\\beta_p\\operatorname{Cov}(R_m,R_m)+\\operatorname{Cov}(\\epsilon_p,R_m)}\\\\[8pt]\\boxed{\\operatorname{Cov}(R_p,R_m)=\\beta_p\\sigma_m^2}\\\\[8pt]\\boxed{\\beta_p=\\dfrac{\\operatorname{Cov}(R_p,R_m)}{\\sigma_m^2}}\\\\[8pt]\\boxed{\\hat{\\beta}_p=\\dfrac{\\sum_t(R_{p,t}-\\bar{R}_p)(R_{m,t}-\\bar{R}_m)}{\\sum_t(R_{m,t}-\\bar{R}_m)^2}}\\end{gathered}"
             },
             {
               title: "五、財務理論推導：市場組合風險的邊際貢獻",
               body: [
-                "在現代投資組合理論中，Beta 代表某資產對「整個市場投資組合」總風險的邊際貢獻度。",
-                "1. 市場組合的總變異數（風險）：假設市場投資組合 \\(M\\) 由許多資產組成，各資產權重為 \\(w_i\\)，市場報酬率變異數為 \\(\\sigma_m^2\\)：\\(\\sigma_m^2=\\operatorname{Cov}\\left(\\sum_i w_iR_i,R_m\\right)=\\sum_i w_i\\operatorname{Cov}(R_i,R_m)\\)。",
-                "2. 衡量單一資產對市場風險的貢獻比例：將等號兩邊同時除以 \\(\\sigma_m^2\\)，可得 \\(1=\\sum_i w_i\\dfrac{\\operatorname{Cov}(R_i,R_m)}{\\sigma_m^2}\\)。",
-                "3. 定義標準化系統性風險指標：上式中每一項乘上權重 \\(w_i\\) 的係數，正好衡量該資產相對於市場平均風險的倍數，因此將其定義為 \\(\\beta_i\\)：\\(\\beta_i=\\dfrac{\\operatorname{Cov}(R_i,R_m)}{\\sigma_m^2}=\\rho_{i,m}\\cdot\\dfrac{\\sigma_i}{\\sigma_m}\\)。其中 \\(\\rho_{i,m}\\) 為相關係數，\\(\\sigma_i\\) 與 \\(\\sigma_m\\) 分別為個股與大盤的標準差。"
+                "CAPM 從均衡角度問：多持有少量組合 \\(p\\)，會讓市場總風險增加多少？",
+                "1. 市場組合的總變異數：假設市場投資組合由許多資產組成、權重為 \\(w_i\\)，則 \\(\\sigma_m^2=\\operatorname{Cov}\\left(\\sum_i w_iR_i,R_m\\right)=\\sum_i w_i\\operatorname{Cov}(R_i,R_m)\\)。",
+                "2. 兩邊除以 \\(\\sigma_m^2\\)：\\(1=\\sum_i w_i\\dfrac{\\operatorname{Cov}(R_i,R_m)}{\\sigma_m^2}\\)。括號內的係數就是資產 \\(i\\) 的 β，代表它對市場風險的相對貢獻。",
+                "3. 邊際風險貢獻：把市場組合寫成 \\(R_m=\\sum_i w_iR_i\\)，對 \\(w_p\\) 做微小調整（新增部位以無風險資產融資、其他權重固定），則 \\(\\dfrac{\\partial\\sigma_m^2}{\\partial w_p}=2\\operatorname{Cov}(R_p,R_m)\\)。由連鎖律 \\(\\dfrac{\\partial\\sigma_m^2}{\\partial w_p}=2\\sigma_m\\dfrac{\\partial\\sigma_m}{\\partial w_p}\\)，得 \\(\\dfrac{\\partial\\sigma_m}{\\partial w_p}=\\dfrac{\\operatorname{Cov}(R_p,R_m)}{\\sigma_m}\\)。",
+                "4. 標準化：將邊際風險貢獻除以市場總風險 \\(\\sigma_m\\)，即 \\(\\beta_p=\\dfrac{\\partial\\sigma_m/\\partial w_p}{\\sigma_m}=\\dfrac{\\operatorname{Cov}(R_p,R_m)}{\\sigma_m^2}\\)。",
+                "注意：若直接把市場寫成 \\(wR_p+(1-w)R_m\\) 且新增 \\(p\\) 時同步減少市場組合，微分在 \\(w=0\\) 會得到 \\(2[\\operatorname{Cov}(R_p,R_m)-\\sigma_m^2]\\)，而非 \\(2\\operatorname{Cov}(R_p,R_m)\\)；這是因為預算限制下多買 \\(p\\) 必須少買市場組合。上方採用的是「以無風險資產融資」的邊際風險貢獻慣例。"
               ],
-              formula: "\\begin{gathered}\\boxed{\\sigma_m^2=\\operatorname{Cov}\\left(\\sum_i w_iR_i,R_m\\right)=\\sum_i w_i\\operatorname{Cov}(R_i,R_m)}\\\\[8pt]\\boxed{1=\\sum_i w_i\\dfrac{\\operatorname{Cov}(R_i,R_m)}{\\sigma_m^2}}\\\\[8pt]\\boxed{\\beta_i=\\dfrac{\\operatorname{Cov}(R_i,R_m)}{\\sigma_m^2}=\\rho_{i,m}\\cdot\\dfrac{\\sigma_i}{\\sigma_m}}\\end{gathered}"
+              formula: "\\begin{gathered}\\boxed{\\sigma_m^2=\\sum_i w_i\\operatorname{Cov}(R_i,R_m)}\\\\[8pt]\\boxed{1=\\sum_i w_i\\dfrac{\\operatorname{Cov}(R_i,R_m)}{\\sigma_m^2}}\\\\[8pt]\\boxed{\\dfrac{\\partial\\sigma_m^2}{\\partial w_p}=2\\operatorname{Cov}(R_p,R_m)}\\\\[8pt]\\boxed{\\dfrac{\\partial\\sigma_m}{\\partial w_p}=\\dfrac{\\operatorname{Cov}(R_p,R_m)}{\\sigma_m}}\\\\[8pt]\\boxed{\\beta_p=\\dfrac{\\partial\\sigma_m/\\partial w_p}{\\sigma_m}=\\dfrac{\\operatorname{Cov}(R_p,R_m)}{\\sigma_m^2}}\\end{gathered}"
+            },
+            {
+              title: "六、財工意義：特徵線斜率與風險拆解",
+              body: [
+                "幾何意義：\\(\\beta_p\\) 是特徵線（Security Characteristic Line, SCL）的斜率，也就是 \\(R_p\\) 對 \\(R_m\\) 的回歸直線斜率。",
+                "風險拆解：由市場模型 \\(R_p=\\alpha_p+\\beta_pR_m+\\epsilon_p\\) 且 \\(\\operatorname{Cov}(R_m,\\epsilon_p)=0\\)，兩邊取變異數得 \\(\\sigma_p^2=\\beta_p^2\\sigma_m^2+\\sigma_{\\epsilon_p}^2\\)。",
+                "其中 \\(\\beta_p^2\\sigma_m^2\\) 是系統性風險，\\(\\sigma_{\\epsilon_p}^2\\) 是非系統性風險。β 只衡量系統風險；非系統風險可透過分散投資降低，因此市場不會給予額外補償。"
+              ],
+              formula: "\\begin{gathered}\\boxed{\\beta_p=\\text{特徵線斜率}=\\dfrac{\\operatorname{Cov}(R_p,R_m)}{\\sigma_m^2}}\\\\[8pt]\\boxed{\\sigma_p^2=\\beta_p^2\\sigma_m^2+\\sigma_{\\epsilon_p}^2}\\end{gathered}"
             }
           ],
           terms: [
@@ -412,6 +424,8 @@ window.INVESTMENT_SUBJECT = {
             ["β（Beta）", "資產報酬對市場報酬的敏感度，衡量系統風險。"],
             ["特徵線", "以市場報酬解釋個股報酬的迴歸直線；斜率即為 β。"],
             ["最小平方法（OLS）", "讓殘差平方和最小的參數估計方法；β 是特徵線的 OLS 斜率。"],
+            ["市場模型（Market Model）", "以市場報酬解釋個股或組合報酬的單因子迴歸：\\(R_p=\\alpha_p+\\beta_pR_m+\\epsilon_p\\)。"],
+            ["邊際風險貢獻（Marginal Risk Contribution）", "新增少量資產對市場總風險的邊際影響；標準化後即為 β。"],
             ["效率市場", "價格已充分反映可得資訊的市場。"],
             ["無風險利率", "CAPM 中的無風險借貸利率，常以政府公債利率代表。"],
             ["風險趨避（Risk Aversion）", "相同預期報酬下偏好低風險；風險越高，要求的風險溢酬越大。"],
@@ -433,10 +447,11 @@ window.INVESTMENT_SUBJECT = {
             "CAPM 以 β 而非標準差衡量風險。",
             "市場投資組合是理論上的完全分散組合。",
             "CAPM 的假設很嚴格，實務上常作為基準模型。",
-            "β 是特徵線斜率，也是 Cov(R_i,R_m) ÷ Var(R_m)。",
-            "CAPM 的 β 可視為個股對市場組合風險的邊際貢獻。"
+            "β 是特徵線斜率，也是 \\(\\operatorname{Cov}(R_p,R_m)\\div\\operatorname{Var}(R_m)\\)。",
+            "由市場模型取共變異數可得 \\(\\operatorname{Cov}(R_p,R_m)=\\beta_p\\sigma_m^2\\)；由邊際風險貢獻可得 \\(\\beta_p=(\\partial\\sigma_m/\\partial w_p)/\\sigma_m\\)。",
+            "總風險可拆成系統性風險 \\(\\beta_p^2\\sigma_m^2\\) 與非系統性風險 \\(\\sigma_{\\epsilon_p}^2\\)。"
           ],
-          memory: "CAPM 九項假設分投資人行為與市場環境；Beta 兩種推導：迴歸斜率、市場風險邊際貢獻；分子共變異數、分母市場變異數。",
+          memory: "CAPM 九項假設分投資人行為與市場環境；Beta 兩種推導：市場模型共變異數展開、邊際風險貢獻；Beta 等於 Cov(Rp,Rm) 除以市場變異數，總風險等於系統性加非系統性。",
           formula: "E(Rᵢ) = R_f + βᵢ × [E(R_m) − R_f]"
         },
         {
