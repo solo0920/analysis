@@ -121,6 +121,7 @@ const CONTENT_CHECKS = [
   { name: "investment-04-formula-stack", path: "/#/chapter/investment-04?section=2", selector: "#section-2 .section-subsection .formula-stack", contains: "E(Rp)", minFbox: 3 },
   { name: "investment-04-cal", path: "/#/chapter/investment-04?section=4", selector: "#section-4", contains: "資本配置線", minKatex: 40, minFbox: 4 },
   { name: "investment-04-cml", path: "/#/chapter/investment-04?section=5", selector: "#section-5", contains: "資本市場線", minKatex: 40, minFbox: 4 },
+  { name: "investment-04-kinked-cml", path: "/#/chapter/investment-04?section=5", selector: "#section-5-sub-3", contains: "拗折", minKatex: 20, minFbox: 2 },
   { name: "investment-04-sml", path: "/#/chapter/investment-04?section=6", selector: "#section-6", contains: "證券市場線", minKatex: 40, minFbox: 4 },
   { name: "macro-01-formula-stack", path: "/#/chapter/macro-01?section=3", selector: "#section-3 > .formula-stack", contains: "GDP", minFbox: 6 },
   { name: "subject-quick-nav-macro", path: "/#/subject/macro", selector: ".subject-quick-nav", contains: "總體經濟學首頁", quickNums: 14, quickHomeActive: true },

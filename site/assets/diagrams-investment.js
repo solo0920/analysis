@@ -816,6 +816,68 @@ Object.assign(window.INVESTMENT_DIAGRAMS, {
     ],
     note: "本圖為示意，未按實際數值繪製。個別股票的總風險含可分散風險，通常落在 CML 下方；判斷高低估要用 SML，而不是 CML。"
   },
+  "investment-04#4-2": {
+    sectionTitle: "學習重點 5：CML（資本市場線）",
+    title: "借貸利率不同時的拗折 CML",
+    caption: "依教材數值：\\(R_F=3\\%\\)、\\(R_B=6\\%\\)、\\(M_1=(4\\%,6\\%)\\)、\\(M_2=(16\\%,12\\%)\\)。左段 \\(R_F\\to M_1\\) 為貸出直線（斜率 0.75）；中段 \\(M_1\\to M_2\\) 沿效率前緣（100% 自有資金）；右段 \\(M_2\\) 以後以 \\(R_B\\) 借入（斜率 0.375）。灰色虛線為借貸同利率下的理想 CML，斜率仍為 0.75。",
+    svg: `
+<svg viewBox="0 0 640 360" role="img" aria-labelledby="dg-inv-kinked-cml-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="dg-inv-kinked-cml-title">借貸利率不同時的拗折 CML：貸出直線、效率前緣弧線與借入直線</title>
+  <line class="dg-axis" x1="80" y1="310" x2="610" y2="310"></line>
+  <line class="dg-axis" x1="80" y1="310" x2="80" y2="40"></line>
+  <text class="dg-label-sm" x="610" y="348" text-anchor="end">總風險 σ（%）</text>
+  <text class="dg-label-sm" x="48" y="34" text-anchor="end">E(R)（%）</text>
+  <line x1="80" y1="310" x2="80" y2="315" class="dg-axis"></line>
+  <text class="dg-label-xs" x="80" y="330" text-anchor="middle">0</text>
+  <line x1="245.6" y1="310" x2="245.6" y2="315" class="dg-axis"></line>
+  <text class="dg-label-xs" x="245.6" y="330" text-anchor="middle">10</text>
+  <line x1="411.3" y1="310" x2="411.3" y2="315" class="dg-axis"></line>
+  <text class="dg-label-xs" x="411.3" y="330" text-anchor="middle">20</text>
+  <line x1="576.9" y1="310" x2="576.9" y2="315" class="dg-axis"></line>
+  <text class="dg-label-xs" x="576.9" y="330" text-anchor="middle">30</text>
+  <line x1="75" y1="248.6" x2="80" y2="248.6" class="dg-axis"></line>
+  <text class="dg-label-xs" x="70" y="252.6" text-anchor="end">5</text>
+  <line x1="75" y1="187.3" x2="80" y2="187.3" class="dg-axis"></line>
+  <text class="dg-label-xs" x="70" y="191.3" text-anchor="end">10</text>
+  <line x1="75" y1="125.9" x2="80" y2="125.9" class="dg-axis"></line>
+  <text class="dg-label-xs" x="70" y="129.9" text-anchor="end">15</text>
+  <line x1="75" y1="64.5" x2="80" y2="64.5" class="dg-axis"></line>
+  <text class="dg-label-xs" x="70" y="68.5" text-anchor="end">20</text>
+  <line class="dg-guide" x1="146.3" y1="236.4" x2="433.3" y2="40"></line>
+  <line class="dg-curve" x1="80" y1="273.2" x2="146.3" y2="236.4"></line>
+  <path class="dg-curve-alt" d="M146.3 236.4 C 216 197.5, 275 182.2, 345 162.7"></path>
+  <line class="dg-guide" x1="80" y1="236.4" x2="345" y2="162.7"></line>
+  <line class="dg-curve" x1="345" y1="162.7" x2="610" y2="89.1"></line>
+  <circle class="dg-point" cx="80" cy="273.2" r="5"></circle>
+  <text class="dg-label-sm" x="42" y="278" text-anchor="end">R<tspan class="dg-sup" dy="4">F</tspan><tspan dy="-4"> = 3%</tspan></text>
+  <circle cx="80" cy="236.4" r="4" style="fill:var(--muted)"></circle>
+  <text class="dg-label-sm" x="42" y="241" text-anchor="end">R<tspan class="dg-sup" dy="4">B</tspan><tspan dy="-4"> = 6%</tspan></text>
+  <circle cx="146.3" cy="236.4" r="6" style="fill:var(--gold)"></circle>
+  <text class="dg-label-sm" x="154" y="230">M₁（4%, 6%）</text>
+  <circle cx="345" cy="162.7" r="6" style="fill:var(--gold)"></circle>
+  <text class="dg-label-sm" x="353" y="156">M₂（16%, 12%）</text>
+  <text class="dg-label-xs" x="108" y="267" style="fill:var(--accent-ink)">貸出（0 &lt; y &lt; 1）</text>
+  <text class="dg-label-xs" x="96" y="242">斜率 0.75</text>
+  <text class="dg-label-xs" x="250" y="208">100% 自有資金</text>
+  <text class="dg-label-xs" x="268" y="226">沿效率前緣移動</text>
+  <text class="dg-label-xs" x="470" y="112" style="fill:var(--gold)">借入（y &gt; 1）</text>
+  <text class="dg-label-xs" x="470" y="143">斜率 0.375</text>
+  <text class="dg-label-xs" x="430" y="64" text-anchor="end">理想 CML（0.75）</text>
+</svg>`,
+    variables: [
+      ["R_F", "貸出利率", "投資人把資金投入無風險資產的報酬，也是左段直線的起點。"],
+      ["R_B", "借款利率", "投資人借入資金的成本，通常高於 R_F。"],
+      ["M1", "貸出切點", "R_F 的 CAL 與效率前緣的切點，貸出區間的終點。"],
+      ["M2", "借入切點", "R_B 的 CAL 與效率前緣的切點，借入區間的起點。"],
+      ["σ", "總風險", "拗折 CML 的橫軸；三段都在 σ—E(R) 平面上。"]
+    ],
+    parameters: [
+      ["S_M1", "貸出段斜率", "M1 的夏普比率，例題為 0.75。"],
+      ["S_M2", "借入段斜率", "(E(R_M2)−R_B) ÷ σ_M2，例題為 0.375。"],
+      ["R_B−R_F", "利率價差", "價差越大，右段越平緩、拗折越明顯。"]
+    ],
+    note: "本圖依教材數值按比例繪製。\\(R_B>R_F\\) 時兩基金分離定理不成立；中段沿效率前緣移動，不直接以 \\(R_B\\) 借錢加碼。"
+  },
   "investment-04#5": {
     sectionTitle: "學習重點 6：SML（證券市場線）",
     title: "證券市場線：β 與期望報酬的均衡關係",

@@ -2947,7 +2947,8 @@
     return '<div class="section-subsections">' + subsections.map(function (sub, index) {
       const body = Array.isArray(sub.body) ? sub.body : [];
       const highlights = Array.isArray(sub.highlights) ? sub.highlights : [];
-      const diagram = sub.diagramKey ? diagrams[sub.diagramKey] : null;
+      const boundDiagram = sub.diagramKey ? diagrams[sub.diagramKey] : null;
+      const diagram = boundDiagram ? Object.assign({ key: sub.diagramKey }, boundDiagram) : null;
       const subsectionId = sectionIndex ? "section-" + sectionIndex + "-sub-" + (index + 1) : "";
       return [
         '<section class="section-subsection"' + (subsectionId ? ' id="' + subsectionId + '"' : "") + ">",
@@ -10273,7 +10274,8 @@
             .filter(Boolean)
         );
         (Array.isArray(section.subsections) ? section.subsections : []).forEach(function (sub, subIndex) {
-          const diagram = sub.diagramKey ? diagrams[sub.diagramKey] : null;
+          const boundDiagram = sub.diagramKey ? diagrams[sub.diagramKey] : null;
+      const diagram = boundDiagram ? Object.assign({ key: sub.diagramKey }, boundDiagram) : null;
           const text = searchTextFromSubsection(sub, diagram);
           if (!text) {
             return;
