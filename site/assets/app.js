@@ -11170,6 +11170,19 @@
       if (event.target.closest("[data-forecast-filter-bar]")) applyForecastFilters();
     });
 
+    main.addEventListener("mousedown", function (event) {
+      if (event.button !== 0) {
+        return;
+      }
+      const input = event.target.closest("[data-past-search-input]");
+      if (!input || document.activeElement === input) {
+        return;
+      }
+      event.preventDefault();
+      input.focus({ preventScroll: true });
+      input.select();
+    });
+
     main.addEventListener("focusin", function (event) {
       if (event.target.closest("[data-review-search-input]")) {
         ensureReviewSearchIndex();

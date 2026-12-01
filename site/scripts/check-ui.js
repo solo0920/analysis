@@ -558,6 +558,22 @@ async function checkPracticeSidebar(send, events, args) {
       setter.call(input, "存續期間");
       input.dispatchEvent(new Event("input", { bubbles: true }));
     })()`);
+    await evaluate(send, `(() => {
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      document.querySelector("#past-exam-search-input").dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true, button: 0 }));
+    })()`);
+    const selection = await evaluate(send, `(() => {
+      const input = document.querySelector("#past-exam-search-input");
+      return {
+        focused: document.activeElement === input,
+        start: input.selectionStart,
+        end: input.selectionEnd,
+        length: input.value.length
+      };
+    })()`);
+    if (!selection.focused || selection.start !== 0 || selection.end !== selection.length) {
+      problems.push("search click did not select all");
+    }
     const searchReady = await waitFor(send, `document.querySelectorAll("#past-exam-search-results [data-past-open]").length > 0`, 10000);
     const search = await evaluate(send, `({
       status: document.querySelector("#past-exam-search-status") ? document.querySelector("#past-exam-search-status").textContent.trim() : "",
