@@ -797,10 +797,11 @@ allChapters.forEach(function (chapter) {
       const label = chapter.id + " 第 " + (index + 1) + " 單元補充 " + (subIndex + 1);
       if (sub.diagramKey) {
         const diagramKey = sub.diagramKey;
+        const boundDiagram = diagrams[diagramKey] || investmentDiagrams[diagramKey] || accountingDiagrams[diagramKey];
         check(typeof diagramKey === "string" && diagramKey.length > 0, label + " diagramKey 為空");
-        check(Boolean(diagrams[diagramKey]), label + " diagramKey 指向不存在的模型圖：" + diagramKey);
-        if (typeof diagramKey === "string" && diagrams[diagramKey]) {
-          check(diagrams[diagramKey].sectionTitle === section.title, label + " diagramKey 節次標題不符：" + diagramKey);
+        check(Boolean(boundDiagram), label + " diagramKey 指向不存在的模型圖：" + diagramKey);
+        if (typeof diagramKey === "string" && boundDiagram) {
+          check(boundDiagram.sectionTitle === section.title, label + " diagramKey 節次標題不符：" + diagramKey);
           check(diagramKey.indexOf(chapter.id + "#" + index) === 0, label + " diagramKey 不屬於本章節：" + diagramKey);
         }
         check(!subsectionDiagramKeys.has(diagramKey), label + " diagramKey 重複綁定：" + diagramKey);

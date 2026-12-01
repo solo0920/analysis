@@ -738,5 +738,123 @@ Object.assign(window.INVESTMENT_DIAGRAMS, {
       ["信用風險", "發行人違約風險", "影響純債券部分與整體價格。"]
     ],
     note: "本圖為概念拆解，未考慮稀釋、賣回權、贖回權與信用價差；實務可轉債定價比「純債券＋買權」更複雜。"
+  },
+  "investment-04#3": {
+    sectionTitle: "學習重點 4：CAL（資本配置線）",
+    title: "資本配置線：無風險資產與風險組合 P 的配置",
+    caption: "CAL 從無風險利率 R_f 出發，通過風險組合 P，斜率為夏普比率。R_f 到 P 的實線是貸出部位（0<y<1）；P 之後的虛線是以無風險利率借入、加碼 P 的槓桿部位（y>1）。C 點為 y=0.5 的配置。",
+    svg: `
+<svg viewBox="0 0 640 360" role="img" aria-labelledby="dg-inv-cal-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="dg-inv-cal-title">資本配置線 CAL：無風險資產與風險組合 P 的配置</title>
+  <line class="dg-axis" x1="70" y1="310" x2="610" y2="310"></line>
+  <line class="dg-axis" x1="70" y1="310" x2="70" y2="40"></line>
+  <text class="dg-label-sm" x="610" y="332" text-anchor="end">總風險 σ</text>
+  <text class="dg-label-sm" x="62" y="34" text-anchor="end">E(R)</text>
+  <line class="dg-curve" x1="90" y1="250" x2="330" y2="112"></line>
+  <line class="dg-curve-alt" x1="330" y1="112" x2="560" y2="20" stroke-dasharray="8 6"></line>
+  <line class="dg-guide" x1="330" y1="112" x2="330" y2="310"></line>
+  <circle class="dg-point" cx="90" cy="250" r="5"></circle>
+  <text class="dg-label-sm" x="48" y="255" text-anchor="end">R<tspan class="dg-sup" dy="4">f</tspan></text>
+  <circle class="dg-point" cx="330" cy="112" r="6"></circle>
+  <text class="dg-label-sm" x="342" y="104">P（風險組合）</text>
+  <text class="dg-label-xs" x="330" y="330" text-anchor="middle">σ_P</text>
+  <circle cx="210" cy="181" r="5" style="fill:var(--success)"></circle>
+  <text class="dg-label-xs" x="220" y="202">C（y = 0.5）</text>
+  <text class="dg-label-xs" x="120" y="190" style="fill:var(--accent-ink)">貸出（0 &lt; y &lt; 1）</text>
+  <text class="dg-label-xs" x="392" y="78" style="fill:var(--gold)">借入槓桿（y &gt; 1）</text>
+  <text class="dg-label-xs" x="430" y="286">斜率＝夏普比率</text>
+</svg>`,
+    variables: [
+      ["R_f", "無風險利率", "CAL 的截距，也是貸出與借入的利率。"],
+      ["E(R_P)", "風險組合期望報酬", "與 R_f 共同決定 CAL 的斜率。"],
+      ["σ_P", "風險組合標準差", "CAL 斜率的分母，也是 P 點的橫軸位置。"],
+      ["y", "風險性資產權重", "y<1 為貸出、y=1 為全投資 P、y>1 為借入。"],
+      ["C", "CAL 上的組合", "由 R_f 與 P 依比例組成的配置。"]
+    ],
+    parameters: [
+      ["S_P", "夏普比率", "CAL 斜率，等於 (E(R_P)−R_f) ÷ σ_P。"],
+      ["A", "風險趨避係數", "決定最適配置 y*，不改變 CAL 本身。"],
+      ["借貸利率", "無風險借貸成本", "借貸利率不同時，CAL 會在 P 點出現折點。"]
+    ],
+    note: "本圖為示意，未按實際數值繪製。CAL 假設可依無風險利率自由借貸；若借貸利率不同，P 之後的線段斜率會改變。"
+  },
+  "investment-04#4": {
+    sectionTitle: "學習重點 5：CML（資本市場線）",
+    title: "資本市場線與效率前緣的切點",
+    caption: "效率前緣上的組合才有效率；從 R_f 出發、斜率最大的 CAL 與效率前緣相切於 M，這條線就是 CML。M 的橫軸為 σ_M；效率前緣下方或內部的點是無效率組合，不會落在 CML 上。",
+    svg: `
+<svg viewBox="0 0 640 360" role="img" aria-labelledby="dg-inv-cml-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="dg-inv-cml-title">資本市場線 CML 與效率前緣相切於市場組合 M</title>
+  <line class="dg-axis" x1="70" y1="310" x2="610" y2="310"></line>
+  <line class="dg-axis" x1="70" y1="310" x2="70" y2="40"></line>
+  <text class="dg-label-sm" x="610" y="332" text-anchor="end">總風險 σ</text>
+  <text class="dg-label-sm" x="62" y="34" text-anchor="end">E(R)</text>
+  <path class="dg-curve-alt" d="M150 240 C 185 205 255 172 330 148 C 405 124 482 108 560 102"></path>
+  <line class="dg-curve" x1="90" y1="255" x2="565" y2="30"></line>
+  <line class="dg-guide" x1="330" y1="148" x2="330" y2="310"></line>
+  <circle class="dg-point" cx="90" cy="255" r="5"></circle>
+  <text class="dg-label-sm" x="48" y="260" text-anchor="end">R<tspan class="dg-sup" dy="4">f</tspan></text>
+  <circle cx="330" cy="148" r="6" style="fill:var(--gold)"></circle>
+  <text class="dg-label-sm" x="342" y="142">M（市場組合）</text>
+  <text class="dg-label-xs" x="330" y="330" text-anchor="middle">σ_M</text>
+  <text class="dg-label-sm" x="430" y="46" style="fill:var(--accent-ink)">CML</text>
+  <text class="dg-label-xs" x="505" y="92" style="fill:var(--gold)">效率前緣</text>
+  <circle cx="222" cy="205" r="4" style="fill:var(--muted)"></circle>
+  <text class="dg-label-xs" x="150" y="198">無效率組合</text>
+</svg>`,
+    variables: [
+      ["R_f", "無風險利率", "CML 的截距，也是切線起點。"],
+      ["M", "市場投資組合", "效率前緣與 CML 的切點。"],
+      ["E(R_M)", "市場期望報酬", "與 R_f 共同決定 CML 斜率。"],
+      ["σ_M", "市場標準差", "切點在橫軸的位置。"],
+      ["σ_p", "效率組合標準差", "CML 的橫軸，只對效率組合有意義。"]
+    ],
+    parameters: [
+      ["S_M", "市場夏普比率", "CML 斜率，等於 (E(R_M)−R_f) ÷ σ_M。"],
+      ["ρ_pM", "效率組合與市場相關係數", "效率組合的 ρ=1，因此 β_p=σ_p ÷ σ_M。"],
+      ["借貸利率", "無風險借貸成本", "可自由借貸時，CML 才是單一直線。"]
+    ],
+    note: "本圖為示意，未按實際數值繪製。個別股票的總風險含可分散風險，通常落在 CML 下方；判斷高低估要用 SML，而不是 CML。"
+  },
+  "investment-04#5": {
+    sectionTitle: "學習重點 6：SML（證券市場線）",
+    title: "證券市場線：β 與期望報酬的均衡關係",
+    caption: "SML 的橫軸是系統性風險 β、縱軸是期望報酬，斜率為市場風險溢酬。R_f 對應 β=0、M 對應 β=1；A 點在線上方（α>0，低估），B 點在線下方（α<0，高估），垂直距離就是 Alpha。",
+    svg: `
+<svg viewBox="0 0 640 360" role="img" aria-labelledby="dg-inv-sml-line-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="dg-inv-sml-line-title">證券市場線 SML：β 與期望報酬的均衡關係</title>
+  <line class="dg-axis" x1="70" y1="310" x2="610" y2="310"></line>
+  <line class="dg-axis" x1="70" y1="310" x2="70" y2="40"></line>
+  <text class="dg-label-sm" x="610" y="332" text-anchor="end">系統性風險 β</text>
+  <text class="dg-label-sm" x="62" y="34" text-anchor="end">E(R)</text>
+  <line class="dg-curve" x1="90" y1="245" x2="570" y2="55"></line>
+  <text class="dg-label-sm" x="500" y="52" style="fill:var(--accent-ink)">SML</text>
+  <line class="dg-guide" x1="330" y1="150" x2="330" y2="310"></line>
+  <text class="dg-label-xs" x="330" y="330" text-anchor="middle">1</text>
+  <circle class="dg-point" cx="90" cy="245" r="5"></circle>
+  <text class="dg-label-sm" x="48" y="250" text-anchor="end">R<tspan class="dg-sup" dy="4">f</tspan></text>
+  <circle cx="330" cy="150" r="6" style="fill:var(--gold)"></circle>
+  <text class="dg-label-sm" x="342" y="144">M</text>
+  <circle cx="450" cy="86" r="6" style="fill:var(--success)"></circle>
+  <text class="dg-label-xs" x="462" y="84" style="fill:var(--success)">A：低估 α &gt; 0</text>
+  <circle cx="230" cy="205" r="6" style="fill:var(--danger)"></circle>
+  <text class="dg-label-xs" x="120" y="222" style="fill:var(--danger)">B：高估 α &lt; 0</text>
+  <line x1="450" y1="86" x2="450" y2="102" style="stroke:var(--success);stroke-width:2"></line>
+  <line x1="230" y1="205" x2="230" y2="189" style="stroke:var(--danger);stroke-width:2"></line>
+  <text class="dg-label-xs" x="150" y="286">縱向距離＝Alpha</text>
+</svg>`,
+    variables: [
+      ["β_i", "系統性風險", "SML 的橫軸，衡量資產對市場報酬的敏感度。"],
+      ["E(R_i)", "期望報酬", "SML 的縱軸，也是 CAPM 算出的必要報酬。"],
+      ["R_f", "無風險利率", "β=0 時的報酬，也是 SML 的截距。"],
+      ["M", "市場組合", "β=1 的基準點。"],
+      ["α_i", "Jensen's alpha", "實際報酬與 SML 的垂直距離。"]
+    ],
+    parameters: [
+      ["E(R_M)−R_f", "市場風險溢酬", "SML 的斜率。"],
+      ["A、B", "示意證券", "A 在 SML 上方、B 在 SML 下方。"],
+      ["ρ_iM", "與市場相關係數", "β_i = ρ_iM × σ_i ÷ σ_M。"]
+    ],
+    note: "本圖為示意，未按實際數值繪製。CAPM 的假設在現實中不完全成立，SML 是定價基準；正 Alpha 也不保證扣掉交易成本後仍能獲利。"
   }
 });

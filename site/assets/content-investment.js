@@ -426,7 +426,8 @@ window.INVESTMENT_SUBJECT = {
                 "組合期望報酬與標準差分別為 \\(E(R_C)=R_f+y[E(R_P)-R_f]\\) 與 \\(\\sigma_C=y\\sigma_P\\)。",
                 "由 \\(\\sigma_C=y\\sigma_P\\) 得 \\(y=\\sigma_C/\\sigma_P\\)，代回可得 CAL：截距為 \\(R_f\\)，斜率為夏普比率 \\(S_P=(E(R_P)-R_f)/\\sigma_P\\)。"
               ],
-              formula: "\\boxed{E(R_C)=R_f+\\frac{E(R_P)-R_f}{\\sigma_P}\\,\\sigma_C}\\qquad \\boxed{S_P=\\frac{E(R_P)-R_f}{\\sigma_P}}"
+              formula: "\\boxed{E(R_C)=R_f+\\frac{E(R_P)-R_f}{\\sigma_P}\\,\\sigma_C}\\qquad \\boxed{S_P=\\frac{E(R_P)-R_f}{\\sigma_P}}",
+              diagramKey: "investment-04#3"
             },
             {
               title: "三、最適配置比例與槓桿",
@@ -520,7 +521,8 @@ window.INVESTMENT_SUBJECT = {
                 "在 CAPM 假設下（同質預期、無摩擦、可無風險借貸），切點組合就是市場組合 \\(M\\)；此時的 CAL 就是 CML。",
                 "CML 方程式：\\(E(R_p)=R_f+\\dfrac{E(R_M)-R_f}{\\sigma_M}\\,\\sigma_p\\)，斜率為市場夏普比率。"
               ],
-              formula: "\\boxed{E(R_p)=R_f+\\frac{E(R_M)-R_f}{\\sigma_M}\\,\\sigma_p}"
+              formula: "\\boxed{E(R_p)=R_f+\\frac{E(R_M)-R_f}{\\sigma_M}\\,\\sigma_p}",
+              diagramKey: "investment-04#4"
             },
             {
               title: "二、兩基金分離定理與槓桿",
@@ -676,7 +678,8 @@ window.INVESTMENT_SUBJECT = {
                 ],
                 note: "要求報酬為 \\(R_f+\\beta_i[E(R_M)-R_f]\\)；Alpha 為實際報酬減要求報酬。"
               },
-              formula: "\\boxed{\\alpha_i=E(R_i)-\\left\\{R_f+\\beta_i[E(R_M)-R_f]\\right\\}}"
+              formula: "\\boxed{\\alpha_i=E(R_i)-\\left\\{R_f+\\beta_i[E(R_M)-R_f]\\right\\}}",
+              diagramKey: "investment-04#5"
             },
             {
               title: "四、效率組合、隨堂練習與常見錯誤",
