@@ -697,6 +697,74 @@ window.INVESTMENT_SUBJECT = {
               ]
             }
           ]
+        },
+        {
+          title: "學習重點 7：單因子模型 R² 與非系統風險（考試精簡版）",
+          body: [
+            "模型：\\(R_i=\\alpha_i+\\beta_iR_m+e_i\\)，並假設 \\(\\operatorname{Cov}(R_m,e_i)=0\\)。單因子模型把個股報酬拆成市場報酬與個股殘差兩部分，因此總風險也能拆成系統風險與非系統風險。",
+            "本節用判定係數 \\(R_i^2\\) 衡量「市場解釋了多少總風險」，並以 \\(1-R_i^2\\) 表示非系統風險占總風險的比例。兩者相加等於 1，是考試最常考的關係。"
+          ],
+          subsections: [
+            {
+              title: "一、核心公式：總風險分解",
+              body: [
+                "對模型兩邊取變異數，並利用 \\(\\operatorname{Cov}(R_m,e_i)=0\\)，總變異數可拆成系統風險變異數與殘差變異數：\\(\\sigma_i^2=\\beta_i^2\\sigma_m^2+\\sigma_{e_i}^2\\)。",
+                "系統風險變異數 \\(\\beta_i^2\\sigma_m^2\\) 來自整體市場波動，無法靠分散投資消除；非系統風險變異數 \\(\\sigma_{e_i}^2\\) 來自個股特有因素，可透過分散投資降低。"
+              ],
+              formula: "\\begin{gathered}\\boxed{\\sigma_i^2=\\underbrace{\\beta_i^2\\sigma_m^2}_{\\text{系統}}+\\underbrace{\\sigma_{e_i}^2}_{\\text{非系統}}}\\\\[8pt]\\boxed{\\sigma_i^2=\\beta_i^2\\sigma_m^2+\\sigma_{e_i}^2}\\end{gathered}"
+            },
+            {
+              title: "二、判定係數 R² 與非系統風險比例",
+              body: [
+                "判定係數 \\(R_i^2\\) 定義為「系統風險變異數占總變異數的比例」，也就是市場報酬對個股報酬的解釋力：\\(R_i^2=\\dfrac{\\beta_i^2\\sigma_m^2}{\\beta_i^2\\sigma_m^2+\\sigma_{e_i}^2}=\\dfrac{\\beta_i^2\\sigma_m^2}{\\sigma_i^2}\\)。",
+                "剩下沒有被市場解釋的部分，就是非系統風險比例：\\(1-R_i^2=\\dfrac{\\sigma_{e_i}^2}{\\sigma_i^2}\\)。因此 \\(R_i^2+(1-R_i^2)=1\\)。",
+                "\\(R_i^2\\) 越高，代表市場解釋力越強、個股特有風險占比越低；\\(1-R_i^2\\) 越高，代表個股特有風險占比越高，分散投資的效益也越大。"
+              ],
+              formula: "\\begin{gathered}\\boxed{R_i^2=\\dfrac{\\beta_i^2\\sigma_m^2}{\\beta_i^2\\sigma_m^2+\\sigma_{e_i}^2}=\\dfrac{\\beta_i^2\\sigma_m^2}{\\sigma_i^2}}\\\\[8pt]\\boxed{1-R_i^2=\\dfrac{\\sigma_{e_i}^2}{\\sigma_i^2}}\\\\[8pt]\\boxed{R_i^2+(1-R_i^2)=1}\\end{gathered}"
+            },
+            {
+              title: "三、名詞對照",
+              body: [
+                "下表把公式中的三個變異數與兩個比例放在一起對照，考試時先認符號，再判斷是「系統」還是「非系統」。"
+              ],
+              table: {
+                title: "R² 與非系統風險名詞對照",
+                columns: ["符號", "English", "中文"],
+                rows: [
+                  ["\\(\\beta_i^2\\sigma_m^2\\)", "Systematic Variance", "系統風險變異數"],
+                  ["\\(\\sigma_{e_i}^2\\)", "Residual / Non-systematic Variance", "殘差／非系統風險變異數"],
+                  ["\\(\\sigma_i^2\\)", "Total Variance", "總變異數"],
+                  ["\\(R_i^2\\)", "Coefficient of Determination", "判定係數（市場解釋力）"],
+                  ["\\(1-R_i^2\\)", "Non-systematic Risk Proportion", "非系統風險比例"]
+                ]
+              }
+            },
+            {
+              title: "四、記憶重點與解題速記",
+              body: [
+                "記憶重點：系統風險無法靠分散投資消除；非系統風險可透過充分分散投資降低。",
+                "\\(R_i^2\\) 越高，市場解釋力越強，個股特有風險占比越低；\\(1-R_i^2\\) 越高，個股特有風險占比越高，分散投資效益越大。",
+                "解題速記：已知 \\(\\beta_i\\)、\\(\\sigma_m\\)、\\(\\sigma_{e_i}\\) 時，先算 \\(\\beta_i^2\\sigma_m^2\\)，再除以 \\((\\beta_i^2\\sigma_m^2+\\sigma_{e_i}^2)\\) 即得 \\(R_i^2\\)；\\(1-R_i^2\\) 則直接用 \\(\\sigma_{e_i}^2/\\sigma_i^2\\)。",
+                "數值例：若 \\(\\beta_i=1.4\\)、\\(\\sigma_m^2=0.09\\)、\\(\\sigma_{e_i}^2=0.10\\)，則 \\(\\beta_i^2\\sigma_m^2=1.96\\times0.09=0.1764\\)、\\(\\sigma_i^2=0.2764\\)，所以 \\(R_i^2=0.1764/0.2764\\approx0.6382\\)、\\(1-R_i^2\\approx0.3618\\)。"
+              ],
+              formula: "\\begin{gathered}\\boxed{R_i^2=\\dfrac{0.1764}{0.2764}\\approx0.6382}\\\\[8pt]\\boxed{1-R_i^2=\\dfrac{0.10}{0.2764}\\approx0.3618}\\end{gathered}"
+            }
+          ],
+          terms: [
+            ["系統風險變異數（Systematic Variance）", "\\(\\beta_i^2\\sigma_m^2\\)，由市場波動造成、無法分散的風險。"],
+            ["殘差變異數（Residual Variance）", "\\(\\sigma_{e_i}^2\\)，個股特有、可透過分散投資降低的風險。"],
+            ["總變異數（Total Variance）", "\\(\\sigma_i^2\\)，系統風險變異數與非系統風險變異數之和。"],
+            ["判定係數（Coefficient of Determination）", "\\(R_i^2\\)，市場報酬解釋個股總風險的比例，等於系統風險變異數除以總變異數。"],
+            ["非系統風險比例", "\\(1-R_i^2\\)，未被市場解釋的風險占總風險的比例。"]
+          ],
+          points: [
+            "模型：\\(R_i=\\alpha_i+\\beta_iR_m+e_i\\)，且 \\(\\operatorname{Cov}(R_m,e_i)=0\\)。",
+            "總風險分解：\\(\\sigma_i^2=\\beta_i^2\\sigma_m^2+\\sigma_{e_i}^2\\)。",
+            "判定係數：\\(R_i^2=\\beta_i^2\\sigma_m^2/\\sigma_i^2\\)；非系統風險比例：\\(1-R_i^2=\\sigma_{e_i}^2/\\sigma_i^2\\)。",
+            "\\(R_i^2+(1-R_i^2)=1\\)，兩者互補。"
+          ],
+          memory: "總風險拆兩塊：系統 \\(\\beta_i^2\\sigma_m^2\\)、非系統 \\(\\sigma_{e_i}^2\\)；\\(R^2\\) 是市場解釋比例，\\(1-R^2\\) 是非系統風險比例。",
+          formula: "\\begin{gathered}\\boxed{\\sigma_i^2=\\beta_i^2\\sigma_m^2+\\sigma_{e_i}^2}\\\\[8pt]\\boxed{R_i^2=\\dfrac{\\beta_i^2\\sigma_m^2}{\\sigma_i^2}}\\\\[8pt]\\boxed{1-R_i^2=\\dfrac{\\sigma_{e_i}^2}{\\sigma_i^2}}\\end{gathered}"
         }
       ]
     },
