@@ -413,8 +413,8 @@ window.MERMAID_DIAGRAMS = {
     ],
     "source": "flowchart TD\n  accTitle: 選擇權定價地圖\n  accDescr: 從無套利原則出發，經二項式模型與風險中立機率，連到 Black–Scholes 與 Greeks；另列美式選擇權的提前履約分支與數值方法。\n\n  NOARB[\"無套利原則<br/>同風險同報酬\"]:::accent\n  BIN[\"二項式模型<br/>u、d、q\"] --> BS[\"Black–Scholes<br/>C = S₀N(d₁) − K e⁻ʳᵀ N(d₂)\"]:::outcome\n  NOARB --> BIN\n  BIN --> RN[\"風險中立機率<br/>q = (exp(rΔt) − d) ÷ (u − d)\"]\n  RN --> BS\n  BS --> GREEKS[\"Greeks<br/>Delta、Gamma、Vega、Theta、Rho\"]\n  BIN --> AM[\"美式選擇權<br/>提前履約分支\"]\n  AM --> TREE[\"三項式／樹狀數值法\"]\n  BS --> SMILE[\"波動率微笑／偏斜\"]\n  GREEKS --> RISK[\"風險管理與避險\"]\n\n  classDef accent fill:#e3efeb,stroke:#0f5c5c,color:#182426,stroke-width:2px\n  classDef outcome fill:#f5ead8,stroke:#a86d27,color:#182426,stroke-width:2px\n"
   },
-  "investment-09#3-2": {
-    "key": "investment-09#3-2",
+  "investment-09#4-2": {
+    "key": "investment-09#4-2",
     "file": "investment-bs-derivation.mmd",
     "slug": "investment-bs-derivation",
     "order": 16,
@@ -422,8 +422,8 @@ window.MERMAID_DIAGRAMS = {
     "subjectName": "投資學",
     "chapterId": "investment-09",
     "chapterTitle": "選擇權",
-    "section": 3,
-    "sectionTitle": "學習重點 4：Black–Scholes 定價與 Greeks",
+    "section": 4,
+    "sectionTitle": "學習重點 5：Black–Scholes 定價與 Greeks",
     "shortTitle": "Black–Scholes 推導",
     "note": "推導假設包含無套利、連續交易、無摩擦、常數波動率與對數常態報酬；實務上需放寬。",
     "createDiagram": true,
@@ -617,13 +617,13 @@ window.MERMAID_RELATED = {
       "href": "#/lab/mermaid?diagram=investment-option-pricing-map"
     }
   ],
-  "investment-09#3": [
+  "investment-09#4": [
     {
       "label": "Black–Scholes 推導流程",
       "href": "#/lab/mermaid?diagram=investment-bs-derivation"
     }
   ],
-  "investment-09#3-3": [
+  "investment-09#4-3": [
     {
       "label": "Black–Scholes 推導流程",
       "href": "#/lab/mermaid?diagram=investment-bs-derivation"

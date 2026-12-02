@@ -255,8 +255,8 @@ window.INVESTMENT_DIAGRAMS = {
     ],
     note: "買權買方最大損失為權利金 C₀，最大獲利無限；賣權買方最大損失為權利金 P₀，最大獲利為 K−P₀。圖中未考慮交易成本與提前履約。"
   },
-  "investment-09#3": {
-    sectionTitle: "學習重點 4：Black–Scholes 定價與 Greeks",
+  "investment-09#4": {
+    sectionTitle: "學習重點 5：Black–Scholes 定價與 Greeks",
     title: "掩護性買權與保護性賣權的損益",
     caption: "左圖為持有股票並賣出買權（掩護性買權），上方獲利被權利金與履約價封頂；右圖為持有股票並買入賣權（保護性賣權），下方損失被履約價限制。",
     svg: `
@@ -308,8 +308,8 @@ window.INVESTMENT_DIAGRAMS = {
     ],
     note: "掩護性買權以放棄上方漲幅換取權利金，適合盤整偏多；保護性賣權像買保險，最大損失有限但需支付權利金。圖為到期日損益，未考慮交易成本。"
   },
-  "investment-09#3-3": {
-    sectionTitle: "學習重點 4：Black–Scholes 定價與 Greeks",
+  "investment-09#4-3": {
+    sectionTitle: "學習重點 5：Black–Scholes 定價與 Greeks",
     kicker: "公式概念圖",
     title: "Black–Scholes 公式概念圖：現貨項、履約成本項與風險中立機率",
     caption: "買權價格可拆成「現貨價 × N(d₁)」的標的物價值項，減去「履約價折現 × N(d₂)」的履約成本項；賣權則相反。陰影只代表 N(d₂)／N(−d₂) 的風險中立價內機率；N(d₁) 是現貨項權重／Delta，不是同一塊面積。",

@@ -229,12 +229,12 @@ not_found_handling = "404-page"
 
 - 16 張 MMD 圖表：
   - 10 張既有流程／樹狀圖：`macro-01#0`、`macro-01#0-2`、`macro-01#2`、`macro-05#0`、`macro-11#0`、`accounting-14#0`、`accounting-14#0-2`、`accounting-14#0-4`、`accounting-15#0`、`accounting-23#1`。
-  - 6 張新推導圖：`macro-06#0-2` 總體模型地圖、`investment-05#1-2` CAPM／SML、`investment-07#2-2` 債券利率風險、`investment-09#0` 選擇權定價地圖、`investment-09#3-2` Black–Scholes 推導、`accounting-15#2` 杜邦三階段／五階段。
+  - 6 張新推導圖：`macro-06#0-2` 總體模型地圖、`investment-05#1-2` CAPM／SML、`investment-07#2-2` 債券利率風險、`investment-09#0` 選擇權定價地圖、`investment-09#4-2` Black–Scholes 推導、`accounting-15#2` 杜邦三階段／五階段。
 - 原章節與模型總覽的既有圖仍以 SVG 為預設；切到「MMD」時才載入 Pele 並即時 render。新推導圖的 SVG 版是建置時產生的靜態 Pele SVG，MMD 版則是執行時 Pele 重排。
 - `.mmd` 母檔與 manifest 在 `site/diagrams/mermaid/`；修改後執行 `node site/scripts/build-mermaid-sources.js` 產生 `site/assets/diagrams-mermaid.js`。新推導圖的靜態 SVG 用 `node site/scripts/build-mermaid-static.mjs` 產生（需網路與 npm）。Pele bundle 可用 `node site/scripts/build-pele-bundle.mjs` 重建（需網路與 npm；網站執行時不需要 npm）。
 - 右上角 **◈** 是全站風格切換器：紙感、藍圖、極簡、高對比、森林、海洋、夕陽、櫻花、終端機、薰衣草，以及 Apple、Google、Microsoft、Amazon、Meta、Netflix、NVIDIA、Tesla、OpenAI、Anthropic 十種科技品牌靈感風格；**預設為 Apple**。切換時會設定 `data-site-style` 同步套用全站 CSS，並注入 `<style id="pele-style-runtime">`；destroy 既有 Pele 實例後重新 mount。選擇會存在 `localStorage` 的 `analyst-site-style`（舊鍵 `analyst-pele-style` 仍可讀取）。`styles.css` 內含其餘十九種非預設風格的 light／dark 變體；靜態落地頁也會在 `<head>` 讀取同一個鍵，導覽到靜態頁時仍維持風格。
 - 31 張量化曲線圖、1 張 BS 公式概念圖與 1 張速查表以原生 SVG／表格呈現，並以 33 組「相關圖表」連到對應的 MMD 地圖或總覽（總體模型、CAPM／SML、債券風險、選擇權定價、BS 推導、會計循環）。
-- `investment-09#3-3` 是原生 SVG 的 BS 公式概念圖：以常態分配曲線、陰影與 callout 拆解 `S₀N(d₁)` 現貨項、`Ke^{-rT}N(d₂)` 履約成本項，以及 `N(−d₂)`／`N(−d₁)` 的賣權對應項；圖下另連到 `investment-bs-derivation` MMD 推導圖。
+- `investment-09#4-3` 是原生 SVG 的 BS 公式概念圖：以常態分配曲線、陰影與 callout 拆解 `S₀N(d₁)` 現貨項、`Ke^{-rT}N(d₂)` 履約成本項，以及 `N(−d₂)`／`N(−d₁)` 的賣權對應項；圖下另連到 `investment-bs-derivation` MMD 推導圖。
 - 公式顯示原則：SVG 內用原生 `<tspan>` 上標或 Unicode 上下標；頁面文字公式以 `\(...\)` 交 KaTeX 排版。全站可見文字掃描不含 raw `^` 或 LaTeX 反斜線。
 - 每張 MMD 模型圖右上角有「顯示 MMD 碼」按鈕：按下後自動切到 MMD，桌面在 MMD SVG 右側顯示 `.mmd` 原始碼；980px 以下改為上下堆疊，切回 SVG 時自動收合。
 - 科技品牌靈感風格參考 [getdesign.md](https://getdesign.md/claude/design-md) 的 DESIGN.md 分析方式與各品牌公開網站的視覺語彙，只取配色、字體氣質、圓角與密度，不使用商標或Logo；不代表任何公司官方。
@@ -582,6 +582,8 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 2026-11-28 補充 `107Q3-macro-written-7` 的期限貼水解答：明確定義 E2／E3／E4 分別為 1、2、3 年後開始的 1 年期預期利率，並把 2／3／4 年期的計算拆成「方程式→兩邊減期限貼水→求解」步驟；移除未渲染的 `**` 粗體。E2=2.5%、E3=2.8%、E4=3.7%，收益曲線結論不變。390px／1280px、深淺主題與 `file://` 正常。
 
 2026-11-28 補齊 `110Q2-macro-24` IS-LM 政府支出乘數題幹：原題缺貨幣市場方程式與參數，依原圖補上 `M/P_0=l(r)+k(y)` 及 `c'`、`t'`、`i'`、`k'`、`l'`；解析改為完整推導 `dy/dg=1/[1-c'(1-t')+i'k'/l']=1/0.44=2.2727≈2.273`，最接近選項 A（2.275），並說明利率上升的排擠效果使乘數小於簡單乘數 2.5。答案維持 A；390px／1280px、深淺主題與 `file://` 正常，搜尋索引同步。
+
+2026-12-02 投資學 `investment-09` 新增「學習重點 4：選擇權二項式定價模型與避險」：以複製投資組合 \(nS_u-C_u=nS_d-C_d\) 推導避險比率 \(n=(C_u-C_d)/(S_u-S_d)=(C_u-C_d)/[S_0(u-d)]\)，說明 \(n\) 就是二項式 Delta、買權 \(0\le n\le1\)／賣權 \(-1\le n\le0\) 的符號意義，並由無風險組合 \(nS_0-C_0=e^{-r\Delta t}(nS_u-C_u)\) 回推 \(C_0=e^{-r\Delta t}[qC_u+(1-q)C_d]\)。以第 3 節同一組數據實算 \(n=0.5\)、兩狀態組合價值 40、\(C_0\approx11.95\)，另加入 Call／Put 複製組合與 Delta 對照表、動態避險與考試重點。原「Black–Scholes 定價與 Greeks」改為學習重點 5，相關圖表 key 由 `investment-09#3*` 移至 `investment-09#4*`；新增 6 張名詞卡，投資學增為 68 個學習重點、全站 246 個學習單元、1,835 張名詞卡、128 個 KaTeX 公式。`check-ui.js` 新增 `investment-09-binomial-hedging` route 與 content 斷言（135 個 KaTeX、13 個 fbox）；1280／390、深淺主題、`file://` 與靜態章節頁皆 0 `.katex-error`、0 水平溢出；驗證器 200,704 項、0 失敗。
 
 2026-12-02 新增 `specs/007-question-bank-single-source/spec.md`，將題庫單一來源寫入正式資料契約：同一題的題幹、選項、答案與解析只能有一份正式來源；`#/review` 以 `examQuestionMap` 與 `PAST_EXAM_EXPLANATIONS` 即時反查，複習清單只保存題目識別與加入時間，不保存 `analysis`／`stem`／`options`／`answer` 快照；舊 IndexedDB 紀錄的內容欄位必須忽略，不得要求使用者清除複習清單。規格同步要求新入口使用共用查詢、搜尋索引由題庫建置、`check-ui.js` 保留 `review analysis` 回歸檢查。`documents/architecture.md` 第 5 節新增對應單一來源規則。
 

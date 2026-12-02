@@ -29,7 +29,7 @@
 | `investment-capm-sml.mmd` | `investment-05#1-2` | 效率前緣 → CAL → 市場組合 → CAPM → SML → α |
 | `investment-bond-risk.mmd` | `investment-07#2-2` | 債券價格 → 存續期間 → 凸性 → 價格近似 |
 | `investment-option-pricing-map.mmd` | `investment-09#0` | 無套利 → 二項式 → 風險中立 → BS → Greeks |
-| `investment-bs-derivation.mmd` | `investment-09#3-2` | Itô → BS PDE → 風險中立期望 → d1/d2 → Greeks |
+| `investment-bs-derivation.mmd` | `investment-09#4-2` | Itô → BS PDE → 風險中立期望 → d1/d2 → Greeks |
 
 ## 使用方式
 

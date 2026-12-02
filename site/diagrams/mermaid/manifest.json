@@ -401,7 +401,7 @@
       ]
     },
     {
-      "key": "investment-09#3-2",
+      "key": "investment-09#4-2",
       "file": "investment-bs-derivation.mmd",
       "slug": "investment-bs-derivation",
       "order": 16,
@@ -409,8 +409,8 @@
       "subjectName": "投資學",
       "chapterId": "investment-09",
       "chapterTitle": "選擇權",
-      "section": 3,
-      "sectionTitle": "學習重點 4：Black–Scholes 定價與 Greeks",
+      "section": 4,
+      "sectionTitle": "學習重點 5：Black–Scholes 定價與 Greeks",
       "shortTitle": "Black–Scholes 推導",
       "note": "推導假設包含無套利、連續交易、無摩擦、常數波動率與對數常態報酬；實務上需放寬。",
       "createDiagram": true,
@@ -601,13 +601,13 @@
         "href": "#/lab/mermaid?diagram=investment-option-pricing-map"
       }
     ],
-    "investment-09#3": [
+    "investment-09#4": [
       {
         "label": "Black–Scholes 推導流程",
         "href": "#/lab/mermaid?diagram=investment-bs-derivation"
       }
     ],
-    "investment-09#3-3": [
+    "investment-09#4-3": [
       {
         "label": "Black–Scholes 推導流程",
         "href": "#/lab/mermaid?diagram=investment-bs-derivation"

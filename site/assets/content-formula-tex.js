@@ -90,7 +90,13 @@ PDI &= PI - T_p = C + S
 \boxed{P_0=e^{-r\Delta t}[qP_u+(1-q)P_d]}\\
 d<e^{r\Delta t}<u
 \end{gathered}`, note: "一期、無股利；u>1、0<d<1；q 為風險中立機率。美式選擇權需在每個節點比較立即履約與繼續持有。" },
-  "investment-09::學習重點 4：Black–Scholes 定價與 Greeks": { tex: String.raw`\begin{gathered}
+  "investment-09::學習重點 4：選擇權二項式定價模型與避險": { tex: String.raw`\begin{gathered}
+\boxed{n=\frac{C_u-C_d}{S_u-S_d}=\frac{C_u-C_d}{S_0(u-d)}}\\
+nS_u-C_u=nS_d-C_d\\
+C_0=nS_0-e^{-r\Delta t}(nS_u-C_u)\\
+\boxed{q=\frac{e^{r\Delta t}-d}{u-d}}
+\end{gathered}`, note: "買進 n 股、放空 1 單位買權；n 為避險比率，也是 Delta；q 為風險中立機率。複製組合與風險中立定價結果相同。" },
+  "investment-09::學習重點 5：Black–Scholes 定價與 Greeks": { tex: String.raw`\begin{gathered}
 \boxed{C=S_0N(d_1)-Ke^{-rT}N(d_2)}\\
 \boxed{P=Ke^{-rT}N(-d_2)-S_0N(-d_1)}\\
 d_1=\frac{\ln(S_0/K)+(r+\frac{\sigma^2}{2})T}{\sigma\sqrt T}\\
