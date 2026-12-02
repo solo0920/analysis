@@ -583,6 +583,8 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 
 2026-11-28 補齊 `110Q2-macro-24` IS-LM 政府支出乘數題幹：原題缺貨幣市場方程式與參數，依原圖補上 `M/P_0=l(r)+k(y)` 及 `c'`、`t'`、`i'`、`k'`、`l'`；解析改為完整推導 `dy/dg=1/[1-c'(1-t')+i'k'/l']=1/0.44=2.2727≈2.273`，最接近選項 A（2.275），並說明利率上升的排擠效果使乘數小於簡單乘數 2.5。答案維持 A；390px／1280px、深淺主題與 `file://` 正常，搜尋索引同步。
 
+2026-12-02 新增 `specs/007-question-bank-single-source/spec.md`，將題庫單一來源寫入正式資料契約：同一題的題幹、選項、答案與解析只能有一份正式來源；`#/review` 以 `examQuestionMap` 與 `PAST_EXAM_EXPLANATIONS` 即時反查，複習清單只保存題目識別與加入時間，不保存 `analysis`／`stem`／`options`／`answer` 快照；舊 IndexedDB 紀錄的內容欄位必須忽略，不得要求使用者清除複習清單。規格同步要求新入口使用共用查詢、搜尋索引由題庫建置、`check-ui.js` 保留 `review analysis` 回歸檢查。`documents/architecture.md` 第 5 節新增對應單一來源規則。
+
 2026-12-02 複習題 109Q4 投資學第 20 題修正為單一來源：複習清單不再保存 `analysis` 快照，`#/review` 的選項分析、題幹、選項與答案改為每次從 `PAST_EXAM_EXPLANATIONS`／`examQuestionMap` 即時讀取；舊有 IndexedDB 紀錄中的舊版解析不再顯示。新增 `check-ui.js` 的 `review analysis` 斷言（1280／390、深淺主題），確認 2 個小標、6 個區塊公式、15 個 KaTeX、舊摘要不再出現、0 `.katex-error`、0 水平溢出。`file://` 與正式站皆通過；驗證器 200,347 項、0 失敗。
 
 2026-12-02 考古題 109Q4 投資學第 20 題解析改寫：選項分析摘要改為「通則（改用 \(E(R_p)\) 表示）」與「捷徑」兩段，先以 \(E(R_p)-Z\sigma_p=-L\) 建立常態分配下的虧損限制式，再以股票單獨投資的 5% 分位數 \(12-1.65\times25=-29.25\%\) 與定存 \(2\%\) 的加權平均 \(-29.25(1-x)+2x=-18\) 解得 \(x=36\%\)；補上「分位數對 \(x\) 線性，可直接加權平均」的成立理由。`renderPastExamAnalysisBody()` 新增 `##` 小標、`$$` 區塊公式與多段落支援，摘要區由 `<p>` 改為可容納標題與區塊公式的容器；同步新增 `past-exam-109Q4-investment-20` UI 斷言與 `analysis` 欄位的 KaTeX 實編譯檢查。1280／390 與深淺主題實測 2 個小標、6 個區塊公式、15 個 KaTeX、0 `.katex-error`、0 頁面水平溢出；驗證器 200,347 項、0 失敗（4,177 個行內公式、210 個區塊公式）。

@@ -1,6 +1,6 @@
 # 分析師備考站 — 系統架構
 
-更新：2026-11-28
+更新：2026-12-02
 
 本專案是**純靜態單頁網站**。`site/index.html` 只提供固定外殼，所有頁面由 `site/assets/app.js` 依 hash route 渲染到 `#main`。內容以 `window.*` 全域物件在瀏覽器載入，沒有後端、資料庫或執行時 API 請求；效能分包檔由 Node 建置腳本事先產生，瀏覽器端不需要建置。
 
@@ -232,6 +232,7 @@ sequenceDiagram
 - 投資學比例公式與選擇權公式各自只有一份資料，章節頁與科目頁共用。
 - 驗證腳本以 Node `vm` 載入同一批 `site/assets/*.js`，不維護第二套內容模型。
 - 模組化資料維持「單一來源」：年度與章節分包只是同一份完整題庫的切片；搜尋索引由完整題庫產生，不改寫題目。
+- 考古題題目、選項、答案與解析只有一份正式來源；複習清單只保存題目識別與加入時間，`#/review` 每次以 `examQuestionMap` 與 `PAST_EXAM_EXPLANATIONS` 反查，不保存或顯示內容快照。契約見 [`specs/007-question-bank-single-source/spec.md`](../specs/007-question-bank-single-source/spec.md)。
 
 ### 5.1 SVG 曲線繪製規範
 
