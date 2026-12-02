@@ -274,6 +274,95 @@ async function checkPastExamAnalysis(send, events, args) {
   return failures;
 }
 
+async function checkReviewAnalysis(send, events, args) {
+  let failures = 0;
+  const questionId = "109Q4-investment-20";
+  const reviewKey = "exam::" + questionId;
+  for (const viewport of [
+    { width: 1280, height: 1000, mobile: false, theme: "light" },
+    { width: 390, height: 900, mobile: true, theme: "dark" }
+  ]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: viewport.width,
+      height: viewport.height,
+      deviceScaleFactor: 1,
+      mobile: viewport.mobile
+    });
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/past-exams?question=" + questionId) });
+    const cardReady = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector(".past-exam-card"))`);
+    await evaluate(send, `document.documentElement.setAttribute("data-theme", ${JSON.stringify(viewport.theme)})`);
+    if (!cardReady) {
+      failures += 1;
+      console.log("FAIL review analysis " + viewport.width + "px " + viewport.theme + " — card missing");
+      continue;
+    }
+    const explanationsReady = await waitFor(send, `Boolean((window.PAST_EXAM_EXPLANATIONS || {})[${JSON.stringify(questionId)}])`, 3000);
+    if (!explanationsReady) {
+      await evaluate(send, `document.querySelector(".past-exam-card [data-practice-load-explanations]") ? document.querySelector(".past-exam-card [data-practice-load-explanations]").click() : null`);
+      await waitFor(send, `Boolean((window.PAST_EXAM_EXPLANATIONS || {})[${JSON.stringify(questionId)}])`, 15000);
+    }
+    if (await evaluate(send, `Boolean(document.querySelector(".past-exam-card [data-practice-submit]"))`)) {
+      await evaluate(send, `document.querySelector(".past-exam-card [data-practice-option='B']").click()`);
+      await evaluate(send, `document.querySelector(".past-exam-card [data-practice-submit]").click()`);
+    }
+    await waitFor(send, `Boolean(document.querySelector(".past-exam-analysis-summary h4"))`, 5000);
+    let addedHere = false;
+    const toggleState = await evaluate(send, `(() => {
+      const button = document.querySelector('[data-review-toggle="${reviewKey}"]');
+      return button ? button.getAttribute("aria-pressed") : null;
+    })()`);
+    if (toggleState === null) {
+      failures += 1;
+      console.log("FAIL review analysis " + viewport.width + "px " + viewport.theme + " — review toggle missing");
+      continue;
+    }
+    if (toggleState === "false") {
+      await evaluate(send, `document.querySelector('[data-review-toggle="${reviewKey}"]').click()`);
+      addedHere = await waitFor(send, `document.querySelector('[data-review-toggle="${reviewKey}"]') && document.querySelector('[data-review-toggle="${reviewKey}"]').getAttribute("aria-pressed") === "true"`, 5000);
+    }
+    await send("Page.navigate", { url: urlFor(args.base, "/#/review?question=" + encodeURIComponent(reviewKey)) });
+    const ready = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector(".review-detail-card .review-analysis-body h4"))`, 20000);
+    await evaluate(send, `document.documentElement.setAttribute("data-theme", ${JSON.stringify(viewport.theme)})`);
+    await sleep(500);
+    const state = await evaluate(send, `(() => {
+      const body = document.querySelector(".review-detail-card .review-analysis-body");
+      const display = body ? Array.from(body.querySelectorAll(".inline-math.is-display")) : [];
+      return {
+        headings: body ? Array.from(body.querySelectorAll("h4")).map((node) => node.textContent.replace(/\\s+/g, " ").trim()) : [],
+        text: body ? body.textContent.replace(/\\s+/g, " ").trim() : "",
+        katex: body ? body.querySelectorAll(".katex").length : 0,
+        display: display.length,
+        displayOverflow: display.map((node) => node.scrollWidth - node.clientWidth),
+        oldSummary: Boolean(body && body.textContent.indexOf("設存款比例x，5%分位數") !== -1),
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+        katexErrors: document.querySelectorAll(".katex-error").length
+      };
+    })()`);
+    const problems = [];
+    if (!ready) problems.push("review analysis missing");
+    if (state.headings.length !== 2) problems.push("headings " + state.headings.length);
+    if (!state.headings[0] || state.headings[0].indexOf("通則") === -1) problems.push("heading 1 " + state.headings[0]);
+    if (!state.headings[1] || state.headings[1].indexOf("捷徑") === -1) problems.push("heading 2 " + state.headings[1]);
+    if (state.text.indexOf("是線性的") === -1) problems.push("linearity text missing");
+    if (state.text.indexOf("加權平均") === -1) problems.push("weighted average text missing");
+    if (state.oldSummary) problems.push("old summary still visible");
+    if (state.katex < 12) problems.push("katex " + state.katex);
+    if (state.display < 5) problems.push("display " + state.display);
+    if (state.displayOverflow.some((value) => value > 2)) problems.push("display overflow " + state.displayOverflow.join(","));
+    if (state.overflow > 1) problems.push("overflow " + state.overflow);
+    if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
+    if (problems.length) failures += 1;
+    console.log((problems.length ? "FAIL" : "ok  ") + " review analysis " + viewport.width + "px " + viewport.theme +
+      (problems.length ? " — " + problems.join("; ") : ""));
+    if (addedHere) {
+      await evaluate(send, `document.querySelector('[data-review-remove="${reviewKey}"]') ? document.querySelector('[data-review-remove="${reviewKey}"]').click() : null`);
+      await sleep(300);
+    }
+  }
+  return failures;
+}
+
 async function checkPracticeFilterPersistence(send, events, args) {
   let failures = 0;
   await send("Emulation.setDeviceMetricsOverride", {
@@ -1997,6 +2086,7 @@ async function main() {
     if (args.only.indexOf("past-exam") !== -1) {
       failed += await checkPracticeNext(send, events, args);
       failed += await checkPastExamAnalysis(send, events, args);
+      failed += await checkReviewAnalysis(send, events, args);
     }
     if (args.only.indexOf("review") !== -1 || args.only.indexOf("review-search") !== -1) {
       failed += await checkReviewSearchScope(send, events, args);
@@ -2407,6 +2497,7 @@ async function main() {
   failed += await checkWrittenSearchSidebar(send, events, args);
   failed += await checkPracticeNext(send, events, args);
   failed += await checkPastExamAnalysis(send, events, args);
+  failed += await checkReviewAnalysis(send, events, args);
   failed += await checkAllSearchResults(send, events, args);
   failed += await checkExamTopicRanking(send, events, args);
   failed += await checkReviewSearchScope(send, events, args);

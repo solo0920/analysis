@@ -7474,29 +7474,35 @@ body.scope-editor-open {
   line-height: 1.75;
 }
 
-.past-exam-analysis-summary p {
+.analysis-rich p {
   margin: 0;
 }
 
-.past-exam-analysis-summary p + p {
+.analysis-rich p + p {
   margin-top: 0.65em;
 }
 
-.past-exam-analysis-summary .past-exam-analysis-subhead {
+.analysis-rich .past-exam-analysis-subhead {
   margin: 1em 0 0.35em;
   color: var(--ink);
   font-size: 0.86rem;
   letter-spacing: 0.02em;
 }
 
-.past-exam-analysis-summary .past-exam-analysis-subhead:first-child {
+.analysis-rich .past-exam-analysis-subhead:first-child {
   margin-top: 0;
 }
 
-.past-exam-analysis-summary .inline-math.is-display {
+.analysis-rich .inline-math.is-display {
   margin: 0.55em 0;
   overflow-x: auto;
   overflow-y: hidden;
+}
+
+.review-analysis-body {
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.8;
 }
 
 .past-exam-analysis-list {

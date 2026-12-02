@@ -687,15 +687,11 @@
       .trim();
   }
 
-  function reviewExplanation(question) {
-    const explanation = pastExamExplanationFor(question);
+  function pastExamAnalysisContent(explanation) {
     if (!explanation) {
-      return null;
+      return "";
     }
-    return {
-      summary: explanation.summary || "",
-      options: explanation.options || {}
-    };
+    return explanation.analysis || explanation.summary || "";
   }
 
   function buildExamReviewItem(question, kind) {
@@ -730,7 +726,6 @@
       });
       item.answer = Array.isArray(question.answer) ? question.answer.slice() : [];
       item.answerText = practiceAnswerText(item.answer);
-      item.analysis = reviewExplanation(question);
     } else {
       item.stemHtml = renderWrittenStem(question);
       item.answers = (Array.isArray(question.answer) ? question.answer : [String(question.answer || "")]).filter(Boolean);
@@ -1813,14 +1808,17 @@
     if (!item || item.type !== "choice") {
       return null;
     }
+    // 題庫解析只從 PAST_EXAM_EXPLANATIONS 讀取；複習清單不保存解析快照，避免同題不同版本。
+
     const live = window.PAST_EXAM_EXPLANATIONS && window.PAST_EXAM_EXPLANATIONS[item.questionId];
-    if (live && live.options) {
-      return {
-        summary: live.summary || "",
-        options: live.options || {}
-      };
+    if (!live) {
+      return null;
     }
-    return item.analysis || null;
+    return {
+      summary: live.summary || "",
+      analysis: live.analysis || "",
+      options: live.options || {}
+    };
   }
 
   function renderReviewDetail(item) {
@@ -1835,10 +1833,22 @@
       '<span class="review-detail-source">' + escapeHtml(item.sourceLabel || "") + "</span>"
     ].join("");
     const body = [];
+    const liveQuestion = (item.type === "choice" || item.type === "written") && item.questionId
+      ? examQuestionMap.get(item.questionId)
+      : null;
     if (item.type === "choice") {
-      body.push('<div class="review-detail-stem">' + renderInlineMath(item.stem || "") + "</div>");
-      body.push('<ol class="review-option-list">' + (item.options || []).map(function (option) {
-        const correct = (item.answer || []).indexOf(option.letter) !== -1;
+      const options = liveQuestion && Array.isArray(liveQuestion.options)
+        ? liveQuestion.options.map(function (text, index) {
+          return { letter: "ABCD"[index], text: text };
+        })
+        : (item.options || []);
+      const answer = liveQuestion && Array.isArray(liveQuestion.answer)
+        ? liveQuestion.answer
+        : (item.answer || []);
+      const stem = liveQuestion && liveQuestion.stem ? liveQuestion.stem : item.stem;
+      body.push('<div class="review-detail-stem">' + renderInlineMath(stem || "") + "</div>");
+      body.push('<ol class="review-option-list">' + options.map(function (option) {
+        const correct = answer.indexOf(option.letter) !== -1;
         return [
           '<li class="' + (correct ? "is-correct" : "") + '">',
           '  <span class="review-option-letter">' + escapeHtml(option.letter) + "</span>",
@@ -1847,20 +1857,21 @@
           "</li>"
         ].join("");
       }).join("") + "</ol>");
-      body.push('<div class="review-answer-box"><span>官方答案</span><strong>' + escapeHtml(item.answerText || "—") + "</strong></div>");
+      body.push('<div class="review-answer-box"><span>官方答案</span><strong>' + escapeHtml(practiceAnswerText(answer)) + "</strong></div>");
       const analysis = reviewAnalysisFor(item);
       if (analysis) {
-        const optionAnalysis = (item.options || []).map(function (option) {
+        const optionAnalysis = options.map(function (option) {
           const text = analysis.options ? analysis.options[option.letter] : "";
           if (!text) {
             return "";
           }
           return '<li><strong>' + escapeHtml(option.letter) + "</strong><span>" + renderInlineMath(stripOptionVerdict(text)) + "</span></li>";
         }).filter(Boolean).join("");
+        const analysisText = analysis.analysis || analysis.summary;
         body.push([
           '<section class="review-analysis">',
           "  <h3>選項分析</h3>",
-          analysis.summary ? "  <p>" + renderInlineMath(analysis.summary) + "</p>" : "",
+          analysisText ? '  <div class="review-analysis-body analysis-rich">' + renderPastExamAnalysisBody(analysisText) + "</div>" : "",
           optionAnalysis ? '  <ul>' + optionAnalysis + "</ul>" : "",
           "</section>"
         ].join(""));
@@ -1868,14 +1879,21 @@
         body.push('<p class="review-analysis-hint">完整選項解析請回原題庫頁面查看。</p>');
       }
     } else if (item.type === "written") {
-      body.push('<div class="review-detail-stem written-stem-body">' + (item.stemHtml || renderInlineMath(item.stem || "")) + "</div>");
+      const stemHtml = liveQuestion
+        ? renderWrittenStem(liveQuestion)
+        : (item.stemHtml || renderInlineMath(item.stem || ""));
+      const answers = liveQuestion
+        ? (Array.isArray(liveQuestion.answer) ? liveQuestion.answer : [String(liveQuestion.answer || "")]).filter(Boolean)
+        : (item.answers || []);
+      const note = liveQuestion ? (liveQuestion.note || "本站參考解答（非官方）") : (item.note || "本站參考解答（非官方）");
+      body.push('<div class="review-detail-stem written-stem-body">' + stemHtml + "</div>");
       body.push([
         '<details class="review-reference-answer" open>',
         "  <summary>參考解答</summary>",
-        '  <div class="written-answer">' + (item.answers || []).map(function (answer) {
+        '  <div class="written-answer">' + answers.map(function (answer) {
           return '<div class="written-answer-block">' + renderWrittenAnswer(answer) + "</div>";
         }).join("") + "</div>",
-        item.note ? '  <p class="review-answer-note">' + escapeHtml(item.note) + "</p>" : "",
+        note ? '  <p class="review-answer-note">' + escapeHtml(note) + "</p>" : "",
         "</details>"
       ].join(""));
     } else {
@@ -5553,9 +5571,7 @@
       return "";
     }
     const explanation = pastExamExplanationFor(question);
-    const summary = explanation && (explanation.analysis || explanation.summary)
-      ? explanation.analysis || explanation.summary
-      : "本題官方答案為 " + question.answer.join("、") + "。";
+    const summary = pastExamAnalysisContent(explanation) || "本題官方答案為 " + question.answer.join("、") + "。";
     const explanationNotice = explanation || lawMode
       ? ""
       : '<div class="past-exam-analysis-notice"><span>完整解析尚未載入；目前先顯示官方答案與基本說明。</span><button class="btn btn-small" type="button" data-practice-load-explanations>載入完整解析</button></div>';
@@ -5579,7 +5595,7 @@
       '<section class="past-exam-analysis" aria-label="選項分析">',
       '  <div class="past-exam-analysis-head"><h3>選項分析</h3><span>本站參考解析（非官方）</span></div>',
       explanationNotice,
-      '  <div class="past-exam-analysis-summary">' + renderPastExamAnalysisBody(summary) + "</div>",
+      '  <div class="past-exam-analysis-summary analysis-rich">' + renderPastExamAnalysisBody(summary) + "</div>",
       '  <ul class="past-exam-analysis-list">' + items + "</ul>",
       "</section>"
     ].join("");
