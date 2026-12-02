@@ -1494,6 +1494,10 @@ pastExamQuestions.forEach(function (question) {
     return;
   }
   check(typeof explanation.summary === "string" && explanation.summary.trim().length >= 10, "選擇題解析缺少摘要：" + question.id);
+  if (typeof explanation.analysis === "string" && explanation.analysis.trim()) {
+    check(explanation.analysis.trim().length >= 40, "選擇題解析補充說明過短：" + question.id);
+    checkRenderedMath(explanation.analysis, "選擇題解析：" + question.id);
+  }
   const optionKeys = explanation.options && typeof explanation.options === "object" ? Object.keys(explanation.options) : [];
   const expectedKeys = question.options.map(function (_, index) { return "ABCD"[index]; });
   check(optionKeys.length === expectedKeys.length && expectedKeys.every(function (letter) { return optionKeys.indexOf(letter) !== -1; }), "選擇題解析選項不完整：" + question.id);

@@ -7474,6 +7474,31 @@ body.scope-editor-open {
   line-height: 1.75;
 }
 
+.past-exam-analysis-summary p {
+  margin: 0;
+}
+
+.past-exam-analysis-summary p + p {
+  margin-top: 0.65em;
+}
+
+.past-exam-analysis-summary .past-exam-analysis-subhead {
+  margin: 1em 0 0.35em;
+  color: var(--ink);
+  font-size: 0.86rem;
+  letter-spacing: 0.02em;
+}
+
+.past-exam-analysis-summary .past-exam-analysis-subhead:first-child {
+  margin-top: 0;
+}
+
+.past-exam-analysis-summary .inline-math.is-display {
+  margin: 0.55em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
 .past-exam-analysis-list {
   margin: 0;
   padding: 0;

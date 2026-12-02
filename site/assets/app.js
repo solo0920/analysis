@@ -5483,13 +5483,78 @@
     return String(text == null ? "" : text).replace(/^(正解|非正解)[。：:\s]*/, "");
   }
 
+  function renderPastExamAnalysisBody(text) {
+    const source = String(text == null ? "" : text).replace(/\r\n?/g, "\n").trim();
+    if (!source) {
+      return "";
+    }
+    const lines = source.split("\n");
+    const blocks = [];
+    let paragraph = [];
+    function flushParagraph() {
+      if (!paragraph.length) {
+        return;
+      }
+      blocks.push("<p>" + paragraph.map(function (line) {
+        return renderInlineMath(line);
+      }).join("<br>") + "</p>");
+      paragraph = [];
+    }
+    let index = 0;
+    while (index < lines.length) {
+      const line = lines[index];
+      const trimmed = line.trim();
+      if (!trimmed) {
+        flushParagraph();
+        index += 1;
+        continue;
+      }
+      const heading = trimmed.match(/^#{2,3}\s+(.+)$/);
+      if (heading) {
+        flushParagraph();
+        blocks.push('<h4 class="past-exam-analysis-subhead">' + renderInlineMath(heading[1]) + "</h4>");
+        index += 1;
+        continue;
+      }
+      if (trimmed.indexOf("$$") === 0) {
+        flushParagraph();
+        const rest = trimmed.slice(2);
+        const inlineEnd = rest.indexOf("$$");
+        if (inlineEnd !== -1) {
+          blocks.push(renderInlineMath("\\[" + rest.slice(0, inlineEnd) + "\\]"));
+          index += 1;
+          continue;
+        }
+        const mathLines = [rest];
+        index += 1;
+        while (index < lines.length) {
+          const current = lines[index];
+          const close = current.indexOf("$$");
+          if (close !== -1) {
+            mathLines.push(current.slice(0, close));
+            index += 1;
+            break;
+          }
+          mathLines.push(current);
+          index += 1;
+        }
+        blocks.push(renderInlineMath("\\[" + mathLines.join("\n") + "\\]"));
+        continue;
+      }
+      paragraph.push(trimmed);
+      index += 1;
+    }
+    flushParagraph();
+    return blocks.join("");
+  }
+
   function renderPastExamAnalysis(question, lawMode) {
     if (!Array.isArray(question.options) || !question.options.length) {
       return "";
     }
     const explanation = pastExamExplanationFor(question);
-    const summary = explanation && explanation.summary
-      ? explanation.summary
+    const summary = explanation && (explanation.analysis || explanation.summary)
+      ? explanation.analysis || explanation.summary
       : "本題官方答案為 " + question.answer.join("、") + "。";
     const explanationNotice = explanation || lawMode
       ? ""
@@ -5514,7 +5579,7 @@
       '<section class="past-exam-analysis" aria-label="選項分析">',
       '  <div class="past-exam-analysis-head"><h3>選項分析</h3><span>本站參考解析（非官方）</span></div>',
       explanationNotice,
-      '  <p class="past-exam-analysis-summary">' + renderInlineMath(summary) + "</p>",
+      '  <div class="past-exam-analysis-summary">' + renderPastExamAnalysisBody(summary) + "</div>",
       '  <ul class="past-exam-analysis-list">' + items + "</ul>",
       "</section>"
     ].join("");
