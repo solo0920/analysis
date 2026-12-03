@@ -2153,6 +2153,15 @@ async function main() {
         minDisplay: 2,
         label: "securities transaction tax analysis"
       });
+      failed += await checkPastExamAnalysis(send, events, args, {
+        questionId: "110Q2-investment-20",
+        headings: 6,
+        headingIncludes: ["題目條件", "一年後價格的快速公式", "為什麼不是 1,108 或 1,119", "驗證剩餘年期", "選項分析", "重點記憶"],
+        texts: ["一年後價格", "1,096.64", "答案為 B"],
+        minKatex: 4,
+        minDisplay: 4,
+        label: "bond roll-down analysis"
+      });
       failed += await checkReviewAnalysis(send, events, args);
     }
     if (args.only.indexOf("review") !== -1 || args.only.indexOf("review-search") !== -1) {
@@ -2617,6 +2626,15 @@ async function main() {
     minKatex: 2,
     minDisplay: 2,
     label: "securities transaction tax analysis"
+  });
+  failed += await checkPastExamAnalysis(send, events, args, {
+    questionId: "110Q2-investment-20",
+    headings: 6,
+    headingIncludes: ["題目條件", "一年後價格的快速公式", "為什麼不是 1,108 或 1,119", "驗證剩餘年期", "選項分析", "重點記憶"],
+    texts: ["一年後價格", "1,096.64", "答案為 B"],
+    minKatex: 4,
+    minDisplay: 4,
+    label: "bond roll-down analysis"
   });
   failed += await checkReviewAnalysis(send, events, args);
   failed += await checkAllSearchResults(send, events, args);
