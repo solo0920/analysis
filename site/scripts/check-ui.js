@@ -1208,6 +1208,16 @@ async function checkReviewLayout(send, events, args) {
       mobile: viewport.mobile
     });
     events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/past-exams?question=107Q3-investment-04") });
+    await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector('[data-review-toggle="exam::107Q3-investment-04"]'))`, 20000);
+    const reviewToggle = await evaluate(send, `(() => {
+      const button = document.querySelector('[data-review-toggle="exam::107Q3-investment-04"]');
+      return button ? button.getAttribute("aria-pressed") : null;
+    })()`);
+    if (reviewToggle === "false") {
+      await evaluate(send, `document.querySelector('[data-review-toggle="exam::107Q3-investment-04"]').click()`);
+      await waitFor(send, `document.querySelector('[data-review-toggle="exam::107Q3-investment-04"]') && document.querySelector('[data-review-toggle="exam::107Q3-investment-04"]').getAttribute("aria-pressed") === "true"`, 5000);
+    }
     await send("Page.navigate", { url: urlFor(args.base, "/#/review") });
     const ready = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector("#review-search-input")) && Boolean(document.querySelector("#review-detail"))`, 20000);
     await evaluate(send, `document.documentElement.setAttribute("data-theme", ${JSON.stringify(viewport.theme)})`);
