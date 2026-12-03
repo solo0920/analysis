@@ -130,7 +130,7 @@ window.__ASSET_MANIFEST__ = {
   "content-nobel.js": "24cd1e6f665a",
   "content-past-exam-search.js": "afe6aa9f6c00",
   "content-past-exam-stats.js": "3c281a8f1319",
-  "content-past-exams-explanations.js": "177e7c211f6a",
+  "content-past-exams-explanations.js": "6c4c184c8598",
   "content-past-exams-written.js": "816a3f92b5ab",
   "content-past-exams-year-107.js": "476082545523",
   "content-past-exams-year-108.js": "d7c12a1a3695",

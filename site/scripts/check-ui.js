@@ -2171,6 +2171,15 @@ async function main() {
         minDisplay: 6,
         label: "Jensen alpha analysis"
       });
+      failed += await checkPastExamAnalysis(send, events, args, {
+        questionId: "109Q4-investment-05",
+        headings: 6,
+        headingIncludes: ["期末財富的兩種狀態", "先算各狀態效用", "以機率加權平均", "為什麼不是", "選項分析", "重點記憶"],
+        texts: ["預期效用", "33.76", "答案為 C"],
+        minKatex: 4,
+        minDisplay: 4,
+        label: "expected utility analysis"
+      });
       failed += await checkReviewAnalysis(send, events, args);
     }
     if (args.only.indexOf("review") !== -1 || args.only.indexOf("review-search") !== -1) {
@@ -2653,6 +2662,15 @@ async function main() {
     minKatex: 6,
     minDisplay: 6,
     label: "Jensen alpha analysis"
+  });
+  failed += await checkPastExamAnalysis(send, events, args, {
+    questionId: "109Q4-investment-05",
+    headings: 6,
+    headingIncludes: ["期末財富的兩種狀態", "先算各狀態效用", "以機率加權平均", "為什麼不是", "選項分析", "重點記憶"],
+    texts: ["預期效用", "33.76", "答案為 C"],
+    minKatex: 4,
+    minDisplay: 4,
+    label: "expected utility analysis"
   });
   failed += await checkReviewAnalysis(send, events, args);
   failed += await checkAllSearchResults(send, events, args);
