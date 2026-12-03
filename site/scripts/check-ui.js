@@ -2135,6 +2135,15 @@ async function main() {
         minDisplay: 8,
         label: "default probability analysis"
       });
+      failed += await checkPastExamAnalysis(send, events, args, {
+        questionId: "107Q3-investment-04",
+        headings: 5,
+        headingIncludes: ["Delta 中立的概念", "原本的 Delta", "Delta 上升到 0.65", "選項分析", "考試記憶"],
+        texts: ["Delta 中立", "買進 100 單位股票", "答案為 C"],
+        minKatex: 4,
+        minDisplay: 4,
+        label: "delta neutral analysis"
+      });
       failed += await checkReviewAnalysis(send, events, args);
     }
     if (args.only.indexOf("review") !== -1 || args.only.indexOf("review-search") !== -1) {
@@ -2581,6 +2590,15 @@ async function main() {
     minKatex: 8,
     minDisplay: 8,
     label: "default probability analysis"
+  });
+  failed += await checkPastExamAnalysis(send, events, args, {
+    questionId: "107Q3-investment-04",
+    headings: 5,
+    headingIncludes: ["Delta 中立的概念", "原本的 Delta", "Delta 上升到 0.65", "選項分析", "考試記憶"],
+    texts: ["Delta 中立", "買進 100 單位股票", "答案為 C"],
+    minKatex: 4,
+    minDisplay: 4,
+    label: "delta neutral analysis"
   });
   failed += await checkReviewAnalysis(send, events, args);
   failed += await checkAllSearchResults(send, events, args);
