@@ -2144,6 +2144,15 @@ async function main() {
         minDisplay: 4,
         label: "delta neutral analysis"
       });
+      failed += await checkPastExamAnalysis(send, events, args, {
+        questionId: "113Q2-investment-03",
+        headings: 5,
+        headingIncludes: ["稅率架構", "逐項判斷", "什麼是債券換股權利證書", "選項分析", "重點記憶"],
+        texts: ["債券換股權利證書", "認售權證", "答案為 B"],
+        minKatex: 2,
+        minDisplay: 2,
+        label: "securities transaction tax analysis"
+      });
       failed += await checkReviewAnalysis(send, events, args);
     }
     if (args.only.indexOf("review") !== -1 || args.only.indexOf("review-search") !== -1) {
@@ -2599,6 +2608,15 @@ async function main() {
     minKatex: 4,
     minDisplay: 4,
     label: "delta neutral analysis"
+  });
+  failed += await checkPastExamAnalysis(send, events, args, {
+    questionId: "113Q2-investment-03",
+    headings: 5,
+    headingIncludes: ["稅率架構", "逐項判斷", "什麼是債券換股權利證書", "選項分析", "重點記憶"],
+    texts: ["債券換股權利證書", "認售權證", "答案為 B"],
+    minKatex: 2,
+    minDisplay: 2,
+    label: "securities transaction tax analysis"
   });
   failed += await checkReviewAnalysis(send, events, args);
   failed += await checkAllSearchResults(send, events, args);
