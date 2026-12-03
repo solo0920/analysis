@@ -2108,6 +2108,24 @@ async function main() {
         minDisplay: 2,
         label: "T-bill futures analysis"
       });
+      failed += await checkPastExamAnalysis(send, events, args, {
+        questionId: "108Q2-investment-04",
+        headings: 5,
+        headingIncludes: ["兩種商品的結構差異", "執行權利時的會計效果", "逐項判斷", "選項分析", "重點記憶"],
+        texts: ["附認股權公司債是", "原公司債仍存續", "答案是乙、丙"],
+        minKatex: 1,
+        minDisplay: 1,
+        label: "warrant vs convertible analysis"
+      });
+      failed += await checkPastExamAnalysis(send, events, args, {
+        questionId: "110Q2-investment-05",
+        headings: 5,
+        headingIncludes: ["先釐清商品結構", "負債比率公式", "執行認股權後的變化", "選項分析", "重點記憶"],
+        texts: ["附認股權證公司債是", "原本的公司債仍然存在", "負債不變、資產增加", "答案為 A"],
+        minKatex: 3,
+        minDisplay: 3,
+        label: "warrant debt ratio analysis"
+      });
       failed += await checkReviewAnalysis(send, events, args);
     }
     if (args.only.indexOf("review") !== -1 || args.only.indexOf("review-search") !== -1) {
@@ -2527,6 +2545,24 @@ async function main() {
     minKatex: 8,
     minDisplay: 2,
     label: "T-bill futures analysis"
+  });
+  failed += await checkPastExamAnalysis(send, events, args, {
+    questionId: "108Q2-investment-04",
+    headings: 5,
+    headingIncludes: ["兩種商品的結構差異", "執行權利時的會計效果", "逐項判斷", "選項分析", "重點記憶"],
+    texts: ["附認股權公司債是", "原公司債仍存續", "答案是乙、丙"],
+    minKatex: 1,
+    minDisplay: 1,
+    label: "warrant vs convertible analysis"
+  });
+  failed += await checkPastExamAnalysis(send, events, args, {
+    questionId: "110Q2-investment-05",
+    headings: 5,
+    headingIncludes: ["先釐清商品結構", "負債比率公式", "執行認股權後的變化", "選項分析", "重點記憶"],
+    texts: ["附認股權證公司債是", "原本的公司債仍然存在", "負債不變、資產增加", "答案為 A"],
+    minKatex: 3,
+    minDisplay: 3,
+    label: "warrant debt ratio analysis"
   });
   failed += await checkReviewAnalysis(send, events, args);
   failed += await checkAllSearchResults(send, events, args);
