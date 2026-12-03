@@ -2126,6 +2126,15 @@ async function main() {
         minDisplay: 3,
         label: "warrant debt ratio analysis"
       });
+      failed += await checkPastExamAnalysis(send, events, args, {
+        questionId: "109Q4-investment-24",
+        headings: 5,
+        headingIncludes: ["題目條件", "建立期望現金流方程式", "解出違約機率", "快速記憶公式", "觀念重點"],
+        texts: ["建立期望現金流方程式", "1.0354", "答案為 A"],
+        minKatex: 8,
+        minDisplay: 8,
+        label: "default probability analysis"
+      });
       failed += await checkReviewAnalysis(send, events, args);
     }
     if (args.only.indexOf("review") !== -1 || args.only.indexOf("review-search") !== -1) {
@@ -2563,6 +2572,15 @@ async function main() {
     minKatex: 3,
     minDisplay: 3,
     label: "warrant debt ratio analysis"
+  });
+  failed += await checkPastExamAnalysis(send, events, args, {
+    questionId: "109Q4-investment-24",
+    headings: 5,
+    headingIncludes: ["題目條件", "建立期望現金流方程式", "解出違約機率", "快速記憶公式", "觀念重點"],
+    texts: ["建立期望現金流方程式", "1.0354", "答案為 A"],
+    minKatex: 8,
+    minDisplay: 8,
+    label: "default probability analysis"
   });
   failed += await checkReviewAnalysis(send, events, args);
   failed += await checkAllSearchResults(send, events, args);
