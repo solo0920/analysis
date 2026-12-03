@@ -583,6 +583,8 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 
 2026-11-28 補齊 `110Q2-macro-24` IS-LM 政府支出乘數題幹：原題缺貨幣市場方程式與參數，依原圖補上 `M/P_0=l(r)+k(y)` 及 `c'`、`t'`、`i'`、`k'`、`l'`；解析改為完整推導 `dy/dg=1/[1-c'(1-t')+i'k'/l']=1/0.44=2.2727≈2.273`，最接近選項 A（2.275），並說明利率上升的排擠效果使乘數小於簡單乘數 2.5。答案維持 A；390px／1280px、深淺主題與 `file://` 正常，搜尋索引同步。
 
+2026-12-03 `#/review` 版面調整：搜尋輸入框移到右側 `.review-detail-column`、`#review-detail` 上方，對齊 `#/past-exams` 的 `.exam-search-detail` 版面；搜尋範圍「目前清單／全題庫」移到 `.review-toolbar` 的科目 tabs 右側，按鈕高度 40px、padding 0 14px、字級 0.84rem、圓角 999px，與 `.review-subject-tab` 一致；390px 自動換行，頁面 0 水平溢出。`check-ui.js` 新增 `checkReviewLayout`（1280／390），驗證 input 在 detail column、search shell 在 detail 前、scope 在 toolbar、1280 scope 在 tabs 右側、按鈕尺寸一致。
+
 2026-12-03 考古題 `109Q4-investment-05` 解析改寫：以 \(W=1{,}000\)、0.6 機率賺 40% 得 1,400、0.4 機率賠 20% 得 800，先算 \(U(1{,}400)=\sqrt{1{,}400}\approx37.417\)、\(U(800)=\sqrt{800}\approx28.284\)，再加權 \(E[U(W)]=0.6\times37.417+0.4\times28.284\approx33.76\)，答案 C；並比較 \(U(E[W])=\sqrt{1{,}160}\approx34.06\)，說明凹效用與風險趨避。新增 6 個小標、4 個區塊公式；`check-ui.js` 新增 `expected utility analysis` 斷言（6 小標、4 區塊公式）。1280／390、深淺主題、複習頁與 `file://` 通過；驗證器 200,910 項、0 失敗（4,253 個行內公式、244 個區塊公式）。
 
 2026-12-03 考古題 `115Q1-investment-30` 解析改寫：以 Jensen's alpha \(\alpha_p=E(r_p)-[r_f+\beta_p(E(r_m)-r_f)]\) 計算；基金 50% 投資股票 Y、50% 無風險，期望報酬 \(0.5\times12\%+0.5\times6\%=9\%\)、Beta \(0.5\times0.5+0.5\times0=0.25\)，CAPM 要求報酬 \(6\%+0.25\times(12\%-6\%)=7.5\%\)，Alpha \(9\%-7.5\%=1.5\%\)，答案 B；並以股票 Y 單獨 Alpha 3% × 50% 驗證。新增 6 個小標、6 個區塊公式；`check-ui.js` 新增 `Jensen alpha analysis` 斷言（6 小標、6 區塊公式）。1280／390、深淺主題、複習頁與 `file://` 通過；驗證器 200,868 項、0 失敗（4,247 個行內公式、240 個區塊公式）。

@@ -1195,6 +1195,86 @@ async function checkWrittenSearchSidebar(send, events, args) {
   return failures;
 }
 
+async function checkReviewLayout(send, events, args) {
+  let failures = 0;
+  for (const viewport of [
+    { width: 1280, height: 1000, mobile: false, theme: "light" },
+    { width: 390, height: 900, mobile: true, theme: "dark" }
+  ]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: viewport.width,
+      height: viewport.height,
+      deviceScaleFactor: 1,
+      mobile: viewport.mobile
+    });
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/review") });
+    const ready = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector("#review-search-input")) && Boolean(document.querySelector("#review-detail"))`, 20000);
+    await evaluate(send, `document.documentElement.setAttribute("data-theme", ${JSON.stringify(viewport.theme)})`);
+    await sleep(300);
+    const state = await evaluate(send, `(() => {
+      const input = document.querySelector("#review-search-input");
+      const detail = document.querySelector("#review-detail");
+      const column = document.querySelector(".review-detail-column");
+      const shell = document.querySelector(".review-search-shell");
+      const toolbar = document.querySelector(".review-toolbar");
+      const tabs = document.querySelector(".review-subject-tabs");
+      const scope = document.querySelector(".review-search-scope");
+      const tab = document.querySelector(".review-subject-tab");
+      const scopeBtn = document.querySelector(".review-search-scope-btn");
+      const rect = (el) => el ? el.getBoundingClientRect() : null;
+      const css = (el) => el ? getComputedStyle(el) : null;
+      const t = css(tab);
+      const s = css(scopeBtn);
+      const tr = rect(tab);
+      const sr = rect(scopeBtn);
+      const tabsR = rect(tabs);
+      const scopeR = rect(scope);
+      return {
+        inputInColumn: Boolean(input && column && column.contains(input)),
+        inputBeforeDetail: Boolean(input && detail && (input.compareDocumentPosition(detail) & Node.DOCUMENT_POSITION_FOLLOWING)),
+        shellBeforeDetail: Boolean(shell && detail && (shell.compareDocumentPosition(detail) & Node.DOCUMENT_POSITION_FOLLOWING)),
+        scopeInToolbar: Boolean(scope && toolbar && toolbar.contains(scope)),
+        scopeRightOfTabs: Boolean(tabsR && scopeR && scopeR.left >= tabsR.right - 1 && Math.abs(scopeR.top - tabsR.top) < 4),
+        sameHeight: Boolean(tr && sr && Math.abs(tr.height - sr.height) <= 1),
+        samePadding: Boolean(t && s && t.padding === s.padding),
+        sameFontSize: Boolean(t && s && t.fontSize === s.fontSize),
+        sameRadius: Boolean(t && s && t.borderRadius === s.borderRadius),
+        tabHeight: tr ? tr.height : 0,
+        scopeHeight: sr ? sr.height : 0,
+        tabPadding: t ? t.padding : "",
+        scopePadding: s ? s.padding : "",
+        tabFont: t ? t.fontSize : "",
+        scopeFont: s ? s.fontSize : "",
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+        katexErrors: document.querySelectorAll(".katex-error").length
+      };
+    })()`);
+    const errors = events
+      .filter((event) => event.method === "Runtime.exceptionThrown")
+      .map((event) => event.params.exceptionDetails.text)
+      .concat(events.filter((event) => event.method === "Log.entryAdded" && event.params.entry.level === "error").map((event) => (event.params.entry.text || "")));
+    const problems = [];
+    if (!ready) problems.push("page not ready");
+    if (!state.inputInColumn) problems.push("input not in detail column");
+    if (!state.inputBeforeDetail) problems.push("input not before detail");
+    if (!state.shellBeforeDetail) problems.push("search shell not before detail");
+    if (!state.scopeInToolbar) problems.push("scope not in toolbar");
+    if (viewport.width === 1280 && !state.scopeRightOfTabs) problems.push("scope not right of tabs");
+    if (!state.sameHeight) problems.push("button height " + state.tabHeight + " vs " + state.scopeHeight);
+    if (!state.samePadding) problems.push("padding " + state.tabPadding + " vs " + state.scopePadding);
+    if (!state.sameFontSize) problems.push("font " + state.tabFont + " vs " + state.scopeFont);
+    if (!state.sameRadius) problems.push("radius mismatch");
+    if (state.overflow > 1) problems.push("overflow " + state.overflow);
+    if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
+    if (errors.length) problems.push("console errors: " + errors.join(" | "));
+    if (problems.length) failures += 1;
+    console.log((problems.length ? "FAIL" : "ok  ") + " review layout " + viewport.width + "px " + viewport.theme +
+      (problems.length ? " — " + problems.join("; ") : ""));
+  }
+  return failures;
+}
+
 async function checkReviewSearchScope(send, events, args) {
   await send("Emulation.setDeviceMetricsOverride", {
     width: 1280,
@@ -2183,6 +2263,7 @@ async function main() {
       failed += await checkReviewAnalysis(send, events, args);
     }
     if (args.only.indexOf("review") !== -1 || args.only.indexOf("review-search") !== -1) {
+      failed += await checkReviewLayout(send, events, args);
       failed += await checkReviewSearchScope(send, events, args);
     }
     const allResultScopes = [];
@@ -2675,6 +2756,7 @@ async function main() {
   failed += await checkReviewAnalysis(send, events, args);
   failed += await checkAllSearchResults(send, events, args);
   failed += await checkExamTopicRanking(send, events, args);
+  failed += await checkReviewLayout(send, events, args);
   failed += await checkReviewSearchScope(send, events, args);
   if (!args.only || args.only.some(function (name) {
     return name === "chapter" || name === "subject" || name.indexOf("quick-nav") !== -1;

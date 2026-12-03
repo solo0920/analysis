@@ -1603,9 +1603,20 @@
     return scopeLabel + " · 找到 " + total + " 題";
   }
 
-  function renderReviewSearchBox() {
+  function renderReviewSearchScope() {
+    const scope = reviewSearchScope();
+    return [
+      '<div class="review-search-scope" role="group" aria-label="搜尋範圍">',
+      '  <button class="review-search-scope-btn' + (scope === "saved" ? " is-active" : "") + '" type="button" data-review-search-scope="saved" aria-pressed="' + (scope === "saved") + '">目前清單</button>',
+      '  <button class="review-search-scope-btn' + (scope === "all" ? " is-active" : "") + '" type="button" data-review-search-scope="all" aria-pressed="' + (scope === "all") + '">全題庫</button>',
+      "</div>"
+    ].join("");
+  }
+
+  function renderReviewSearchBox(options) {
     const query = reviewState.query || "";
     const scope = reviewSearchScope();
+    const includeScope = !options || options.includeScope !== false;
     return [
       '<div class="past-exam-search-shell review-search-shell">',
       '  <div class="past-exam-search-field">',
@@ -1616,10 +1627,7 @@
       '  </div>',
       '  <div class="review-search-meta">',
       '    <span id="review-search-status" aria-live="polite">' + escapeHtml(reviewSearchStatusText()) + '</span>',
-      '    <div class="review-search-scope" role="group" aria-label="搜尋範圍">',
-      '      <button class="review-search-scope-btn' + (scope === "saved" ? " is-active" : "") + '" type="button" data-review-search-scope="saved" aria-pressed="' + (scope === "saved") + '">目前清單</button>',
-      '      <button class="review-search-scope-btn' + (scope === "all" ? " is-active" : "") + '" type="button" data-review-search-scope="all" aria-pressed="' + (scope === "all") + '">全題庫</button>',
-      '    </div>',
+      includeScope ? renderReviewSearchScope() : "",
       '  </div>',
       "</div>"
     ].join("");
@@ -1729,6 +1737,10 @@
       }).join(""),
       "</nav>"
     ].join("");
+  }
+
+  function renderReviewToolbar() {
+    return '<div class="review-toolbar">' + renderReviewTabs() + renderReviewSearchScope() + "</div>";
   }
 
   function reviewRefreshTabs() {
@@ -2077,11 +2089,13 @@
     return [
       '<div class="page review-page">',
       renderReviewHero(),
-      renderReviewSearchBox(),
-      renderReviewTabs(),
+      renderReviewToolbar(),
       '  <div class="review-layout">',
       renderReviewSidebar(selected ? selected.key : "", listItems, { search: searchActive }),
-      '    <section class="review-detail" id="review-detail" aria-live="polite">' + (selected ? renderReviewDetail(selected) : '<div class="review-detail-empty"><p>' + (searchActive ? "找不到符合的題目，換個關鍵字試試。" : "此科目尚無複習題，切換其他科目，或使用上方搜尋全題目。") + "</p></div>") + "</section>",
+      '    <div class="review-detail-column">',
+      renderReviewSearchBox({ includeScope: false }),
+      '      <section class="review-detail" id="review-detail" aria-live="polite">' + (selected ? renderReviewDetail(selected) : '<div class="review-detail-empty"><p>' + (searchActive ? "找不到符合的題目，換個關鍵字試試。" : "此科目尚無複習題，切換其他科目，或使用上方搜尋全題目。") + "</p></div>") + "</section>",
+      "    </div>",
       "  </div>",
       renderReviewStorageNote(),
       "</div>"
