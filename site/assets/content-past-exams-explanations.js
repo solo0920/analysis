@@ -31645,12 +31645,13 @@ window.PAST_EXAM_EXPLANATIONS = {
     }
   },
   "115Q1-investment-30": {
-    "summary": "基金預期報酬 9%、Beta 0.25，CAPM 要求報酬 7.5%，Jensen Alpha 為 1.5%。",
+    "summary": "基金預期報酬9%、Beta0.25，CAPM要求報酬7.5%，Jensen Alpha=9%−7.5%=1.5%，故選B。",
+    "analysis": "## 一、題目條件\n\n市場投資組合期望報酬 \\(E(r_m)=12\\%\\)，無風險利率 \\(r_f=6\\%\\)。股票 Y 的期望報酬為 12%，Beta 為 0.5。基金將 50% 資金投資股票 Y，另外 50% 以無風險利率存入銀行。\n\n## 二、基金期望報酬\n\n\\[E(r_p)=0.5\\times12\\%+0.5\\times6\\%=9\\%\\]\n\n## 三、基金 Beta\n\n基金 Beta 是各部位 Beta 的加權平均；無風險資產的 Beta 為 0：\n\n\\[\\beta_p=0.5\\times0.5+0.5\\times0=0.25\\]\n\n## 四、CAPM 要求報酬與 Jensen's alpha\n\nJensen's alpha 的定義為基金期望報酬減去 CAPM 要求報酬：\n\n\\[\\alpha_p=E(r_p)-\\left[r_f+\\beta_p\\left(E(r_m)-r_f\\right)\\right]\\]\n\n先算 CAPM 要求報酬：\n\n\\[\\begin{gathered}r_f+\\beta_p\\left(E(r_m)-r_f\\right)\\\\=6\\%+0.25\\times(12\\%-6\\%)=7.5\\%\\end{gathered}\\]\n\n再算 alpha：\n\n\\[\\alpha_p=9\\%-7.5\\%=1.5\\%\\]\n\n答案為 B。\n\n## 五、驗證與選項分析\n\n股票 Y 單獨的 alpha 為：\n\n\\[\\begin{gathered}\\alpha_Y=12\\%-\\left[6\\%+0.5\\times(12\\%-6\\%)\\right]\\\\=12\\%-9\\%=3\\%\\end{gathered}\\]\n\n基金只投入 50% 在股票 Y，因此基金 alpha 為 \\(0.5\\times3\\%=1.5\\%\\)，與基金層級的計算一致。\n\nA. 0%：基金有正 Alpha，不是 0%。\n\nB. 1.5%：正確。\n\nC. 3%：3% 是股票 Y 單獨的 Alpha，不是基金只投入 50% 後的 Alpha。\n\nD. 9%：9% 是基金期望報酬，不是超額報酬 Alpha。\n\n## 六、重點記憶\n\nJensen's alpha＝基金期望報酬−CAPM 要求報酬。基金 Beta 是持股 Beta 的加權平均；基金 Alpha 也是各部位 Alpha 的加權平均。本題股票 Y 的 Alpha 為 3%，只佔基金 50%，所以基金 Alpha 為 1.5%。",
     "options": {
-      "A": "基金有正 Alpha，非 0%。",
-      "B": "Alpha=9%-7.5%=1.5%。",
-      "C": "高估 Alpha，可能未正確計算 Beta。",
-      "D": "高估 Alpha，未正確折算基金曝險。"
+      "A": "錯誤；基金有正Alpha，非0%。",
+      "B": "正確；Alpha=9%−7.5%=1.5%。",
+      "C": "錯誤；3%是股票Y單獨的Alpha，基金只投入50%，應為1.5%。",
+      "D": "錯誤；9%是基金期望報酬，不是Alpha。"
     }
   },
   "115Q1-investment-31": {

@@ -2162,6 +2162,15 @@ async function main() {
         minDisplay: 4,
         label: "bond roll-down analysis"
       });
+      failed += await checkPastExamAnalysis(send, events, args, {
+        questionId: "115Q1-investment-30",
+        headings: 6,
+        headingIncludes: ["題目條件", "基金期望報酬", "基金 Beta", "CAPM 要求報酬與 Jensen's alpha", "驗證與選項分析", "重點記憶"],
+        texts: ["Jensen", "1.5%", "答案為 B"],
+        minKatex: 6,
+        minDisplay: 6,
+        label: "Jensen alpha analysis"
+      });
       failed += await checkReviewAnalysis(send, events, args);
     }
     if (args.only.indexOf("review") !== -1 || args.only.indexOf("review-search") !== -1) {
@@ -2635,6 +2644,15 @@ async function main() {
     minKatex: 4,
     minDisplay: 4,
     label: "bond roll-down analysis"
+  });
+  failed += await checkPastExamAnalysis(send, events, args, {
+    questionId: "115Q1-investment-30",
+    headings: 6,
+    headingIncludes: ["題目條件", "基金期望報酬", "基金 Beta", "CAPM 要求報酬與 Jensen's alpha", "驗證與選項分析", "重點記憶"],
+    texts: ["Jensen", "1.5%", "答案為 B"],
+    minKatex: 6,
+    minDisplay: 6,
+    label: "Jensen alpha analysis"
   });
   failed += await checkReviewAnalysis(send, events, args);
   failed += await checkAllSearchResults(send, events, args);
