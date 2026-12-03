@@ -583,6 +583,8 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 
 2026-11-28 補齊 `110Q2-macro-24` IS-LM 政府支出乘數題幹：原題缺貨幣市場方程式與參數，依原圖補上 `M/P_0=l(r)+k(y)` 及 `c'`、`t'`、`i'`、`k'`、`l'`；解析改為完整推導 `dy/dg=1/[1-c'(1-t')+i'k'/l']=1/0.44=2.2727≈2.273`，最接近選項 A（2.275），並說明利率上升的排擠效果使乘數小於簡單乘數 2.5。答案維持 A；390px／1280px、深淺主題與 `file://` 正常，搜尋索引同步。
 
+2026-12-04 總體經濟學首頁新增「總體經濟特殊情形圖解」：整合 15 個模型組別、21 張 SVG 圖與 21 列對照總表，保留原圖形指令、模型年代、圖形特徵與政策含意；圖形改用站內 accent／gold／danger／success 色彩與卡牌、表格樣式。新增 `site/assets/content-macro-special.js`，納入核心 bundle 與 `validate-content.js`（15 組、21 圖、標題不得重複），靜態 `/subjects/macro/` 同步加入摘要與 21 個情形清單。1280／390、深淺主題、`file://` 與正式站目標檢查：15 組、21 張 SVG／卡片、21 列總表、390px 表格可橫向捲動、0 頁面水平溢出、0 console errors。驗證器 200,914 項、0 失敗；`check-ui.js` 新增 `macro-special-cases`（21 張 SVG）。
+
 2026-12-03 `#/review` 版面調整：搜尋輸入框移到右側 `.review-detail-column`、`#review-detail` 上方，對齊 `#/past-exams` 的 `.exam-search-detail` 版面；搜尋範圍「目前清單／全題庫」移到 `.review-toolbar` 的科目 tabs 右側，按鈕高度 40px、padding 0 14px、字級 0.84rem、圓角 999px，與 `.review-subject-tab` 一致；390px 自動換行，頁面 0 水平溢出。`check-ui.js` 新增 `checkReviewLayout`（1280／390），驗證 input 在 detail column、search shell 在 detail 前、scope 在 toolbar、1280 scope 在 tabs 右側、按鈕尺寸一致。
 
 2026-12-03 考古題 `109Q4-investment-05` 解析改寫：以 \(W=1{,}000\)、0.6 機率賺 40% 得 1,400、0.4 機率賠 20% 得 800，先算 \(U(1{,}400)=\sqrt{1{,}400}\approx37.417\)、\(U(800)=\sqrt{800}\approx28.284\)，再加權 \(E[U(W)]=0.6\times37.417+0.4\times28.284\approx33.76\)，答案 C；並比較 \(U(E[W])=\sqrt{1{,}160}\approx34.06\)，說明凹效用與風險趨避。新增 6 個小標、4 個區塊公式；`check-ui.js` 新增 `expected utility analysis` 斷言（6 小標、4 區塊公式）。1280／390、深淺主題、複習頁與 `file://` 通過；驗證器 200,910 項、0 失敗（4,253 個行內公式、244 個區塊公式）。

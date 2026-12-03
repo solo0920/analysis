@@ -2168,10 +2168,275 @@ a.landing-item:hover {
   margin-top: 30px;
 }
 
+.subject-special-jump {
+  display: flex;
+  justify-content: flex-end;
+  margin: 12px 0 0;
+}
+
+.subject-special-jump .text-link {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
 .subject-parts {
   display: grid;
   gap: 34px;
   margin-top: 34px;
+}
+
+.macro-special {
+  position: relative;
+  margin-top: 38px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+
+.macro-special-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.macro-special-head h2 {
+  margin: 4px 0 7px;
+  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+}
+
+.macro-special-head p:not(.eyebrow) {
+  max-width: 78ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.macro-special-count {
+  flex: 0 0 auto;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.macro-special-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.macro-special-group {
+  margin-top: 28px;
+}
+
+.macro-special-group h3 {
+  margin: 0 0 3px;
+  font-size: 1.05rem;
+}
+
+.macro-special-group-note {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.macro-special-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 14px;
+}
+
+.macro-special-card {
+  width: 100%;
+  max-width: 620px;
+  margin: 0;
+  padding: 14px 14px 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.macro-special-card figcaption b {
+  display: block;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.macro-special-card figcaption span {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.macro-special-svg {
+  width: 100%;
+  height: auto;
+  margin: 8px 0 2px;
+  overflow: visible;
+}
+
+.macro-special-svg text {
+  fill: var(--muted);
+  font-size: 12px;
+}
+
+.macro-special-svg .macro-special-th {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.macro-special-axis {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+
+.macro-special-line {
+  fill: none;
+  stroke-width: 2;
+}
+
+.macro-special-demand {
+  stroke: var(--accent);
+}
+
+.macro-special-supply {
+  stroke: var(--danger);
+}
+
+.macro-special-green {
+  stroke: var(--success);
+}
+
+.macro-special-gold {
+  stroke: var(--gold);
+}
+
+.macro-special-thick {
+  stroke-width: 3;
+}
+
+.macro-special-dashed {
+  stroke-dasharray: 5 4;
+}
+
+.macro-special-arrow-path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+}
+
+.macro-special-arrow-head {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.macro-special-point {
+  fill: var(--ink);
+}
+
+.macro-special-hollow {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.macro-special-card p {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.macro-special-card p i {
+  margin-right: 6px;
+  color: var(--muted);
+  font-style: normal;
+}
+
+.macro-special-table-title {
+  margin: 34px 0 10px;
+  font-size: 1.05rem;
+}
+
+.macro-special-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.macro-special-table-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.macro-special-table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.macro-special-table th,
+.macro-special-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.macro-special-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.macro-special-table tbody tr:nth-child(even) {
+  background: var(--surface-2);
+}
+
+.macro-special-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.macro-special-table td:first-child {
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 560px) {
+  .macro-special-head {
+    gap: 10px;
+  }
+
+  .macro-special-count {
+    margin-top: -4px;
+  }
+
+  .macro-special-card {
+    padding: 12px;
+  }
 }
 
 .part-block {

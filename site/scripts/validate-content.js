@@ -106,7 +106,7 @@ const mermaidFiles = ["diagrams-mermaid.js", "diagrams-mermaid-static.js"];
 function loadContent() {
   const context = { window: {} };
   vm.createContext(context);
-  ["content-macro.js", "content-macro-2.js", "content-macro-3.js", "content-macro-evolution.js", "content-investment.js", "content-investment-formulas.js", "content-investment-technical.js", "content-accounting.js", "content-accounting-2.js", "content-law.js", "content-law-articles.js", "content-chapter-supplements.js", "content-exam-gap-supplements.js", "content-law-deepdive.js", "content-law-deepdive-2.js", "content-law-quickread.js", "content-formula-tex.js", "content.js", "content-nobel.js", "content-macro-current.js", "content-exam-forecast.js", "content-exam-forecast-answers.js", "content-past-exam-stats.js", "content-past-exams-written.js", "content-written-layouts.js", "content-past-exams.js", "content-past-exam-search.js", "content-past-exams-explanations.js", "content-exam-solutions-115.js", "content-exam-solutions-114.js", "content-exam-solutions-113.js", "content-exam-solutions-112.js", "content-exam-solutions-111.js", "content-exam-solutions-110.js", "content-exam-solutions-109.js", "content-exam-solutions-108.js", "content-exam-solutions-107.js"].forEach(function (file) {
+  ["content-macro.js", "content-macro-2.js", "content-macro-3.js", "content-macro-special.js", "content-macro-evolution.js", "content-investment.js", "content-investment-formulas.js", "content-investment-technical.js", "content-accounting.js", "content-accounting-2.js", "content-law.js", "content-law-articles.js", "content-chapter-supplements.js", "content-exam-gap-supplements.js", "content-law-deepdive.js", "content-law-deepdive-2.js", "content-law-quickread.js", "content-formula-tex.js", "content.js", "content-nobel.js", "content-macro-current.js", "content-exam-forecast.js", "content-exam-forecast-answers.js", "content-past-exam-stats.js", "content-past-exams-written.js", "content-written-layouts.js", "content-past-exams.js", "content-past-exam-search.js", "content-past-exams-explanations.js", "content-exam-solutions-115.js", "content-exam-solutions-114.js", "content-exam-solutions-113.js", "content-exam-solutions-112.js", "content-exam-solutions-111.js", "content-exam-solutions-110.js", "content-exam-solutions-109.js", "content-exam-solutions-108.js", "content-exam-solutions-107.js"].forEach(function (file) {
     const fullPath = path.join(siteDir, "assets", file);
     vm.runInContext(fs.readFileSync(fullPath, "utf8"), context, { filename: file });
   });
@@ -125,6 +125,8 @@ function loadContent() {
     mermaidStaticSvgs: context.window.MERMAID_STATIC_SVGS || {},
     mermaidRelated: context.window.MERMAID_RELATED || {},
     macroEvolution: context.window.MACRO_EVOLUTION || { meta: {}, stages: [] },
+    macroSpecialGroups: context.window.MACRO_SPECIAL_GROUPS || [],
+    macroSpecialCases: context.window.MACRO_SPECIAL_CASES || [],
     ratioFormulas: context.window.INVESTMENT_RATIO_FORMULAS || [],
     optionPriorities: context.window.INVESTMENT_OPTION_PRIORITIES || [],
     formulaLibrary: context.window.INVESTMENT_FORMULA_LIBRARY || { meta: {}, categories: [] },
@@ -279,6 +281,8 @@ const mermaidDiagrams = loaded.mermaidDiagrams || {};
 const mermaidStaticSvgs = loaded.mermaidStaticSvgs || {};
 const mermaidRelated = loaded.mermaidRelated || {};
 const macroEvolution = loaded.macroEvolution;
+const macroSpecialGroups = loaded.macroSpecialGroups || [];
+const macroSpecialCases = loaded.macroSpecialCases || [];
 const ratioFormulas = loaded.ratioFormulas;
 const optionPriorities = loaded.optionPriorities;
 const formulaLibrary = loaded.formulaLibrary || { meta: {}, categories: [] };
@@ -313,6 +317,22 @@ check(macro.parts.length === macroSource.parts.length, "總體經濟學 Part 數
 check(macro.chapters.length === macroSource.chapters.length, "總體經濟學章數應與來源一致（" + macroSource.chapters.length + "）");
 check(macro.chapters.length === 14, "總體經濟學應為 Parts 1–2 的 14 章");
 check(macroSections === 61, "總體經濟學應為 61 節（含 6 個進階補給）");
+check(macroSpecialGroups.length === 15, "總體經濟特殊情形應有 15 個模型組別");
+check(macroSpecialCases.length === 21, "總體經濟特殊情形應有 21 張圖");
+check(macroSpecialCases.every(function (item) {
+  return Array.isArray(item) &&
+    Number.isInteger(item[0]) &&
+    item[0] >= 0 &&
+    item[0] < macroSpecialGroups.length &&
+    typeof item[1] === "string" &&
+    item[1].trim() &&
+    typeof item[2] === "string" &&
+    item[2].trim() &&
+    typeof item[3] === "string" &&
+    item[3].trim() &&
+    Array.isArray(item[6]);
+}), "總體經濟特殊情形每筆資料應有組別、標題、特徵、含意與圖形指令");
+check(new Set(macroSpecialCases.map(function (item) { return item[1]; })).size === macroSpecialCases.length, "總體經濟特殊情形標題不得重複");
 
 macroSource.parts.forEach(function (expected, index) {
   const actual = macro.parts[index];

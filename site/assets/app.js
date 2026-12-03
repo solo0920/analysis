@@ -8469,6 +8469,145 @@
     ].join("");
   }
 
+  function macroSpecialAxesLabel(group, caseEntry) {
+    const override = caseEntry[7];
+    if (override) {
+      return override;
+    }
+    const axes = group[1] || "";
+    return /^無座標軸/.test(axes) ? axes : "軸 " + axes;
+  }
+
+  function macroSpecialGroupNote(group) {
+    const axes = group[1] || "";
+    const description = group[2] || "";
+    if (!axes) {
+      return description;
+    }
+    return /^無座標軸/.test(axes) ? axes + "：" + description : "座標軸 " + axes + "：" + description;
+  }
+
+  function macroSpecialSvg(caseEntry) {
+    const commands = Array.isArray(caseEntry[6]) ? caseEntry[6] : [];
+    const vertical = caseEntry[4];
+    const horizontal = caseEntry[5];
+    const parts = [];
+    if (vertical !== null) {
+      parts.push('<path class="macro-special-axis" d="M40 50V200H290"/>');
+      if (vertical) {
+        parts.push('<text x="34" y="58" text-anchor="end">' + escapeHtml(vertical) + "</text>");
+      }
+      parts.push('<text x="290" y="216" text-anchor="end">' + escapeHtml(horizontal || "") + "</text>");
+    }
+    const classMap = {
+      B: "macro-special-line macro-special-demand",
+      R: "macro-special-line macro-special-supply",
+      G: "macro-special-line macro-special-green",
+      A: "macro-special-line macro-special-gold macro-special-thick",
+      b: "macro-special-line macro-special-demand macro-special-dashed",
+      r: "macro-special-line macro-special-supply macro-special-dashed",
+      k: "macro-special-line macro-special-axis macro-special-dashed",
+      K: "macro-special-line macro-special-axis"
+    };
+    commands.forEach(function (command) {
+      if (!command) {
+        return;
+      }
+      const code = command[0];
+      if (code === "w") {
+        parts.push('<path class="macro-special-arrow-path" marker-end="url(#macro-special-arrow)" d="' + escapeHtml(command.slice(2)) + '"/>');
+        return;
+      }
+      if (classMap[code]) {
+        parts.push('<path class="' + classMap[code] + '" d="' + escapeHtml(command.slice(2)) + '"/>');
+        return;
+      }
+      const match = command.match(/^(\S) (-?\d+) (-?\d+) ?(.*)$/);
+      if (!match) {
+        return;
+      }
+      const x = match[2];
+      const y = match[3];
+      const text = match[4];
+      if (code === "o" || code === "h") {
+        parts.push('<circle class="macro-special-' + (code === "o" ? "point" : "hollow") + '" cx="' + x + '" cy="' + y + '" r="4"/>');
+        return;
+      }
+      const anchor = code === "e" ? ' text-anchor="end"' : (code === "c" || code === "C" ? ' text-anchor="middle"' : "");
+      const className = code === "T" || code === "C" ? ' class="macro-special-th"' : "";
+      parts.push('<text x="' + x + '" y="' + y + '"' + anchor + className + ">" + escapeHtml(text) + "</text>");
+    });
+    return parts.join("");
+  }
+
+  function renderMacroSpecialCases() {
+    const groups = Array.isArray(window.MACRO_SPECIAL_GROUPS) ? window.MACRO_SPECIAL_GROUPS : [];
+    const cases = Array.isArray(window.MACRO_SPECIAL_CASES) ? window.MACRO_SPECIAL_CASES : [];
+    if (!groups.length || !cases.length) {
+      return "";
+    }
+    let number = 0;
+    const tableRows = [];
+    const groupMarkup = groups.map(function (group, groupIndex) {
+      const groupCases = cases.filter(function (entry) {
+        return Number(entry[0]) === groupIndex;
+      });
+      if (!groupCases.length) {
+        return "";
+      }
+      const cards = groupCases.map(function (entry) {
+        number += 1;
+        const current = number;
+        const axesLabel = macroSpecialAxesLabel(group, entry);
+        tableRows.push([
+          "<tr>",
+          "  <td>" + current + "</td>",
+          "  <td>" + escapeHtml(entry[1]) + "</td>",
+          "  <td>" + escapeHtml(group[0]) + "</td>",
+          "  <td>" + escapeHtml(axesLabel) + "</td>",
+          "  <td>" + escapeHtml(entry[2]) + "</td>",
+          "  <td>" + escapeHtml(entry[3]) + "</td>",
+          "</tr>"
+        ].join(""));
+        return [
+          '<figure class="macro-special-card">',
+          '  <figcaption><b>' + current + ". " + escapeHtml(entry[1]) + "</b><span>" + escapeHtml(group[0]) + " · " + escapeHtml(axesLabel) + "</span></figcaption>",
+          '  <svg class="macro-special-svg" viewBox="-20 40 350 190" role="img" aria-label="' + escapeHtml(entry[1]) + '">' + macroSpecialSvg(entry) + "</svg>",
+          '  <p><i>特徵</i>' + escapeHtml(entry[2]) + "<br><i>含意</i>" + escapeHtml(entry[3]) + "</p>",
+          "</figure>"
+        ].join("");
+      }).join("");
+      return [
+        '<section class="macro-special-group">',
+        "  <h3>第 " + (groupIndex + 1) + " 組　" + escapeHtml(group[0]) + "</h3>",
+        '  <p class="macro-special-group-note">' + escapeHtml(macroSpecialGroupNote(group)) + "</p>",
+        '  <div class="macro-special-grid">' + cards + "</div>",
+        "</section>"
+      ].join("");
+    }).join("");
+    return [
+      '<section class="macro-special" id="macro-special" aria-labelledby="macro-special-heading">',
+      '  <div class="macro-special-head">',
+      "    <div>",
+      '      <p class="eyebrow">總體經濟 · 特殊情形</p>',
+      '      <h2 id="macro-special-heading">總體經濟特殊情形圖解</h2>',
+      "      <p>" + cases.length + " 張圖、" + groups.length + " 個模型組別，依模型提出年代排序。實線＝原曲線，虛線＝政策或衝擊後，實心點＝均衡點；主色＝需求面，暖色＝供給面。</p>",
+      "    </div>",
+      '    <span class="macro-special-count">' + cases.length + " 張圖 · " + groups.length + " 組</span>",
+      "  </div>",
+      '  <svg class="macro-special-defs" width="0" height="0" aria-hidden="true"><defs><marker id="macro-special-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="macro-special-arrow-head" d="M2 1L8 5L2 9"/></marker></defs></svg>',
+      groupMarkup,
+      '  <h3 class="macro-special-table-title">對照總表</h3>',
+      '  <div class="macro-special-table-wrap" role="region" aria-label="總體經濟特殊情形對照總表" tabindex="0">',
+      '    <table class="macro-special-table">',
+      '      <thead><tr><th scope="col">#</th><th scope="col">特殊情形</th><th scope="col">使用模型（年代）</th><th scope="col">座標軸（橫, 縱）</th><th scope="col">圖形特徵</th><th scope="col">政策含意</th></tr></thead>',
+      "      <tbody>" + tableRows.join("") + "</tbody>",
+      "    </table>",
+      "  </div>",
+      "</section>"
+    ].join("");
+  }
+
   function renderSubject(subject) {
     const unitLabel = subjectUnitLabel(subject, true);
     const partGroups = subject.parts
@@ -8520,10 +8659,12 @@
         ? '<div class="subject-cta-grid">' + renderModelAtlasCard(subject) + renderMacroEvolutionCta() + renderNobelCta() + "</div>"
         : "",
       subject.id === "macro" ? renderMacroExamDistribution() : "",
+      subject.id === "macro" ? '<p class="subject-special-jump"><a class="text-link" href="#macro-special" data-scroll-to="macro-special">特殊情形圖解（21 張）↓</a></p>' : "",
       subject.id === "investment" ? renderInvestmentFormulasCard() : "",
       subject.id === "investment" ? renderInvestmentTechnicalCard() : "",
       subject.id === "accounting" ? '<div class="notice"><strong>IFRS 版本查核：</strong>2026 年考試仍請以金管會當年度認可之 IFRS 正體中文版為準。IASB 發布之 IFRS 18「財務報表之表達與揭露」自 2027-01-01 起適用；金管會規劃臺灣公開發行公司於 117 會計年度（2028 年）接軌，符合條件者可於認可後提前適用。IFRS 19 自 2027-01-01 起適用，屬符合條件子公司之減少揭露選項。本章節以現行教材與 IFRS 9／15／16／10 等為主，考前請再核對 <a href="https://www.sfb.gov.tw/ch/home.jsp?id=931&amp;parentpath=0%2C2%2C929" target="_blank" rel="noopener noreferrer">金管會 IFRS 推動情形</a>。</div>' : "",
       '  <div class="subject-parts">' + partMarkup + "</div>",
+      subject.id === "macro" ? renderMacroSpecialCases() : "",
       subject.note
         ? '  <div class="notice"><strong>目錄說明：</strong>' + escapeHtml(subject.note) + "</div>"
         : "",

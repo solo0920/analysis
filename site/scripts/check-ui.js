@@ -120,6 +120,7 @@ const CONTENT_CHECKS = [
   { name: "investment-09-binomial-hedging", path: "/#/chapter/investment-09?section=4", selector: "#section-4", contains: "複製投資組合", minKatex: 30, minFbox: 10 },
   { name: "macro-06-taylor", path: "/#/chapter/macro-06?section=5", selector: "#section-5 .section-subsections", contains: "泰勒法則參數", minKatex: 20 },
   { name: "macro-02-classical", path: "/#/chapter/macro-02", selector: "#section-5", contains: "古典模型", minKatex: 20 },
+  { name: "macro-special-cases", path: "/#/subject/macro", selector: "#macro-special", contains: "總體經濟特殊情形圖解", minSvgs: 21 },
   { name: "investment-04-formula-stack", path: "/#/chapter/investment-04?section=2", selector: "#section-2 .section-subsection .formula-stack", contains: "E(Rp)", minFbox: 3 },
   { name: "investment-04-cal", path: "/#/chapter/investment-04?section=4", selector: "#section-4", contains: "資本配置線", minKatex: 40, minFbox: 4 },
   { name: "investment-04-cml", path: "/#/chapter/investment-04?section=5", selector: "#section-5", contains: "資本市場線", minKatex: 40, minFbox: 4 },
@@ -2318,6 +2319,7 @@ async function main() {
       contains: document.body.textContent.includes(${JSON.stringify(check.contains)}),
       katex: document.querySelectorAll(".katex").length,
       fbox: document.querySelectorAll(${JSON.stringify(check.selector + " .fbox")}).length,
+      svgs: document.querySelectorAll(${JSON.stringify(check.selector + " .macro-special-svg")}).length,
       marks: document.querySelectorAll(".text-highlight").length,
       quickNums: document.querySelectorAll(${JSON.stringify(check.selector + " .subject-quick-nav-num")}).length,
       quickActive: (document.querySelector(${JSON.stringify(check.selector + " .subject-quick-nav-num.is-active")}) || {}).textContent || "",
@@ -2340,6 +2342,7 @@ async function main() {
     if (!state.contains) problems.push("text missing: " + check.contains);
     if (check.minKatex && state.katex < check.minKatex) problems.push("katex count " + state.katex + " < " + check.minKatex);
     if (check.minFbox && state.fbox < check.minFbox) problems.push("fbox count " + state.fbox + " < " + check.minFbox);
+    if (check.minSvgs && state.svgs < check.minSvgs) problems.push("svg count " + state.svgs + " < " + check.minSvgs);
     if (check.minMarks && state.marks < check.minMarks) problems.push("highlight count " + state.marks + " < " + check.minMarks);
     if (check.quickNums && state.quickNums !== check.quickNums) problems.push("quick nav count " + state.quickNums + " != " + check.quickNums);
     if (check.quickActive && state.quickActive !== check.quickActive) problems.push("quick active " + state.quickActive + " != " + check.quickActive);

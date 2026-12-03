@@ -625,6 +625,19 @@ function subjectPage(subject, slug) {
       "</article>"
     ].join("");
   }).join("");
+  const specialGroups = data.MACRO_SPECIAL_GROUPS || [];
+  const specialCases = data.MACRO_SPECIAL_CASES || [];
+  const specialSection = slug === "macro" && specialCases.length
+    ? [
+        '<section class="landing-section">',
+        '  <div class="section-heading"><div><p class="eyebrow">特殊情形</p><h2>總體經濟特殊情形圖解</h2><p>' + specialCases.length + " 張圖、" + specialGroups.length + ' 個模型組別，依模型提出年代排序；完整圖形與對照總表在互動版章節列表下方。</p></div></div>',
+        '  <div class="landing-actions"><a class="btn btn-primary" href="' + rootHref(2, "#/subject/macro") + '">在互動版查看圖解 →</a></div>',
+        '  <ul class="landing-list">' + specialCases.map(function (item) {
+          return "<li>" + escapeHtml(item[1]) + "</li>";
+        }).join("") + "</ul>",
+        "</section>"
+      ].join("")
+    : "";
   const body = [
     subjectQuickNav(subject, slug),
     '<section class="landing-hero">',
@@ -647,6 +660,7 @@ function subjectPage(subject, slug) {
     '  <div class="section-heading"><div><p class="eyebrow">章節範圍</p><h2>' + statsForSubject.chapters + " 章完整目錄</h2><p>點章節可直接進入互動版，閱讀名詞、考試重點、公式與考古題。</p></div></div>",
     '  <div class="landing-chapter-list">' + chapters + "</div>",
     "</section>",
+    specialSection,
     '<section class="landing-section">',
     "  <h2>準備方式</h2>",
     '  <ol class="landing-steps">',
