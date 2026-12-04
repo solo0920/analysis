@@ -8592,11 +8592,20 @@
           "  <td>" + escapeHtml(entry[3]) + "</td>",
           "</tr>"
         ].join(""));
+        const facts = [
+          ["特殊情形", entry[1]],
+          ["使用模型（年代）", group[0]],
+          ["座標軸（橫, 縱）", axesLabel],
+          ["圖形特徵", entry[2]],
+          ["政策含意", entry[3]]
+        ].map(function (fact) {
+          return '<div class="macro-special-fact"><dt>' + escapeHtml(fact[0]) + "</dt><dd>" + escapeHtml(fact[1]) + "</dd></div>";
+        }).join("");
         return [
-          '<figure class="macro-special-card">',
+          '<figure class="macro-special-row">',
           '  <figcaption><b>' + current + ". " + escapeHtml(entry[1]) + "</b><span>" + escapeHtml(group[0]) + " · " + escapeHtml(axesLabel) + "</span></figcaption>",
           '  <svg class="macro-special-svg" viewBox="-20 40 350 190" role="img" aria-label="' + escapeHtml(entry[1]) + '">' + macroSpecialSvg(entry) + "</svg>",
-          '  <p><i>特徵</i>' + escapeHtml(entry[2]) + "<br><i>含意</i>" + escapeHtml(entry[3]) + "</p>",
+          '  <dl class="macro-special-facts">' + facts + "</dl>",
           "</figure>"
         ].join("");
       }).join("");
@@ -8604,7 +8613,7 @@
         '<section class="macro-special-group">',
         "  <h3>第 " + (groupIndex + 1) + " 組　" + escapeHtml(group[0]) + "</h3>",
         '  <p class="macro-special-group-note">' + escapeHtml(macroSpecialGroupNote(group)) + "</p>",
-        '  <div class="macro-special-grid">' + cards + "</div>",
+        '  <div class="macro-special-list">' + cards + "</div>",
         "</section>"
       ].join("");
     }).join("");

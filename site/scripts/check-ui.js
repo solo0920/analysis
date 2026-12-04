@@ -1198,6 +1198,87 @@ async function checkWrittenSearchSidebar(send, events, args) {
   return failures;
 }
 
+async function checkMacroSpecialLayout(send, events, args) {
+  let failures = 0;
+  for (const viewport of [
+    { width: 1280, height: 1000, mobile: false, theme: "light" },
+    { width: 390, height: 900, mobile: true, theme: "dark" }
+  ]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: viewport.width,
+      height: viewport.height,
+      deviceScaleFactor: 1,
+      mobile: viewport.mobile
+    });
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/macro/special") });
+    const ready = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector("#macro-special"))`, 20000);
+    await evaluate(send, `document.documentElement.setAttribute("data-theme", ${JSON.stringify(viewport.theme)})`);
+    await sleep(300);
+    const state = await evaluate(send, `(() => {
+      const section = document.querySelector("#macro-special");
+      const rows = section ? Array.from(section.querySelectorAll(".macro-special-row")) : [];
+      const facts = section ? Array.from(section.querySelectorAll(".macro-special-facts")) : [];
+      const factRows = section ? Array.from(section.querySelectorAll(".macro-special-fact")) : [];
+      const tableRows = section ? Array.from(section.querySelectorAll(".macro-special-table tbody tr")) : [];
+      const firstRow = rows[0];
+      const secondRow = rows[1];
+      const firstSvg = firstRow ? firstRow.querySelector(".macro-special-svg") : null;
+      const firstFacts = firstRow ? firstRow.querySelector(".macro-special-facts") : null;
+      const rect = (el) => el ? el.getBoundingClientRect() : null;
+      const sr = rect(section), rr = rect(firstRow), sr2 = rect(secondRow), sv = rect(firstSvg), fr = rect(firstFacts);
+      return {
+        section: Boolean(section),
+        heading: section ? (section.querySelector("h1, h2") || {}).textContent : "",
+        groups: section ? section.querySelectorAll(".macro-special-group").length : 0,
+        rows: rows.length,
+        svgs: section ? section.querySelectorAll(".macro-special-svg").length : 0,
+        facts: facts.length,
+        factRows: factRows.length,
+        tableRows: tableRows.length,
+        factLabels: firstFacts ? Array.from(firstFacts.querySelectorAll("dt")).map((dt) => dt.textContent.trim()) : [],
+        rowWidthRatio: sr && rr ? rr.width / sr.width : 0,
+        rowsStacked: Boolean(rr && sr2 && sr2.top >= rr.bottom - 1),
+        factsRightOfSvg: Boolean(sv && fr && fr.left >= sv.right - 1),
+        factsBelowSvg: Boolean(sv && fr && fr.top >= sv.bottom - 1),
+        tableScrolls: (() => {
+          const wrap = section ? section.querySelector(".macro-special-table-wrap") : null;
+          return wrap ? wrap.scrollWidth > wrap.clientWidth : false;
+        })(),
+        pageOverflow: document.documentElement.scrollWidth - window.innerWidth,
+        katexErrors: document.querySelectorAll(".katex-error").length
+      };
+    })()`);
+    const errors = events
+      .filter((event) => event.method === "Runtime.exceptionThrown")
+      .map((event) => event.params.exceptionDetails.text)
+      .concat(events.filter((event) => event.method === "Log.entryAdded" && event.params.entry.level === "error").map((event) => (event.params.entry.text || "")));
+    const expectedLabels = ["特殊情形", "使用模型（年代）", "座標軸（橫, 縱）", "圖形特徵", "政策含意"];
+    const problems = [];
+    if (!ready) problems.push("page not ready");
+    if (state.heading !== "總體經濟特殊情形圖解") problems.push("heading " + state.heading);
+    if (state.groups !== 15) problems.push("groups " + state.groups);
+    if (state.rows !== 21) problems.push("rows " + state.rows);
+    if (state.svgs !== 21) problems.push("svgs " + state.svgs);
+    if (state.facts !== 21) problems.push("facts " + state.facts);
+    if (state.factRows !== 105) problems.push("fact rows " + state.factRows);
+    if (state.tableRows !== 21) problems.push("table rows " + state.tableRows);
+    if (JSON.stringify(state.factLabels) !== JSON.stringify(expectedLabels)) problems.push("fact labels " + JSON.stringify(state.factLabels));
+    if (state.rowWidthRatio < 0.92) problems.push("row width ratio " + state.rowWidthRatio);
+    if (!state.rowsStacked) problems.push("rows not stacked");
+    if (viewport.width === 1280 && !state.factsRightOfSvg) problems.push("facts not right of svg");
+    if (viewport.width === 390 && !state.factsBelowSvg) problems.push("facts not below svg");
+    if (viewport.width === 390 && !state.tableScrolls) problems.push("table should scroll at 390");
+    if (state.pageOverflow > 1) problems.push("overflow " + state.pageOverflow);
+    if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
+    if (errors.length) problems.push("console errors: " + errors.join(" | "));
+    if (problems.length) failures += 1;
+    console.log((problems.length ? "FAIL" : "ok  ") + " macro special layout " + viewport.width + "px " + viewport.theme +
+      (problems.length ? " — " + problems.join("; ") : ""));
+  }
+  return failures;
+}
+
 async function checkReviewLayout(send, events, args) {
   let failures = 0;
   for (const viewport of [
@@ -2279,6 +2360,9 @@ async function main() {
       failed += await checkReviewLayout(send, events, args);
       failed += await checkReviewSearchScope(send, events, args);
     }
+    if (args.only.indexOf("macro-special") !== -1) {
+      failed += await checkMacroSpecialLayout(send, events, args);
+    }
     const allResultScopes = [];
     if (args.only.indexOf("past-exams") !== -1 || args.only.indexOf("past-search") !== -1 || args.only.indexOf("past-exam") !== -1) {
       allResultScopes.push("past");
@@ -2771,6 +2855,7 @@ async function main() {
   failed += await checkReviewAnalysis(send, events, args);
   failed += await checkAllSearchResults(send, events, args);
   failed += await checkExamTopicRanking(send, events, args);
+  failed += await checkMacroSpecialLayout(send, events, args);
   failed += await checkReviewLayout(send, events, args);
   failed += await checkReviewSearchScope(send, events, args);
   if (!args.only || args.only.some(function (name) {
