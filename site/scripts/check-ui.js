@@ -1723,6 +1723,56 @@ async function checkQuickNavNoFlicker(send, events, args) {
   return failed;
 }
 
+async function checkHeaderFontScale(send, events, args) {
+  let failed = 0;
+  const cases = [
+    { width: 1280, height: 900, collapsed: true },
+    { width: 1440, height: 900, collapsed: true },
+    { width: 1460, height: 900, collapsed: false }
+  ];
+  try {
+    await send("Page.setFontSizes", { fontSizes: { standard: 20, fixed: 13 } });
+    for (const viewport of cases) {
+      await send("Emulation.setDeviceMetricsOverride", {
+        width: viewport.width,
+        height: viewport.height,
+        deviceScaleFactor: 1,
+        mobile: false
+      });
+      events.length = 0;
+      await send("Page.navigate", { url: urlFor(args.base, "/#/exam-forecast") });
+      const ready = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector(".site-header"))`);
+      await sleep(300);
+      const state = await evaluate(send, `(() => {
+        const nav = document.querySelector(".main-nav");
+        const menu = document.querySelector(".menu-btn");
+        const actions = document.querySelector(".header-actions");
+        return {
+          root: getComputedStyle(document.documentElement).fontSize,
+          navDisplay: getComputedStyle(nav).display,
+          menuDisplay: getComputedStyle(menu).display,
+          actionsRight: Math.round(actions.getBoundingClientRect().right),
+          overflow: document.documentElement.scrollWidth - window.innerWidth
+        };
+      })()`);
+      const problems = [];
+      if (!ready) problems.push("header not ready");
+      if (state.root !== "20px") problems.push("root font " + state.root);
+      if (viewport.collapsed && state.navDisplay !== "none") problems.push("nav not collapsed");
+      if (viewport.collapsed && state.menuDisplay === "none") problems.push("menu hidden");
+      if (!viewport.collapsed && state.navDisplay === "none") problems.push("nav hidden");
+      if (state.actionsRight > viewport.width + 1) problems.push("actions offscreen");
+      if (state.overflow > 1) problems.push("overflow " + state.overflow);
+      if (problems.length) failed += 1;
+      console.log((problems.length ? "FAIL" : "ok  ") + " header font scale 20px " + viewport.width + "px" +
+        (problems.length ? " — " + problems.join("; ") : ""));
+    }
+  } finally {
+    await send("Page.setFontSizes", { fontSizes: { standard: 16, fixed: 13 } });
+  }
+  return failed;
+}
+
 async function checkHeaderNavNoFlicker(send, events, args) {
   let failed = 0;
   for (const viewport of [
@@ -2458,6 +2508,7 @@ async function main() {
     })) {
       failed += await checkQuickNavNoFlicker(send, events, args);
       failed += await checkHeaderNavNoFlicker(send, events, args);
+    failed += await checkHeaderFontScale(send, events, args);
       failed += await checkQuickNavTooltip(send, events, args);
     }
     if (args.only.some(function (name) {
@@ -2969,6 +3020,7 @@ async function main() {
   })) {
     failed += await checkQuickNavNoFlicker(send, events, args);
     failed += await checkHeaderNavNoFlicker(send, events, args);
+    failed += await checkHeaderFontScale(send, events, args);
     failed += await checkQuickNavTooltip(send, events, args);
     failed += await checkHoverTooltipDelay(send, events, args);
   }

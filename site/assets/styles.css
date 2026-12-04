@@ -5551,8 +5551,9 @@ html.is-search-jump {
   }
 }
 
-/* 10 個導覽項目在 781–1160px 會超過 header 寬度，提前收合為選單。 */
-@media (max-width: 1160px) {
+/* 10 個導覽項目在 781–1160px 會超過 header 寬度，提前收合為選單。
+   使用 rem 斷點，瀏覽器預設字級放大時（例如 20px）會同步提前收合，避免 header 溢出。 */
+@media (max-width: 72.5rem) {
   .main-nav {
     position: absolute;
     top: calc(var(--header-h) - 1px);
