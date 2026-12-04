@@ -8562,6 +8562,9 @@
     return parts.join("");
   }
 
+  // 原圖 viewBox 為 350×190；外擴 25% 後，原圖約占新畫布的 80%。
+  const MACRO_SPECIAL_VIEWBOX = "-63.75 16.25 437.5 237.5";
+
   function renderMacroSpecialCases(options) {
     const groups = Array.isArray(window.MACRO_SPECIAL_GROUPS) ? window.MACRO_SPECIAL_GROUPS : [];
     const cases = Array.isArray(window.MACRO_SPECIAL_CASES) ? window.MACRO_SPECIAL_CASES : [];
@@ -8604,7 +8607,7 @@
         return [
           '<figure class="macro-special-row">',
           '  <figcaption><b>' + current + ". " + escapeHtml(entry[1]) + "</b><span>" + escapeHtml(group[0]) + " · " + escapeHtml(axesLabel) + "</span></figcaption>",
-          '  <svg class="macro-special-svg" viewBox="-20 40 350 190" role="img" aria-label="' + escapeHtml(entry[1]) + '">' + macroSpecialSvg(entry) + "</svg>",
+          '  <svg class="macro-special-svg" viewBox="' + MACRO_SPECIAL_VIEWBOX + '" role="img" aria-label="' + escapeHtml(entry[1]) + '">' + macroSpecialSvg(entry) + "</svg>",
           '  <dl class="macro-special-facts">' + facts + "</dl>",
           "</figure>"
         ].join("");

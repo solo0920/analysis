@@ -1253,6 +1253,7 @@ async function checkMacroSpecialLayout(send, events, args) {
         },
         rowWidthRatio: sr && rr ? rr.width / sr.width : 0,
         rowsStacked: Boolean(rr && sr2 && sr2.top >= rr.bottom - 1),
+        viewBox: firstSvg ? firstSvg.getAttribute("viewBox") : "",
         factsRightOfSvg: Boolean(sv && fr && fr.left >= sv.right - 1),
         factsBelowSvg: Boolean(sv && fr && fr.top >= sv.bottom - 1),
         tableScrolls: (() => {
@@ -1305,6 +1306,7 @@ async function checkMacroSpecialLayout(send, events, args) {
       }
     });
     if (state.rowWidthRatio < 0.92) problems.push("row width ratio " + state.rowWidthRatio);
+    if (state.viewBox !== "-63.75 16.25 437.5 237.5") problems.push("viewBox " + state.viewBox);
     if (!state.rowsStacked) problems.push("rows not stacked");
     if (viewport.width === 1280 && !state.factsRightOfSvg) problems.push("facts not right of svg");
     if (viewport.width === 390 && !state.factsBelowSvg) problems.push("facts not below svg");
