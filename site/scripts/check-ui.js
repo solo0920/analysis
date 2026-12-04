@@ -2414,6 +2414,15 @@ async function main() {
         minDisplay: 3,
         label: "participation rate analysis"
       });
+      failed += await checkPastExamAnalysis(send, events, args, {
+        questionId: "113Q2-investment-10",
+        headings: 6,
+        headingIncludes: ["題目條件", "風險中立定價等式", "求解違約機率", "數值計算", "選項分析", "重點記憶"],
+        texts: ["0.7212", "1.035", "答案為 B"],
+        minKatex: 4,
+        minDisplay: 4,
+        label: "cumulative default probability analysis"
+      });
       failed += await checkReviewAnalysis(send, events, args);
     }
     if (args.only.indexOf("review") !== -1 || args.only.indexOf("review-search") !== -1) {
@@ -2929,6 +2938,15 @@ async function main() {
     minKatex: 3,
     minDisplay: 3,
     label: "participation rate analysis"
+  });
+  failed += await checkPastExamAnalysis(send, events, args, {
+    questionId: "113Q2-investment-10",
+    headings: 6,
+    headingIncludes: ["題目條件", "風險中立定價等式", "求解違約機率", "數值計算", "選項分析", "重點記憶"],
+    texts: ["0.7212", "1.035", "答案為 B"],
+    minKatex: 4,
+    minDisplay: 4,
+    label: "cumulative default probability analysis"
   });
   failed += await checkReviewAnalysis(send, events, args);
   failed += await checkAllSearchResults(send, events, args);
