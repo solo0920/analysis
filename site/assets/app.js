@@ -4821,7 +4821,7 @@
       '  <input id="past-exam-search-input" class="past-exam-search-input" type="search" data-past-search-input value="' + escapeHtml(query) + '" placeholder="模糊搜尋題庫：題幹、選項或關鍵字…" autocomplete="off" enterkeyhint="search" aria-controls="past-exam-search-results" aria-describedby="past-exam-search-hint">',
       '  <button class="past-exam-search-clear" type="button" data-past-search-clear aria-label="清除題庫搜尋"' + (query ? "" : " hidden") + '>✕</button>',
       "</div>",
-      '<p class="past-exam-search-hint" id="past-exam-search-hint">與右上角搜尋相同的模糊比對；只搜目前已載入的選擇題題庫，並套用下方年度與科目篩選。按 Enter 開啟第一筆，Esc 清除。</p>'
+      '<p class="past-exam-search-hint" id="past-exam-search-hint">與右上角搜尋相同的模糊比對；只搜目前已載入的選擇題題庫，並套用上方年度與科目篩選。按 Enter 開啟第一筆，Esc 清除。</p>'
     ].join("");
   }
 
@@ -6537,19 +6537,12 @@
     const yearLabel = writtenState.year === "all" ? "全部年度" : writtenState.year + " 年";
     const subject = writtenState.subject === "all" ? null : writtenSubjectEntry(writtenState.subject);
     const subjectLabel = subject ? (subject.short || subject.name) : "全部科目";
+    const total = questions.length;
+    const searchCount = writtenFuzzyQuery.trim() ? (writtenFuzzyState.total || 0) : total;
     const topicSuffix = writtenState.topic ? " · 題型「" + escapeHtml(topicLabel(writtenState.topic)) + "」" : "";
     const chapterSuffix = escapeHtml(chapterScopeSummarySuffix(writtenChapterScopeChapter()));
-    return "<strong>" + questions.length + "</strong> 題 · " + sessionCount + " 次考試 · " +
-      escapeHtml(yearLabel) + " · " + escapeHtml(subjectLabel) + topicSuffix + chapterSuffix + " · 完整參考解答";
-  }
-
-  function writtenFuzzyScopeText() {
-    ensureWrittenState();
-    const yearLabel = writtenState.year === "all" ? "全部年度" : writtenState.year + " 年";
-    const subject = writtenState.subject === "all" ? null : writtenSubjectEntry(writtenState.subject);
-    const subjectLabel = subject ? (subject.short || subject.name) : "全部科目";
-    const topicSuffix = writtenState.topic ? " · 題型「" + topicLabel(writtenState.topic) + "」" : "";
-    return yearLabel + " · " + subjectLabel + topicSuffix + chapterScopeSummarySuffix(writtenChapterScopeChapter());
+    return '<span id="written-search-status" role="status" aria-live="polite"><strong>' + searchCount + "</strong>/" + total + "</span> 題 · " +
+      sessionCount + " 次考試 · " + escapeHtml(yearLabel) + " · " + escapeHtml(subjectLabel) + topicSuffix + chapterSuffix;
   }
 
   function writtenMatchesMetadata(question) {
@@ -6719,10 +6712,7 @@
       '  <input id="written-search-input" class="past-exam-search-input" type="search" data-written-search-input value="' + escapeHtml(query) + '" placeholder="模糊搜尋計算／申論題庫：題幹、題型或關鍵字…" autocomplete="off" enterkeyhint="search" aria-controls="written-search-results" aria-describedby="written-search-hint">',
       '  <button class="past-exam-search-clear" type="button" data-written-search-clear aria-label="清除申論題搜尋"' + (query ? "" : " hidden") + '>✕</button>',
       "</div>",
-      '<div class="past-exam-search-meta">',
-      '  <span id="written-search-scope">搜尋範圍：' + escapeHtml(writtenFuzzyScopeText()) + "</span>",
-      "</div>",
-      '<p class="past-exam-search-hint" id="written-search-hint">與右上角搜尋相同的模糊比對；只搜計算／申論題庫，並套用下方年度與科目篩選。按 Enter 開啟第一筆，Esc 清除。</p>'
+      '<p class="past-exam-search-hint" id="written-search-hint">與右上角搜尋相同的模糊比對；只搜計算／申論題庫，並套用上方年度與科目篩選。按 Enter 開啟第一筆，Esc 清除。</p>'
     ].join("");
   }
 
@@ -6770,8 +6760,6 @@
     const panel = document.getElementById("written-search-results-panel");
     const container = document.getElementById("written-search-results");
     const detail = document.getElementById("written-search-detail");
-    const status = document.getElementById("written-search-status");
-    const title = document.getElementById("written-sidebar-title");
     const clear = document.querySelector("[data-written-search-clear]");
     if (clear) {
       clear.hidden = !writtenFuzzyQuery;
@@ -6790,31 +6778,15 @@
     if (detail) {
       detail.hidden = false;
     }
-    if (title) {
-      title.textContent = searching ? "搜尋結果" : "題目列表";
-    }
     let questions;
-    let total;
     if (searching) {
       questions = (writtenFuzzyState.results || []).map(function (result) {
         return result.question;
       });
-      total = writtenFuzzyState.total || 0;
     } else {
       questions = writtenFilteredQuestions();
-      total = questions.length;
     }
-    if (status) {
-      if (searching && writtenFuzzyState.pending) {
-        status.textContent = "正在比對題庫…";
-      } else if (!questions.length) {
-        status.textContent = "沒有符合的題目";
-      } else {
-        status.textContent = searching
-          ? "共 " + total + " 筆"
-          : "共 " + total + " 題";
-      }
-    }
+    writtenRefreshSummary();
     if (!questions.length) {
       const label = searching ? "找不到「" + escapeHtml(query) + "」" : "目前沒有符合的題目";
       const hint = searching
@@ -6846,13 +6818,6 @@
       });
       detail.innerHTML = selectedQuestion ? renderWrittenCard(selectedQuestion) : "";
       refreshReviewButtons(detail);
-    }
-  }
-
-  function writtenRefreshSearchScope() {
-    const scope = document.getElementById("written-search-scope");
-    if (scope) {
-      scope.textContent = "搜尋範圍：" + writtenFuzzyScopeText();
     }
   }
 
@@ -6930,7 +6895,6 @@
     writtenSyncFilterChips();
     writtenRefreshTopicRow();
     writtenRefreshSummary();
-    writtenRefreshSearchScope();
     writtenRefreshSearch(true);
   }
 
@@ -6999,7 +6963,6 @@
       input.value = writtenFuzzyQuery;
     }
     writtenRefreshJumpbar();
-    writtenRefreshSearchScope();
     if (writtenFuzzyQuery.trim()) {
       writtenFuzzyState.pending = true;
       writtenRefreshSearch(true);
@@ -7165,16 +7128,16 @@
       }).join(""),
       '    </div>',
       '  </div>',
-      '  <div class="past-exam-filter-row"><span class="past-exam-filter-label">科目</span>',
+      '  <div class="past-exam-filter-row past-exam-filter-row-subject"><span class="past-exam-filter-label">科目</span>',
       '    <div class="past-exam-chips">',
       '      <button class="past-exam-chip' + (writtenState.subject === "all" ? " is-active" : "") + '" type="button" data-written-subject="all" aria-pressed="' + (writtenState.subject === "all") + '">全部科目</button>',
       subjects.map(function (subject) {
         return '<button class="past-exam-chip' + (writtenState.subject === subject.id ? " is-active" : "") + '" type="button" data-written-subject="' + escapeHtml(subject.id) + '" aria-pressed="' + (writtenState.subject === subject.id) + '">' + escapeHtml(subject.short || subject.name) + '</button>';
       }).join(""),
       '    </div>',
+      '    <div class="past-exam-filter-summary" id="written-filter-summary">' + writtenSummaryText() + '</div>',
       '  </div>',
-      renderWrittenTopicRow(),
-      '  <div class="past-exam-filter-summary" id="written-filter-summary">' + writtenSummaryText() + '</div>'
+      renderWrittenTopicRow()
     ].join("");
   }
 
@@ -7602,23 +7565,18 @@
       '      </div>',
       '    </div>',
       '  </section>',
-      '  <section class="past-exam-filter-shell" id="written-filters" aria-label="申論題搜尋與篩選">',
-      '    <div class="past-exam-search-shell" id="written-search" role="search" aria-label="申論題模糊搜尋">' + renderWrittenSearchBox() + "</div>",
+      '  <section class="past-exam-filter-shell" id="written-filters" aria-label="申論題篩選">',
       '    <div class="past-exam-search-jumpbar-slot" id="written-filter-jumpbar">' + renderWrittenJumpbar() + "</div>",
       '    <div class="past-exam-filter-rows" id="written-filter-rows">' + renderWrittenFilters() + "</div>",
       "  </section>",
       '  <div class="exam-search-layout" id="written-search-layout">',
       '    <aside class="past-exam-search-results-panel exam-search-sidebar" id="written-search-results-panel" role="region" aria-label="申論題題目列表">',
-      '      <div class="past-exam-search-results-head">',
-      '        <p class="eyebrow" id="written-sidebar-title">題目列表</p>',
-      '        <div class="past-exam-search-results-meta">',
-      '          <span id="written-search-status" role="status" aria-live="polite"></span>',
-      '          <button class="past-exam-search-jump" type="button" data-written-search-filter-jump>調整篩選 ↑</button>',
-      "        </div>",
-      "      </div>",
       '      <div class="past-exam-search-results" id="written-search-results"></div>',
       "    </aside>",
-      '    <div class="exam-search-detail" id="written-search-detail" aria-live="polite"></div>',
+      '    <div class="exam-search-detail">',
+      '      <div class="past-exam-search-shell" id="written-search" role="search" aria-label="申論題模糊搜尋">' + renderWrittenSearchBox() + "</div>",
+      '      <div id="written-search-detail" aria-live="polite"></div>',
+      "    </div>",
       "  </div>",
       '  <div class="notice"><strong>解答說明：</strong>申論與計算題沒有官方公告解答；題卡均標示「參考解答」，107–115 年 348 題均已提供完整參考解答；若與補習班、教材或官方答案不同，請以官方與正式教材為準。</div>',
       '</div>'
@@ -7756,16 +7714,6 @@
     if (questionOpen) {
       event.preventDefault();
       writtenSelectQuestion(questionOpen.dataset.writtenOpen);
-      return true;
-    }
-
-    const filterJump = event.target.closest("[data-written-search-filter-jump]");
-    if (filterJump) {
-      event.preventDefault();
-      const target = document.getElementById("written-filter-rows");
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
       return true;
     }
 

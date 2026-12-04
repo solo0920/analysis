@@ -79,15 +79,15 @@
 
 ### User Story 5 - 計算／申論題頁使用同一套搜尋與篩選格式 (Priority: P2)
 
-考生進入 `#/past-exams/written` 時，需要看到與選擇題頁一致的單一搜尋／篩選卡，能模糊搜尋 348 題計算／申論題，並用年度、科目縮小範圍；未搜尋時左側 sidebar 顯示目前篩選的全部題目，搜尋時改顯示搜尋結果，右側永遠顯示選取題卡。
+考生進入 `#/past-exams/written` 時，需要看到與選擇題頁一致的搜尋／篩選版面：年度與科目在 `.past-exam-filter-shell`，搜尋框位於右側題卡上方；能模糊搜尋 348 題計算／申論題，未搜尋時左側 sidebar 顯示目前篩選的全部題目，搜尋時改顯示搜尋結果，右側永遠顯示選取題卡。
 
 **Why this priority**: 兩頁都是考古題練習入口；若格式與操作不同，使用者必須重新學習一次，也容易誤以為申論題沒有搜尋。題目清單與題卡分離，能讓考生在 348 題之間快速切換，不必每次回到長列表尋找。
 
-**Independent Test**: 開啟 `#/past-exams/written`，確認只有一個 `.past-exam-filter-shell`，同時包含 `#written-search-input` 與 `#written-filter-rows`；未搜尋時左側 `#written-search-results-panel` 列出 348 題、右側 `#written-search-detail` 顯示第一題題卡與已展開的參考解答；輸入「存續期間」後 sidebar 改為 7 筆搜尋結果，右側顯示第一筆；點選第二筆後右側題卡與 active 狀態同步更新。
+**Independent Test**: 開啟 `#/past-exams/written`，確認 `.past-exam-filter-shell` 只含 `#written-filter-rows`，`#written-search-input` 位於 `.exam-search-detail` 內、`#written-search-detail` 上方；未搜尋時左側 `#written-search-results-panel` 列出 348 題、右側 `#written-search-detail` 顯示第一題題卡與已展開的參考解答；輸入「存續期間」後 sidebar 改為 7 筆搜尋結果，右側顯示第一筆；點選第二筆後右側題卡與 active 狀態同步更新。
 
 **Acceptance Scenarios**:
 
-1. **Given** 使用者位於 `#/past-exams/written`, **When** 頁面載入, **Then** 搜尋框、搜尋範圍、年度與科目都位於同一個 `section` 內；左側 sidebar 顯示目前篩選的全部題目，右側顯示第一題題卡，且參考解答預設展開。
+1. **Given** 使用者位於 `#/past-exams/written`, **When** 頁面載入, **Then** 年度與科目位於 `.past-exam-filter-shell`，搜尋框位於右側題卡上方；左側 sidebar 顯示目前篩選的全部題目，右側顯示第一題題卡，且參考解答預設展開。
 2. **Given** 使用者輸入「存續期間」, **When** 結果出現, **Then** 只顯示計算／申論題庫的題目，並套用目前年度／科目；sidebar 改顯示搜尋結果，右側顯示目前選取題卡與已展開的參考解答。
 3. **Given** 使用者點選 sidebar 的其他題目, **When** 題卡更新, **Then** 右側顯示該題、該結果取得 `is-active`／`aria-current="true"`、參考解答展開，搜尋字串保留。
 4. **Given** 使用者切換年度／科目, **When** 條件改變, **Then** 篩選列、摘要、sidebar 題目清單與右側題卡原地更新，不整頁重繪；若目前題目不在新範圍內，改選第一題並展開參考解答。
@@ -139,16 +139,16 @@
 - **FR-010**: 載入失敗時必須回復切換前的年度、科目、索引與捲動位置，並顯示錯誤提示。
 - **FR-011**: 搜尋字串在第一個字元輸入或清除時，只能更新搜尋提示列與結果，不得重建整個篩選列。
 - **FR-012**: `check-ui.js` 必須包含無閃爍回歸檢查：切換年度後 `#main` 子節點、搜尋框、篩選列、面板節點不變，且沒有 route loader、`scrollY` 誤差 ≤ 1px。
-- **FR-013**: `#/past-exams/written` 必須只有一個 `.past-exam-filter-shell`，同時包含 `#written-search-input` 與 `#written-filter-rows`；未搜尋時左側 `#written-search-results-panel` sidebar 顯示目前篩選的全部題目，搜尋時顯示搜尋結果；右側 `#written-search-detail` 永遠顯示目前題卡。
+- **FR-013**: `#/past-exams/written` 必須與 `#/past-exams` 使用相同版面：`.past-exam-filter-shell` 只含 `#written-filter-rows`，`#written-search-input` 位於 `.exam-search-detail` 內、`#written-search-detail` 上方；未搜尋時左側 `#written-search-results-panel` sidebar 顯示目前篩選的全部題目，搜尋時顯示搜尋結果；右側 `#written-search-detail` 永遠顯示目前題卡。
 - **FR-014**: 計算／申論題搜尋只索引 348 題計算／申論題庫，支援精確子字串、MiniSearch 前綴／錯字容忍與中文字元 bigram，並套用年度／科目。
 - **FR-015**: 點選 sidebar 搜尋結果必須更新右側 `.written-card`、保留搜尋字串、同步 `is-active`／`aria-current`，並展開該題參考解答；不得改為捲動長列表。
-- **FR-016**: 計算／申論題的年度／科目切換必須原地更新 `#written-search-results`、`#written-search-detail`、摘要與 `#written-list`，不呼叫 `render()`、不替換 `#main`、不顯示 route loader；年度／科目切換保留搜尋字串。
+- **FR-016**: 計算／申論題的年度／科目切換必須原地更新 `#written-search-results`、`#written-search-detail`、`#written-filter-summary` 與 `#written-filter-rows`，不呼叫 `render()`、不替換 `#main`、不顯示 route loader；年度／科目切換保留搜尋字串。
 - **FR-017**: 未搜尋時 sidebar 必須顯示目前年度／科目篩選後的全部題目（預設 348 題），並預設選取第一筆；搜尋結果出現時同樣預設選取第一筆。若目前選取題目不在新清單中，必須自動改選第一筆。
 - **FR-018**: 390px 時 sidebar 與右側題卡必須上下堆疊，sidebar 必須保持可捲動高度（不展開 348 題撐高頁面）；點選 sidebar 題目後必須將該題卡捲入視窗。
 - **FR-019**: 清除搜尋後 sidebar 必須恢復目前篩選的全部題目，右側保留或改選有效題卡；不得留下空白列表、舊搜尋結果或重複的題卡 ID。
 - **FR-020**: `#/past-exams/written` 的右側題卡在頁面載入、搜尋結果出現、切換題目與年度／科目切換後，預設必須展開參考解答；使用者仍可用「收合解答」按鈕收合。
-- **FR-021**: `#/past-exams` 必須與 `#/past-exams/written` 使用相同的 sidebar／detail 版面：左側 `#past-exam-search-results-panel` 顯示題目，右側 `#past-exam-panel` 顯示練習或瀏覽面板；不得再使用獨立的全寬搜尋結果區塊。
-- **FR-022**: `#/past-exams` 未搜尋時 sidebar 標題為「題目列表」，顯示目前年度／科目篩選後的全部題目與題數；搜尋時標題改為「搜尋結果」，顯示搜尋結果與筆數。
+- **FR-021**: `#/past-exams` 必須與 `#/past-exams/written` 使用相同的 sidebar／detail 版面：左側 `#past-exam-search-results-panel` 顯示題目，右側 `.exam-search-detail` 內含搜尋框與 `#past-exam-panel` 練習或瀏覽面板；不得再使用獨立的全寬搜尋結果區塊。
+- **FR-022**: `#/past-exams` 未搜尋時 sidebar 顯示目前年度／科目篩選後的全部題目；搜尋時顯示搜尋結果；搜尋筆數顯示於 `#past-exam-filter-summary` 的 `#past-exam-search-status`（`N/總數`），不另設 sidebar 標題。
 - **FR-023**: 點選 `#/past-exams` sidebar 題目必須設定 `practiceState.index`、切換為練習模式、更新右側 `#past-exam-panel`、同步 `is-active`／`aria-current`，不得整頁重繪。
 - **FR-024**: `#/past-exams` 的「下一題／上一題」切換必須同步更新 sidebar active 題目，不重建整個 sidebar。
 - **FR-025**: 390px 時 `#/past-exams` sidebar 與右側面板必須上下堆疊，sidebar 保持可捲動高度；點選題目後必須將右側面板捲入視窗。

@@ -925,10 +925,17 @@ async function checkWrittenSearchSidebar(send, events, args) {
       const active = document.querySelectorAll("#written-search-results .past-exam-search-result.is-active");
       const sidebarRect = sidebar ? sidebar.getBoundingClientRect() : null;
       const detailRect = detail ? detail.getBoundingClientRect() : null;
+      const searchShell = document.querySelector(".exam-search-detail > .past-exam-search-shell");
+      const searchRect = searchShell ? searchShell.getBoundingClientRect() : null;
       return {
         layoutVisible: Boolean(layout && !layout.hidden && getComputedStyle(layout).display !== "none"),
         sidebarInside: Boolean(sidebar && sidebar.contains(document.querySelector("#written-search-results"))),
         listExists: Boolean(document.querySelector("#written-list")),
+        searchInDetail: Boolean(document.querySelector(".exam-search-detail > .past-exam-search-shell #written-search-input")),
+        searchInFilter: Boolean(document.querySelector(".past-exam-filter-shell #written-search-input")),
+        sidebarHead: Boolean(document.querySelector("#written-search-results-panel .past-exam-search-results-head")),
+        summaryInSubject: Boolean(document.querySelector(".past-exam-filter-row-subject #written-filter-summary")),
+        searchBottom: searchRect ? searchRect.bottom : -1,
         detailCard: Boolean(detail && detail.querySelector(".written-card")),
         answerVisible: Boolean(detail && detail.querySelector(".written-answer")),
         toggleLabel: detail && detail.querySelector("[data-written-toggle]") ? detail.querySelector("[data-written-toggle]").textContent.trim() : "",
@@ -957,6 +964,11 @@ async function checkWrittenSearchSidebar(send, events, args) {
     if (!initial.layoutVisible) problems.push("layout hidden");
     if (!initial.sidebarInside) problems.push("sidebar does not contain questions");
     if (initial.listExists) problems.push("legacy written list exists");
+    if (!initial.searchInDetail) problems.push("search not in detail column");
+    if (initial.searchInFilter) problems.push("search still in filter shell");
+    if (initial.sidebarHead) problems.push("sidebar head still visible");
+    if (!initial.summaryInSubject) problems.push("summary not in subject row");
+    if (!(initial.searchBottom <= initial.detailTop + 1)) problems.push("search not above detail card");
     if (!initial.detailCard) problems.push("detail card missing");
     if (initial.answerVisible) problems.push("default answer visible");
     if (initial.toggleLabel !== "顯示參考解答") problems.push("default answer toggle " + initial.toggleLabel);
@@ -967,8 +979,8 @@ async function checkWrittenSearchSidebar(send, events, args) {
     if (initial.exactSearch) problems.push("exact search controls " + initial.exactSearch);
     if (initial.resultCount < 300) problems.push("question count " + initial.resultCount);
     if (initial.activeCount !== 1) problems.push("active question count " + initial.activeCount);
-    if (initial.title !== "題目列表") problems.push("sidebar title " + initial.title);
-    if (!initial.status.includes("共")) problems.push("sidebar status " + initial.status);
+    if (initial.title) problems.push("sidebar title still present " + initial.title);
+    if (!/^\d+\/\d+$/.test(initial.status)) problems.push("sidebar status " + initial.status);
     if (viewport.width > 900) {
       if (!(initial.sidebarLeft < initial.detailLeft)) problems.push("sidebar is not left of detail");
     } else if (!(initial.sidebarTop < initial.detailTop)) {
@@ -1061,7 +1073,7 @@ async function checkWrittenSearchSidebar(send, events, args) {
         activeCount: active.length,
         detailCard: Boolean(document.querySelector("#written-search-detail .written-card")),
         answerVisible: Boolean(document.querySelector("#written-search-detail .written-answer")),
-        title: document.querySelector("#written-sidebar-title") ? document.querySelector("#written-sidebar-title").textContent.trim() : "",
+        status: document.querySelector("#written-search-status") ? document.querySelector("#written-search-status").textContent.trim() : "",
         overflow: document.documentElement.scrollWidth - window.innerWidth,
         katexErrors: document.querySelectorAll(".katex-error").length
       };
@@ -1071,7 +1083,7 @@ async function checkWrittenSearchSidebar(send, events, args) {
     if (search.activeCount !== 1) problems.push("search active count " + search.activeCount);
     if (!search.detailCard) problems.push("search detail missing");
     if (search.answerVisible) problems.push("search default answer visible");
-    if (search.title !== "搜尋結果") problems.push("search title " + search.title);
+    if (!new RegExp("^" + search.resultCount + "/\\d+$").test(search.status)) problems.push("search status " + search.status);
     if (search.overflow > 1) problems.push("search overflow " + search.overflow);
     if (search.katexErrors) problems.push("search katex errors " + search.katexErrors);
 
@@ -1091,7 +1103,7 @@ async function checkWrittenSearchSidebar(send, events, args) {
     const restored = await waitFor(send, `document.querySelectorAll("#written-search-results [data-written-open]").length >= 300`, 5000);
     const afterClear = await evaluate(send, `({
       inputValue: document.querySelector("#written-search-input").value,
-      title: document.querySelector("#written-sidebar-title") ? document.querySelector("#written-sidebar-title").textContent.trim() : "",
+      status: document.querySelector("#written-search-status") ? document.querySelector("#written-search-status").textContent.trim() : "",
       activeCount: document.querySelectorAll("#written-search-results .past-exam-search-result.is-active").length,
       detailCards: document.querySelectorAll("#written-search-detail .written-card").length,
       answerVisible: Boolean(document.querySelector("#written-search-detail .written-answer")),
@@ -1099,7 +1111,7 @@ async function checkWrittenSearchSidebar(send, events, args) {
     })`);
     if (!restored) problems.push("search clear did not restore all questions");
     if (afterClear.inputValue) problems.push("search input not cleared");
-    if (afterClear.title !== "題目列表") problems.push("clear title " + afterClear.title);
+    if (!/^\d+\/\d+$/.test(afterClear.status)) problems.push("clear status " + afterClear.status);
     if (afterClear.activeCount !== 1) problems.push("clear active count " + afterClear.activeCount);
     if (afterClear.detailCards !== 1) problems.push("clear detail count " + afterClear.detailCards);
     if (afterClear.answerVisible) problems.push("clear default answer visible");
@@ -1555,9 +1567,7 @@ async function checkAllSearchResults(send, events, args, names) {
     if (!ready) problems.push("page not ready");
     if (!capped) problems.push("result count not above 12");
     if (state.count <= 12) problems.push("only " + state.count + " results");
-    const statusOk = config.name === "past"
-      ? new RegExp("^" + state.count + "/\\d+$").test(state.status)
-      : state.status === "共 " + state.count + " 筆";
+    const statusOk = new RegExp("^" + state.count + "/\\d+$").test(state.status);
     if (!statusOk) problems.push("status " + state.status);
     if (state.status.indexOf("顯示前") !== -1) problems.push("status still capped");
     if (state.overflow > 1) problems.push("overflow " + state.overflow);
@@ -2778,7 +2788,7 @@ async function main() {
   const writtenSearchState = await evaluate(send, `({
     count: document.querySelectorAll("#written-search-results [data-written-open]").length,
     sections: document.querySelectorAll(".written-page > .past-exam-filter-shell").length,
-    merged: Boolean(document.querySelector("#written-filters #written-search-input")) &&
+    merged: Boolean(document.querySelector(".exam-search-detail #written-search-input")) &&
       Boolean(document.querySelector("#written-filters #written-filter-rows")),
     katexErrors: document.querySelectorAll(".katex-error").length,
     overflow: document.documentElement.scrollWidth - window.innerWidth
@@ -2786,7 +2796,7 @@ async function main() {
   const writtenProblems = [];
   if (!writtenSearchInputReady) writtenProblems.push("input missing");
   if (!writtenSearchReady) writtenProblems.push("results missing");
-  if (writtenSearchState.sections !== 1 || !writtenSearchState.merged) writtenProblems.push("search/filter sections not merged");
+  if (writtenSearchState.sections !== 1 || !writtenSearchState.merged) writtenProblems.push("search/filter layout not aligned");
   if (writtenSearchState.katexErrors) writtenProblems.push("katex errors " + writtenSearchState.katexErrors);
   if (writtenSearchState.overflow > 1) writtenProblems.push("overflow " + writtenSearchState.overflow);
 

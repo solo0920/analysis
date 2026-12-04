@@ -135,13 +135,13 @@ sequenceDiagram
 
 ### 3.1 考古題搜尋與篩選的原地更新
 
-`#/past-exams` 的題庫模糊搜尋與年度／科目／次別整合在同一個 `.past-exam-filter-shell`；搜尋結果列在卡片下方。切換篩選條件時**不走 hash 路由**：`practiceSetYear()` 直接更新 `practiceState`、年度晶片、搜尋範圍與摘要，並以 `history.replaceState()` 同步 `?year=`，因此不會觸發 `hashchange`、`render()`、`#route-loader` 或 `#main` 替換。
+`#/past-exams` 的題庫模糊搜尋框位於右側 `.exam-search-detail` 內、練習面板上方，年度／科目篩選整合在 `.past-exam-filter-shell`；搜尋結果列在左側 sidebar。切換篩選條件時**不走 hash 路由**：`practiceSetYear()` 直接更新 `practiceState`、年度晶片與摘要，並以 `history.replaceState()` 同步 `?year=`，因此不會觸發 `hashchange`、`render()`、`#route-loader` 或 `#main` 替換。
 
 尚未載入的年度分包由 bootstrap 暴露的 `window.__loadPastYear(year)` 直接載入（`pastAll` 或 `pastYear:<year>`），不使用全螢幕 loader；載入期間在現有摘要顯示「正在載入…」，篩選列加上 `aria-busy` 與 `is-loading`，完成後才 `hydrateData()` 並更新摘要、面板與搜尋結果。科目在年度切換時保留、次別重設為全部次別、精確關鍵字清除；搜尋字串、搜尋框節點、篩選列容器與捲動位置保留。載入失敗會回復切換前狀態並顯示提示。
 
 年度／科目／次別只更新現有按鈕的 `is-active`／`aria-pressed` 與選單選項，不重建整個篩選列；搜尋提示列獨立於 `#past-exam-filter-rows`，因此輸入或清除搜尋字串也不會重建篩選列。`check-ui.js` 會比對切換前後的 `#main` 子節點、搜尋框、篩選列、面板節點與 `scrollY`，並確認沒有 route loader。
 
-同一套搜尋／篩選卡也用於 `#/past-exams/written`：只索引 348 題計算／申論題，結果點選會展開 `.written-card` 並捲動到該題；年度／科目／次別切換更新 `#written-list`、摘要與搜尋結果，不呼叫 `render()` 或替換 `#main`。計算／申論題年度切換清除精確關鍵字，科目／次別切換保留。
+同一套 sidebar／detail 版面也用於 `#/past-exams/written`：年度／科目在 `.past-exam-filter-shell`，搜尋框位於右側 `.exam-search-detail` 內、`.written-card` 上方；只索引 348 題計算／申論題，結果點選會展開 `.written-card` 並捲動到該題。年度／科目切換更新 `#written-search-results`、`#written-search-detail`、`#written-filter-summary` 與 `#written-filter-rows`，不呼叫 `render()` 或替換 `#main`；搜尋字串保留。
 
 ## 4. 路由與視圖
 

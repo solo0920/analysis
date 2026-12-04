@@ -40,6 +40,7 @@
 ## 計算／申論題 Sidebar
 
 - [x] 未搜尋時左側 `#written-search-results-panel` 顯示目前篩選的 348 題，右側 `#written-search-detail` 顯示第一題題卡。
+- [x] 搜尋框位於右側題卡上方，年度／科目篩選列單獨位於 `.past-exam-filter-shell`，sidebar 不顯示標題列。
 - [x] 搜尋後 sidebar 改顯示搜尋結果；清除搜尋後恢復目前的完整題目清單。
 - [x] 不再有 `#written-list` 長列表；題目與題卡固定使用 sidebar／detail 版面。
 - [x] 預設選取第一筆；點選其他題目會更新右側題卡、`is-active` 與 `aria-current`。
@@ -56,7 +57,7 @@
 ## 選擇題 Sidebar
 
 - [x] `#/past-exams` 使用與計算／申論題相同的 `exam-search-layout`：左側 `#past-exam-search-results-panel`、右側 `#past-exam-panel`。
-- [x] 未搜尋時 sidebar 標題為「題目列表」，顯示目前篩選的全部題目；搜尋時標題改為「搜尋結果」。
+- [x] 未搜尋時 sidebar 顯示目前篩選的全部題目；搜尋時顯示搜尋結果；筆數顯示於篩選摘要的 `#past-exam-search-status`（`N/總數`）。
 - [x] 點選 sidebar 題目會更新 `practiceState.index`、右側題幹、`is-active` 與 `aria-current`，不整頁重繪。
 - [x] 「下一題／上一題」切換後 sidebar active 題目同步更新。
 - [x] 年度／科目切換後 sidebar 與右側面板原地更新；目前題目不在新範圍時改選第一題。
@@ -67,7 +68,7 @@
 
 - [x] 390px／1280px、深淺主題與 `file://` 實測通過。
 - [x] 0 `.katex-error`、0 水平溢出。
-- [x] 兩個考古題 sidebar 模糊搜尋顯示全部符合結果；「利率」在選擇題 52 筆、計算／申論題 95 筆，狀態「共 N 筆」等於實際題目數，沒有「顯示前 12 筆」。
+- [x] 兩個考古題 sidebar 模糊搜尋顯示全部符合結果；「利率」在選擇題 52 筆、計算／申論題 95 筆，篩選摘要的 `N/總數` 等於實際題目數，沒有「顯示前 12 筆」。
 - [x] 兩頁都有「熱門題型排行」按鈕；展開後題型 chips 依題數遞減、包含利率／外匯／通膨，點選利率會篩選 sidebar 與摘要，全部題型恢復，收合後清除題型列。
 - [x] 目標式檢查 `check-ui.js --only written-exams` 通過（含預設參考解答、sidebar 互動、無 `<small>`、鍵盤上下切換、無次別篩選）。
 - [x] 目標式檢查 `check-ui.js --only past-exams` 通過（含選擇題 sidebar、搜尋、點選與清除恢復、無次別篩選、115 年 252 題）。
