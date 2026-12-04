@@ -2396,6 +2396,15 @@ async function main() {
         minDisplay: 4,
         label: "expected utility analysis"
       });
+      failed += await checkPastExamAnalysis(send, events, args, {
+        questionId: "112Q1-investment-12",
+        headings: 5,
+        headingIncludes: ["計算成交價金", "計算融資金額", "計算自備款", "選項分析", "重點記憶"],
+        texts: ["千元", "19,100", "答案為 A"],
+        minKatex: 4,
+        minDisplay: 4,
+        label: "margin payment analysis"
+      });
       failed += await checkReviewAnalysis(send, events, args);
     }
     if (args.only.indexOf("review") !== -1 || args.only.indexOf("review-search") !== -1) {
@@ -2893,6 +2902,15 @@ async function main() {
     minKatex: 4,
     minDisplay: 4,
     label: "expected utility analysis"
+  });
+  failed += await checkPastExamAnalysis(send, events, args, {
+    questionId: "112Q1-investment-12",
+    headings: 5,
+    headingIncludes: ["計算成交價金", "計算融資金額", "計算自備款", "選項分析", "重點記憶"],
+    texts: ["千元", "19,100", "答案為 A"],
+    minKatex: 4,
+    minDisplay: 4,
+    label: "margin payment analysis"
   });
   failed += await checkReviewAnalysis(send, events, args);
   failed += await checkAllSearchResults(send, events, args);
