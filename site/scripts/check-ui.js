@@ -1227,6 +1227,10 @@ async function checkMacroSpecialLayout(send, events, args) {
       const firstFacts = firstRow ? firstRow.querySelector(".macro-special-facts") : null;
       const rect = (el) => el ? el.getBoundingClientRect() : null;
       const sr = rect(section), rr = rect(firstRow), sr2 = rect(secondRow), sv = rect(firstSvg), fr = rect(firstFacts);
+      const color = (selector, property) => {
+        const node = section ? section.querySelector(selector) : null;
+        return node ? getComputedStyle(node)[property] : "";
+      };
       return {
         section: Boolean(section),
         heading: section ? (section.querySelector("h1, h2") || {}).textContent : "",
@@ -1237,6 +1241,16 @@ async function checkMacroSpecialLayout(send, events, args) {
         factRows: factRows.length,
         tableRows: tableRows.length,
         factLabels: firstFacts ? Array.from(firstFacts.querySelectorAll("dt")).map((dt) => dt.textContent.trim()) : [],
+        colors: {
+          demand: color(".macro-special-demand", "stroke"),
+          supply: color(".macro-special-supply", "stroke"),
+          green: color(".macro-special-green", "stroke"),
+          gold: color(".macro-special-gold", "stroke"),
+          axis: color(".macro-special-axis", "stroke"),
+          text: color(".macro-special-svg text", "fill"),
+          ink: color(".macro-special-th", "fill"),
+          point: color(".macro-special-point", "fill")
+        },
         rowWidthRatio: sr && rr ? rr.width / sr.width : 0,
         rowsStacked: Boolean(rr && sr2 && sr2.top >= rr.bottom - 1),
         factsRightOfSvg: Boolean(sv && fr && fr.left >= sv.right - 1),
@@ -1254,6 +1268,27 @@ async function checkMacroSpecialLayout(send, events, args) {
       .map((event) => event.params.exceptionDetails.text)
       .concat(events.filter((event) => event.method === "Log.entryAdded" && event.params.entry.level === "error").map((event) => (event.params.entry.text || "")));
     const expectedLabels = ["特殊情形", "使用模型（年代）", "座標軸（橫, 縱）", "圖形特徵", "政策含意"];
+    const expectedColors = viewport.theme === "dark"
+      ? {
+          demand: "rgb(106, 169, 236)",
+          supply: "rgb(238, 134, 96)",
+          green: "rgb(76, 194, 164)",
+          gold: "rgb(224, 163, 63)",
+          axis: "rgb(154, 161, 171)",
+          text: "rgb(154, 161, 171)",
+          ink: "rgb(232, 234, 237)",
+          point: "rgb(232, 234, 237)"
+        }
+      : {
+          demand: "rgb(47, 123, 200)",
+          supply: "rgb(201, 80, 42)",
+          green: "rgb(23, 128, 106)",
+          gold: "rgb(168, 104, 15)",
+          axis: "rgb(100, 107, 117)",
+          text: "rgb(100, 107, 117)",
+          ink: "rgb(28, 32, 38)",
+          point: "rgb(28, 32, 38)"
+        };
     const problems = [];
     if (!ready) problems.push("page not ready");
     if (state.heading !== "總體經濟特殊情形圖解") problems.push("heading " + state.heading);
@@ -1264,6 +1299,11 @@ async function checkMacroSpecialLayout(send, events, args) {
     if (state.factRows !== 105) problems.push("fact rows " + state.factRows);
     if (state.tableRows !== 21) problems.push("table rows " + state.tableRows);
     if (JSON.stringify(state.factLabels) !== JSON.stringify(expectedLabels)) problems.push("fact labels " + JSON.stringify(state.factLabels));
+    Object.keys(expectedColors).forEach(function (key) {
+      if (!state.colors || state.colors[key] !== expectedColors[key]) {
+        problems.push(key + " color " + (state.colors ? state.colors[key] : "missing"));
+      }
+    });
     if (state.rowWidthRatio < 0.92) problems.push("row width ratio " + state.rowWidthRatio);
     if (!state.rowsStacked) problems.push("rows not stacked");
     if (viewport.width === 1280 && !state.factsRightOfSvg) problems.push("facts not right of svg");
