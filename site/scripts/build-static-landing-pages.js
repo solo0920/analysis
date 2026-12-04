@@ -630,8 +630,8 @@ function subjectPage(subject, slug) {
   const specialSection = slug === "macro" && specialCases.length
     ? [
         '<section class="landing-section">',
-        '  <div class="section-heading"><div><p class="eyebrow">特殊情形</p><h2>總體經濟特殊情形圖解</h2><p>' + specialCases.length + " 張圖、" + specialGroups.length + ' 個模型組別，依模型提出年代排序；完整圖形與對照總表在互動版章節列表下方。</p></div></div>',
-        '  <div class="landing-actions"><a class="btn btn-primary" href="' + rootHref(2, "#/subject/macro") + '">在互動版查看圖解 →</a></div>',
+        '  <div class="section-heading"><div><p class="eyebrow">特殊情形</p><h2>總體經濟特殊情形圖解</h2><p>' + specialCases.length + " 張圖、" + specialGroups.length + ' 個模型組別，依模型提出年代排序；完整圖形與對照總表見互動版特殊情形頁。</p></div></div>',
+        '  <div class="landing-actions"><a class="btn btn-primary" href="' + rootHref(2, "#/macro/special") + '">在互動版查看圖解 →</a></div>',
         '  <ul class="landing-list">' + specialCases.map(function (item) {
           return "<li>" + escapeHtml(item[1]) + "</li>";
         }).join("") + "</ul>",

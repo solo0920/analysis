@@ -3345,6 +3345,23 @@
     ].join("");
   }
 
+  function renderMacroSpecialCta() {
+    const groups = Array.isArray(window.MACRO_SPECIAL_GROUPS) ? window.MACRO_SPECIAL_GROUPS : [];
+    const cases = Array.isArray(window.MACRO_SPECIAL_CASES) ? window.MACRO_SPECIAL_CASES : [];
+    if (!groups.length || !cases.length) {
+      return "";
+    }
+    return [
+      '<a class="subject-written-cta macro-special-cta" href="#/macro/special">',
+      '  <div>',
+      '    <p class="eyebrow">特殊情形 · 第 15 章</p>',
+      "    <strong>總體經濟特殊情形圖解</strong>",
+      "    <span>" + groups.length + " 個模型組別、" + cases.length + " 張圖，涵蓋零利率下限、流動性陷阱、停滯性通膨、債務通縮螺旋等特殊情形；附 " + cases.length + " 列對照總表。</span>",
+      "  </div>",
+      "</a>"
+    ].join("");
+  }
+
   function renderNobelCta() {
     const nobelGroups = nobelGroupsWithDiagrams();
     const nobelYears = Array.isArray(nobelData.rows) ? nobelData.rows.length : 0;
@@ -8453,8 +8470,12 @@
     }[subject.id] || subject.name + "首頁";
   }
 
-  function renderSubjectQuickNav(subject, activeChapterId) {
-    const homeActive = !activeChapterId;
+  function renderSubjectQuickNav(subject, activeChapterId, activeSpecial) {
+    const specialActive = Boolean(activeSpecial);
+    const homeActive = !activeChapterId && !specialActive;
+    const specialLink = subject.id === "macro"
+      ? '<a class="subject-quick-nav-num' + (specialActive ? " is-active" : "") + '" href="#/macro/special" data-tooltip="第 15 章 總體經濟特殊情形圖解（補充）" aria-label="第 15 章 總體經濟特殊情形圖解（補充）"' + (specialActive ? ' aria-current="page"' : "") + ">15</a>"
+      : "";
     return [
       '<nav class="subject-quick-nav" aria-label="快速切換章節">',
       '  <div class="subject-quick-nav-list">',
@@ -8464,6 +8485,7 @@
         const active = chapter.id === activeChapterId;
         return '<a class="subject-quick-nav-num' + (active ? " is-active" : "") + '" href="#/chapter/' + escapeHtml(chapter.id) + '" data-tooltip="' + escapeHtml(label) + '" aria-label="' + escapeHtml(label) + '"' + (active ? ' aria-current="page"' : "") + ">" + padNumber(chapter.number) + "</a>";
       }).join(""),
+      specialLink,
       "  </div>",
       "</nav>"
     ].join("");
@@ -8540,12 +8562,13 @@
     return parts.join("");
   }
 
-  function renderMacroSpecialCases() {
+  function renderMacroSpecialCases(options) {
     const groups = Array.isArray(window.MACRO_SPECIAL_GROUPS) ? window.MACRO_SPECIAL_GROUPS : [];
     const cases = Array.isArray(window.MACRO_SPECIAL_CASES) ? window.MACRO_SPECIAL_CASES : [];
     if (!groups.length || !cases.length) {
       return "";
     }
+    const headingTag = options && options.headingTag === "h1" ? "h1" : "h2";
     let number = 0;
     const tableRows = [];
     const groupMarkup = groups.map(function (group, groupIndex) {
@@ -8590,7 +8613,7 @@
       '  <div class="macro-special-head">',
       "    <div>",
       '      <p class="eyebrow">總體經濟 · 特殊情形</p>',
-      '      <h2 id="macro-special-heading">總體經濟特殊情形圖解</h2>',
+      "      <" + headingTag + ' id="macro-special-heading">總體經濟特殊情形圖解</' + headingTag + ">",
       "      <p>" + cases.length + " 張圖、" + groups.length + " 個模型組別，依模型提出年代排序。實線＝原曲線，虛線＝政策或衝擊後，實心點＝均衡點；主色＝需求面，暖色＝供給面。</p>",
       "    </div>",
       '    <span class="macro-special-count">' + cases.length + " 張圖 · " + groups.length + " 組</span>",
@@ -8605,6 +8628,19 @@
       "    </table>",
       "  </div>",
       "</section>"
+    ].join("");
+  }
+
+  function renderMacroSpecialPage() {
+    const subject = getSubject("macro");
+    return [
+      '<div class="page subject-macro macro-special-page">',
+      subject ? renderSubjectQuickNav(subject, null, true) : "",
+      renderMacroSpecialCases({ headingTag: "h1" }),
+      '  <div class="chapter-actions">',
+      '    <a class="btn" href="#/subject/macro">← 回總體經濟學</a>',
+      "  </div>",
+      "</div>"
     ].join("");
   }
 
@@ -8656,15 +8692,13 @@
       "    </div>",
       "  </section>",
       subject.id === "macro"
-        ? '<div class="subject-cta-grid">' + renderModelAtlasCard(subject) + renderMacroEvolutionCta() + renderNobelCta() + "</div>"
+        ? '<div class="subject-cta-grid">' + renderModelAtlasCard(subject) + renderMacroEvolutionCta() + renderNobelCta() + renderMacroSpecialCta() + "</div>"
         : "",
       subject.id === "macro" ? renderMacroExamDistribution() : "",
-      subject.id === "macro" ? '<p class="subject-special-jump"><a class="text-link" href="#macro-special" data-scroll-to="macro-special">特殊情形圖解（21 張）↓</a></p>' : "",
       subject.id === "investment" ? renderInvestmentFormulasCard() : "",
       subject.id === "investment" ? renderInvestmentTechnicalCard() : "",
       subject.id === "accounting" ? '<div class="notice"><strong>IFRS 版本查核：</strong>2026 年考試仍請以金管會當年度認可之 IFRS 正體中文版為準。IASB 發布之 IFRS 18「財務報表之表達與揭露」自 2027-01-01 起適用；金管會規劃臺灣公開發行公司於 117 會計年度（2028 年）接軌，符合條件者可於認可後提前適用。IFRS 19 自 2027-01-01 起適用，屬符合條件子公司之減少揭露選項。本章節以現行教材與 IFRS 9／15／16／10 等為主，考前請再核對 <a href="https://www.sfb.gov.tw/ch/home.jsp?id=931&amp;parentpath=0%2C2%2C929" target="_blank" rel="noopener noreferrer">金管會 IFRS 推動情形</a>。</div>' : "",
       '  <div class="subject-parts">' + partMarkup + "</div>",
-      subject.id === "macro" ? renderMacroSpecialCases() : "",
       subject.note
         ? '  <div class="notice"><strong>目錄說明：</strong>' + escapeHtml(subject.note) + "</div>"
         : "",
@@ -9934,6 +9968,9 @@
     } else if ((route.parts[0] === "macro" && route.parts[1] === "evolution") || (route.parts[0] === "subject" && route.parts[1] === "macro" && route.query.get("evolution"))) {
       html = renderMacroEvolutionPage();
       title = "總體經濟學學派演進圖｜" + examBrand;
+    } else if (route.parts[0] === "macro" && route.parts[1] === "special") {
+      html = renderMacroSpecialPage();
+      title = "總體經濟特殊情形圖解｜" + examBrand;
     } else if (route.parts[0] === "subject" && getSubject(route.parts[1])) {
       const subject = getSubject(route.parts[1]);
       html = renderSubject(subject);
@@ -10823,6 +10860,7 @@
         '<div class="search-group-label">快速前往</div>',
         '<a class="search-result" href="#/subject/macro"><span class="result-type">科目</span><span><strong>總體經濟學</strong><small>國民所得、貨幣、政策、成長與開放經濟</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/macro/evolution"><span class="result-type">圖解</span><span><strong>總體經濟學學派演進圖</strong><small>古典、凱因斯、貨幣、新古典、新凱因斯與現代研究前沿</small></span><span class="result-arrow">→</span></a>',
+        '<a class="search-result" href="#/macro/special"><span class="result-type">圖解</span><span><strong>總體經濟特殊情形圖解</strong><small>' + (Array.isArray(window.MACRO_SPECIAL_CASES) ? window.MACRO_SPECIAL_CASES.length : 21) + ' 張特殊情形圖、' + (Array.isArray(window.MACRO_SPECIAL_GROUPS) ? window.MACRO_SPECIAL_GROUPS.length : 15) + ' 個模型組別與對照總表</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/subject/investment"><span class="result-type">科目</span><span><strong>投資學</strong><small>金融體系、利率與各類金融工具</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/subject/accounting"><span class="result-type">科目</span><span><strong>會計學</strong><small>現金與存貨、金融資產、報表分析與資本預算</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/past-exams"><span class="result-type">題庫</span><span><strong>考古題練習庫</strong><small>107–115 年選擇題；進入後可用題幹關鍵字搜尋</small></span><span class="result-arrow">→</span></a>',

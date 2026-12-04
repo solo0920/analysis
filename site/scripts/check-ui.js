@@ -86,6 +86,7 @@ const ROUTES = [
   { name: "home", path: "/#/", selector: ".hero", expect: null },
   { name: "subject", path: "/#/subject/macro", selector: ".subject-hero", expect: null },
   { name: "chapter", path: "/#/chapter/macro-10?section=3", selector: "#section-3 .model-diagram", expect: 2 },
+  { name: "macro-special", path: "/#/macro/special", selector: "#macro-special", expect: 1 },
   { name: "investment-09-binomial-hedging", path: "/#/chapter/investment-09?section=4", selector: "#section-4", expect: 1 },
   { name: "past-exams", path: "/#/past-exams", selector: ".past-exam-hero", expect: null },
   { name: "past-search", path: "/#/past-exams?year=all", selector: "#past-exam-search-input", expect: 1 },
@@ -120,18 +121,19 @@ const CONTENT_CHECKS = [
   { name: "investment-09-binomial-hedging", path: "/#/chapter/investment-09?section=4", selector: "#section-4", contains: "複製投資組合", minKatex: 30, minFbox: 10 },
   { name: "macro-06-taylor", path: "/#/chapter/macro-06?section=5", selector: "#section-5 .section-subsections", contains: "泰勒法則參數", minKatex: 20 },
   { name: "macro-02-classical", path: "/#/chapter/macro-02", selector: "#section-5", contains: "古典模型", minKatex: 20 },
-  { name: "macro-special-cases", path: "/#/subject/macro", selector: "#macro-special", contains: "總體經濟特殊情形圖解", minSvgs: 21 },
+  { name: "macro-special-cases", path: "/#/macro/special", selector: "#macro-special", contains: "總體經濟特殊情形圖解", minSvgs: 21 },
+  { name: "macro-special-quick-nav", path: "/#/macro/special", selector: ".subject-quick-nav", contains: "總體經濟學首頁", quickNums: 15, quickActive: "15", quickHomeActive: false },
   { name: "investment-04-formula-stack", path: "/#/chapter/investment-04?section=2", selector: "#section-2 .section-subsection .formula-stack", contains: "E(Rp)", minFbox: 3 },
   { name: "investment-04-cal", path: "/#/chapter/investment-04?section=4", selector: "#section-4", contains: "資本配置線", minKatex: 40, minFbox: 4 },
   { name: "investment-04-cml", path: "/#/chapter/investment-04?section=5", selector: "#section-5", contains: "資本市場線", minKatex: 40, minFbox: 4 },
   { name: "investment-04-kinked-cml", path: "/#/chapter/investment-04?section=5", selector: "#section-5-sub-3", contains: "拗折", minKatex: 20, minFbox: 2 },
   { name: "investment-04-sml", path: "/#/chapter/investment-04?section=6", selector: "#section-6", contains: "證券市場線", minKatex: 40, minFbox: 4 },
   { name: "macro-01-formula-stack", path: "/#/chapter/macro-01?section=3", selector: "#section-3 > .formula-stack", contains: "GDP", minFbox: 6 },
-  { name: "subject-quick-nav-macro", path: "/#/subject/macro", selector: ".subject-quick-nav", contains: "總體經濟學首頁", quickNums: 14, quickHomeActive: true },
+  { name: "subject-quick-nav-macro", path: "/#/subject/macro", selector: ".subject-quick-nav", contains: "總體經濟學首頁", quickNums: 15, quickHomeActive: true },
   { name: "subject-quick-nav-investment", path: "/#/subject/investment", selector: ".subject-quick-nav", contains: "投資學首頁", quickNums: 16, quickHomeActive: true },
   { name: "subject-quick-nav-accounting", path: "/#/subject/accounting", selector: ".subject-quick-nav", contains: "會計學首頁", quickNums: 23, quickHomeActive: true },
   { name: "subject-quick-nav-law", path: "/#/subject/law", selector: ".subject-quick-nav", contains: "證券法規首頁", quickNums: 21, quickHomeActive: true },
-  { name: "chapter-quick-nav-macro", path: "/#/chapter/macro-07", selector: ".subject-quick-nav", contains: "總體經濟學首頁", quickNums: 14, quickActive: "07", quickHomeActive: false },
+  { name: "chapter-quick-nav-macro", path: "/#/chapter/macro-07", selector: ".subject-quick-nav", contains: "總體經濟學首頁", quickNums: 15, quickActive: "07", quickHomeActive: false },
   { name: "chapter-quick-nav-investment", path: "/#/chapter/investment-05", selector: ".subject-quick-nav", contains: "投資學首頁", quickNums: 16, quickActive: "05", quickHomeActive: false },
   { name: "chapter-quick-nav-accounting", path: "/#/chapter/accounting-15", selector: ".subject-quick-nav", contains: "會計學首頁", quickNums: 23, quickActive: "15", quickHomeActive: false },
   { name: "chapter-quick-nav-law", path: "/#/chapter/law-10", selector: ".subject-quick-nav", contains: "證券法規首頁", quickNums: 21, quickActive: "10", quickHomeActive: false }
@@ -1666,7 +1668,7 @@ async function checkQuickNavTooltip(send, events, args) {
     });
     events.length = 0;
     await send("Page.navigate", { url: urlFor(args.base, "/#/subject/macro") });
-    const ready = await waitFor(send, `document.readyState === "complete" && document.querySelectorAll(".subject-quick-nav-num").length === 14`);
+    const ready = await waitFor(send, `document.readyState === "complete" && document.querySelectorAll(".subject-quick-nav-num").length === 15`);
     await sleep(300);
     const state = await evaluate(send, `new Promise((resolve) => {
       const link = document.querySelectorAll(".subject-quick-nav-num")[4];
