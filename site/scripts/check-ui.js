@@ -2405,6 +2405,15 @@ async function main() {
         minDisplay: 4,
         label: "margin payment analysis"
       });
+      failed += await checkPastExamAnalysis(send, events, args, {
+        questionId: "111Q1-investment-15",
+        headings: 6,
+        headingIncludes: ["題目條件", "保本部分現值", "選擇權預算", "參與率", "選項分析", "重點記憶"],
+        texts: ["84.55", "15.45", "120.05", "答案為 D"],
+        minKatex: 3,
+        minDisplay: 3,
+        label: "participation rate analysis"
+      });
       failed += await checkReviewAnalysis(send, events, args);
     }
     if (args.only.indexOf("review") !== -1 || args.only.indexOf("review-search") !== -1) {
@@ -2911,6 +2920,15 @@ async function main() {
     minKatex: 4,
     minDisplay: 4,
     label: "margin payment analysis"
+  });
+  failed += await checkPastExamAnalysis(send, events, args, {
+    questionId: "111Q1-investment-15",
+    headings: 6,
+    headingIncludes: ["題目條件", "保本部分現值", "選擇權預算", "參與率", "選項分析", "重點記憶"],
+    texts: ["84.55", "15.45", "120.05", "答案為 D"],
+    minKatex: 3,
+    minDisplay: 3,
+    label: "participation rate analysis"
   });
   failed += await checkReviewAnalysis(send, events, args);
   failed += await checkAllSearchResults(send, events, args);
