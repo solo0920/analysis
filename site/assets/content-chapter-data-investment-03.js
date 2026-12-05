@@ -1256,7 +1256,7 @@ window.CHAPTER_DATA["investment-03"] = {
       "sourceRefs": [
         {
           "chapterId": "investment-08",
-          "sectionIndex": 4
+          "sectionIndex": 5
         },
         {
           "chapterId": "investment-03",
@@ -2612,7 +2612,7 @@ window.CHAPTER_DATA["investment-03"] = {
       "sourceRefs": [
         {
           "chapterId": "investment-08",
-          "sectionIndex": 4
+          "sectionIndex": 5
         },
         {
           "chapterId": "investment-03",
@@ -2879,7 +2879,7 @@ window.CHAPTER_DATA["investment-03"] = {
       "sourceRefs": [
         {
           "chapterId": "investment-08",
-          "sectionIndex": 4
+          "sectionIndex": 5
         },
         {
           "chapterId": "investment-03",

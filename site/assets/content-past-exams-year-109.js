@@ -2354,7 +2354,7 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       "sourceRefs": [
         {
           "chapterId": "investment-08",
-          "sectionIndex": 4
+          "sectionIndex": 5
         }
       ]
     },
@@ -2467,7 +2467,7 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       "sourceRefs": [
         {
           "chapterId": "investment-08",
-          "sectionIndex": 4
+          "sectionIndex": 5
         },
         {
           "chapterId": "investment-03",
@@ -5986,7 +5986,7 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       "sourceRefs": [
         {
           "chapterId": "investment-08",
-          "sectionIndex": 4
+          "sectionIndex": 5
         }
       ]
     },
@@ -9210,7 +9210,7 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       "sourceRefs": [
         {
           "chapterId": "investment-08",
-          "sectionIndex": 4
+          "sectionIndex": 5
         }
       ]
     },

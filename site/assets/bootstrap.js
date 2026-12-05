@@ -7,7 +7,7 @@
   const bundles = {
     core: ["content-core-bundle.js"],
     app: ["diagrams-mermaid.js", "diagrams-mermaid-static.js", "mermaid-lab.js", "katex/katex.min.js", "app.js"],
-    pastAll: ["content-past-exams.js"],
+    pastAll: ["content-past-exams.js", "content-past-exam-types.js"],
     pastWritten: ["content-past-exams-written.js", "content-written-layouts.js"],
     explanations: ["content-past-exams-explanations.js"],
     pastSearch: ["content-past-exam-search.js"],

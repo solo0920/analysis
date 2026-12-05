@@ -119,6 +119,7 @@ const CONTENT_CHECKS = [
   { name: "investment-05-portfolio-residual-variance", path: "/#/chapter/investment-05?section=7", selector: "#section-7", contains: "0.012425", minKatex: 65, minFbox: 17 },
   { name: "investment-05-r-squared", path: "/#/chapter/investment-05?section=8", selector: "#section-8", contains: "0.6382", minKatex: 55, minFbox: 10 },
   { name: "investment-09-binomial-hedging", path: "/#/chapter/investment-09?section=4", selector: "#section-4", contains: "複製投資組合", minKatex: 30, minFbox: 10 },
+  { name: "investment-08-ggm", path: "/#/chapter/investment-08?section=4", selector: "#section-4", contains: "高登成長模型", minKatex: 80, minFbox: 14 },
   { name: "macro-06-taylor", path: "/#/chapter/macro-06?section=5", selector: "#section-5 .section-subsections", contains: "泰勒法則參數", minKatex: 20 },
   { name: "macro-02-classical", path: "/#/chapter/macro-02", selector: "#section-5", contains: "古典模型", minKatex: 20 },
   { name: "macro-special-cases", path: "/#/macro/special", selector: "#macro-special", contains: "總體經濟特殊情形圖解", minSvgs: 21 },
@@ -338,11 +339,15 @@ async function checkReviewAnalysis(send, events, args) {
       addedHere = await waitFor(send, `document.querySelector('[data-review-toggle="${reviewKey}"]') && document.querySelector('[data-review-toggle="${reviewKey}"]').getAttribute("aria-pressed") === "true"`, 5000);
     }
     await send("Page.navigate", { url: urlFor(args.base, "/#/review?question=" + encodeURIComponent(reviewKey)) });
-    const ready = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector(".review-detail-card .review-analysis-body h4"))`, 20000);
+    await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector("#review-detail"))`, 20000);
+    if (await evaluate(send, `Boolean(document.querySelector("#review-detail [data-review-submit]"))`)) {
+      await evaluate(send, `document.querySelector("#review-detail [data-review-submit]").click()`);
+    }
+    const ready = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector(".review-practice-card .review-analysis-body h4"))`, 20000);
     await evaluate(send, `document.documentElement.setAttribute("data-theme", ${JSON.stringify(viewport.theme)})`);
     await sleep(500);
     const state = await evaluate(send, `(() => {
-      const body = document.querySelector(".review-detail-card .review-analysis-body");
+      const body = document.querySelector(".review-practice-card .review-analysis-body");
       const display = body ? Array.from(body.querySelectorAll(".inline-math.is-display")) : [];
       return {
         headings: body ? Array.from(body.querySelectorAll("h4")).map((node) => node.textContent.replace(/\\s+/g, " ").trim()) : [],
@@ -493,7 +498,7 @@ async function checkChapterExamScope(send, events, args) {
       if (choice.scopeText.indexOf("本章考古題") === -1 || choice.scopeText.indexOf("28 題選擇題") === -1) problems.push("choice scope text " + choice.scopeText);
       if (choice.summary.indexOf("全部年度") === -1 || choice.summary.indexOf("投資學") === -1) problems.push("choice summary " + choice.summary);
       if (choice.count !== 28) problems.push("choice count " + choice.count);
-      if (choice.badges.length !== 1 || choice.badges[0] !== "選擇") problems.push("choice badges " + choice.badges.join(","));
+      if (choice.badges.length !== 0) problems.push("choice badges " + choice.badges.join(","));
       if (choice.yearChips || choice.subjectChips) problems.push("choice filters still visible");
       if (choice.overview) problems.push("year overview still visible");
       if (choice.saved !== JSON.stringify({ year: 113, subject: "accounting" })) problems.push("saved filters overwritten " + choice.saved);
@@ -1237,6 +1242,10 @@ async function checkMacroSpecialLayout(send, events, args) {
       const secondRow = rows[1];
       const firstSvg = firstRow ? firstRow.querySelector(".macro-special-svg") : null;
       const firstFacts = firstRow ? firstRow.querySelector(".macro-special-facts") : null;
+      const firstDd = firstFacts ? firstFacts.querySelector("dd") : null;
+      const firstDt = firstFacts ? firstFacts.querySelector("dt") : null;
+      const navLink = document.querySelector('#main-nav a[data-nav="macro"]');
+      const navInactive = document.querySelector('#main-nav a[data-nav="investment"]');
       const rect = (el) => el ? el.getBoundingClientRect() : null;
       const sr = rect(section), rr = rect(firstRow), sr2 = rect(secondRow), sv = rect(firstSvg), fr = rect(firstFacts);
       const color = (selector, property) => {
@@ -1264,6 +1273,22 @@ async function checkMacroSpecialLayout(send, events, args) {
           point: color(".macro-special-point", "fill")
         },
         rowWidthRatio: sr && rr ? rr.width / sr.width : 0,
+        svgFactsRatio: sv && fr ? sv.width / fr.width : 0,
+        factValueFont: firstDd ? parseFloat(getComputedStyle(firstDd).fontSize) : 0,
+        factLabelFont: firstDt ? parseFloat(getComputedStyle(firstDt).fontSize) : 0,
+        navCurrent: navLink ? navLink.getAttribute("aria-current") : null,
+        navColor: navLink ? getComputedStyle(navLink).color : "",
+        navInactiveColor: navInactive ? getComputedStyle(navInactive).color : "",
+        activeNavRule: Array.from(document.styleSheets).some(function (sheet) {
+          try {
+            return Array.from(sheet.cssRules).some(function (rule) {
+              return rule.selectorText === '.main-nav a[aria-current="page"]' && String(rule.style.color).indexOf('--accent') !== -1;
+            });
+          } catch (error) {
+            return false;
+          }
+        }),
+        dedicatedStylesheet: Boolean(document.querySelector('link[href$="macro-special.css"]')),
         rowsStacked: Boolean(rr && sr2 && sr2.top >= rr.bottom - 1),
         viewBox: firstSvg ? firstSvg.getAttribute("viewBox") : "",
         factsRightOfSvg: Boolean(sv && fr && fr.left >= sv.right - 1),
@@ -1318,6 +1343,12 @@ async function checkMacroSpecialLayout(send, events, args) {
       }
     });
     if (state.rowWidthRatio < 0.92) problems.push("row width ratio " + state.rowWidthRatio);
+    if (viewport.width === 1280 && Math.abs(state.svgFactsRatio - 1) > 0.05) problems.push("svg/facts ratio " + state.svgFactsRatio);
+    if (Math.abs(state.factValueFont - 15.36) > 0.05) problems.push("fact value font " + state.factValueFont);
+    if (Math.abs(state.factLabelFont - 13.824) > 0.05) problems.push("fact label font " + state.factLabelFont);
+    if (state.navCurrent !== "page") problems.push("macro nav not current");
+    if (!state.activeNavRule) problems.push("macro nav active rule missing");
+    if (!state.dedicatedStylesheet) problems.push("dedicated stylesheet missing");
     if (state.viewBox !== "-63.75 16.25 437.5 237.5") problems.push("viewBox " + state.viewBox);
     if (!state.rowsStacked) problems.push("rows not stacked");
     if (viewport.width === 1280 && !state.factsRightOfSvg) problems.push("facts not right of svg");
@@ -1331,6 +1362,82 @@ async function checkMacroSpecialLayout(send, events, args) {
       (problems.length ? " — " + problems.join("; ") : ""));
   }
   return failures;
+}
+
+async function checkMacroSpecialNavigation(send, events, args) {
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 1280,
+    height: 900,
+    deviceScaleFactor: 1,
+    mobile: false
+  });
+  events.length = 0;
+  await send("Page.navigate", { url: urlFor(args.base, "/#/chapter/macro-14") });
+  const chapterReady = await waitFor(send, `document.readyState === "complete" && document.querySelectorAll(".subject-quick-nav-num").length === 15`);
+  await evaluate(send, `document.documentElement.setAttribute("data-theme", "light")`);
+  await sleep(300);
+  const linkPoint = await evaluate(send, `(() => {
+    const link = Array.from(document.querySelectorAll(".subject-quick-nav-num")).find((el) => el.textContent.trim() === "15");
+    if (!link) return null;
+    const rect = link.getBoundingClientRect();
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  })()`);
+  let clicked = false;
+  if (linkPoint) {
+    await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: linkPoint.x, y: linkPoint.y });
+    await sleep(150);
+    await send("Input.dispatchMouseEvent", { type: "mousePressed", x: linkPoint.x, y: linkPoint.y, button: "left", clickCount: 1 });
+    await send("Input.dispatchMouseEvent", { type: "mouseReleased", x: linkPoint.x, y: linkPoint.y, button: "left", clickCount: 1 });
+    clicked = true;
+  }
+  const ready = await waitFor(send, `location.hash === "#/macro/special" && Boolean(document.querySelector("#macro-special"))`, 20000);
+  await sleep(500);
+  const state = await evaluate(send, `(() => {
+    const nav = document.querySelector('#main-nav a[data-nav="macro"]');
+    const inactive = document.querySelector('#main-nav a[data-nav="investment"]');
+    const tooltip = document.querySelector("#quick-nav-tooltip");
+    const tooltipRect = tooltip ? tooltip.getBoundingClientRect() : null;
+    return {
+      hash: location.hash,
+      skipLink: Boolean(document.querySelector(".skip-link")),
+      macroCurrent: nav ? nav.getAttribute("aria-current") : null,
+      macroColor: nav ? getComputedStyle(nav).color : "",
+      inactiveColor: inactive ? getComputedStyle(inactive).color : "",
+      activeNavRule: Array.from(document.styleSheets).some(function (sheet) {
+        try {
+          return Array.from(sheet.cssRules).some(function (rule) {
+            return rule.selectorText === '.main-nav a[aria-current="page"]' && String(rule.style.color).indexOf('--accent') !== -1;
+          });
+        } catch (error) {
+          return false;
+        }
+      }),
+      tooltipVisible: Boolean(tooltip && !tooltip.hidden && tooltip.classList.contains("is-visible")),
+      tooltipTopLeft: Boolean(tooltipRect && tooltipRect.left < 100 && tooltipRect.top < 100),
+      overflow: document.documentElement.scrollWidth - window.innerWidth
+    };
+  })()`);
+  const errors = events
+    .filter((event) => event.method === "Runtime.exceptionThrown")
+    .map((event) => event.params.exceptionDetails.text)
+    .concat(events.filter((event) => event.method === "Log.entryAdded" && event.params.entry.level === "error").map((event) => (event.params.entry.text || "")));
+  const problems = [];
+  if (!chapterReady) problems.push("chapter quick nav missing");
+  if (!clicked) problems.push("quick nav 15 missing");
+  if (!ready) problems.push("macro special route not reached");
+  if (state.hash !== "#/macro/special") problems.push("hash " + state.hash);
+  if (state.skipLink) problems.push("skip link still present");
+  if (state.macroCurrent !== "page") problems.push("macro nav not current");
+  if (!state.activeNavRule) problems.push("macro nav active rule missing");
+  if (state.tooltipTopLeft) problems.push("ghost tooltip at top-left");
+  if (state.overflow > 1) problems.push("overflow " + state.overflow);
+  if (errors.length) problems.push("console errors: " + errors.join(" | "));
+  if (problems.length) {
+    console.log("FAIL macro special navigation 1280px — " + problems.join("; "));
+    return 1;
+  }
+  console.log("ok   macro special navigation 1280px");
+  return 0;
 }
 
 async function checkReviewLayout(send, events, args) {
@@ -1370,6 +1477,10 @@ async function checkReviewLayout(send, events, args) {
       const scope = document.querySelector(".review-search-scope");
       const tab = document.querySelector(".review-subject-tab");
       const scopeBtn = document.querySelector(".review-search-scope-btn");
+      const actions = document.querySelector(".review-actions");
+      const backupButtons = Array.from(document.querySelectorAll(".review-actions [data-review-export], .review-actions [data-review-import], .review-actions [data-review-clear]"));
+      const reviewScore = document.querySelector(".review-practice-toolbar .past-exam-score");
+      const answersReset = document.querySelector(".review-practice-toolbar [data-review-answers-reset]");
       const rect = (el) => el ? el.getBoundingClientRect() : null;
       const css = (el) => el ? getComputedStyle(el) : null;
       const t = css(tab);
@@ -1394,6 +1505,12 @@ async function checkReviewLayout(send, events, args) {
         scopePadding: s ? s.padding : "",
         tabFont: t ? t.fontSize : "",
         scopeFont: s ? s.fontSize : "",
+        backupLabels: backupButtons.map((button) => button.textContent.trim()),
+        backupInput: Boolean(document.querySelector("[data-review-import-input]")),
+        backupInHero: Boolean(actions && actions.closest(".review-hero-side")),
+        answersReset: Boolean(answersReset),
+        answersResetText: answersReset ? answersReset.textContent.trim() : "",
+        answersResetRightOfScore: Boolean(rect(reviewScore) && rect(answersReset) && rect(answersReset).left >= rect(reviewScore).right - 1),
         overflow: document.documentElement.scrollWidth - window.innerWidth,
         katexErrors: document.querySelectorAll(".katex-error").length
       };
@@ -1413,6 +1530,12 @@ async function checkReviewLayout(send, events, args) {
     if (!state.samePadding) problems.push("padding " + state.tabPadding + " vs " + state.scopePadding);
     if (!state.sameFontSize) problems.push("font " + state.tabFont + " vs " + state.scopeFont);
     if (!state.sameRadius) problems.push("radius mismatch");
+    if (state.backupLabels.join("|") !== "匯出複習題|匯入複習題|清空複習題") problems.push("backup buttons " + state.backupLabels.join("|"));
+    if (!state.backupInput) problems.push("backup input missing");
+    if (!state.backupInHero) problems.push("backup actions not in hero side");
+    if (!state.answersReset) problems.push("answers reset missing");
+    if (state.answersReset && state.answersResetText !== "全部未答" && state.answersResetText !== "恢復已答") problems.push("answers reset text " + state.answersResetText);
+    if (state.answersReset && !state.answersResetRightOfScore) problems.push("answers reset not right of score");
     if (state.overflow > 1) problems.push("overflow " + state.overflow);
     if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
     if (errors.length) problems.push("console errors: " + errors.join(" | "));
@@ -1421,6 +1544,113 @@ async function checkReviewLayout(send, events, args) {
       (problems.length ? " — " + problems.join("; ") : ""));
   }
   return failures;
+}
+
+async function checkReviewBackup(send, events, args) {
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 1280,
+    height: 1000,
+    deviceScaleFactor: 1,
+    mobile: false
+  });
+  events.length = 0;
+  await send("Page.navigate", { url: urlFor(args.base, "/#/review") });
+  const ready = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector("[data-review-export]")) && Boolean(document.querySelector("[data-review-import]"))`, 20000);
+  const problems = [];
+  if (!ready) problems.push("buttons missing");
+  await evaluate(send, `window.confirm = function () { return true; };`);
+  await evaluate(send, `(() => {
+    const all = document.querySelector('[data-review-subject="all"]');
+    if (all) all.click();
+    const input = document.querySelector("#review-search-input");
+    if (input && input.value) {
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+      setter.call(input, "");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    return true;
+  })()`);
+  await sleep(300);
+  const key = "exam::107Q3-investment-04";
+  const hasItem = await evaluate(send, `Boolean(document.querySelector('[data-review-remove=${JSON.stringify(key)}]'))`);
+  if (hasItem) {
+    await evaluate(send, `document.querySelector('[data-review-remove=${JSON.stringify(key)}]').click()`);
+    await waitFor(send, `!document.querySelector('[data-review-select=${JSON.stringify(key)}]')`, 5000);
+  }
+  const payload = JSON.stringify({
+    format: "analyst-review-backup",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    count: 1,
+    items: [{ key: key, type: "choice", addedAt: Date.now() }]
+  });
+  const dispatched = await evaluate(send, `(() => {
+    const input = document.querySelector("[data-review-import-input]");
+    if (!input) return false;
+    const file = new File([${JSON.stringify(payload)}], "review-backup-test.json", { type: "application/json" });
+    const transfer = new DataTransfer();
+    transfer.items.add(file);
+    input.files = transfer.files;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    return true;
+  })()`);
+  if (!dispatched) problems.push("import input missing");
+  const imported = await waitFor(send, `Boolean(document.querySelector('[data-review-select=${JSON.stringify(key)}]'))`, 10000);
+  if (!imported) problems.push("import did not add item");
+  const importToast = await waitFor(send, `document.getElementById("toast") && document.getElementById("toast").textContent.indexOf("已匯入") !== -1`, 5000);
+  if (!importToast) problems.push("import toast missing");
+  await send("Page.reload", { ignoreCache: true });
+  const persisted = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector('[data-review-select=${JSON.stringify(key)}]'))`, 20000);
+  if (!persisted) problems.push("imported item did not persist after reload");
+  const exportState = await evaluate(send, `(async () => {
+    const originalCreate = URL.createObjectURL;
+    const originalClick = HTMLAnchorElement.prototype.click;
+    let blob = null;
+    let name = "";
+    URL.createObjectURL = function (value) {
+      blob = value;
+      return "blob:review-backup-test";
+    };
+    HTMLAnchorElement.prototype.click = function () {
+      name = this.download;
+    };
+    try {
+      document.querySelector("[data-review-export]").click();
+      const text = blob ? await blob.text() : "";
+      let data = null;
+      try {
+        data = JSON.parse(text);
+      } catch (error) {
+        data = null;
+      }
+      return {
+        name: name,
+        format: data && data.format,
+        hasKey: Boolean(data && Array.isArray(data.items) && data.items.some(function (item) { return item.key === ${JSON.stringify(key)}; }))
+      };
+    } finally {
+      URL.createObjectURL = originalCreate;
+      HTMLAnchorElement.prototype.click = originalClick;
+    }
+  })()`);
+  if (exportState.format !== "analyst-review-backup") problems.push("export format " + exportState.format);
+  if (!exportState.name || exportState.name.indexOf("analyst-review-backup-") !== 0) problems.push("export filename " + exportState.name);
+  if (!exportState.hasKey) problems.push("export missing item");
+  await evaluate(send, `window.confirm = function () { return true; };`);
+  await evaluate(send, `document.querySelector('[data-review-remove=${JSON.stringify(key)}]') ? document.querySelector('[data-review-remove=${JSON.stringify(key)}]').click() : null`);
+  const cleaned = await waitFor(send, `!document.querySelector('[data-review-select=${JSON.stringify(key)}]')`, 5000);
+  if (!cleaned) problems.push("cleanup failed");
+  const errors = events
+    .filter((event) => event.method === "Runtime.exceptionThrown")
+    .map((event) => event.params.exceptionDetails.text)
+    .concat(events.filter((event) => event.method === "Log.entryAdded" && event.params.entry.level === "error").map((event) => (event.params.entry.text || "")));
+  if (errors.length) problems.push("console errors: " + errors.join(" | "));
+  if (problems.length) {
+    console.log("FAIL review backup — " + problems.join("; "));
+    return 1;
+  }
+  console.log("ok   review backup");
+  return 0;
 }
 
 async function checkReviewSearchScope(send, events, args) {
@@ -1572,6 +1802,74 @@ async function checkAllSearchResults(send, events, args, names) {
     if (state.status.indexOf("顯示前") !== -1) problems.push("status still capped");
     if (state.overflow > 1) problems.push("overflow " + state.overflow);
     if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
+    if (config.name === "past") {
+      const searchSelection = await evaluate(send, `(() => {
+        const active = document.querySelector("#past-exam-search-results .past-exam-search-result.is-active");
+        const stem = document.querySelector("#past-exam-panel .past-exam-stem");
+        return {
+          activeCount: document.querySelectorAll("#past-exam-search-results .past-exam-search-result.is-active").length,
+          activeId: active ? active.dataset.pastOpen : "",
+          panelText: stem ? stem.textContent.trim() : ""
+        };
+      })()`);
+      if (searchSelection.activeCount !== 1) problems.push("search active count " + searchSelection.activeCount);
+      if (!searchSelection.activeId) problems.push("search active id missing");
+      await evaluate(send, `document.querySelector(${JSON.stringify(inputSelector)}).dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", code: "ArrowDown", bubbles: true, cancelable: true }))`);
+      await sleep(300);
+      const searchArrowDown = await evaluate(send, `(() => {
+        const active = document.querySelector("#past-exam-search-results .past-exam-search-result.is-active");
+        const stem = document.querySelector("#past-exam-panel .past-exam-stem");
+        return {
+          activeCount: document.querySelectorAll("#past-exam-search-results .past-exam-search-result.is-active").length,
+          activeId: active ? active.dataset.pastOpen : "",
+          panelText: stem ? stem.textContent.trim() : ""
+        };
+      })()`);
+      if (searchArrowDown.activeCount !== 1) problems.push("search arrow active count " + searchArrowDown.activeCount);
+      if (searchArrowDown.activeId === searchSelection.activeId) problems.push("search arrow did not move");
+      if (searchArrowDown.panelText === searchSelection.panelText) problems.push("search arrow panel did not move");
+      await evaluate(send, `document.querySelector(${JSON.stringify(inputSelector)}).dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", code: "ArrowUp", bubbles: true, cancelable: true }))`);
+      await sleep(300);
+      const searchArrowUp = await evaluate(send, `(() => {
+        const active = document.querySelector("#past-exam-search-results .past-exam-search-result.is-active");
+        return { activeId: active ? active.dataset.pastOpen : "" };
+      })()`);
+      if (searchArrowUp.activeId !== searchSelection.activeId) problems.push("search arrow up did not return");
+
+      const previousYear = await evaluate(send, `(() => {
+        const active = document.querySelector('[data-practice-year].is-active');
+        return active ? active.dataset.practiceYear : "all";
+      })()`);
+      await evaluate(send, `(() => {
+        const all = document.querySelector('[data-practice-year="all"]');
+        if (all) all.click();
+      })()`);
+      await waitFor(send, `document.querySelector('[data-practice-year="all"]').classList.contains("is-active") && !document.querySelector("#past-exam-filter-rows").classList.contains("is-loading")`, 5000);
+      await evaluate(send, `(() => {
+        const input = document.querySelector(${JSON.stringify(inputSelector)});
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+        setter.call(input, "收歛");
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      })()`);
+      const variantFound = await waitFor(send, `Array.from(document.querySelectorAll(${JSON.stringify(resultSelector)})).some((button) => button.dataset.pastOpen === "109Q2-investment-26")`, 15000);
+      const variantState = await evaluate(send, `({
+        count: document.querySelectorAll(${JSON.stringify(resultSelector)}).length,
+        query: document.querySelector(${JSON.stringify(inputSelector)}).value,
+        status: document.querySelector(${JSON.stringify(statusSelector)}).textContent.trim()
+      })`);
+      if (!variantFound) problems.push("variant 收歛 not found");
+      if (variantState.query !== "收歛") problems.push("variant query " + variantState.query);
+      if (variantState.count !== 1) problems.push("variant count " + variantState.count);
+      if (!/^1\/\d+$/.test(variantState.status)) problems.push("variant status " + variantState.status);
+      console.log((variantFound && variantState.count === 1 ? "ok  " : "FAIL") + " all fuzzy results variant 收歛 " + variantState.count);
+      if (previousYear) {
+        await evaluate(send, `(() => {
+          const button = document.querySelector('[data-practice-year="${previousYear}"]');
+          if (button) button.click();
+        })()`);
+        await waitFor(send, `document.querySelector('[data-practice-year="${previousYear}"]').classList.contains("is-active") && !document.querySelector("#past-exam-filter-rows").classList.contains("is-loading")`, 5000);
+      }
+    }
     if (problems.length) failures += 1;
     console.log((problems.length ? "FAIL" : "ok  ") + " all fuzzy results " + route + " " + state.count +
       (problems.length ? " — " + problems.join("; ") : ""));
@@ -2011,6 +2309,195 @@ async function checkHoverTooltipDelay(send, events, args) {
       (problems.length ? " — " + problems.join("; ") : ""));
   }
   return failed;
+}
+
+async function checkMockExam(send, events, args) {
+  const problems = [];
+  await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false });
+  await send("Page.navigate", { url: urlFor(args.base, "/#/past-exams?year=115") });
+  await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector("[data-practice-mock-toggle]"))`);
+  await evaluate(send, `(() => { try { localStorage.removeItem("analyst-past-exam-mock-progress-v1"); } catch (error) {} })()`);
+  await send("Page.reload", { ignoreCache: true });
+  await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector("[data-practice-mock-toggle]"))`);
+  await evaluate(send, `document.querySelector("[data-practice-mock-toggle]").click()`);
+  const ready = await waitFor(send, `document.querySelectorAll("[data-practice-mock-set]").length === 20 && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 35`, 30000);
+  if (!ready) problems.push("mock mode not ready");
+  const initial = await evaluate(send, `({
+    sets: Array.from(document.querySelectorAll("[data-practice-mock-set]")).map((button) => button.textContent.replace(/\\s+/g, " ").trim()),
+    sidebar: document.querySelectorAll("#past-exam-search-results [data-past-open]").length,
+    summary: (document.querySelector("#past-exam-filter-summary") || {}).textContent || "",
+    score: (document.querySelector(".past-exam-score") || {}).textContent || "",
+    topicsHidden: Boolean(document.querySelector("[data-practice-topics-toggle]") && document.querySelector("[data-practice-topics-toggle]").hidden),
+    overview: (() => { const node = document.querySelector(".past-exam-overview"); return node ? getComputedStyle(node).display : ""; })(),
+    button: (document.querySelector("[data-practice-mock-toggle]") || {}).textContent || ""
+  })`);
+  if (initial.sets.length !== 20) problems.push("set count " + initial.sets.length);
+  if (initial.sets.some((text) => text.indexOf("35") !== -1)) problems.push("set count label " + initial.sets.join(" | "));
+  if (initial.sidebar !== 35) problems.push("sidebar " + initial.sidebar);
+  if (initial.summary.indexOf("35/35") === -1 || initial.summary.indexOf("模擬考第 1 場") === -1) problems.push("summary " + initial.summary);
+  if (initial.score.indexOf("已答 0 / 35") === -1) problems.push("initial score " + initial.score);
+  if (!initial.topicsHidden) problems.push("topics not hidden");
+  if (initial.overview !== "none") problems.push("overview " + initial.overview);
+  if (initial.button.trim() !== "退出模擬考") problems.push("button " + initial.button.trim());
+
+  const setQuestionIds = [];
+  for (let index = 0; index < 20; index += 1) {
+    await evaluate(send, `document.querySelectorAll("[data-practice-mock-set]")[${index}].click()`);
+    await sleep(150);
+    const ids = await evaluate(send, `Array.from(document.querySelectorAll("#past-exam-search-results [data-past-open]")).map((button) => button.dataset.pastOpen)`);
+    setQuestionIds.push.apply(setQuestionIds, ids);
+  }
+  const uniqueIds = new Set(setQuestionIds);
+  const typeIds = await evaluate(send, `(() => {
+    const types = window.PAST_EXAM_TYPES && window.PAST_EXAM_TYPES.byQuestion ? window.PAST_EXAM_TYPES.byQuestion : null;
+    if (!types) return null;
+    return ${JSON.stringify(setQuestionIds)}.map((id) => types[id] || "");
+  })()`);
+  const uniqueTypes = typeIds ? new Set(typeIds) : new Set();
+  const typeMapCount = await evaluate(send, `window.PAST_EXAM_TYPES && window.PAST_EXAM_TYPES.byQuestion ? Object.keys(window.PAST_EXAM_TYPES.byQuestion).length : 0`);
+  if (typeMapCount !== 3710) problems.push("type map count " + typeMapCount);
+  if (setQuestionIds.length !== 700) problems.push("total questions " + setQuestionIds.length);
+  if (uniqueIds.size !== 700) problems.push("unique questions " + uniqueIds.size);
+  if (!typeIds) problems.push("type map missing");
+  else if (uniqueTypes.size !== 700) problems.push("unique types " + uniqueTypes.size);
+
+  await evaluate(send, `document.querySelectorAll("[data-practice-mock-set]")[0].click()`);
+  await sleep(200);
+  await evaluate(send, `document.dispatchEvent(new KeyboardEvent("keydown", { key: "1", code: "Digit1", bubbles: true, cancelable: true }))`);
+  await sleep(250);
+  const keyboard = await evaluate(send, `({
+    progress: (document.querySelector(".past-exam-progress-text") || {}).textContent || "",
+    score: (document.querySelector(".past-exam-score") || {}).textContent || "",
+    answered: document.querySelectorAll("#past-exam-search-results .past-exam-search-result.is-answered").length
+  })`);
+  if (keyboard.progress.indexOf("2 / 35") === -1) problems.push("keyboard progress " + keyboard.progress);
+  if (keyboard.score.indexOf("已答 1 / 35") === -1) problems.push("keyboard score " + keyboard.score);
+  if (keyboard.answered !== 1) problems.push("keyboard answered " + keyboard.answered);
+
+  await evaluate(send, `document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", code: "ArrowUp", bubbles: true, cancelable: true }))`);
+  await sleep(200);
+  const arrowUp = await evaluate(send, `(document.querySelector(".past-exam-progress-text") || {}).textContent || ""`);
+  if (arrowUp.indexOf("1 / 35") === -1) problems.push("arrow up " + arrowUp);
+  await evaluate(send, `document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", code: "ArrowDown", bubbles: true, cancelable: true }))`);
+  await sleep(200);
+  const arrowDown = await evaluate(send, `(document.querySelector(".past-exam-progress-text") || {}).textContent || ""`);
+  if (arrowDown.indexOf("2 / 35") === -1) problems.push("arrow down " + arrowDown);
+
+  const wrongLetter = await evaluate(send, `(() => {
+    const id = document.querySelector("#past-exam-search-results .past-exam-search-result.is-active") ? document.querySelector("#past-exam-search-results .past-exam-search-result.is-active").dataset.pastOpen : "";
+    const data = window.PAST_EXAMS_FULL || window.PAST_EXAMS;
+    const question = id && data && Array.isArray(data.questions) ? data.questions.find((item) => item.id === id) : null;
+    return question ? ("ABCD".split("").find((letter) => !question.answer.includes(letter)) || "") : "";
+  })()`);
+  if (wrongLetter) {
+    await evaluate(send, `document.querySelector('[data-practice-option="${wrongLetter}"]').click()`);
+  } else {
+    await evaluate(send, `(() => { const button = document.querySelector("[data-practice-option]"); if (button) button.click(); })()`);
+  }
+  await sleep(200);
+  const selected = await evaluate(send, `({
+    score: (document.querySelector(".past-exam-score") || {}).textContent || "",
+    answered: document.querySelectorAll("#past-exam-search-results .past-exam-search-result.is-answered").length
+  })`);
+  if (selected.score.indexOf("已答 2 / 35") === -1) problems.push("selected score " + selected.score);
+  if (selected.answered !== 2) problems.push("answered sidebar " + selected.answered);
+
+  await evaluate(send, `(() => { const button = document.querySelector("[data-practice-submit]"); if (button) button.click(); })()`);
+  await sleep(600);
+  const submitted = await evaluate(send, `({
+    feedback: Boolean(document.querySelector(".past-exam-feedback")),
+    score: (document.querySelector(".past-exam-score") || {}).textContent || ""
+  })`);
+  if (!submitted.feedback) problems.push("feedback missing");
+  if (submitted.score.indexOf("已答 2 / 35") === -1) problems.push("submitted score " + submitted.score);
+
+  const wrongButton = await evaluate(send, `(() => {
+    const button = document.querySelector("[data-practice-wrong-open]");
+    return button ? { count: Number((button.querySelector("strong") || {}).textContent || 0), text: button.textContent.trim() } : null;
+  })()`);
+  if (wrongLetter && !wrongButton) problems.push("wrong button missing");
+  if (wrongButton && wrongButton.count > 0) {
+    await evaluate(send, `document.querySelector("[data-practice-wrong-open]").click()`);
+    await sleep(250);
+    const wrongView = await evaluate(send, `({
+      sidebar: document.querySelectorAll("#past-exam-search-results [data-past-open]").length,
+      wrongMarks: document.querySelectorAll("#past-exam-search-results .past-exam-search-result.is-wrong").length,
+      bar: (document.querySelector(".past-exam-wrong-bar") || {}).textContent || "",
+      close: Boolean(document.querySelector("[data-practice-wrong-close]")),
+      score: (document.querySelector(".past-exam-score") || {}).textContent || "",
+      progress: (document.querySelector(".past-exam-progress-text") || {}).textContent || "",
+      barInsideList: Boolean(document.querySelector("#past-exam-search-results .past-exam-wrong-bar")),
+      slotBeforeList: (() => {
+        const slot = document.querySelector("#past-exam-wrong-slot");
+        const list = document.querySelector("#past-exam-search-results");
+        return Boolean(slot && list && (slot.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING));
+      })()
+    })`);
+    if (wrongView.sidebar !== wrongButton.count) problems.push("wrong sidebar " + wrongView.sidebar + " vs " + wrongButton.count);
+    if (wrongView.wrongMarks !== wrongButton.count) problems.push("wrong marks " + wrongView.wrongMarks + " vs " + wrongButton.count);
+    if (wrongView.bar.indexOf("答錯題目") === -1) problems.push("wrong bar " + wrongView.bar);
+    if (!wrongView.close) problems.push("wrong close missing");
+    if (wrongView.barInsideList) problems.push("wrong bar inside question list");
+    if (!wrongView.slotBeforeList) problems.push("wrong slot not before question list");
+    if (wrongView.score.indexOf("已答 " + wrongButton.count + " / " + wrongButton.count) === -1) problems.push("wrong view score " + wrongView.score);
+    if (wrongView.score.indexOf("答對 0") === -1) problems.push("wrong view correct count " + wrongView.score);
+    if (wrongView.score.indexOf("答錯 " + wrongButton.count) === -1) problems.push("wrong view wrong count " + wrongView.score);
+    if (wrongView.progress.indexOf("/ " + wrongButton.count) === -1) problems.push("wrong view progress " + wrongView.progress);
+    await evaluate(send, `document.querySelector("[data-practice-wrong-close]").click()`);
+    await sleep(250);
+    const wrongClosed = await evaluate(send, `({
+      sidebar: document.querySelectorAll("#past-exam-search-results [data-past-open]").length,
+      bar: Boolean(document.querySelector(".past-exam-wrong-bar"))
+    })`);
+    if (wrongClosed.sidebar !== 35) problems.push("wrong close sidebar " + wrongClosed.sidebar);
+    if (wrongClosed.bar) problems.push("wrong bar still visible");
+  }
+
+  await evaluate(send, `document.querySelectorAll("[data-practice-mock-set]")[1].click()`);
+  await sleep(200);
+  const second = await evaluate(send, `({
+    sidebar: document.querySelectorAll("#past-exam-search-results [data-past-open]").length,
+    summary: (document.querySelector("#past-exam-filter-summary") || {}).textContent || "",
+    score: (document.querySelector(".past-exam-score") || {}).textContent || "",
+    active: (document.querySelector("[data-practice-mock-set].is-active") || {}).textContent || ""
+  })`);
+  if (second.sidebar !== 35) problems.push("second sidebar " + second.sidebar);
+  if (second.summary.indexOf("模擬考第 2 場") === -1) problems.push("second summary " + second.summary);
+  if (second.score.indexOf("已答 0 / 35") === -1) problems.push("second score " + second.score);
+  if (second.active.indexOf("第 2 場") === -1) problems.push("second active " + second.active);
+
+  await evaluate(send, `document.querySelector('[data-practice-mode="browse"]').click()`);
+  await sleep(200);
+  const browseClosed = await evaluate(send, `({
+    button: (document.querySelector("[data-practice-score-toggle]") || {}).textContent || "",
+    visible: Boolean(document.querySelector(".past-exam-score"))
+  })`);
+  if (browseClosed.button.trim() !== "計分") problems.push("score button " + browseClosed.button.trim());
+  if (browseClosed.visible) problems.push("score visible before toggle");
+  await evaluate(send, `document.querySelector("[data-practice-score-toggle]").click()`);
+  await sleep(200);
+  const browseOpen = await evaluate(send, `({
+    button: (document.querySelector("[data-practice-score-toggle]") || {}).textContent || "",
+    score: (document.querySelector(".past-exam-score") || {}).textContent || ""
+  })`);
+  if (browseOpen.button.trim() !== "收起計分") problems.push("score button open " + browseOpen.button.trim());
+  if (browseOpen.score.indexOf("已答 0 / 35") === -1) problems.push("browse score " + browseOpen.score);
+
+  await evaluate(send, `document.querySelector("[data-practice-mock-toggle]").click()`);
+  await sleep(300);
+  const exited = await evaluate(send, `({
+    sets: document.querySelectorAll("[data-practice-mock-set]").length,
+    years: document.querySelectorAll("[data-practice-year]").length,
+    sidebar: document.querySelectorAll("#past-exam-search-results [data-past-open]").length,
+    overview: (() => { const node = document.querySelector(".past-exam-overview"); return node ? getComputedStyle(node).display : ""; })()
+  })`);
+  if (exited.sets !== 0) problems.push("mock sets after exit " + exited.sets);
+  if (exited.years < 9) problems.push("year chips after exit " + exited.years);
+  if (exited.sidebar < 1) problems.push("normal sidebar after exit " + exited.sidebar);
+  if (exited.overview === "none") problems.push("overview still hidden");
+
+  console.log((problems.length ? "FAIL" : "ok  ") + " mock exam" + (problems.length ? " — " + problems.join("; ") : ""));
+  return problems.length ? 1 : 0;
 }
 
 async function checkAnswersReset(send, events, args) {
@@ -2487,10 +2974,12 @@ async function main() {
     }
     if (args.only.indexOf("review") !== -1 || args.only.indexOf("review-search") !== -1) {
       failed += await checkReviewLayout(send, events, args);
+      failed += await checkReviewBackup(send, events, args);
       failed += await checkReviewSearchScope(send, events, args);
     }
     if (args.only.indexOf("macro-special") !== -1) {
       failed += await checkMacroSpecialLayout(send, events, args);
+      failed += await checkMacroSpecialNavigation(send, events, args);
     }
     const allResultScopes = [];
     if (args.only.indexOf("past-exams") !== -1 || args.only.indexOf("past-search") !== -1 || args.only.indexOf("past-exam") !== -1) {
@@ -2502,6 +2991,11 @@ async function main() {
     if (allResultScopes.length) {
       failed += await checkAllSearchResults(send, events, args, allResultScopes);
       failed += await checkExamTopicRanking(send, events, args, allResultScopes);
+    }
+    if (args.only.some(function (name) {
+      return name === "past-search" || name === "past-exams" || name === "mock-exam";
+    })) {
+      failed += await checkMockExam(send, events, args);
     }
     if (args.only.some(function (name) {
       return name === "chapter" || name === "subject" || name.indexOf("quick-nav") !== -1;
@@ -3013,6 +3507,7 @@ async function main() {
   failed += await checkAllSearchResults(send, events, args);
   failed += await checkExamTopicRanking(send, events, args);
   failed += await checkMacroSpecialLayout(send, events, args);
+  failed += await checkMacroSpecialNavigation(send, events, args);
   failed += await checkReviewLayout(send, events, args);
   failed += await checkReviewSearchScope(send, events, args);
   if (!args.only || args.only.some(function (name) {

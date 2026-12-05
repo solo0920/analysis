@@ -1783,7 +1783,106 @@ window.INVESTMENT_SUBJECT = {
           formula: "股票報酬率 = 股利收益率 + 資本利得率"
         },
         {
-          title: "學習重點 4：交易制度與實務",
+          title: "學習重點 4：高登成長模型（Gordon Growth Model）",
+          body: [
+            String.raw`高登成長模型（Gordon Growth Model, GGM）是股利折現模型（DDM）的固定成長特例：假設股利以固定速率 \(g\) 永續成長，且要求報酬率 \(k\) 大於 \(g\)，則股票內含價值為下一期股利 \(D_1\) 除以 \(k-g\)。`,
+            String.raw`模型的核心是「下一期股利」而非「當期股利」：\(P_0=\frac{D_1}{k-g}=\frac{D_0(1+g)}{k-g}\)。若題目給 \(D_0\)，要先乘上 \((1+g)\)；若給 \(E_1\)、保留率 \(b\) 與 \(\text{ROE}\)，則可用 \(g=b\times\text{ROE}\) 展開成盈餘基礎的估值公式。`,
+            String.raw`使用前提：股利固定成長、\(k>g\)、\(\text{ROE}\) 與保留率可維持長期穩定；若成長率接近或高於 \(k\)，公式會失去經濟意義。`
+          ],
+          table: {
+            title: "高登成長模型參數代號總表",
+            columns: ["代號", "英文全稱", "中文名稱", "單位／性質", "備註與易混淆提醒"],
+            rows: [
+              [String.raw`\(P_0\)`, "Intrinsic Value / Market Price", "股票內含價值（合理股價）", "金額（元）", "模型最終要求出的目標價格。"],
+              [String.raw`\(D_0\)`, "Current Dividend", "當期（已發放）每股股利", "金額（元）", "過去一年已發放的現金股利。"],
+              [String.raw`\(D_1\)`, "Expected Next Dividend", "預期下一期每股股利", "金額（元）", "計算 \(P_0\) 的分子要用 \(D_1\)，不可用 \(D_0\)。"],
+              [String.raw`\(E_0\)`, "Current Earnings per Share", "當期每股盈餘（EPS）", "金額（元）", "損益表上的流量概念。"],
+              [String.raw`\(E_1\)`, "Expected Next Earnings per Share", "預期下一期每股盈餘", "金額（元）", "由期初淨值 \(B_0\) 乘上 ROE 賺得。"],
+              [String.raw`\(B_0\)`, "Book Value of Equity per Share", "當期（期初）每股帳面價值／淨值", "金額（元）", "資產負債表上的存量概念。"],
+              [String.raw`\(B_1\)`, "Expected Next Book Value", "預期下一期（期末）每股淨值", "金額（元）", "加上保留盈餘後的期末淨值。"],
+              [String.raw`\(k\)`, "Required Rate of Return", "要求報酬率（權益資金成本）", "百分比（%）", "常寫作 \(r\) 或 \(r_e\)，可用 CAPM 求出。"],
+              [String.raw`\(g\)`, "Constant Growth Rate", "永續成長率（股利／資本利得成長率）", "百分比（%）", "必須符合 \(k>g\)，模型才成立。"],
+              [String.raw`\(b\)`, "Retention Ratio (Plowback Ratio)", "盈餘保留率", "百分比（%）", "留在公司內部再投資的比例。"],
+              [String.raw`\(d\)`, "Dividend Payout Ratio", "股利發放率", "百分比（%）", "盈餘拿出來發放股利的比例。"],
+              [String.raw`\(\text{ROE}\)`, "Return on Equity", "股東權益報酬率", "百分比（%）", "保留盈餘再投資的獲利能力。"]
+            ],
+            note: "下標 0 代表當期／期初，下標 1 代表預期下一期／期末。"
+          },
+          subsections: [
+            {
+              title: "一、基本股價估值公式（Core Valuation）",
+              body: [
+                String.raw`已知下一期股利 \(D_1\)：`,
+                String.raw`已知當期股利 \(D_0\)：`
+              ],
+              formula: String.raw`\begin{gathered}P_0=\frac{D_1}{k-g}\\P_0=\frac{D_0(1+g)}{k-g}\end{gathered}`
+            },
+            {
+              title: "二、報酬率拆解公式（Return Decomposition）",
+              body: [
+                String.raw`要求報酬率可拆成預期股利殖利率與資本利得率；在固定成長下，資本利得率等於股利成長率 \(g\)。`
+              ],
+              formula: String.raw`\begin{gathered}k=\frac{D_1}{P_0}+g\\\frac{D_1}{P_0}=k-g\end{gathered}`
+            },
+            {
+              title: "三、盈餘分配與永續成長率（Retention & Growth）",
+              body: [
+                String.raw`保留率 \(b\) 與發放率 \(d\) 合計為 1；保留盈餘再投資後，永續成長率為 \(g=b\times\text{ROE}\)。`
+              ],
+              formula: String.raw`\begin{gathered}b+d=1\quad\Longleftrightarrow\quad d=1-b\\g=b\times\text{ROE}=(1-d)\times\text{ROE}\end{gathered}`
+            },
+            {
+              title: "四、跨期財務數據推演（t=0 → t=1）",
+              body: [
+                String.raw`由 \(D_0\)、\(E_1\)、\(B_0\) 推導下一期股利、盈餘與淨值。`
+              ],
+              formula: String.raw`\begin{gathered}D_1=D_0(1+g)=E_1\times d=E_1(1-b)\\E_1=B_0\times\text{ROE}=E_0(1+g)\\B_1=B_0+E_1b=B_0(1+g)\end{gathered}`
+            },
+            {
+              title: "五、進階展開公式（考試常考的終極合併式）",
+              body: [
+                String.raw`把 \(D_1=E_1(1-b)\)、\(g=b\times\text{ROE}\) 代入 \(P_0=D_1/(k-g)\)，可得盈餘基礎、淨值基礎與 P/B 的理論公式。`
+              ],
+              formula: String.raw`\begin{gathered}P_0=\frac{E_1(1-b)}{k-b\times\text{ROE}}\\P_0=\frac{B_0\times\text{ROE}\times(1-b)}{k-b\times\text{ROE}}\\\frac{P_0}{B_0}=\frac{\text{ROE}\times(1-b)}{k-b\times\text{ROE}}\end{gathered}`
+            },
+            {
+              title: "六、考試提醒與易錯點",
+              body: [
+                String.raw`分子要用 \(D_1\)，不是 \(D_0\)；題目給 \(D_0\) 時先乘 \((1+g)\)。`,
+                String.raw`\(k\) 必須大於 \(g\)；若 \(g\ge k\)，公式不成立。`,
+                String.raw`\(g=b\times\text{ROE}\) 是永續成長率；保留率越高，成長率越高，但發放股利越少。`,
+                String.raw`本益比與股價淨值比可用 \(E_1\)、\(B_0\) 展開；\(\text{ROE}\) 與 \(b\) 的組合決定成長與估值。`
+              ],
+              formula: String.raw`\begin{gathered}\frac{P_0}{E_1}=\frac{1-b}{k-b\times\text{ROE}}\\k=R_f+\beta(R_m-R_f)\end{gathered}`
+            }
+          ],
+          terms: [
+            ["高登成長模型（GGM）", String.raw`股利以固定速率永續成長的股票評價模型，\(P_0=D_1/(k-g)\)。`],
+            [String.raw`內含價值（\(P_0\)）`, "模型估算的合理股價。"],
+            [String.raw`當期股利（\(D_0\)）`, "已發放的每股股利。"],
+            [String.raw`預期下一期股利（\(D_1\)）`, String.raw`\(D_0(1+g)\)，也是 \(P_0\) 公式的分子。`],
+            ["要求報酬率（k）", "投資人持有股票要求的最低報酬，常以 CAPM 估計。"],
+            ["永續成長率（g）", "股利與盈餘的長期固定成長率，必須小於 k。"],
+            ["盈餘保留率（b）", "盈餘留在公司再投資的比例。"],
+            ["股利發放率（d）", "盈餘用於發放股利的比例，d = 1 − b。"],
+            ["股東權益報酬率（ROE）", "公司以股東權益創造盈餘的效率。"],
+            [String.raw`每股帳面價值（\(B_0\)）`, "期初每股淨值。"],
+            [String.raw`預期下一期盈餘（\(E_1\)）`, String.raw`\(B_0\times\text{ROE}\)。`],
+            ["股價淨值比（P/B）", String.raw`\(P_0/B_0\)，固定成長下為 \(\text{ROE}(1-b)/(k-b\times\text{ROE})\)。`]
+          ],
+          points: [
+            "高登模型是 DDM 的固定成長特例，成立條件是 k > g。",
+            String.raw`\(P_0\) 的分子是 \(D_1\)，不是 \(D_0\)；題目給 \(D_0\) 要先乘 \((1+g)\)。`,
+            "g = b × ROE；保留率越高，成長率越高，但現金股利發放越少。",
+            String.raw`\(B_1=B_0(1+g)\)；\(E_1=B_0\times\text{ROE}\)。`,
+            String.raw`\(P_0/E_1=(1-b)/(k-b\times\text{ROE})\)；\(P_0/B_0=\text{ROE}(1-b)/(k-b\times\text{ROE})\)。`,
+            String.raw`k 可用 CAPM：\(k=R_f+\beta(R_m-R_f)\)。`
+          ],
+          memory: String.raw`高登看永續：分子 \(D_1\)、分母 \(k-g\)；成長 \(g=b\times\text{ROE}\)，估值 \(P_0=D_1/(k-g)\)。`,
+          formula: String.raw`P_0=\frac{D_1}{k-g}`
+        },
+        {
+          title: "學習重點 5：交易制度與實務",
           body: [
             "證券交易制度涵蓋開戶、委託、撮合、成交、交割與結算。集中市場由證券交易所撮合，店頭市場由證券商議價；投資人下單前要確認交易單位、價格別、有效期限與交割義務。",
             "信用交易讓投資人融資買進或融券賣出，會放大槓桿與損失；當日沖銷則在同一交易日買進並賣出同一證券。漲跌幅限制、注意股票與處置措施是市場風險控管工具，交易成本則包括手續費、交易稅與滑價。",

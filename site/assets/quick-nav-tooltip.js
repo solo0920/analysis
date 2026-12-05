@@ -118,8 +118,12 @@
   document.addEventListener("focusin", function (event) {
     const target = event.target && event.target.closest ? event.target : null;
     const link = target ? target.closest("[data-tooltip]") : null;
-    if (link) schedule(link);
+    if (link && link.matches(":focus-visible")) schedule(link);
   });
+
+  document.addEventListener("pointerdown", function () {
+    hide(true);
+  }, true);
 
   document.addEventListener("focusout", function (event) {
     const target = event.target && event.target.closest ? event.target : null;
@@ -134,5 +138,8 @@
   }, { passive: true });
   window.addEventListener("resize", function () {
     hide(false);
+  });
+  window.addEventListener("hashchange", function () {
+    hide(true);
   });
 })();

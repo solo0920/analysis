@@ -83,6 +83,7 @@ PDI &= PI - T_p = C + S
 
   "investment-08::學習重點 2：股票評價": { tex: String.raw`P_0 = \frac{D_1}{r-g}`, note: "D₁ 為下一期股利；r > g；股利固定成長。" },
   "investment-08::學習重點 3：股票報酬與風險": { tex: String.raw`\text{股票報酬率}=\text{股利收益率}+\text{資本利得率}`, note: "股票報酬率＝股利收益率＋資本利得率；股利收益率＝D/P，資本利得率＝(P1−P0)/P0。" },
+  "investment-08::學習重點 4：高登成長模型（Gordon Growth Model）": { tex: String.raw`\begin{gathered}P_0=\frac{D_1}{k-g}=\frac{D_0(1+g)}{k-g}\\g=b\times\text{ROE}\end{gathered}`, note: "D_1 為下一期股利；k > g；g = b × ROE；P_0 的分子不可用 D_0。" },
   "investment-09::學習重點 2：到期價值與損益": { tex: String.raw`\begin{gathered}\text{買權到期內在價值}=\max(S_T-K,0)\\\text{賣權到期內在價值}=\max(K-S_T,0)\end{gathered}`, note: "未扣權利金；損益 = 到期內在價值 − 權利金。" },
   "investment-09::學習重點 3：二項式選擇權定價": { tex: String.raw`\begin{gathered}
 \boxed{q=\frac{e^{r\Delta t}-d}{u-d}}\\

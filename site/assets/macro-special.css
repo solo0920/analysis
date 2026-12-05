@@ -1,0 +1,338 @@
+/* 總體經濟學特殊情形圖解專用樣式。
+   所有規則都限定在 .macro-special-page 內，並在 styles.css 之後載入，
+   避免全站樣式覆寫此頁的圖文比例、字級與表格版面。 */
+
+.macro-special-page .macro-special {
+  --macro-special-demand: #2f7bc8;
+  --macro-special-supply: #c9502a;
+  --macro-special-green: #17806a;
+  --macro-special-gold: #a8680f;
+  --macro-special-axis: #646b75;
+  --macro-special-text: #646b75;
+  --macro-special-ink: #1c2026;
+  --macro-special-fact-scale: 1.2;
+  position: relative;
+  margin-top: 24px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+[data-theme="dark"] .macro-special-page .macro-special {
+  --macro-special-demand: #6aa9ec;
+  --macro-special-supply: #ee8660;
+  --macro-special-green: #4cc2a4;
+  --macro-special-gold: #e0a33f;
+  --macro-special-axis: #9aa1ab;
+  --macro-special-text: #9aa1ab;
+  --macro-special-ink: #e8eaed;
+}
+
+.macro-special-page .macro-special-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.macro-special-page .macro-special-head h2 {
+  margin: 4px 0 7px;
+  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+}
+
+.macro-special-page .macro-special-head p:not(.eyebrow) {
+  max-width: 78ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.macro-special-page .macro-special-count {
+  flex: 0 0 auto;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.macro-special-page .macro-special-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.macro-special-page .macro-special-group {
+  margin-top: 28px;
+}
+
+.macro-special-page .macro-special-group h3 {
+  margin: 0 0 3px;
+  font-size: 1.05rem;
+}
+
+.macro-special-page .macro-special-group-note {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.macro-special-page .macro-special-list {
+  display: grid;
+  gap: 18px;
+}
+
+/* 左圖與右側五列簡表各佔一半；右側說明字級為原本的 1.2 倍。 */
+.macro-special-page .macro-special-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  column-gap: 24px;
+  margin: 0;
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.macro-special-page .macro-special-row figcaption {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.macro-special-page .macro-special-row figcaption b {
+  display: block;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.macro-special-page .macro-special-row figcaption span {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.macro-special-page .macro-special-row .macro-special-svg {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.macro-special-page .macro-special-facts {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: stretch;
+  margin: 0;
+  padding: 4px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.macro-special-page .macro-special-fact {
+  display: grid;
+  grid-template-columns: 8.2em minmax(0, 1fr);
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.macro-special-page .macro-special-fact:last-child {
+  border-bottom: 0;
+}
+
+.macro-special-page .macro-special-fact dt {
+  color: var(--muted);
+  font-size: calc(0.72rem * var(--macro-special-fact-scale));
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.macro-special-page .macro-special-fact dd {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: calc(0.8rem * var(--macro-special-fact-scale));
+  line-height: 1.6;
+}
+
+.macro-special-page .macro-special-svg {
+  width: 100%;
+  height: auto;
+  margin: 8px 0 2px;
+  overflow: visible;
+}
+
+.macro-special-page .macro-special-svg text {
+  fill: var(--macro-special-text);
+  font-size: 12px;
+}
+
+.macro-special-page .macro-special-svg .macro-special-th {
+  fill: var(--macro-special-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.macro-special-page .macro-special-axis {
+  fill: none;
+  stroke: var(--macro-special-axis);
+  stroke-width: 1;
+}
+
+.macro-special-page .macro-special-line {
+  fill: none;
+  stroke-width: 2;
+}
+
+.macro-special-page .macro-special-demand {
+  stroke: var(--macro-special-demand);
+}
+
+.macro-special-page .macro-special-supply {
+  stroke: var(--macro-special-supply);
+}
+
+.macro-special-page .macro-special-green {
+  stroke: var(--macro-special-green);
+}
+
+.macro-special-page .macro-special-gold {
+  stroke: var(--macro-special-gold);
+}
+
+.macro-special-page .macro-special-thick {
+  stroke-width: 3;
+}
+
+.macro-special-page .macro-special-dashed {
+  stroke-dasharray: 5 4;
+}
+
+.macro-special-page .macro-special-arrow-path {
+  fill: none;
+  stroke: var(--macro-special-gold);
+  stroke-width: 2;
+}
+
+.macro-special-page .macro-special-arrow-head {
+  fill: none;
+  stroke: var(--macro-special-gold);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.macro-special-page .macro-special-point {
+  fill: var(--macro-special-ink);
+}
+
+.macro-special-page .macro-special-hollow {
+  fill: var(--surface);
+  stroke: var(--macro-special-ink);
+  stroke-width: 1.5;
+}
+
+.macro-special-page .macro-special-table-title {
+  margin: 34px 0 10px;
+  font-size: 1.05rem;
+}
+
+.macro-special-page .macro-special-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.macro-special-page .macro-special-table-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.macro-special-page .macro-special-table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.macro-special-page .macro-special-table th,
+.macro-special-page .macro-special-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.macro-special-page .macro-special-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.macro-special-page .macro-special-table tbody tr:nth-child(even) {
+  background: var(--surface-2);
+}
+
+.macro-special-page .macro-special-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.macro-special-page .macro-special-table td:first-child {
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 760px) {
+  .macro-special-page .macro-special-row {
+    grid-template-columns: 1fr;
+  }
+
+  .macro-special-page .macro-special-row figcaption,
+  .macro-special-page .macro-special-row .macro-special-svg,
+  .macro-special-page .macro-special-facts {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .macro-special-page .macro-special-facts {
+    margin-top: 12px;
+  }
+
+  .macro-special-page .macro-special-fact {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .macro-special-page .macro-special-fact dt {
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 560px) {
+  .macro-special-page .macro-special-head {
+    gap: 10px;
+  }
+
+  .macro-special-page .macro-special-count {
+    margin-top: -4px;
+  }
+
+  .macro-special-page .macro-special-row {
+    padding: 12px;
+  }
+}

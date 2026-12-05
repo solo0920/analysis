@@ -882,7 +882,7 @@ window.CHAPTER_DATA["investment-07"] = {
       "sourceRefs": [
         {
           "chapterId": "investment-08",
-          "sectionIndex": 4
+          "sectionIndex": 5
         },
         {
           "chapterId": "investment-07",

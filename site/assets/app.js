@@ -345,11 +345,14 @@
   const PROGRESS_KEY = "analyst-prep-progress-v2";
   const THEME_KEY = "analyst-theme";
   const PRACTICE_PROGRESS_KEY = "analyst-past-exam-progress-v1";
+  const PRACTICE_MOCK_PROGRESS_KEY = "analyst-past-exam-mock-progress-v1";
   const PRACTICE_FILTER_KEY = "analyst-past-exam-filter-v1";
   const REVIEW_DB_NAME = "analyst-review-db";
   const REVIEW_DB_VERSION = 1;
   const REVIEW_STORE_NAME = "questions";
   const REVIEW_FALLBACK_KEY = "analyst-review-questions-v1";
+  const REVIEW_BACKUP_FORMAT = "analyst-review-backup";
+  const REVIEW_BACKUP_VERSION = 1;
   const REVIEW_SUBJECTS = {
     macro: { name: "總體經濟學", short: "總體", colorClass: "subject-macro" },
     investment: { name: "投資學", short: "投資學", colorClass: "subject-investment" },
@@ -370,6 +373,10 @@
   let practiceState = null;
   let practiceAnswersCleared = false;
   const practiceClearedAnswerIds = new Set();
+  let practiceMockAnswers = new Map();
+  let practiceMockRevealed = new Set();
+  let practiceMockStateLoaded = false;
+  let practiceMockLoading = false;
   let scopeEditor = null;
   let scopeEditorState = null;
   let scopeEditorReturnFocus = null;
@@ -409,7 +416,11 @@
   let reviewExplanationsPromise = null;
   let reviewStorageMode = "idb";
   let reviewDbPromise = null;
-  const reviewState = { selectedKey: "", subject: "all", query: "", previewKey: "", searchScope: "saved" };
+  const reviewState = { selectedKey: "", subject: "all", query: "", previewKey: "", searchScope: "saved", wrongOnly: false, wrongPreviousKey: "" };
+  const reviewRevealedKeys = new Set();
+  const reviewClearedAnswerIds = new Set();
+  let reviewAnswersCleared = false;
+  let reviewAnswerCache = null;
   const REVIEW_SEARCH_LIMIT = 20;
   const reviewSearchState = {
     index: null,
@@ -585,8 +596,74 @@
     return String(value).padStart(2, "0");
   }
 
+  // 常見異體字在搜尋時視為同一個字，例如「收歛」與「收斂」。
+  // 只做一對一替換，讓 normalize() 仍可維持字串長度；不處理簡繁轉換。
+  const SEARCH_VARIANT_FOLDS = {
+    "歛": "斂",
+    "裏": "裡",
+    "爲": "為",
+    "着": "著",
+    "綫": "線",
+    "啓": "啟",
+    "羣": "群",
+    "峯": "峰",
+    "盃": "杯",
+    "祕": "秘",
+    "汙": "污",
+    "踪": "蹤",
+    "蹟": "跡",
+    "徧": "遍",
+    "却": "卻",
+    "卽": "即",
+    "旣": "既",
+    "槪": "概",
+    "滙": "匯",
+    "\u7a0e": "\u7a05",
+    "敎": "教",
+    "眞": "真",
+    "竝": "並",
+    "尙": "尚",
+    "靑": "青",
+    "絶": "絕",
+    "麪": "麵",
+    "蔴": "麻",
+    "嶽": "岳",
+    "臺": "台",
+    "纔": "才",
+    "弔": "吊",
+    "姦": "奸",
+    "灾": "災",
+    "皁": "皂",
+    "僱": "雇",
+    "痺": "痹",
+    "痴": "癡",
+    "叠": "疊",
+    "汎": "泛",
+    "樑": "梁",
+    "\u6e29": "\u6eab",
+    "烟": "煙",
+    "椀": "碗",
+    "笋": "筍",
+    "牋": "箋",
+    "躭": "耽",
+    "胷": "胸",
+    "脣": "唇",
+    "脃": "脆",
+    "脉": "脈",
+    "脚": "腳",
+    "麽": "麼",
+    "註": "注"
+  };
+  const SEARCH_VARIANT_PATTERN = new RegExp("[" + Object.keys(SEARCH_VARIANT_FOLDS).join("") + "]", "g");
+
+  function foldSearchVariants(value) {
+    return String(value).replace(SEARCH_VARIANT_PATTERN, function (character) {
+      return SEARCH_VARIANT_FOLDS[character] || character;
+    });
+  }
+
   function normalize(value) {
-    return String(value).toLowerCase().replace(/\s+/g, "");
+    return foldSearchVariants(value).toLowerCase().replace(/\s+/g, "");
   }
 
   function chapterNumber(chapter) {
@@ -999,6 +1076,23 @@
     });
   }
 
+  function reviewPersistItems(items) {
+    if (!items.length) {
+      return Promise.resolve();
+    }
+    if (reviewStorageMode === "local") {
+      if (!reviewWriteFallback()) {
+        return Promise.reject(new Error("複習題儲存失敗"));
+      }
+      return Promise.resolve();
+    }
+    return reviewWriteDatabase("readwrite", function (store) {
+      items.forEach(function (item) {
+        store.put(item);
+      });
+    });
+  }
+
   function loadReviewItems() {
     return reviewReadFromDatabase().then(function (rows) {
       reviewStorageMode = "idb";
@@ -1083,6 +1177,10 @@
     const removed = reviewItems[index];
     reviewItems.splice(index, 1);
     reviewKeys.delete(key);
+    reviewRevealedKeys.delete(key);
+    if (removed && removed.questionId) {
+      reviewClearedAnswerIds.delete(removed.questionId);
+    }
     refreshReviewButtons();
     toast("已從複習題移除");
     reviewPersistDelete(key).catch(function () {
@@ -1109,6 +1207,9 @@
     const backup = reviewItems.slice();
     reviewItems = [];
     reviewKeys = new Set();
+    reviewRevealedKeys.clear();
+    reviewAnswersCleared = false;
+    reviewClearedAnswerIds.clear();
     refreshReviewButtons();
     toast("已清空複習題");
     reviewPersistClear().catch(function () {
@@ -1120,7 +1221,232 @@
     if (isReviewRoute()) {
       reviewState.selectedKey = "";
       reviewState.subject = "all";
+      reviewState.wrongOnly = false;
+      reviewState.wrongPreviousKey = "";
       render();
+    }
+  }
+
+  function reviewBackupFileName() {
+    const now = new Date();
+    return "analyst-review-backup-" + now.getFullYear() + "-" + padNumber(now.getMonth() + 1) + "-" + padNumber(now.getDate()) + "-" + padNumber(now.getHours()) + padNumber(now.getMinutes()) + ".json";
+  }
+
+  function reviewBackupPayload() {
+    return {
+      format: REVIEW_BACKUP_FORMAT,
+      version: REVIEW_BACKUP_VERSION,
+      exportedAt: new Date().toISOString(),
+      count: reviewItems.length,
+      items: reviewItems
+    };
+  }
+
+  function exportReviewItems() {
+    if (!reviewLoaded) {
+      reviewReady.then(exportReviewItems);
+      return;
+    }
+    if (!reviewItems.length) {
+      toast("目前沒有複習題可匯出");
+      return;
+    }
+    let url = "";
+    try {
+      const blob = new Blob([JSON.stringify(reviewBackupPayload(), null, 2)], { type: "application/json;charset=utf-8" });
+      url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = reviewBackupFileName();
+      link.rel = "noopener";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      toast("已匯出 " + reviewItems.length + " 題複習題");
+    } catch (error) {
+      if (window.console && typeof console.warn === "function") {
+        console.warn("複習題匯出失敗：", error);
+      }
+      toast("匯出失敗，請稍後再試");
+    } finally {
+      if (url) {
+        window.setTimeout(function () {
+          try {
+            URL.revokeObjectURL(url);
+          } catch (error) {
+            /* ignore */
+          }
+        }, 1500);
+      }
+    }
+  }
+
+  function normalizeReviewBackupItem(raw) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      return null;
+    }
+    const key = String(raw.key == null ? "" : raw.key).trim();
+    if (!key || key.length > 300) {
+      return null;
+    }
+    const type = String(raw.type || "");
+    if (type !== "choice" && type !== "written" && type !== "forecast") {
+      return null;
+    }
+    const item = {
+      key: key,
+      type: type,
+      subject: typeof raw.subject === "string" && (raw.subject === "" || Object.prototype.hasOwnProperty.call(REVIEW_SUBJECTS, raw.subject)) ? raw.subject : "",
+      addedAt: Number.isFinite(Number(raw.addedAt)) ? Number(raw.addedAt) : Date.now(),
+      number: Number.isFinite(Number(raw.number)) ? Number(raw.number) : 0
+    };
+    ["subtype", "questionId", "subjectLabel", "colorClass", "sessionLabel", "sessionShort", "kindLabel", "listLabel", "sourceLabel", "title", "stem", "askLabel", "focusLabel", "note", "url"].forEach(function (field) {
+      if (typeof raw[field] === "string") {
+        item[field] = raw[field];
+      }
+    });
+    ["options", "answer", "answers", "asks", "chapters"].forEach(function (field) {
+      if (Array.isArray(raw[field])) {
+        item[field] = raw[field];
+      }
+    });
+    if (typeof item.url !== "string" || item.url.indexOf("#/") !== 0) {
+      item.url = "#/review";
+    }
+    return item;
+  }
+
+  function prepareReviewBackupItem(raw) {
+    const normalized = normalizeReviewBackupItem(raw);
+    if (!normalized) {
+      return null;
+    }
+    const canonical = buildReviewItem(normalized.key);
+    if (!canonical) {
+      return normalized;
+    }
+    canonical.addedAt = normalized.addedAt;
+    return canonical;
+  }
+
+  function parseReviewBackup(text) {
+    let data;
+    try {
+      data = JSON.parse(String(text == null ? "" : text).replace(/^\uFEFF/, ""));
+    } catch (error) {
+      throw new Error("檔案不是有效的 JSON");
+    }
+    if (data && !Array.isArray(data) && data.format && data.format !== REVIEW_BACKUP_FORMAT) {
+      throw new Error("不是本站的複習題備份檔");
+    }
+    const source = Array.isArray(data) ? data : (data && Array.isArray(data.items) ? data.items : null);
+    if (!source) {
+      throw new Error("找不到複習題資料");
+    }
+    const byKey = new Map();
+    source.forEach(function (raw) {
+      const item = prepareReviewBackupItem(raw);
+      if (item) {
+        byKey.set(item.key, item);
+      }
+    });
+    const items = Array.from(byKey.values());
+    if (!items.length) {
+      throw new Error("檔案沒有可匯入的複習題");
+    }
+    return items;
+  }
+
+  function importReviewBackup(text) {
+    const importedItems = parseReviewBackup(text);
+    if (!reviewLoaded) {
+      reviewReady.then(function () {
+        importReviewBackup(text);
+      });
+      return;
+    }
+    const existingKeys = new Set(reviewItems.map(function (item) { return item.key; }));
+    let added = 0;
+    let updated = 0;
+    importedItems.forEach(function (item) {
+      if (existingKeys.has(item.key)) {
+        updated += 1;
+      } else {
+        added += 1;
+      }
+    });
+    const message = "確定匯入 " + importedItems.length + " 題複習題？" + (reviewItems.length ? "將與目前 " + reviewItems.length + " 題合併，相同題目以匯入檔案為準。" : "");
+    if (!window.confirm(message)) {
+      return;
+    }
+    const previousItems = reviewItems.slice();
+    const merged = new Map(reviewItems.map(function (item) { return [item.key, item]; }));
+    importedItems.forEach(function (item) {
+      merged.set(item.key, item);
+    });
+    reviewItems = Array.from(merged.values()).sort(function (a, b) {
+      return (Number(b.addedAt) || 0) - (Number(a.addedAt) || 0);
+    });
+    reviewKeys = new Set(reviewItems.map(function (item) { return item.key; }));
+    refreshReviewButtons();
+    if (isReviewRoute()) {
+      render();
+    }
+    reviewPersistItems(importedItems).then(function () {
+      toast("已匯入 " + importedItems.length + " 題（新增 " + added + "、更新 " + updated + "）");
+    }).catch(function (error) {
+      reviewItems = previousItems;
+      reviewKeys = new Set(previousItems.map(function (item) { return item.key; }));
+      refreshReviewButtons();
+      if (isReviewRoute()) {
+        render();
+      }
+      if (window.console && typeof console.warn === "function") {
+        console.warn("複習題匯入失敗：", error);
+      }
+      toast("匯入失敗，複習題未變更");
+    });
+  }
+
+  function importReviewFile(file) {
+    if (!file) {
+      return;
+    }
+    if (file.size > 20 * 1024 * 1024) {
+      toast("備份檔過大，請確認檔案內容");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function () {
+      try {
+        importReviewBackup(String(reader.result || ""));
+      } catch (error) {
+        if (window.console && typeof console.warn === "function") {
+          console.warn("複習題匯入失敗：", error);
+        }
+        toast("匯入失敗：" + (error && error.message ? error.message : "檔案格式不正確"));
+      }
+    };
+    reader.onerror = function () {
+      toast("讀取備份檔失敗");
+    };
+    reader.readAsText(file, "utf-8");
+  }
+
+  function handleReviewImportChange(event) {
+    const input = event.target.closest("[data-review-import-input]");
+    if (!input || !input.files || !input.files.length) {
+      return;
+    }
+    const file = input.files[0];
+    input.value = "";
+    importReviewFile(file);
+  }
+
+  function openReviewImportPicker() {
+    const input = document.querySelector("[data-review-import-input]");
+    if (input) {
+      input.click();
     }
   }
 
@@ -1128,6 +1454,8 @@
     if (scope !== "saved" && scope !== "all") {
       return;
     }
+    reviewState.wrongOnly = false;
+    reviewState.wrongPreviousKey = "";
     reviewState.searchScope = scope;
     reviewState.previewKey = "";
     if (reviewSearchActive()) {
@@ -1186,6 +1514,79 @@
       selectReviewSearchScope(searchScope.dataset.reviewSearchScope);
       return true;
     }
+    const wrongOpen = event.target.closest("[data-review-wrong-open]");
+    if (wrongOpen) {
+      event.preventDefault();
+      reviewOpenWrongOnly();
+      return true;
+    }
+    const wrongClose = event.target.closest("[data-review-wrong-close]");
+    if (wrongClose) {
+      event.preventDefault();
+      reviewCloseWrongOnly();
+      return true;
+    }
+    const answersReset = event.target.closest("[data-review-answers-reset]");
+    if (answersReset) {
+      event.preventDefault();
+      toggleReviewAnswersCleared();
+      return true;
+    }
+    const option = event.target.closest("[data-review-option]");
+    if (option) {
+      event.preventDefault();
+      reviewSelectAnswer(option.dataset.reviewOption, true);
+      return true;
+    }
+    const submit = event.target.closest("[data-review-submit]");
+    if (submit) {
+      event.preventDefault();
+      reviewRevealCurrent();
+      return true;
+    }
+    const retry = event.target.closest("[data-review-retry]");
+    if (retry) {
+      event.preventDefault();
+      reviewRetryCurrent();
+      return true;
+    }
+    const next = event.target.closest("[data-review-next]");
+    if (next) {
+      event.preventDefault();
+      reviewStepItem(1);
+      return true;
+    }
+    const prev = event.target.closest("[data-review-prev]");
+    if (prev) {
+      event.preventDefault();
+      reviewStepItem(-1);
+      return true;
+    }
+    const loadExplanations = event.target.closest("[data-practice-load-explanations]");
+    if (loadExplanations && isReviewRoute()) {
+      event.preventDefault();
+      loadExplanations.disabled = true;
+      toast("解析載入中…");
+      ensurePastExamExplanations().then(function () {
+        refreshReviewDetail();
+      }).catch(function () {
+        loadExplanations.disabled = false;
+        toast("解析載入失敗，請稍後再試。");
+      });
+      return true;
+    }
+    const exportButton = event.target.closest("[data-review-export]");
+    if (exportButton) {
+      event.preventDefault();
+      exportReviewItems();
+      return true;
+    }
+    const importButton = event.target.closest("[data-review-import]");
+    if (importButton) {
+      event.preventDefault();
+      openReviewImportPicker();
+      return true;
+    }
     const clear = event.target.closest("[data-review-clear]");
     if (clear) {
       event.preventDefault();
@@ -1213,11 +1614,11 @@
     });
   }
 
-  function moveReviewSelection(delta) {
+  function moveReviewSelection(delta, focusSidebar, wrap) {
     if (!isReviewRoute() || !reviewLoaded) {
       return false;
     }
-    const items = reviewSearchActive() ? reviewSearchState.results : reviewFilteredItems();
+    const items = reviewVisibleItems();
     if (!items.length) {
       return false;
     }
@@ -1227,18 +1628,26 @@
     if (index < 0) {
       index = 0;
     }
-    const nextIndex = (index + delta + items.length) % items.length;
+    let nextIndex = index + delta;
+    if (wrap === false) {
+      if (nextIndex < 0 || nextIndex >= items.length) {
+        return false;
+      }
+    } else {
+      nextIndex = (nextIndex + items.length) % items.length;
+    }
     const next = items[nextIndex];
     if (!next) {
       return false;
     }
     selectReviewItem(next.key);
-    const buttons = Array.from(document.querySelectorAll("[data-review-select]"));
-    const button = buttons[nextIndex];
-    if (button) {
-      updateReviewSelection(next.key);
-      button.focus({ preventScroll: true });
-      button.scrollIntoView({ block: "nearest" });
+    if (focusSidebar !== false) {
+      const buttons = Array.from(document.querySelectorAll("[data-review-select]"));
+      const button = buttons[nextIndex];
+      if (button) {
+        button.focus({ preventScroll: true });
+        button.scrollIntoView({ block: "nearest" });
+      }
     }
     return true;
   }
@@ -1587,6 +1996,9 @@
 
   function reviewSearchStatusText() {
     const scope = reviewSearchScope();
+    if (reviewState.wrongOnly && !reviewSearchActive()) {
+      return "答錯題目（" + reviewWrongItems().length + " 題）";
+    }
     if (!reviewSearchActive()) {
       return scope === "all"
         ? "搜尋全部題目：選擇題、計算／申論題與考前猜題"
@@ -1634,9 +2046,10 @@
   }
 
   function updateReviewSearchDom() {
+    const searchActive = reviewSearchActive() && !reviewState.wrongOnly;
     const clear = document.querySelector("[data-review-search-clear]");
     if (clear) {
-      clear.hidden = !reviewSearchActive();
+      clear.hidden = !searchActive;
     }
     const status = document.getElementById("review-search-status");
     if (status) {
@@ -1662,19 +2075,22 @@
       return;
     }
     if (sidebar) {
-      const items = reviewSearchActive() ? reviewSearchState.results : reviewFilteredItems();
+      const items = reviewVisibleItems();
       sidebar.outerHTML = renderReviewSidebar(
         reviewState.previewKey || reviewState.selectedKey,
         items,
-        { search: reviewSearchActive() }
+        { search: searchActive }
       );
     }
     const detail = document.getElementById("review-detail");
     if (detail) {
       const selected = reviewSelectedItem();
+      const emptyText = reviewState.wrongOnly
+        ? "目前沒有答錯題目"
+        : (searchActive ? "找不到符合的題目，換個關鍵字試試。" : "從左側選擇一個題號，右側會顯示題目內容。");
       detail.innerHTML = selected
         ? renderReviewDetail(selected)
-        : '<div class="review-detail-empty"><p>' + (reviewSearchActive() ? "找不到符合的題目，換個關鍵字試試。" : "從左側選擇一個題號，右側會顯示題目內容。") + "</p></div>";
+        : '<div class="review-detail-empty"><p>' + emptyText + "</p></div>";
     }
   }
 
@@ -1684,6 +2100,8 @@
       return false;
     }
     const query = input.value;
+    reviewState.wrongOnly = false;
+    reviewState.wrongPreviousKey = "";
     reviewState.query = query;
     reviewState.previewKey = "";
     prepareReviewSearchResults();
@@ -1760,7 +2178,7 @@
     if (reviewSearchActive()) {
       prepareReviewSearchResults();
     } else {
-      const items = reviewFilteredItems();
+      const items = reviewVisibleItems();
       if (!items.some(function (item) { return item.key === reviewState.selectedKey; })) {
         reviewState.selectedKey = items.length ? items[0].key : "";
       }
@@ -1770,7 +2188,7 @@
   }
 
   function reviewSelectedItem() {
-    if (reviewSearchActive()) {
+    if (reviewSearchActive() && !reviewState.wrongOnly) {
       const key = reviewState.previewKey || reviewState.selectedKey;
       if (key) {
         const item = buildReviewItem(key);
@@ -1782,7 +2200,7 @@
       return null;
     }
     const queryKey = parseRoute().query.get("question") || "";
-    const items = reviewFilteredItems();
+    const items = reviewVisibleItems();
     const candidates = [reviewState.selectedKey, queryKey];
     for (let index = 0; index < candidates.length; index += 1) {
       const match = items.find(function (item) { return item.key === candidates[index]; });
@@ -1800,6 +2218,350 @@
     }
     reviewState.selectedKey = items.length ? items[0].key : "";
     return items[0] || null;
+  }
+
+  function reviewWrongItems() {
+    return reviewFilteredItems().filter(function (item) {
+      const question = reviewLiveChoiceQuestion(item);
+      if (!question) {
+        return false;
+      }
+      const answer = reviewChoiceAnswer(item);
+      return Boolean(answer) && !practiceIsCorrect(question, answer);
+    });
+  }
+
+  function reviewVisibleItems() {
+    if (reviewState.wrongOnly) {
+      return reviewWrongItems();
+    }
+    return reviewSearchActive() ? reviewSearchState.results : reviewFilteredItems();
+  }
+
+  function reviewScoreItems() {
+    return reviewState.wrongOnly ? reviewWrongItems() : reviewFilteredItems();
+  }
+
+  function reviewAnswerMap() {
+    if (!reviewAnswerCache) {
+      reviewAnswerCache = loadPracticeAnswers();
+    }
+    if (practiceState) {
+      practiceState.answers.forEach(function (value, key) {
+        reviewAnswerCache.set(key, value);
+      });
+    }
+    return reviewAnswerCache;
+  }
+
+  function reviewLiveChoiceQuestion(item) {
+    if (!item || item.type !== "choice" || !item.questionId) {
+      return null;
+    }
+    const question = examQuestionMap.get(item.questionId);
+    return question && Array.isArray(question.options) && question.options.length ? question : null;
+  }
+
+  function reviewChoiceAnswer(item) {
+    if (!item || !item.questionId) {
+      return "";
+    }
+    if (reviewAnswersCleared && reviewClearedAnswerIds.has(item.questionId)) {
+      return "";
+    }
+    return reviewAnswerMap().get(item.questionId) || "";
+  }
+
+  function reviewChoiceRevealed(item) {
+    return Boolean(item) && (reviewRevealedKeys.has(item.key) || Boolean(reviewChoiceAnswer(item)));
+  }
+
+  function reviewChoiceScore() {
+    const questions = [];
+    reviewScoreItems().forEach(function (item) {
+      const question = reviewLiveChoiceQuestion(item);
+      if (question) {
+        questions.push(question);
+      }
+    });
+    const answers = reviewAnswerMap();
+    let answered = 0;
+    let correct = 0;
+    questions.forEach(function (question) {
+      if (reviewAnswersCleared && reviewClearedAnswerIds.has(question.id)) {
+        return;
+      }
+      const answer = answers.get(question.id);
+      if (answer) {
+        answered += 1;
+        if (practiceIsCorrect(question, answer)) {
+          correct += 1;
+        }
+      }
+    });
+    return { total: questions.length, answered: answered, correct: correct, wrong: answered - correct };
+  }
+
+  function reviewRecordAnswer(item, question, letter) {
+    if (!item || !question || !letter) {
+      return;
+    }
+    const answers = reviewAnswerMap();
+    answers.set(question.id, letter);
+    savePracticeAnswerMap(answers);
+    if (practiceState) {
+      practiceState.answers.set(question.id, letter);
+    }
+    reviewClearedAnswerIds.delete(question.id);
+    reviewRevealedKeys.add(item.key);
+  }
+
+  function reviewRemoveAnswer(item) {
+    if (!item || !item.questionId) {
+      return;
+    }
+    const answers = reviewAnswerMap();
+    answers.delete(item.questionId);
+    savePracticeAnswerMap(answers);
+    if (practiceState) {
+      practiceState.answers.delete(item.questionId);
+    }
+    reviewClearedAnswerIds.delete(item.questionId);
+    reviewRevealedKeys.delete(item.key);
+  }
+
+  function refreshReviewDetail() {
+    if (!isReviewRoute()) {
+      return;
+    }
+    const item = reviewSelectedItem();
+    const detail = document.getElementById("review-detail");
+    if (detail && item) {
+      detail.innerHTML = renderReviewDetail(item);
+    }
+  }
+
+  function reviewSelectAnswer(letter, advance) {
+    const item = reviewSelectedItem();
+    const question = reviewLiveChoiceQuestion(item);
+    if (!item || !question || (reviewChoiceRevealed(item) && !reviewState.wrongOnly)) {
+      return false;
+    }
+    const optionIndex = "ABCD".indexOf(letter);
+    if (optionIndex < 0 || optionIndex >= question.options.length) {
+      return false;
+    }
+    const wasWrongOnly = reviewState.wrongOnly;
+    const itemsBefore = reviewVisibleItems();
+    const indexBefore = itemsBefore.findIndex(function (entry) { return entry.key === item.key; });
+    const wasCorrect = practiceIsCorrect(question, letter);
+    reviewRecordAnswer(item, question, letter);
+    if (!advance) {
+      if (wasWrongOnly) {
+        render();
+      } else {
+        refreshReviewDetail();
+        if (!window.PAST_EXAM_EXPLANATIONS) {
+          ensureReviewExplanations();
+        }
+      }
+      return true;
+    }
+    if (wasWrongOnly) {
+      const itemsAfter = reviewWrongItems();
+      if (!itemsAfter.length) {
+        reviewState.selectedKey = "";
+        reviewState.previewKey = "";
+        try {
+          window.history.replaceState(null, "", "#/review");
+        } catch (error) {
+          /* file:// 可能限制 history；不影響本頁顯示。 */
+        }
+        render();
+        toast("已完成答錯題目");
+        return true;
+      }
+      let nextIndex;
+      if (wasCorrect) {
+        nextIndex = Math.min(Math.max(indexBefore, 0), itemsAfter.length - 1);
+      } else {
+        nextIndex = Math.min(Math.max(indexBefore, 0) + 1, itemsAfter.length - 1);
+      }
+      const next = itemsAfter[nextIndex];
+      reviewState.selectedKey = next.key;
+      reviewState.previewKey = next.key;
+      try {
+        window.history.replaceState(null, "", "#/review?question=" + encodeURIComponent(next.key));
+      } catch (error) {
+        /* file:// 可能限制 history；不影響本頁顯示。 */
+      }
+      render();
+      if (!wasCorrect && indexBefore >= itemsAfter.length - 1) {
+        toast("已完成答錯題目");
+      }
+      return true;
+    }
+    const items = reviewVisibleItems();
+    const index = items.findIndex(function (entry) { return entry.key === item.key; });
+    if (index >= 0 && index < items.length - 1) {
+      selectReviewItem(items[index + 1].key);
+    } else {
+      refreshReviewDetail();
+      toast(reviewSearchActive() ? "已完成搜尋結果最後一題" : "已完成複習清單最後一題");
+    }
+    return true;
+  }
+
+  function reviewQuickAnswer(letter) {
+    if (!isReviewRoute() || !reviewLoaded) {
+      return false;
+    }
+    return reviewSelectAnswer(letter, true);
+  }
+
+  function reviewRevealCurrent() {
+    const item = reviewSelectedItem();
+    if (!item || item.type !== "choice" || !reviewLiveChoiceQuestion(item)) {
+      return false;
+    }
+    reviewRevealedKeys.add(item.key);
+    refreshReviewDetail();
+    if (!window.PAST_EXAM_EXPLANATIONS) {
+      ensureReviewExplanations();
+    }
+    return true;
+  }
+
+  function reviewRetryCurrent() {
+    const item = reviewSelectedItem();
+    if (!item || item.type !== "choice" || !reviewLiveChoiceQuestion(item)) {
+      return false;
+    }
+    const wasWrongOnly = reviewState.wrongOnly;
+    reviewRemoveAnswer(item);
+    if (wasWrongOnly) {
+      const items = reviewWrongItems();
+      const next = items[0];
+      reviewState.selectedKey = next ? next.key : "";
+      reviewState.previewKey = next ? next.key : "";
+      render();
+      if (!next) {
+        toast("目前沒有答錯題目");
+      }
+    } else {
+      refreshReviewDetail();
+    }
+    return true;
+  }
+
+  function reviewAnsweredChoiceIds() {
+    const ids = new Set();
+    reviewItems.forEach(function (item) {
+      const question = reviewLiveChoiceQuestion(item);
+      if (question && reviewAnswerMap().get(question.id)) {
+        ids.add(question.id);
+      }
+    });
+    return ids;
+  }
+
+  function toggleReviewAnswersCleared() {
+    if (!reviewAnswersCleared) {
+      const ids = reviewAnsweredChoiceIds();
+      if (!ids.size) {
+        toast("目前沒有已答題目");
+        return;
+      }
+      reviewClearedAnswerIds.clear();
+      ids.forEach(function (id) {
+        reviewClearedAnswerIds.add(id);
+      });
+      reviewAnswersCleared = true;
+      reviewRevealedKeys.clear();
+      if (reviewState.wrongOnly) {
+        render();
+      } else {
+        refreshReviewDetail();
+      }
+      toast("已將 " + ids.size + " 題回復為未答");
+    } else {
+      reviewAnswersCleared = false;
+      reviewClearedAnswerIds.clear();
+      if (reviewState.wrongOnly) {
+        render();
+      } else {
+        refreshReviewDetail();
+      }
+      toast("已恢復先前的作答紀錄");
+    }
+  }
+
+  function reviewOpenWrongOnly() {
+    if (reviewState.wrongOnly) {
+      return;
+    }
+    const wrong = reviewWrongItems();
+    if (!wrong.length) {
+      toast("目前沒有答錯題目");
+      return;
+    }
+    const current = reviewSelectedItem();
+    const currentKey = current ? current.key : "";
+    reviewState.wrongPreviousKey = currentKey;
+    reviewState.wrongOnly = true;
+    reviewState.previewKey = "";
+    if (reviewSearchActive()) {
+      reviewState.query = "";
+      reviewSearchState.results = [];
+      reviewSearchState.total = 0;
+      const input = document.querySelector("[data-review-search-input]");
+      if (input) {
+        input.value = "";
+      }
+    }
+    const items = reviewWrongItems();
+    const next = items.find(function (item) { return item.key === currentKey; }) || items[0];
+    reviewState.selectedKey = next ? next.key : "";
+    reviewState.previewKey = next ? next.key : "";
+    if (next) {
+      try {
+        window.history.replaceState(null, "", "#/review?question=" + encodeURIComponent(next.key));
+      } catch (error) {
+        /* file:// 可能限制 history；不影響本頁顯示。 */
+      }
+    }
+    render();
+    if (window.matchMedia && window.matchMedia("(max-width: 900px)").matches) {
+      const target = document.getElementById("review-sidebar");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }
+
+  function reviewCloseWrongOnly() {
+    if (!reviewState.wrongOnly) {
+      return;
+    }
+    const previousKey = reviewState.wrongPreviousKey;
+    reviewState.wrongOnly = false;
+    reviewState.wrongPreviousKey = "";
+    const items = reviewFilteredItems();
+    const previous = items.find(function (item) { return item.key === previousKey; }) || items[0];
+    reviewState.selectedKey = previous ? previous.key : "";
+    reviewState.previewKey = previous ? previous.key : "";
+    if (previous) {
+      try {
+        window.history.replaceState(null, "", "#/review?question=" + encodeURIComponent(previous.key));
+      } catch (error) {
+        /* file:// 可能限制 history；不影響本頁顯示。 */
+      }
+    }
+    render();
+  }
+
+  function reviewStepItem(delta) {
+    return moveReviewSelection(delta, false, false);
   }
 
   function renderReviewChapterLinks(item) {
@@ -1833,11 +2595,142 @@
     };
   }
 
+  function renderReviewPracticeToolbar() {
+    const score = reviewChoiceScore();
+    if (!score.total) {
+      return "";
+    }
+    const disabled = !reviewAnswersCleared && score.answered === 0;
+    const title = reviewAnswersCleared
+      ? "恢復先前的已答紀錄"
+      : "暫時隱藏所有已答紀錄，重新作答";
+    const wrong = score.wrong || 0;
+    const wrongMarkup = wrong > 0
+      ? '<button class="past-exam-score-wrong' + (reviewState.wrongOnly ? " is-active" : "") + '" type="button" data-review-wrong-open title="查看答錯題目">答錯 <strong>' + wrong + "</strong></button>"
+      : "答錯 <strong>" + wrong + "</strong>";
+    return [
+      '<div class="past-exam-toolbar review-practice-toolbar">',
+      '  <div class="past-exam-toolbar-actions">',
+      '    <span class="past-exam-score" title="與考古題練習共用同一份作答紀錄">已答 <strong>' + score.answered + "</strong> / " + score.total + " · 答對 <strong>" + score.correct + "</strong> · " + wrongMarkup + "</span>",
+      '    <button class="btn btn-small past-exam-answers-reset' + (reviewAnswersCleared ? " is-restore" : "") + '" type="button" data-review-answers-reset aria-pressed="' + reviewAnswersCleared + '"' + (disabled ? " disabled" : "") + ' title="' + title + '">' + (reviewAnswersCleared ? "恢復已答" : "全部未答") + "</button>",
+      "  </div>",
+      "</div>"
+    ].join("");
+  }
+
+  function renderReviewChoiceAnalysis(item, options) {
+    const analysis = reviewAnalysisFor(item);
+    if (!analysis) {
+      return '<p class="review-analysis-hint">完整選項解析請回原題庫頁面查看。</p>';
+    }
+    const optionAnalysis = (options || []).map(function (option) {
+      const text = analysis.options ? analysis.options[option.letter] : "";
+      if (!text) {
+        return "";
+      }
+      return '<li><strong>' + escapeHtml(option.letter) + "</strong><span>" + renderInlineMath(stripOptionVerdict(text)) + "</span></li>";
+    }).filter(Boolean).join("");
+    const analysisText = analysis.analysis || analysis.summary;
+    return [
+      '<section class="review-analysis">',
+      "  <h3>選項分析</h3>",
+      analysisText ? '  <div class="review-analysis-body analysis-rich">' + renderPastExamAnalysisBody(analysisText) + "</div>" : "",
+      optionAnalysis ? '  <ul>' + optionAnalysis + "</ul>" : "",
+      "</section>"
+    ].join("");
+  }
+
+  function renderReviewChoiceCard(item, question) {
+    const session = practiceSessionMap.get(question.sessionId) || {};
+    const subject = practiceSubjectMap.get(question.subject) || { short: item.subjectLabel, colorClass: item.colorClass };
+    const selected = reviewChoiceAnswer(item);
+    const revealed = reviewChoiceRevealed(item);
+    const correct = selected ? practiceIsCorrect(question, selected) : false;
+    const items = reviewVisibleItems();
+    const index = items.findIndex(function (entry) { return entry.key === item.key; });
+    const total = items.length || 1;
+    const progressPercent = index >= 0 ? Math.round(((index + 1) / total) * 100) : 0;
+    const prevDisabled = index <= 0;
+    const nextDisabled = index < 0 || index >= items.length - 1;
+    const options = question.options.map(function (text, optionIndex) {
+      const letter = "ABCD"[optionIndex];
+      const isCorrect = question.answer.indexOf(letter) !== -1;
+      const classes = ["past-exam-option"];
+      if (!revealed && selected === letter) {
+        classes.push("is-selected");
+      }
+      if (revealed && isCorrect) {
+        classes.push("is-correct");
+      }
+      if (revealed && selected === letter && !isCorrect) {
+        classes.push("is-wrong");
+      }
+      return [
+        '<button class="' + classes.join(" ") + '" type="button" data-review-option="' + letter + '" aria-pressed="' + (selected === letter) + '">',
+        '  <span class="past-exam-option-letter">' + letter + "</span>",
+        '  <span class="past-exam-option-text">' + renderInlineMath(text) + "</span>",
+        "</button>"
+      ].join("");
+    }).join("");
+    const feedback = revealed ? [
+      '<div class="past-exam-feedback' + (selected ? (correct ? " is-correct" : " is-wrong") : "") + '">',
+      "  <strong>" + (selected ? (correct ? "答對了。" : "答錯了。") : "已顯示答案。") + "</strong>",
+      "  <span>" + escapeHtml(practiceAnswerText(question.answer)) + "</span>",
+      question.answer.length > 1 ? '  <span class="past-exam-feedback-note">' + (question.answer.length >= 4 ? "本題官方公告 A–D 均給分。" : "本題官方接受多個答案；選到任一個都算答對。") + "</span>" : "",
+      "</div>"
+    ].join("") : "";
+    const actions = [
+      revealed
+        ? '<button class="btn btn-small" type="button" data-review-retry>重新作答</button>'
+        : '<button class="btn btn-primary" type="button" data-review-submit>顯示答案</button>',
+      '<button class="btn" type="button" data-review-next' + (nextDisabled ? " disabled" : "") + ">下一題</button>",
+      '<button class="btn" type="button" data-review-prev' + (prevDisabled ? " disabled" : "") + ">上一題</button>",
+      reviewKeys.has(item.key)
+        ? '<button class="btn btn-small review-remove-btn" type="button" data-review-remove="' + escapeHtml(item.key) + '">移除複習題</button>'
+        : '<button class="btn btn-small review-add-btn" type="button" data-review-toggle="' + escapeHtml(item.key) + '">＋ 加入複習題</button>',
+      '<a class="text-link" href="' + escapeHtml(item.url || "#/past-exams") + '">在原頁面開啟題目 →</a>'
+    ].join("");
+    return [
+      '<article class="past-exam-card review-practice-card">',
+      '  <div class="past-exam-card-head">',
+      practiceSubjectBadge(subject),
+      "    <span>" + escapeHtml(session.label || item.sourceLabel || "複習題") + " · 第 " + question.number + " 題</span>",
+      '    <span class="past-exam-progress-text">' + (index >= 0 ? index + 1 : 1) + " / " + total + "</span>",
+      "  </div>",
+      '  <div class="past-exam-progress" role="progressbar" aria-label="複習題進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + progressPercent + '">',
+      '    <div class="past-exam-progress-fill" style="width:' + progressPercent + '%"></div>',
+      "  </div>",
+      '  <h2 class="past-exam-stem">' + renderInlineMath(question.stem) + "</h2>",
+      renderPracticeQuestionOrigin(question, session),
+      '  <div class="past-exam-options" role="group" aria-label="選擇題選項">' + options + "</div>",
+      '  <p class="past-exam-keyboard-hint">鍵盤 1–4 可選 A–D 並自動下一題；↑↓ 可換題</p>',
+      '  <div class="past-exam-actions">' + actions + "</div>",
+      feedback,
+      revealed ? renderReviewChoiceAnalysis(item, question.options.map(function (text, optionIndex) {
+        return { letter: "ABCD"[optionIndex], text: text };
+      })) : "",
+      renderPracticeSourceLinks(session, false),
+      "</article>"
+    ].join("");
+  }
+
   function renderReviewDetail(item) {
     if (!item) {
       return '<div class="review-detail-empty"><p>從左側選擇一個題號，右側會顯示題目內容。</p></div>';
     }
+    const question = reviewLiveChoiceQuestion(item);
+    return renderReviewPracticeToolbar() + (question ? renderReviewChoiceCard(item, question) : renderReviewReferenceDetail(item));
+  }
+
+  function renderReviewReferenceDetail(item) {
+    if (!item) {
+      return '<div class="review-detail-empty"><p>從左側選擇一個題號，右側會顯示題目內容。</p></div>';
+    }
     const saved = reviewKeys.has(item.key);
+    const items = reviewVisibleItems();
+    const index = items.findIndex(function (entry) { return entry.key === item.key; });
+    const prevDisabled = index <= 0;
+    const nextDisabled = index < 0 || index >= items.length - 1;
     const heading = item.type === "forecast" ? item.title : "第 " + item.number + " 題";
     const meta = [
       '<span class="past-exam-badge ' + escapeHtml(item.colorClass || "") + '">' + escapeHtml(item.subjectLabel || "題目") + "</span>",
@@ -1870,26 +2763,7 @@
         ].join("");
       }).join("") + "</ol>");
       body.push('<div class="review-answer-box"><span>官方答案</span><strong>' + escapeHtml(practiceAnswerText(answer)) + "</strong></div>");
-      const analysis = reviewAnalysisFor(item);
-      if (analysis) {
-        const optionAnalysis = options.map(function (option) {
-          const text = analysis.options ? analysis.options[option.letter] : "";
-          if (!text) {
-            return "";
-          }
-          return '<li><strong>' + escapeHtml(option.letter) + "</strong><span>" + renderInlineMath(stripOptionVerdict(text)) + "</span></li>";
-        }).filter(Boolean).join("");
-        const analysisText = analysis.analysis || analysis.summary;
-        body.push([
-          '<section class="review-analysis">',
-          "  <h3>選項分析</h3>",
-          analysisText ? '  <div class="review-analysis-body analysis-rich">' + renderPastExamAnalysisBody(analysisText) + "</div>" : "",
-          optionAnalysis ? '  <ul>' + optionAnalysis + "</ul>" : "",
-          "</section>"
-        ].join(""));
-      } else {
-        body.push('<p class="review-analysis-hint">完整選項解析請回原題庫頁面查看。</p>');
-      }
+      body.push(renderReviewChoiceAnalysis(item, options));
     } else if (item.type === "written") {
       const stemHtml = liveQuestion
         ? renderWrittenStem(liveQuestion)
@@ -1952,6 +2826,8 @@
       '  <div class="review-detail-body">' + body.join("") + "</div>",
       '  <footer class="review-detail-footer">',
       '    <a class="text-link" href="' + escapeHtml(item.url || "#/past-exams") + '">在原頁面開啟題目 →</a>',
+      '    <button class="btn btn-small" type="button" data-review-prev' + (prevDisabled ? " disabled" : "") + ">上一題</button>",
+      '    <button class="btn btn-small" type="button" data-review-next' + (nextDisabled ? " disabled" : "") + ">下一題</button>",
       saved
         ? '    <button class="btn btn-small review-remove-btn" type="button" data-review-remove="' + escapeHtml(item.key) + '">移除複習題</button>'
         : '    <button class="btn btn-small review-add-btn" type="button" data-review-toggle="' + escapeHtml(item.key) + '">＋ 加入複習題</button>',
@@ -1960,13 +2836,24 @@
     ].join("");
   }
 
+  function renderReviewWrongBar(count) {
+    return [
+      '<div class="past-exam-wrong-bar">',
+      '  <span>答錯題目 <strong>' + count + "</strong> 題</span>",
+      '  <button class="btn btn-small" type="button" data-review-wrong-close>回開始複習</button>',
+      "</div>"
+    ].join("");
+  }
+
   function renderReviewSidebar(selectedKey, items, options) {
     const list = Array.isArray(items) ? items : reviewItems;
-    const search = Boolean(options && options.search);
+    const wrongOnly = Boolean(reviewState.wrongOnly);
+    const search = Boolean(options && options.search) && !wrongOnly;
     const selectedIndex = list.findIndex(function (item) { return item.key === selectedKey; });
     return [
-      '<nav class="review-sidebar" id="review-sidebar" aria-label="' + (search ? "複習題搜尋結果" : "複習題清單") + '">',
-      '  <div class="review-sidebar-head"><h2>' + (search ? "搜尋結果" : "題號") + '</h2><span>' + list.length + " 題</span></div>",
+      '<nav class="review-sidebar" id="review-sidebar" aria-label="' + (wrongOnly ? "答錯題目" : (search ? "複習題搜尋結果" : "複習題清單")) + '">',
+      '  <div class="review-sidebar-head"><h2>' + (wrongOnly ? "答錯題目" : (search ? "搜尋結果" : "題號")) + '</h2><span>' + list.length + " 題</span></div>",
+      '  <div class="past-exam-wrong-slot"' + (wrongOnly ? "" : " hidden") + ">" + (wrongOnly ? renderReviewWrongBar(list.length) : "") + "</div>",
       list.length
         ? '  <ul class="review-list' + (search ? " review-search-list" : "") + '">' + list.map(function (item, index) {
           const active = item.key === selectedKey;
@@ -1986,7 +2873,7 @@
             "</li>"
           ].join("");
         }).join("") + "  </ul>"
-        : '  <div class="review-sidebar-empty">' + (search ? "找不到符合的題目，換個關鍵字試試。" : "此科目尚無複習題") + "</div>",
+        : '  <div class="review-sidebar-empty">' + (wrongOnly ? "目前沒有答錯題目" : (search ? "找不到符合的題目，換個關鍵字試試。" : "此科目尚無複習題")) + "</div>",
       "</nav>"
     ].join("");
   }
@@ -1997,31 +2884,33 @@
       '  <div class="review-hero-copy">',
       '    <p class="eyebrow">個人複習清單 · 只存在此瀏覽器</p>',
       "    <h1>複習題</h1>",
-      '    <p class="lede">從全站選擇題、計算／申論題與考前猜題按「加入複習題」，在這裡集中複習。左側列出已記錄的題號，點選或用 ↑／↓ 鍵切換，右側查看題目、選項與參考解答。</p>',
+      '    <p class="lede">從全站選擇題、計算／申論題與考前猜題按「加入複習題」，在這裡集中複習。左側列出已記錄的題號，點選或用 ↑／↓ 鍵切換；右側選擇題可用 1–4 作答，答題後顯示解析。</p>',
       "  </div>",
       '  <div class="review-hero-side">',
       '    <div class="review-stat"><strong>' + reviewItems.length + "</strong><span>題</span></div>",
-      '    <button class="btn btn-small" type="button" data-review-clear' + (reviewItems.length ? "" : " disabled") + ">清空複習題</button>",
+      '    <div class="review-actions">',
+      '      <button class="btn btn-small" type="button" data-review-export' + (reviewLoaded && reviewItems.length ? "" : " disabled") + ">匯出複習題</button>",
+      '      <button class="btn btn-small" type="button" data-review-import' + (reviewLoaded ? "" : " disabled") + ">匯入複習題</button>",
+      '      <button class="btn btn-small" type="button" data-review-clear' + (reviewItems.length ? "" : " disabled") + ">清空複習題</button>",
+      '    </div>',
+      '    <input type="file" accept=".json,application/json" data-review-import-input hidden aria-hidden="true" tabindex="-1">',
       "  </div>",
       "</section>"
     ].join("");
   }
 
   function renderReviewStorageNote() {
-    return '<p class="review-storage-note">' + (reviewStorageMode === "local"
+    const note = reviewStorageMode === "local"
       ? "此瀏覽器未提供可用的 IndexedDB，複習題暫存在 localStorage，仍只留在本機。"
-      : "複習題儲存在此瀏覽器的 IndexedDB（" + REVIEW_DB_NAME + "），不會上傳；清除瀏覽器資料會一併清除。") + "</p>";
+      : "複習題儲存在此瀏覽器的 IndexedDB（" + REVIEW_DB_NAME + "），不會上傳；清除瀏覽器資料會一併清除。";
+    return '<p class="review-storage-note">' + note + " 複習頁的選擇題作答與考古題練習共用同一份進度；可用「匯出複習題」備份成 JSON，再用「匯入複習題」還原。" + "</p>";
   }
 
   function refreshReviewDetailFromExplanations() {
     if (!window.PAST_EXAM_EXPLANATIONS || !isReviewRoute()) {
       return;
     }
-    const item = reviewSelectedItem();
-    const detail = document.getElementById("review-detail");
-    if (detail && item) {
-      detail.innerHTML = renderReviewDetail(item);
-    }
+    refreshReviewDetail();
   }
 
   function ensureReviewExplanations() {
@@ -2054,7 +2943,7 @@
         "</div>"
       ].join("");
     }
-    const searchActive = reviewSearchActive();
+    const searchActive = reviewSearchActive() && !reviewState.wrongOnly;
     if (searchActive) {
       prepareReviewSearchResults();
     }
@@ -2083,8 +2972,7 @@
         "</div>"
       ].join("");
     }
-    const filteredItems = reviewFilteredItems();
-    const listItems = searchActive ? reviewSearchState.results : filteredItems;
+    const listItems = reviewVisibleItems();
     const selected = listItems.length ? reviewSelectedItem() : null;
     return [
       '<div class="page review-page">',
@@ -2092,9 +2980,9 @@
       renderReviewToolbar(),
       '  <div class="review-layout">',
       renderReviewSidebar(selected ? selected.key : "", listItems, { search: searchActive }),
-      '    <div class="review-detail-column">',
+      '    <div class="exam-search-detail review-detail-column">',
       renderReviewSearchBox({ includeScope: false }),
-      '      <section class="review-detail" id="review-detail" aria-live="polite">' + (selected ? renderReviewDetail(selected) : '<div class="review-detail-empty"><p>' + (searchActive ? "找不到符合的題目，換個關鍵字試試。" : "此科目尚無複習題，切換其他科目，或使用上方搜尋全題目。") + "</p></div>") + "</section>",
+      '      <section class="past-exam-panel review-detail" id="review-detail" aria-live="polite">' + (selected ? renderReviewDetail(selected) : '<div class="review-detail-empty"><p>' + (reviewState.wrongOnly ? "目前沒有答錯題目" : (searchActive ? "找不到符合的題目，換個關鍵字試試。" : "此科目尚無複習題，切換其他科目，或使用上方搜尋全題目。")) + "</p></div>") + "</section>",
       "    </div>",
       "  </div>",
       renderReviewStorageNote(),
@@ -3912,16 +4800,69 @@
     return answers;
   }
 
+  function savePracticeAnswerMap(answers) {
+    try {
+      const saved = {};
+      answers.forEach(function (value, key) {
+        saved[key] = value;
+      });
+      window.localStorage.setItem(PRACTICE_PROGRESS_KEY, JSON.stringify(saved));
+      reviewAnswerCache = null;
+      return true;
+    } catch (error) {
+      /* localStorage 可能被停用；不影響本次瀏覽。 */
+      return false;
+    }
+  }
+
   function savePracticeAnswers() {
     if (!practiceState) {
       return;
     }
+    savePracticeAnswerMap(practiceState.answers);
+  }
+
+  function loadPracticeMockState() {
+    if (practiceMockStateLoaded) {
+      return;
+    }
+    practiceMockStateLoaded = true;
     try {
-      const saved = {};
-      practiceState.answers.forEach(function (value, key) {
-        saved[key] = value;
+      const raw = window.localStorage.getItem(PRACTICE_MOCK_PROGRESS_KEY);
+      if (!raw) {
+        return;
+      }
+      const saved = JSON.parse(raw);
+      if (saved && saved.answers && typeof saved.answers === "object") {
+        Object.keys(saved.answers).forEach(function (key) {
+          const value = saved.answers[key];
+          if (typeof value === "string" && /^[A-D]$/.test(value)) {
+            practiceMockAnswers.set(key, value);
+          }
+        });
+      }
+      if (saved && Array.isArray(saved.revealed)) {
+        saved.revealed.forEach(function (key) {
+          if (typeof key === "string") {
+            practiceMockRevealed.add(key);
+          }
+        });
+      }
+    } catch (error) {
+      /* localStorage 可能被停用；不影響本次瀏覽。 */
+    }
+  }
+
+  function savePracticeMockState() {
+    try {
+      const answers = {};
+      practiceMockAnswers.forEach(function (value, key) {
+        answers[key] = value;
       });
-      window.localStorage.setItem(PRACTICE_PROGRESS_KEY, JSON.stringify(saved));
+      window.localStorage.setItem(PRACTICE_MOCK_PROGRESS_KEY, JSON.stringify({
+        answers: answers,
+        revealed: Array.from(practiceMockRevealed)
+      }));
     } catch (error) {
       /* localStorage 可能被停用；不影響本次瀏覽。 */
     }
@@ -4156,6 +5097,7 @@
     if (practiceState) {
       return;
     }
+    loadPracticeMockState();
     const route = parseRoute();
     const requestedYear = route.query.get("year");
     const questionId = route.query.get("question") || "";
@@ -4210,7 +5152,11 @@
       answers: loadPracticeAnswers(),
       browsePage: 0,
       browseRevealed: new Set(),
-      browseAll: false
+      browseAll: false,
+      scoreOpen: false,
+      wrongOnly: false,
+      wrongPreviousIndex: null,
+      mock: null
     };
     practiceLoadCurrent(practiceFilteredQuestions());
   }
@@ -4237,9 +5183,137 @@
     practiceLoadCurrent(questions);
   }
 
-  function practiceFilteredQuestions() {
+  function practiceMockCurrentSet() {
+    if (!practiceState || !practiceState.mock || !practiceState.mock.active) {
+      return null;
+    }
+    const mock = practiceState.mock;
+    return mock.sets && mock.sets[mock.setIndex] ? mock.sets[mock.setIndex] : null;
+  }
+
+  function practiceMockCurrentQuestions() {
+    const set = practiceMockCurrentSet();
+    return set && Array.isArray(set.questions) ? set.questions : [];
+  }
+
+  function practiceMockAnswerKey(question) {
+    const id = typeof question === "string" ? question : (question && question.id ? question.id : "");
+    const set = practiceMockCurrentSet();
+    return (set ? set.id : "mock") + "::" + id;
+  }
+
+  function practiceMockSeed(text) {
+    let hash = 2166136261;
+    const source = String(text || "");
+    for (let index = 0; index < source.length; index += 1) {
+      hash ^= source.charCodeAt(index);
+      hash = Math.imul(hash, 16777619);
+    }
+    return hash >>> 0;
+  }
+
+  function practiceMockRandom(seed) {
+    let value = seed >>> 0;
+    return function () {
+      value += 0x6D2B79F5;
+      let t = value;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function practiceMockShuffle(list, seed) {
+    const result = list.slice();
+    const random = practiceMockRandom(seed);
+    for (let index = result.length - 1; index > 0; index -= 1) {
+      const swap = Math.floor(random() * (index + 1));
+      const temp = result[index];
+      result[index] = result[swap];
+      result[swap] = temp;
+    }
+    return result;
+  }
+
+  function practiceMockTypeFor(question) {
+    const typeData = window.PAST_EXAM_TYPES;
+    if (typeData && typeData.byQuestion && typeData.byQuestion[question.id]) {
+      return typeData.byQuestion[question.id];
+    }
+    return "question:" + question.id;
+  }
+
+  function practiceBuildMockSets() {
+    if (!practiceState || !practiceState.mock) {
+      return;
+    }
+    const mock = practiceState.mock;
+    const subject = mock.subject || "all";
+    const pool = practiceQuestions.filter(function (question) {
+      if (subject !== "all" && question.subject !== subject) {
+        return false;
+      }
+      return Array.isArray(question.options) && question.options.length > 0 &&
+        Array.isArray(question.answer) && question.answer.length > 0;
+    });
+    const groups = new Map();
+    pool.forEach(function (question) {
+      const typeId = practiceMockTypeFor(question);
+      if (!groups.has(typeId)) {
+        groups.set(typeId, []);
+      }
+      groups.get(typeId).push(question);
+    });
+    const typeEntries = Array.from(groups.entries()).sort(function (left, right) {
+      return String(left[0]).localeCompare(String(right[0]), "en", { numeric: true });
+    });
+    const size = 35;
+    const maxSets = 20;
+    const availableTypes = typeEntries.length;
+    const setCount = Math.max(1, Math.min(maxSets, Math.floor(availableTypes / size)));
+    const seedVersion = mock.seedVersion || 0;
+    const shuffledTypes = practiceMockShuffle(typeEntries, practiceMockSeed("mock-v3:" + subject + ":" + seedVersion));
+    const selectedTypes = shuffledTypes.slice(0, setCount * size);
+    const selectedQuestions = selectedTypes.map(function (entry) {
+      const typeId = entry[0];
+      const questions = entry[1].slice().sort(function (left, right) {
+        return String(left.id).localeCompare(String(right.id), "en", { numeric: true });
+      });
+      const random = practiceMockRandom(practiceMockSeed("rep-v3:" + typeId + ":" + seedVersion));
+      const pick = Math.min(questions.length - 1, Math.floor(random() * questions.length));
+      return questions[pick];
+    });
+    const sets = [];
+    for (let index = 0; index < setCount; index += 1) {
+      let questions = selectedQuestions.slice(index * size, (index + 1) * size);
+      if (!questions.length) {
+        break;
+      }
+      questions = questions.sort(function (left, right) {
+        return String(left.id).localeCompare(String(right.id), "en", { numeric: true });
+      });
+      sets.push({
+        id: "mock-v3-" + subject + "-" + seedVersion + "-" + (index + 1),
+        label: "模擬考第 " + (index + 1) + " 場",
+        index: index,
+        questions: questions,
+        idSet: new Set(questions.map(function (question) { return question.id; }))
+      });
+    }
+    mock.sets = sets;
+    mock.setIndex = 0;
+    mock.setId = sets.length ? sets[0].id : "";
+    mock.typeCount = availableTypes;
+    mock.setCount = sets.length;
+    mock.typeLimited = availableTypes < maxSets * size;
+  }
+
+  function practiceScopeQuestions() {
     if (!practiceState) {
       return [];
+    }
+    if (practiceState.mock && practiceState.mock.active) {
+      return practiceMockCurrentQuestions();
     }
     return practiceQuestions.filter(function (question) {
       if (practiceState.chapter && !questionBelongsToChapter(question, practiceState.chapter)) {
@@ -4258,9 +5332,20 @@
     });
   }
 
+  function practiceFilteredQuestions() {
+    const scope = practiceScopeQuestions();
+    if (!practiceState || !practiceState.wrongOnly) {
+      return scope;
+    }
+    return practiceWrongQuestions(scope);
+  }
+
   function practiceVisibleAnswer(question) {
     if (!practiceState || !question) {
       return null;
+    }
+    if (practiceState.mock && practiceState.mock.active) {
+      return practiceMockAnswers.get(practiceMockAnswerKey(question)) || null;
     }
     if (practiceAnswersCleared && practiceClearedAnswerIds.has(question.id)) {
       return null;
@@ -4287,16 +5372,25 @@
     const question = questions[practiceState.index];
     const answer = practiceVisibleAnswer(question);
     practiceState.selected = answer;
-    practiceState.revealed = Boolean(answer) || practiceState.answersOpen;
+    if (practiceState.mock && practiceState.mock.active) {
+      practiceState.revealed = practiceState.answersOpen ||
+        practiceMockRevealed.has(practiceMockAnswerKey(question));
+    } else {
+      practiceState.revealed = Boolean(answer) || practiceState.answersOpen;
+    }
   }
 
   function practiceResetCursor(questions) {
     if (!practiceState) {
       return;
     }
+    const wasWrongOnly = practiceState.wrongOnly;
+    practiceState.wrongOnly = false;
+    practiceState.wrongPreviousIndex = null;
+    const list = wasWrongOnly ? practiceScopeQuestions() : (Array.isArray(questions) ? questions : practiceScopeQuestions());
     practiceState.index = 0;
     practiceState.browsePage = 0;
-    practiceLoadCurrent(questions);
+    practiceLoadCurrent(list);
   }
 
   function practiceIsCorrect(question, selected) {
@@ -4326,7 +5420,203 @@
         }
       }
     });
-    return { answered: answered, correct: correct };
+    return { answered: answered, correct: correct, wrong: answered - correct };
+  }
+
+  function practiceWrongQuestions(questions) {
+    return (questions || []).filter(function (question) {
+      const answer = practiceVisibleAnswer(question);
+      return Boolean(answer) && !practiceIsCorrect(question, answer);
+    });
+  }
+
+  function practiceScoreHtml(score, total) {
+    const wrong = score.wrong || 0;
+    const canOpen = Boolean(practiceState && practiceState.mode === "practice" && wrong > 0);
+    const wrongMarkup = canOpen
+      ? '<button class="past-exam-score-wrong' + (practiceState.wrongOnly ? " is-active" : "") + '" type="button" data-practice-wrong-open title="查看答錯題目">答錯 <strong>' + wrong + "</strong></button>"
+      : "答錯 <strong>" + wrong + "</strong>";
+    return "已答 <strong>" + score.answered + "</strong> / " + total + " · 答對 <strong>" + score.correct + "</strong> · " + wrongMarkup;
+  }
+
+  function practiceOpenWrongOnly() {
+    if (!practiceState || practiceState.mode !== "practice" || practiceState.wrongOnly) {
+      return;
+    }
+    const scope = practiceScopeQuestions();
+    const wrong = practiceWrongQuestions(scope);
+    if (!wrong.length) {
+      toast("目前沒有答錯題目");
+      return;
+    }
+    const currentQuestion = scope[practiceState.index];
+    const currentWrongIndex = currentQuestion
+      ? wrong.findIndex(function (question) { return question.id === currentQuestion.id; })
+      : -1;
+    practiceState.wrongOnly = true;
+    practiceState.wrongPreviousIndex = practiceState.index;
+    practiceMockClearSearch();
+    practiceState.index = currentWrongIndex >= 0 ? currentWrongIndex : 0;
+    practiceLoadCurrent(practiceFilteredQuestions());
+    renderPracticeSidebar();
+    practiceRefreshPanel(true);
+    if (window.matchMedia("(max-width: 900px)").matches) {
+      const target = document.getElementById("past-exam-search-results-panel");
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }
+
+  function practiceCloseWrongOnly() {
+    if (!practiceState || !practiceState.wrongOnly) {
+      return;
+    }
+    const scope = practiceScopeQuestions();
+    const previousIndex = practiceState.wrongPreviousIndex;
+    practiceState.wrongOnly = false;
+    practiceState.wrongPreviousIndex = null;
+    practiceState.index = Number.isInteger(previousIndex)
+      ? Math.min(Math.max(previousIndex, 0), Math.max(0, scope.length - 1))
+      : 0;
+    practiceLoadCurrent(practiceFilteredQuestions());
+    renderPracticeSidebar();
+    practiceRefreshPanel(true);
+    if (window.matchMedia("(max-width: 900px)").matches) {
+      practiceScrollToPanel();
+    }
+  }
+
+  function practiceRecordAnswer(question, letter) {
+    if (!practiceState || !question || !letter) {
+      return;
+    }
+    if (practiceState.mock && practiceState.mock.active) {
+      practiceMockAnswers.set(practiceMockAnswerKey(question), letter);
+      savePracticeMockState();
+    } else {
+      practiceState.answers.set(question.id, letter);
+      practiceClearedAnswerIds.delete(question.id);
+      savePracticeAnswers();
+    }
+    practiceState.selected = letter;
+    practiceRefreshSidebarAnsweredState();
+    practiceRefreshSummary();
+  }
+
+  function practiceQuickAnswer(letter) {
+    if (!practiceState || practiceState.mode !== "practice" || (practiceState.revealed && !practiceState.wrongOnly)) {
+      return false;
+    }
+    if (!document.getElementById("past-exam-panel")) {
+      return false;
+    }
+    const questions = practiceFilteredQuestions();
+    const question = questions[practiceState.index];
+    if (!question || !Array.isArray(question.options)) {
+      return false;
+    }
+    const optionIndex = "ABCD".indexOf(letter);
+    if (optionIndex < 0 || optionIndex >= question.options.length) {
+      return false;
+    }
+    const wasCorrect = practiceIsCorrect(question, letter);
+    practiceRecordAnswer(question, letter);
+    const searchResults = practiceSearchResultQuestions();
+    if (searchResults.length) {
+      const resultIndex = searchResults.findIndex(function (item) { return item.id === question.id; });
+      if (resultIndex >= 0 && resultIndex < searchResults.length - 1) {
+        const nextQuestion = searchResults[resultIndex + 1];
+        const nextQuestions = practiceFilteredQuestions();
+        const nextIndex = nextQuestions.findIndex(function (item) { return item.id === nextQuestion.id; });
+        if (nextIndex >= 0) {
+          practiceState.index = nextIndex;
+          practiceLoadCurrent(nextQuestions);
+          practiceRefreshPanel();
+          return true;
+        }
+      }
+      practiceRefreshPanel();
+      toast("已完成搜尋結果最後一題");
+      return true;
+    }
+    if (practiceState.wrongOnly) {
+      const nextQuestions = practiceFilteredQuestions();
+      if (!nextQuestions.length) {
+        practiceState.index = 0;
+        practiceLoadCurrent(nextQuestions);
+        practiceRefreshPanel();
+        toast("已完成本場最後一題");
+        return true;
+      }
+      let nextIndex = practiceState.index;
+      if (!wasCorrect) {
+        nextIndex += 1;
+      }
+      if (nextIndex >= nextQuestions.length) {
+        nextIndex = nextQuestions.length - 1;
+        toast("已完成本場最後一題");
+      }
+      practiceState.index = nextIndex;
+      practiceLoadCurrent(nextQuestions);
+      practiceRefreshPanel();
+      return true;
+    }
+    if (practiceState.index < questions.length - 1) {
+      practiceState.index += 1;
+      practiceLoadCurrent(questions);
+      practiceRefreshPanel();
+    } else {
+      practiceRefreshPanel();
+      toast("已完成本場最後一題");
+    }
+    return true;
+  }
+
+  function practiceStepQuestion(delta) {
+    if (!practiceState || practiceState.mode !== "practice") {
+      return false;
+    }
+    if (!document.getElementById("past-exam-panel")) {
+      return false;
+    }
+    const questions = practiceFilteredQuestions();
+    if (!questions.length) {
+      return false;
+    }
+    const searchResults = practiceSearchResultQuestions();
+    if (searchResults.length) {
+      const current = questions[practiceState.index];
+      let resultIndex = current
+        ? searchResults.findIndex(function (question) { return question.id === current.id; })
+        : -1;
+      if (resultIndex === -1) {
+        resultIndex = delta > 0 ? -1 : searchResults.length;
+      }
+      const nextResultIndex = resultIndex + delta;
+      if (nextResultIndex < 0 || nextResultIndex >= searchResults.length) {
+        return true;
+      }
+      const nextQuestionId = searchResults[nextResultIndex].id;
+      const nextIndex = questions.findIndex(function (question) { return question.id === nextQuestionId; });
+      if (nextIndex === -1) {
+        return true;
+      }
+      practiceState.index = nextIndex;
+      practiceLoadCurrent(questions);
+      practiceRefreshPanel();
+      practiceRevealActiveSidebarItem();
+      return true;
+    }
+    const nextIndex = practiceState.index + delta;
+    if (nextIndex < 0 || nextIndex >= questions.length) {
+      return true;
+    }
+    practiceState.index = nextIndex;
+    practiceLoadCurrent(questions);
+    practiceRefreshPanel();
+    practiceRevealActiveSidebarItem();
+    return true;
   }
 
   function practiceSubjectBadge(subject) {
@@ -4440,7 +5730,15 @@
   }
 
   function practiceSummaryText() {
-    const questions = practiceFilteredQuestions();
+    if (practiceState && practiceState.mock && practiceState.mock.active) {
+      const mock = practiceState.mock;
+      const total = practiceMockCurrentQuestions().length;
+      const searchCount = pastFuzzyQuery.trim() ? (pastFuzzyState.total || 0) : total;
+      const subject = practiceState.subject === "all" ? null : practiceSubjectMap.get(practiceState.subject);
+      const subjectLabel = subject ? (subject.short || subject.name) : "全部科目";
+      return '<span id="past-exam-search-status" role="status" aria-live="polite"><strong>' + searchCount + "</strong>/" + total + "</span> 題 · 模擬考第 " + (mock.setIndex + 1) + " 場 · " + escapeHtml(subjectLabel);
+    }
+    const questions = practiceScopeQuestions();
     const sessionCount = new Set(questions.map(function (question) {
       return question.sessionId;
     })).size;
@@ -4460,7 +5758,7 @@
   }
 
   function practiceRefreshSummary() {
-    if (practiceYearLoading) {
+    if (practiceYearLoading || practiceMockLoading) {
       return;
     }
     const target = document.getElementById("past-exam-filter-summary");
@@ -4486,6 +5784,9 @@
   }
 
   function practiceSyncFilterChips() {
+    if (!practiceState) {
+      return;
+    }
     document.querySelectorAll("[data-practice-year]").forEach(function (button) {
       const value = button.dataset.practiceYear;
       const active = value === "all" ? practiceState.year === "all" : String(practiceState.year) === value;
@@ -4494,6 +5795,12 @@
     });
     document.querySelectorAll("[data-practice-subject]").forEach(function (button) {
       const active = button.dataset.practiceSubject === practiceState.subject;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    document.querySelectorAll("[data-practice-mock-set]").forEach(function (button) {
+      const active = Boolean(practiceState.mock && practiceState.mock.active) &&
+        Number(button.dataset.practiceMockSet) === practiceState.mock.setIndex;
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", active ? "true" : "false");
     });
@@ -4651,6 +5958,10 @@
   function pastFuzzyMatchesFilters(question) {
     if (!practiceState || !question) {
       return false;
+    }
+    if (practiceState.mock && practiceState.mock.active) {
+      const set = practiceMockCurrentSet();
+      return Boolean(set && set.idSet && set.idSet.has(question.id));
     }
     if (practiceState.chapter && !questionBelongsToChapter(question, practiceState.chapter)) {
       return false;
@@ -4821,7 +6132,7 @@
       '  <input id="past-exam-search-input" class="past-exam-search-input" type="search" data-past-search-input value="' + escapeHtml(query) + '" placeholder="模糊搜尋題庫：題幹、選項或關鍵字…" autocomplete="off" enterkeyhint="search" aria-controls="past-exam-search-results" aria-describedby="past-exam-search-hint">',
       '  <button class="past-exam-search-clear" type="button" data-past-search-clear aria-label="清除題庫搜尋"' + (query ? "" : " hidden") + '>✕</button>',
       "</div>",
-      '<p class="past-exam-search-hint" id="past-exam-search-hint">與右上角搜尋相同的模糊比對；只搜目前已載入的選擇題題庫，並套用上方年度與科目篩選。按 Enter 開啟第一筆，Esc 清除。</p>'
+      '<p class="past-exam-search-hint" id="past-exam-search-hint">與右上角搜尋相同的模糊比對，異體字（如「收歛」與「收斂」）會視為相同；只搜目前已載入的選擇題題庫，並套用上方年度與科目篩選。按 Enter 開啟第一筆，Esc 清除。</p>'
     ].join("");
   }
 
@@ -4839,14 +6150,27 @@
       chapter ? chapterLabel(chapter) + " " + chapter.title : ""
     ].filter(Boolean).join(" · ");
     const active = question.id === currentId;
+    const answer = practiceVisibleAnswer(question);
+    const answered = Boolean(answer);
+    const wrong = answered && !practiceIsCorrect(question, answer);
+    const statusLabel = wrong ? "答錯" : (answered ? "已答" : "");
+    const fullMeta = meta + (statusLabel ? " · " + statusLabel : "");
     return [
-      '<button class="past-exam-search-result' + (active ? " is-active" : "") + '" type="button" data-past-open="' + escapeHtml(question.id) + '" title="' + escapeHtml(meta) + '"' + (active ? ' aria-current="true"' : "") + '>',
-      '  <span class="past-exam-search-badge">選擇</span>',
+      '<button class="past-exam-search-result past-exam-search-result-no-badge' + (active ? " is-active" : "") + (answered ? " is-answered" : "") + (wrong ? " is-wrong" : "") + '" type="button" data-past-open="' + escapeHtml(question.id) + '" data-base-title="' + escapeHtml(meta) + '" title="' + escapeHtml(fullMeta) + '"' + (active ? ' aria-current="true"' : "") + '>',
       '  <span class="past-exam-search-result-body">',
+      '    <span class="sr-only past-exam-search-answered-text">' + statusLabel + "</span>",
       "    <strong>" + renderSearchText(question.stem) + "</strong>",
       "  </span>",
-      '  <span class="past-exam-search-arrow" aria-hidden="true">→</span>',
       "</button>"
+    ].join("");
+  }
+
+  function renderPracticeWrongBar(count) {
+    return [
+      '<div class="past-exam-wrong-bar">',
+      '  <span>答錯題目 <strong>' + count + "</strong> 題</span>",
+      '  <button class="btn btn-small" type="button" data-practice-wrong-close>回開始練習</button>',
+      "</div>"
     ].join("");
   }
 
@@ -4863,6 +6187,7 @@
     }
     const query = pastFuzzyQuery.trim();
     const searching = Boolean(query);
+    const wrongOnly = Boolean(practiceState && practiceState.wrongOnly && !searching);
     if (layout) {
       layout.hidden = false;
     }
@@ -4880,12 +6205,26 @@
       questions = practiceState ? practiceFilteredQuestions() : [];
       total = questions.length;
     }
+    const wrongSlot = document.getElementById("past-exam-wrong-slot");
+    if (wrongSlot) {
+      if (wrongOnly) {
+        wrongSlot.hidden = false;
+        wrongSlot.innerHTML = renderPracticeWrongBar(questions.length);
+      } else {
+        wrongSlot.hidden = true;
+        wrongSlot.innerHTML = "";
+      }
+    }
     practiceRefreshSummary();
     if (!questions.length) {
-      const label = searching ? "找不到「" + escapeHtml(query) + "」" : "目前沒有符合的題目";
+      const label = searching
+        ? "找不到「" + escapeHtml(query) + "」"
+        : (wrongOnly ? "目前沒有答錯題目" : "目前沒有符合的題目");
       const hint = searching
         ? "試試較短的關鍵字，或清除本章範圍後再搜尋。"
-        : (practiceState && practiceState.chapter ? "本章目前沒有符合的題目，可顯示全部選擇題後再找。" : "換一個年度或科目再試。");
+        : (wrongOnly
+          ? "回到練習模式後，答錯的題目會出現在這裡。"
+          : (practiceState && practiceState.chapter ? "本章目前沒有符合的題目，可顯示全部選擇題後再找。" : "換一個年度或科目再試。"));
       container.innerHTML = [
         '<div class="past-exam-search-empty">',
         "  <strong>" + label + "</strong>",
@@ -4917,6 +6256,40 @@
       } else {
         button.removeAttribute("aria-current");
       }
+    });
+  }
+
+  function practiceRevealActiveSidebarItem() {
+    const active = document.querySelector("#past-exam-search-results .past-exam-search-result.is-active");
+    if (active && typeof active.scrollIntoView === "function") {
+      active.scrollIntoView({ block: "nearest" });
+    }
+  }
+
+  function practiceRefreshSidebarAnsweredState() {
+    if (!practiceState) {
+      return;
+    }
+    if (practiceState.wrongOnly) {
+      renderPracticeSidebar();
+      return;
+    }
+    document.querySelectorAll("#past-exam-search-results [data-past-open]").forEach(function (button) {
+      const question = examQuestionMap.get(button.dataset.pastOpen);
+      const answer = question ? practiceVisibleAnswer(question) : null;
+      const answered = Boolean(answer);
+      const wrong = answered && !practiceIsCorrect(question, answer);
+      button.classList.toggle("is-answered", answered);
+      button.classList.toggle("is-wrong", wrong);
+      const status = button.querySelector(".past-exam-search-answered-text");
+      if (status) {
+        status.textContent = wrong ? "答錯" : (answered ? "已答" : "");
+      }
+      if (!button.dataset.baseTitle) {
+        button.dataset.baseTitle = (button.getAttribute("title") || "").replace(/ · (已答|答錯)$/, "");
+      }
+      const baseTitle = button.dataset.baseTitle || "";
+      button.setAttribute("title", baseTitle + (wrong ? " · 答錯" : (answered ? " · 已答" : "")));
     });
   }
 
@@ -4952,6 +6325,41 @@
     }, 140);
   }
 
+  function practiceSearchResultQuestions() {
+    if (!pastFuzzyQuery.trim()) {
+      return [];
+    }
+    return (pastFuzzyState.results || []).map(function (result) {
+      return result.question;
+    });
+  }
+
+  function practiceSyncSearchSelection() {
+    if (!practiceState || !pastFuzzyQuery.trim()) {
+      return false;
+    }
+    const results = practiceSearchResultQuestions();
+    if (!results.length) {
+      return false;
+    }
+    const questions = practiceFilteredQuestions();
+    const current = questions[practiceState.index];
+    if (current && results.some(function (question) { return question.id === current.id; })) {
+      return false;
+    }
+    const firstIndex = questions.findIndex(function (question) {
+      return question.id === results[0].id;
+    });
+    if (firstIndex === -1) {
+      return false;
+    }
+    practiceState.index = firstIndex;
+    practiceState.mode = "practice";
+    practiceLoadCurrent(questions);
+    practiceRefreshPanel();
+    return true;
+  }
+
   function runPastFuzzySearch() {
     if (!practiceState || practiceYearLoading) {
       return;
@@ -4969,6 +6377,8 @@
     pastFuzzyState.results = payload.results;
     pastFuzzyState.total = payload.total;
     renderPracticeSidebar();
+    practiceSyncSearchSelection();
+    practiceRevealActiveSidebarItem();
     if (pastFuzzyState.index && pastFuzzyState.source === practiceQuestions) {
       return;
     }
@@ -4980,6 +6390,8 @@
       pastFuzzyState.results = next.results;
       pastFuzzyState.total = next.total;
       renderPracticeSidebar();
+      practiceSyncSearchSelection();
+      practiceRevealActiveSidebarItem();
     });
   }
 
@@ -5092,6 +6504,10 @@
   }
 
   function renderPracticeAnswersResetButton() {
+    if (practiceState && practiceState.mock && practiceState.mock.active) {
+      const answered = practiceScore(practiceMockCurrentQuestions()).answered;
+      return '<button class="btn btn-small past-exam-answers-reset" type="button" data-practice-answers-reset' + (answered ? "" : " disabled") + ' title="將本場模擬考回復為未答">全部未答</button>';
+    }
     const disabled = !practiceAnswersCleared && (!practiceState || practiceState.answers.size === 0);
     const title = practiceAnswersCleared
       ? "恢復先前的已答紀錄"
@@ -5412,6 +6828,9 @@
   }
 
   function practiceToggleTopics() {
+    if (practiceState && practiceState.mock && practiceState.mock.active) {
+      return;
+    }
     practiceTopicsOpen = !practiceTopicsOpen;
     if (!practiceTopicsOpen) {
       practiceState.topic = "";
@@ -5439,10 +6858,324 @@
     }
   }
 
+  function practiceMockClearSearch() {
+    pastFuzzyQuery = "";
+    if (practiceState) {
+      practiceState.fuzzyQuery = "";
+    }
+    const input = document.getElementById("past-exam-search-input");
+    if (input) {
+      input.value = "";
+    }
+    practiceRefreshJumpbar();
+    pastFuzzyState.pending = false;
+    pastFuzzyState.results = [];
+    pastFuzzyState.total = 0;
+    pastFuzzyState.generation += 1;
+  }
+
+  function practiceMockEyebrow() {
+    const mock = practiceState && practiceState.mock;
+    if (!mock || !mock.active) {
+      return "歷屆試題 · 依年度練習";
+    }
+    const sets = Array.isArray(mock.sets) ? mock.sets : [];
+    if (!sets.length) {
+      return "模擬考";
+    }
+    const full = sets.every(function (set) {
+      return set.questions.length === 35;
+    });
+    return "模擬考 · " + sets.length + " 場" + (full ? " × 35 題" : "");
+  }
+
+  function practiceRefreshMockToggle() {
+    const active = Boolean(practiceState && practiceState.mock && practiceState.mock.active);
+    const button = document.querySelector("[data-practice-mock-toggle]");
+    if (button) {
+      button.textContent = practiceMockLoading ? "模擬考載入中…" : (active ? "退出模擬考" : "模擬考");
+      button.disabled = practiceMockLoading;
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+      button.classList.toggle("is-active", active);
+    }
+    const topics = document.querySelector("[data-practice-topics-toggle]");
+    if (topics) {
+      topics.hidden = active;
+      if (!active) {
+        topics.textContent = practiceTopicsOpen ? "收起題型排行" : "熱門題型排行";
+        topics.setAttribute("aria-expanded", practiceTopicsOpen ? "true" : "false");
+      }
+    }
+    const page = document.querySelector(".past-exam-page");
+    if (page) {
+      page.classList.toggle("is-mock", active);
+    }
+    const eyebrow = document.querySelector(".past-exam-hero .eyebrow");
+    if (eyebrow) {
+      eyebrow.textContent = practiceMockEyebrow();
+    }
+    const filters = document.getElementById("past-exam-filters");
+    if (filters) {
+      filters.setAttribute("aria-label", active ? "模擬考篩選" : "題庫篩選");
+    }
+  }
+
+  function practiceEnterMockMode() {
+    if (!practiceState || practiceMockLoading) {
+      return;
+    }
+    loadPracticeMockState();
+    const start = function () {
+      practiceMockClearSearch();
+      const previousYear = practiceState.year;
+      const previousSubject = practiceState.subject;
+      const previousChapter = practiceState.chapter;
+      practiceState.chapter = "";
+      practiceState.topic = "";
+      practiceState.year = "all";
+      practiceState.subject = previousSubject || "all";
+      practiceState.mock = {
+        active: true,
+        subject: practiceState.subject,
+        previousYear: previousYear,
+        previousSubject: previousSubject,
+        previousChapter: previousChapter,
+        setIndex: 0,
+        sets: [],
+        setId: "",
+        seedVersion: 0,
+        typeCount: 0,
+        setCount: 0,
+        typeLimited: false
+      };
+      practiceBuildMockSets();
+      practiceState.index = 0;
+      practiceState.browsePage = 0;
+      practiceState.scoreOpen = false;
+      practiceState.wrongOnly = false;
+      practiceState.wrongPreviousIndex = null;
+      practiceState.mode = "practice";
+      practiceState.answersOpen = false;
+      practiceState.browseAll = false;
+      practiceState.browseRevealed.clear();
+      practiceTopicsOpen = false;
+      const rows = document.getElementById("past-exam-filter-rows");
+      if (rows) {
+        rows.innerHTML = renderPracticeFilters();
+      }
+      practiceRefreshAnswersToggle();
+      practiceSyncFilterChips();
+      practiceRefreshPastSearch(true);
+      practiceRefreshSummary();
+      practiceLoadCurrent(practiceFilteredQuestions());
+      practiceRefreshPanel(true);
+      practiceRefreshMockToggle();
+    };
+    if (window.PAST_EXAMS_FULL || practiceQuestions.length >= 1000) {
+      start();
+      return;
+    }
+    if (typeof window.__loadPastYear !== "function") {
+      start();
+      toast("目前僅載入部分年度，模擬考將以現有題庫抽題。");
+      return;
+    }
+    practiceMockLoading = true;
+    practiceRefreshMockToggle();
+    const summary = document.getElementById("past-exam-filter-summary");
+    if (summary) {
+      summary.textContent = "正在載入 107–115 年模擬考題庫…";
+    }
+    window.__loadPastYear("all").then(function () {
+      hydrateData();
+      practiceMockLoading = false;
+      start();
+    }).catch(function (error) {
+      practiceMockLoading = false;
+      practiceRefreshMockToggle();
+      practiceRefreshSummary();
+      toast("模擬考題庫載入失敗，請稍後再試。");
+      if (window.console && typeof console.warn === "function") {
+        console.warn("模擬考題庫載入失敗：", error);
+      }
+    });
+  }
+
+  function practiceExitMockMode() {
+    if (!practiceState || !practiceState.mock || !practiceState.mock.active) {
+      return;
+    }
+    const mock = practiceState.mock;
+    practiceState.mock = null;
+    practiceState.year = mock.previousYear || "all";
+    practiceState.subject = mock.previousSubject || "all";
+    practiceState.chapter = mock.previousChapter || "";
+    practiceState.topic = "";
+    practiceState.index = 0;
+    practiceState.browsePage = 0;
+    practiceState.scoreOpen = false;
+    practiceState.wrongOnly = false;
+    practiceState.wrongPreviousIndex = null;
+    practiceState.mode = "practice";
+    const rows = document.getElementById("past-exam-filter-rows");
+    if (rows) {
+      rows.innerHTML = renderPracticeFilters();
+    }
+    practiceSyncFilterChips();
+    practiceRefreshPastSearch(true);
+    practiceRefreshSummary();
+    practiceLoadCurrent(practiceFilteredQuestions());
+    practiceRefreshPanel(true);
+    practiceRefreshMockToggle();
+    savePracticeFilterState();
+  }
+
+  function practiceSelectMockSet(value) {
+    if (!practiceState || !practiceState.mock || !practiceState.mock.active) {
+      return;
+    }
+    const index = Number(value);
+    const mock = practiceState.mock;
+    if (!Number.isInteger(index) || index < 0 || index >= mock.sets.length || index === mock.setIndex) {
+      return;
+    }
+    mock.setIndex = index;
+    mock.setId = mock.sets[index].id;
+    practiceMockClearSearch();
+    practiceState.index = 0;
+    practiceState.browsePage = 0;
+    practiceState.scoreOpen = false;
+    practiceState.wrongOnly = false;
+    practiceState.wrongPreviousIndex = null;
+    practiceState.mode = "practice";
+    practiceState.selected = null;
+    practiceState.revealed = false;
+    practiceSyncFilterChips();
+    practiceRefreshPastSearch(true);
+    practiceRefreshSummary();
+    practiceLoadCurrent(practiceFilteredQuestions());
+    practiceRefreshPanel(true);
+  }
+
+  function practiceSetMockSubject(subjectId) {
+    if (!practiceState || !practiceState.mock || !practiceState.mock.active) {
+      return;
+    }
+    const next = subjectId || "all";
+    if (practiceState.mock.subject === next) {
+      return;
+    }
+    practiceState.subject = next;
+    practiceState.mock.subject = next;
+    practiceBuildMockSets();
+    practiceMockClearSearch();
+    practiceState.index = 0;
+    practiceState.browsePage = 0;
+    practiceState.scoreOpen = false;
+    practiceState.wrongOnly = false;
+    practiceState.wrongPreviousIndex = null;
+    practiceState.mode = "practice";
+    practiceState.selected = null;
+    practiceState.revealed = false;
+    const rows = document.getElementById("past-exam-filter-rows");
+    if (rows) {
+      rows.innerHTML = renderPracticeFilters();
+    }
+    practiceSyncFilterChips();
+    practiceRefreshPastSearch(true);
+    practiceRefreshSummary();
+    practiceLoadCurrent(practiceFilteredQuestions());
+    practiceRefreshPanel(true);
+    practiceRefreshMockToggle();
+  }
+
+  function practiceShuffleMock() {
+    if (!practiceState || !practiceState.mock || !practiceState.mock.active) {
+      return;
+    }
+    practiceState.mock.seedVersion = (practiceState.mock.seedVersion || 0) + 1;
+    practiceBuildMockSets();
+    practiceMockClearSearch();
+    practiceState.index = 0;
+    practiceState.browsePage = 0;
+    practiceState.scoreOpen = false;
+    practiceState.wrongOnly = false;
+    practiceState.wrongPreviousIndex = null;
+    practiceState.mode = "practice";
+    practiceState.selected = null;
+    practiceState.revealed = false;
+    practiceState.answersOpen = false;
+    practiceState.browseAll = false;
+    practiceState.browseRevealed.clear();
+    const rows = document.getElementById("past-exam-filter-rows");
+    if (rows) {
+      rows.innerHTML = renderPracticeFilters();
+    }
+    practiceRefreshAnswersToggle();
+    practiceSyncFilterChips();
+    practiceRefreshPastSearch(true);
+    practiceRefreshSummary();
+    practiceLoadCurrent(practiceFilteredQuestions());
+    practiceRefreshPanel(true);
+    practiceRefreshMockToggle();
+    toast("已重新抽取模擬考題");
+  }
+
+  function practiceToggleMock() {
+    if (!practiceState || practiceMockLoading) {
+      return;
+    }
+    if (practiceState.mock && practiceState.mock.active) {
+      practiceExitMockMode();
+      return;
+    }
+    practiceEnterMockMode();
+  }
+
+  function renderPracticeMockFilterRow() {
+    const mock = practiceState && practiceState.mock;
+    if (!mock || !mock.active) {
+      return "";
+    }
+    const sets = Array.isArray(mock.sets) ? mock.sets : [];
+    const chips = sets.map(function (set, index) {
+      const active = index === mock.setIndex;
+      return '<button class="past-exam-chip' + (active ? " is-active" : "") + '" type="button" data-practice-mock-set="' + index + '" aria-pressed="' + active + '">第 ' + (index + 1) + ' 場</button>';
+    }).join("");
+    const totalQuestions = sets.reduce(function (sum, set) {
+      return sum + set.questions.length;
+    }, 0);
+    const note = mock.typeLimited
+      ? "題型不足：僅 " + (mock.typeCount || 0) + " 種，出 " + sets.length + " 場"
+      : sets.length + " 場 × 35 題 · " + totalQuestions + " 種相似題型不重複（題型池 " + (mock.typeCount || 0) + " 種）";
+    return [
+      '<div class="past-exam-filter-row past-exam-filter-row-mock">',
+      '  <span class="past-exam-filter-label">場次</span>',
+      '  <div class="past-exam-chips">' + chips + "</div>",
+      '  <span class="past-exam-mock-note">' + escapeHtml(note) + ' <button class="past-exam-mock-shuffle" type="button" data-practice-mock-shuffle>重新抽題</button></span>',
+      "</div>"
+    ].join("");
+  }
+
   function renderPracticeFilters() {
     ensurePracticeState();
     if (practiceState.chapter) {
       return renderChapterScopeBar(practiceChapterScopeChapter(), "choice") + renderPracticeTopicRow();
+    }
+    const subjectButtons = [
+      '<button class="past-exam-chip' + (practiceState.subject === "all" ? " is-active" : "") + '" type="button" data-practice-subject="all" aria-pressed="' + (practiceState.subject === "all") + '">全部科目</button>'
+    ].concat(practiceSubjects.map(function (subject) {
+      return '<button class="past-exam-chip' + (practiceState.subject === subject.id ? " is-active" : "") + '" type="button" data-practice-subject="' + escapeHtml(subject.id) + '" aria-pressed="' + (practiceState.subject === subject.id) + '">' + escapeHtml(subject.short || subject.name) + "</button>";
+    })).join("");
+    const subjectRow = [
+      '<div class="past-exam-filter-row past-exam-filter-row-subject">',
+      '  <span class="past-exam-filter-label">科目</span>',
+      '  <div class="past-exam-chips">' + subjectButtons + "</div>",
+      '  <div class="past-exam-filter-summary" id="past-exam-filter-summary">' + practiceSummaryHtml() + "</div>",
+      "</div>"
+    ].join("");
+    if (practiceState.mock && practiceState.mock.active) {
+      return renderPracticeMockFilterRow() + subjectRow;
     }
     const years = Array.from(new Set(practiceSessions.map(function (session) {
       return session.year;
@@ -5452,22 +7185,12 @@
     ].concat(years.map(function (year) {
       return '<button class="past-exam-chip' + (practiceState.year === year ? " is-active" : "") + '" type="button" data-practice-year="' + year + '" aria-pressed="' + (practiceState.year === year) + '">' + year + " 年</button>";
     })).join("");
-    const subjectButtons = [
-      '<button class="past-exam-chip' + (practiceState.subject === "all" ? " is-active" : "") + '" type="button" data-practice-subject="all" aria-pressed="' + (practiceState.subject === "all") + '">全部科目</button>'
-    ].concat(practiceSubjects.map(function (subject) {
-      return '<button class="past-exam-chip' + (practiceState.subject === subject.id ? " is-active" : "") + '" type="button" data-practice-subject="' + escapeHtml(subject.id) + '" aria-pressed="' + (practiceState.subject === subject.id) + '">' + escapeHtml(subject.short || subject.name) + "</button>";
-    })).join("");
-
     return [
       '<div class="past-exam-filter-row">',
       '  <span class="past-exam-filter-label">年度</span>',
       '  <div class="past-exam-chips">' + yearButtons + "</div>",
       "</div>",
-      '<div class="past-exam-filter-row past-exam-filter-row-subject">',
-      '  <span class="past-exam-filter-label">科目</span>',
-      '  <div class="past-exam-chips">' + subjectButtons + "</div>",
-      '  <div class="past-exam-filter-summary" id="past-exam-filter-summary">' + practiceSummaryHtml() + "</div>",
-      "</div>",
+      subjectRow,
       renderPracticeTopicRow()
     ].join("");
   }
@@ -5657,7 +7380,7 @@
       revealToggle,
       nextAction,
       '<button class="btn" type="button" data-practice-prev ' + (practiceState.index === 0 ? "disabled" : "") + ">上一題</button>",
-      revealed ? '<button class="btn btn-small" type="button" data-practice-retry>重新作答</button>' : "",
+      revealed && !practiceState.wrongOnly ? '<button class="btn btn-small" type="button" data-practice-retry>重新作答</button>' : "",
       revealed && nextDisabled ? '<button class="btn btn-small" type="button" data-practice-restart>回到第一題</button>' : "",
       reviewButtonHtml(reviewQuestionKey(question))
     ].join("");
@@ -5666,7 +7389,7 @@
       '<div class="past-exam-toolbar">',
       renderPracticeModeToggle(),
       '<div class="past-exam-toolbar-actions">',
-      '  <span class="past-exam-score">已答 <strong>' + score.answered + "</strong> / " + questions.length + " · 答對 <strong>" + score.correct + "</strong></span>",
+      '  <span class="past-exam-score">' + practiceScoreHtml(score, questions.length) + "</span>",
       renderPracticeEditScopeButton(),
       renderPracticeAnswersResetButton(),
       "</div>",
@@ -5687,6 +7410,7 @@
         return renderPracticeOption(question, "ABCD"[index], text, selected, revealed);
       }).join(""),
       "  </div>",
+      '  <p class="past-exam-keyboard-hint">鍵盤 1–4 可選 A–D 並自動下一題；↑↓ 可換題</p>',
       '  <div class="past-exam-actions">' + actions + "</div>",
       feedback,
       revealed ? renderPastExamAnalysis(question) : "",
@@ -5791,7 +7515,8 @@
       renderPracticeModeToggle(),
       '<div class="past-exam-toolbar-actions">',
       '  <button class="btn btn-small" type="button" data-practice-browse-all>' + (practiceState.answersOpen ? "收起全部答案" : "展開全部答案") + "</button>",
-      '  <span class="past-exam-score">已答 <strong>' + score.answered + "</strong> / " + questions.length + " · 答對 <strong>" + score.correct + "</strong></span>",
+      '  <button class="btn btn-small" type="button" data-practice-score-toggle aria-expanded="' + (practiceState.scoreOpen ? "true" : "false") + '">' + (practiceState.scoreOpen ? "收起計分" : "計分") + "</button>",
+      practiceState.scoreOpen ? '  <span class="past-exam-score">' + practiceScoreHtml(score, questions.length) + "</span>" : "",
       renderPracticeAnswersResetButton(),
       "</div>",
       "</div>",
@@ -5801,6 +7526,23 @@
   }
 
   function renderPracticeEmpty() {
+    if (practiceState && practiceState.wrongOnly) {
+      return [
+        '<div class="past-exam-empty">',
+        "  <h2>目前沒有答錯題目</h2>",
+        "  <p>按左側「回開始練習」回到完整題目。</p>",
+        "</div>"
+      ].join("");
+    }
+    if (practiceState && practiceState.mock && practiceState.mock.active) {
+      return [
+        '<div class="past-exam-empty">',
+        "  <h2>此科目目前沒有模擬考題目</h2>",
+        "  <p>切換其他科目，或退出模擬考改用年度練習。</p>",
+        '  <button class="btn btn-primary" type="button" data-practice-mock-toggle>退出模擬考</button>',
+        "</div>"
+      ].join("");
+    }
     if (practiceState && practiceState.chapter) {
       return [
         '<div class="past-exam-empty">',
@@ -6712,7 +8454,7 @@
       '  <input id="written-search-input" class="past-exam-search-input" type="search" data-written-search-input value="' + escapeHtml(query) + '" placeholder="模糊搜尋計算／申論題庫：題幹、題型或關鍵字…" autocomplete="off" enterkeyhint="search" aria-controls="written-search-results" aria-describedby="written-search-hint">',
       '  <button class="past-exam-search-clear" type="button" data-written-search-clear aria-label="清除申論題搜尋"' + (query ? "" : " hidden") + '>✕</button>',
       "</div>",
-      '<p class="past-exam-search-hint" id="written-search-hint">與右上角搜尋相同的模糊比對；只搜計算／申論題庫，並套用上方年度與科目篩選。按 Enter 開啟第一筆，Esc 清除。</p>'
+      '<p class="past-exam-search-hint" id="written-search-hint">與右上角搜尋相同的模糊比對，異體字會視為相同；只搜計算／申論題庫，並套用上方年度與科目篩選。按 Enter 開啟第一筆，Esc 清除。</p>'
     ].join("");
   }
 
@@ -7637,10 +9379,10 @@
     };
 
     return [
-      '<div class="page past-exam-page">',
+      '<div class="page past-exam-page' + (practiceState.mock && practiceState.mock.active ? " is-mock" : "") + '">',
       '  <section class="past-exam-hero past-exam-hero-compact">',
       '    <div class="past-exam-hero-copy">',
-      '      <p class="eyebrow">歷屆試題 · 依年度練習</p>',
+      '      <p class="eyebrow">' + practiceMockEyebrow() + '</p>',
       "      <h1>考古題練習庫</h1>",
       '      <aside class="past-exam-stats" aria-label="練習庫規模">',
       stat((pastExamStats && pastExamStats.practice && pastExamStats.practice.total) || practiceQuestions.length, "選擇題"),
@@ -7650,19 +9392,21 @@
       "      </aside>",
       '      <div class="past-exam-hero-actions">',
       '        <button class="btn btn-primary" type="button" data-practice-start>開始練習</button>',
+      '        <button class="btn past-exam-mock-toggle' + (practiceState.mock && practiceState.mock.active ? " is-active" : "") + '" type="button" data-practice-mock-toggle aria-pressed="' + (practiceState.mock && practiceState.mock.active ? "true" : "false") + '">' + (practiceState.mock && practiceState.mock.active ? "退出模擬考" : "模擬考") + "</button>",
       '        <a class="btn" href="#/past-exams/written">計算／申論題</a>',
       '        <a class="btn" href="' + escapeHtml(officialUrl) + '" target="_blank" rel="noopener noreferrer">證基會考題下載</a>',
-      '        <button class="btn" type="button" data-practice-topics-toggle aria-expanded="' + (practiceTopicsOpen ? "true" : "false") + '" aria-controls="past-exam-filter-rows">' + (practiceTopicsOpen ? "收起題型排行" : "熱門題型排行") + "</button>",
+      '        <button class="btn" type="button" data-practice-topics-toggle aria-expanded="' + (practiceTopicsOpen ? "true" : "false") + '" aria-controls="past-exam-filter-rows"' + (practiceState.mock && practiceState.mock.active ? " hidden" : "") + ">" + (practiceTopicsOpen ? "收起題型排行" : "熱門題型排行") + "</button>",
       '        <button class="btn answers-toggle" type="button" data-practice-answers-toggle aria-expanded="' + (practiceState.answersOpen ? "true" : "false") + '" aria-controls="past-exam-panel">' + (practiceState.answersOpen ? "收合解答" : "開啟解答") + "</button>",
       "      </div>",
       "    </div>",
       "  </section>",
-      '  <section class="past-exam-filter-shell" id="past-exam-filters" aria-label="題庫篩選">',
+      '  <section class="past-exam-filter-shell" id="past-exam-filters" aria-label="' + (practiceState.mock && practiceState.mock.active ? "模擬考篩選" : "題庫篩選") + '">',
       '    <div class="past-exam-search-jumpbar-slot" id="past-exam-filter-jumpbar">' + renderPastExamJumpbar() + "</div>",
       '    <div class="past-exam-filter-rows" id="past-exam-filter-rows">' + renderPracticeFilters() + "</div>",
       "  </section>",
       '  <div class="exam-search-layout" id="past-exam-search-layout">',
       '    <aside class="past-exam-search-results-panel exam-search-sidebar" id="past-exam-search-results-panel" role="region" aria-label="選擇題題目列表">',
+      '      <div class="past-exam-wrong-slot" id="past-exam-wrong-slot" hidden></div>',
       '      <div class="past-exam-search-results" id="past-exam-search-results"></div>',
       "    </aside>",
       '    <div class="exam-search-detail">',
@@ -7670,7 +9414,7 @@
       '      <section class="past-exam-panel" id="past-exam-panel">' + renderPracticePanel() + "</section>",
       "    </div>",
       "  </div>",
-      practiceState.chapter ? "" : [
+      practiceState.chapter || (practiceState.mock && practiceState.mock.active) ? "" : [
         '  <section class="past-exam-overview">',
         '    <div class="section-heading">',
         "      <div>",
@@ -7827,6 +9571,27 @@
       return true;
     }
 
+    const mockToggle = event.target.closest("[data-practice-mock-toggle]");
+    if (mockToggle) {
+      event.preventDefault();
+      practiceToggleMock();
+      return true;
+    }
+
+    const mockSetButton = event.target.closest("[data-practice-mock-set]");
+    if (mockSetButton) {
+      event.preventDefault();
+      practiceSelectMockSet(mockSetButton.dataset.practiceMockSet);
+      return true;
+    }
+
+    const mockShuffleButton = event.target.closest("[data-practice-mock-shuffle]");
+    if (mockShuffleButton) {
+      event.preventDefault();
+      practiceShuffleMock();
+      return true;
+    }
+
     const topicToggle = event.target.closest("[data-practice-topics-toggle]");
     if (topicToggle) {
       event.preventDefault();
@@ -7849,6 +9614,9 @@
     const yearJump = event.target.closest("[data-practice-year-jump]");
     if (yearJump) {
       event.preventDefault();
+      if (practiceState.mock && practiceState.mock.active) {
+        return true;
+      }
       const targetYear = String(yearJump.dataset.practiceYearJump);
       if (String(practiceState.year) !== targetYear) {
         practiceSetYear(targetYear, { scrollToPanel: true });
@@ -7867,6 +9635,9 @@
     const yearButton = event.target.closest("[data-practice-year]");
     if (yearButton) {
       event.preventDefault();
+      if (practiceState.mock && practiceState.mock.active) {
+        return true;
+      }
       const targetYear = yearButton.dataset.practiceYear === "all" ? "all" : String(yearButton.dataset.practiceYear);
       if (String(practiceState.year) !== targetYear) {
         practiceSetYear(targetYear);
@@ -7883,6 +9654,10 @@
     const subjectButton = event.target.closest("[data-practice-subject]");
     if (subjectButton) {
       event.preventDefault();
+      if (practiceState.mock && practiceState.mock.active) {
+        practiceSetMockSubject(subjectButton.dataset.practiceSubject);
+        return true;
+      }
       practiceState.subject = subjectButton.dataset.practiceSubject;
       practiceSyncTopic();
       practiceRefreshTopicRow();
@@ -7905,6 +9680,28 @@
     const answersResetButton = event.target.closest("[data-practice-answers-reset]");
     if (answersResetButton) {
       event.preventDefault();
+      if (practiceState.mock && practiceState.mock.active) {
+        const questions = practiceMockCurrentQuestions();
+        let cleared = 0;
+        questions.forEach(function (question) {
+          const key = practiceMockAnswerKey(question);
+          if (practiceMockAnswers.delete(key)) {
+            cleared += 1;
+          }
+          practiceMockRevealed.delete(key);
+        });
+        if (!cleared) {
+          toast("目前沒有已答題目");
+          return true;
+        }
+        savePracticeMockState();
+        practiceState.selected = null;
+        practiceState.revealed = false;
+        practiceRefreshSidebarAnsweredState();
+        practiceRefreshPanel(true);
+        toast("已將 " + cleared + " 題回復為未答");
+        return true;
+      }
       if (!practiceAnswersCleared) {
         practiceClearedAnswerIds.clear();
         practiceState.answers.forEach(function (value, id) {
@@ -7921,6 +9718,7 @@
         practiceState.selected = null;
         practiceState.revealed = false;
         practiceRefreshAnswersToggle();
+        practiceRefreshSidebarAnsweredState();
         practiceRefreshPanel(true);
         toast("已將 " + practiceClearedAnswerIds.size + " 題回復為未答");
       } else {
@@ -7929,6 +9727,7 @@
         practiceState.selected = null;
         practiceState.revealed = false;
         practiceLoadCurrent(practiceFilteredQuestions());
+        practiceRefreshSidebarAnsweredState();
         practiceRefreshPanel(true);
         toast("已恢復先前的作答紀錄");
       }
@@ -7948,16 +9747,47 @@
       practiceState.mode = modeButton.dataset.practiceMode;
       if (practiceState.mode === "practice") {
         practiceLoadCurrent(practiceFilteredQuestions());
+      } else {
+        practiceState.wrongOnly = false;
+        practiceState.wrongPreviousIndex = null;
+        renderPracticeSidebar();
       }
       practiceRefreshPanel();
+      return true;
+    }
+
+    const scoreToggle = event.target.closest("[data-practice-score-toggle]");
+    if (scoreToggle) {
+      event.preventDefault();
+      practiceState.scoreOpen = !practiceState.scoreOpen;
+      practiceRefreshPanel(true);
+      return true;
+    }
+
+    const wrongOpenButton = event.target.closest("[data-practice-wrong-open]");
+    if (wrongOpenButton) {
+      event.preventDefault();
+      practiceOpenWrongOnly();
+      return true;
+    }
+
+    const wrongCloseButton = event.target.closest("[data-practice-wrong-close]");
+    if (wrongCloseButton) {
+      event.preventDefault();
+      practiceCloseWrongOnly();
       return true;
     }
 
     const optionButton = event.target.closest("[data-practice-option]");
     if (optionButton) {
       event.preventDefault();
-      if (!practiceState.revealed) {
-        practiceState.selected = optionButton.dataset.practiceOption;
+      if (!practiceState.revealed || practiceState.wrongOnly) {
+        const letter = optionButton.dataset.practiceOption;
+        const question = practiceFilteredQuestions()[practiceState.index];
+        practiceState.selected = letter;
+        if (question) {
+          practiceRecordAnswer(question, letter);
+        }
         practiceRefreshPanel();
       }
       return true;
@@ -7979,11 +9809,19 @@
       const reveal = function () {
         if (question) {
           if (practiceState.selected) {
-            practiceState.answers.set(question.id, practiceState.selected);
-            practiceClearedAnswerIds.delete(question.id);
-            savePracticeAnswers();
+            if (practiceState.mock && practiceState.mock.active) {
+              const key = practiceMockAnswerKey(question);
+              practiceMockAnswers.set(key, practiceState.selected);
+              practiceMockRevealed.add(key);
+              savePracticeMockState();
+            } else {
+              practiceState.answers.set(question.id, practiceState.selected);
+              practiceClearedAnswerIds.delete(question.id);
+              savePracticeAnswers();
+            }
           }
           practiceState.revealed = true;
+          practiceRefreshSidebarAnsweredState();
           practiceRefreshPanel();
         }
       };
@@ -8004,23 +9842,14 @@
     const nextButton = event.target.closest("[data-practice-next]");
     if (nextButton) {
       event.preventDefault();
-      const questions = practiceFilteredQuestions();
-      if (practiceState.index < questions.length - 1) {
-        practiceState.index += 1;
-        practiceLoadCurrent(questions);
-        practiceRefreshPanel();
-      }
+      practiceStepQuestion(1);
       return true;
     }
 
     const prevButton = event.target.closest("[data-practice-prev]");
     if (prevButton) {
       event.preventDefault();
-      if (practiceState.index > 0) {
-        practiceState.index -= 1;
-        practiceLoadCurrent(practiceFilteredQuestions());
-        practiceRefreshPanel();
-      }
+      practiceStepQuestion(-1);
       return true;
     }
 
@@ -8029,11 +9858,19 @@
       event.preventDefault();
       const question = practiceFilteredQuestions()[practiceState.index];
       if (question) {
-        practiceState.answers.delete(question.id);
-        practiceClearedAnswerIds.delete(question.id);
-        savePracticeAnswers();
+        if (practiceState.mock && practiceState.mock.active) {
+          const key = practiceMockAnswerKey(question);
+          practiceMockAnswers.delete(key);
+          practiceMockRevealed.delete(key);
+          savePracticeMockState();
+        } else {
+          practiceState.answers.delete(question.id);
+          practiceClearedAnswerIds.delete(question.id);
+          savePracticeAnswers();
+        }
         practiceState.selected = null;
         practiceState.revealed = false;
+        practiceRefreshSidebarAnsweredState();
         practiceRefreshPanel();
       }
       return true;
@@ -8119,11 +9956,13 @@
     const startButton = event.target.closest("[data-practice-start]");
     if (startButton) {
       event.preventDefault();
+      practiceState.mode = "practice";
+      practiceState.wrongOnly = false;
+      practiceState.wrongPreviousIndex = null;
       const questions = practiceFilteredQuestions();
       if (!questions.length) {
         return true;
       }
-      practiceState.mode = "practice";
       const firstUnanswered = questions.findIndex(function (question) {
         return !practiceVisibleAnswer(question);
       });
@@ -8137,6 +9976,10 @@
     const clearButton = event.target.closest("[data-practice-clear]");
     if (clearButton) {
       event.preventDefault();
+      if (practiceState.mock && practiceState.mock.active) {
+        practiceExitMockMode();
+        return true;
+      }
       practiceState.subject = "all";
       practiceState.topic = "";
       pastFuzzyQuery = "";
@@ -8202,6 +10045,13 @@
     const hadQuery = Boolean(pastFuzzyQuery.trim());
     pastFuzzyQuery = input.value;
     practiceState.fuzzyQuery = pastFuzzyQuery;
+    if (pastFuzzyQuery.trim()) {
+      if (practiceState.wrongOnly) {
+        practiceState.index = 0;
+      }
+      practiceState.wrongOnly = false;
+      practiceState.wrongPreviousIndex = null;
+    }
     const clear = document.querySelector("[data-past-search-clear]");
     if (clear) {
       clear.hidden = !pastFuzzyQuery;
@@ -8574,7 +10424,7 @@
       "    <div>",
       '      <p class="eyebrow">總體經濟 · 特殊情形</p>',
       "      <" + headingTag + ' id="macro-special-heading">總體經濟特殊情形圖解</' + headingTag + ">",
-      "      <p>" + cases.length + " 張圖、" + groups.length + " 個模型組別，依模型提出年代排序。實線＝原曲線，虛線＝政策或衝擊後，實心點＝均衡點；主色＝需求面，暖色＝供給面。</p>",
+      "      <p>" + cases.length + " 張圖、" + groups.length + " 個模型組別，依模型提出年代排序。實線＝原曲線，虛線＝政策或衝擊後，實心點＝均衡點；主色＝需求面，暖色＝供給面。匯率 e 的方向因模型而異，以各圖縱軸標示為準。</p>",
       "    </div>",
       '    <span class="macro-special-count">' + cases.length + " 張圖 · " + groups.length + " 組</span>",
       "  </div>",
@@ -9519,7 +11369,7 @@
   function updateNav(route) {
     const active = {
       home: route.parts.length === 0,
-      macro: (route.parts[0] === "models" && route.parts[1] === "macro") || route.parts[0] === "nobel" || (route.parts[0] === "macro" && route.parts[1] === "evolution"),
+      macro: (route.parts[0] === "models" && route.parts[1] === "macro") || route.parts[0] === "nobel" || (route.parts[0] === "macro" && (route.parts[1] === "evolution" || route.parts[1] === "special")),
       investment: route.parts[0] === "investment" && route.parts[1] === "formulas",
       accounting: false,
       law: false,
@@ -10749,7 +12599,7 @@
     if (needle.length < 2) {
       return null;
     }
-    const lowerNeedle = needle.toLowerCase();
+    const lowerNeedle = foldSearchVariants(needle).toLowerCase();
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (node) {
         const parent = node.parentElement;
@@ -10773,7 +12623,7 @@
         return;
       }
       const text = node.nodeValue;
-      const lower = text.toLowerCase();
+      const lower = foldSearchVariants(text).toLowerCase();
       let index = lower.indexOf(lowerNeedle);
       if (index === -1) {
         return;
@@ -11102,17 +12952,27 @@
       practiceState.revealed = false;
       practiceState.browseRevealed.clear();
       practiceState.browseAll = false;
+      practiceMockAnswers.clear();
+      practiceMockRevealed.clear();
       savePracticeAnswers();
+      savePracticeMockState();
       if (document.getElementById("past-exam-panel")) {
+        practiceRefreshSidebarAnsweredState();
         practiceRefreshPanel();
       }
     } else {
       try {
         window.localStorage.removeItem(PRACTICE_PROGRESS_KEY);
+        window.localStorage.removeItem(PRACTICE_MOCK_PROGRESS_KEY);
       } catch (error) {
         /* localStorage 可能被停用。 */
       }
     }
+    reviewAnswerCache = null;
+    reviewAnswersCleared = false;
+    reviewClearedAnswerIds.clear();
+    reviewState.wrongOnly = false;
+    reviewState.wrongPreviousKey = "";
     toast("已清除考古題紀錄");
   }
 
@@ -11281,6 +13141,7 @@
       const target = event.target;
       const typing = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
       const isSearchOpen = searchOverlay && !searchOverlay.hidden;
+      const sidebarQuestionButton = target && target.closest ? target.closest("[data-past-open]") : null;
 
       if (isSearchOpen && event.key === "Tab") {
         const focusables = searchFocusableElements();
@@ -11309,6 +13170,34 @@
           closeMobileMenu();
         }
         return;
+      }
+
+      if (!typing && !isSearchOpen && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) {
+        const key = event.key;
+        const code = event.code || "";
+        let letter = "";
+        if (key === "1" || code === "Digit1" || code === "Numpad1") {
+          letter = "A";
+        } else if (key === "2" || code === "Digit2" || code === "Numpad2") {
+          letter = "B";
+        } else if (key === "3" || code === "Digit3" || code === "Numpad3") {
+          letter = "C";
+        } else if (key === "4" || code === "Digit4" || code === "Numpad4") {
+          letter = "D";
+        }
+        if (letter && !document.querySelector(".scope-editor-panel") && (practiceQuickAnswer(letter) || reviewQuickAnswer(letter))) {
+          event.preventDefault();
+          return;
+        }
+      }
+
+      if (!sidebarQuestionButton && !typing && !isSearchOpen && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey &&
+        !document.querySelector(".scope-editor-panel") &&
+        (event.key === "ArrowUp" || event.key === "ArrowDown")) {
+        if (practiceStepQuestion(event.key === "ArrowDown" ? 1 : -1)) {
+          event.preventDefault();
+          return;
+        }
       }
 
       if (!typing && !isSearchOpen && !event.metaKey && !event.ctrlKey && !event.altKey && isReviewRoute() &&
@@ -11397,6 +13286,7 @@
 
     main.addEventListener("change", function (event) {
       handleNobelChange(event);
+      handleReviewImportChange(event);
     });
 
     main.addEventListener("input", function (event) {
@@ -11452,9 +13342,15 @@
       }
       if (event.key === "Enter") {
         event.preventDefault();
-        const first = document.querySelector("[data-past-open]");
+        const active = document.querySelector("#past-exam-search-results .past-exam-search-result.is-active");
+        const first = active || document.querySelector("[data-past-open]");
         if (first) {
           first.click();
+        }
+      } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        if (pastFuzzyQuery.trim() && (pastFuzzyState.results || []).length) {
+          event.preventDefault();
+          practiceStepQuestion(event.key === "ArrowDown" ? 1 : -1);
         }
       } else if (event.key === "Escape") {
         event.preventDefault();
