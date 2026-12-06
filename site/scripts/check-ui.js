@@ -1060,6 +1060,24 @@ async function checkWrittenSearchSidebar(send, events, args) {
       if (after.activeCount !== 1) problems.push("active after click " + after.activeCount);
       if (after.activeId !== initialSecondId) problems.push("active id after click " + after.activeId);
       if (after.detailId !== "written-" + initialSecondId) problems.push("detail id after click " + after.detailId);
+
+      const globalStart = after.activeId;
+      await evaluate(send, `document.activeElement && document.activeElement.blur()`);
+      await evaluate(send, `document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }))`);
+      const globalDown = await waitFor(send, `(() => {
+        const active = document.querySelector("#written-search-results .past-exam-search-result.is-active");
+        const card = document.querySelector("#written-search-detail .written-card");
+        return Boolean(active && card && active.dataset.writtenOpen !== ${JSON.stringify(globalStart)} && card.id === "written-" + active.dataset.writtenOpen);
+      })()`, 5000);
+      await evaluate(send, `document.activeElement && document.activeElement.blur()`);
+      await evaluate(send, `document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true, cancelable: true }))`);
+      const globalUp = await waitFor(send, `(() => {
+        const active = document.querySelector("#written-search-results .past-exam-search-result.is-active");
+        const card = document.querySelector("#written-search-detail .written-card");
+        return Boolean(active && active.dataset.writtenOpen === ${JSON.stringify(globalStart)} && card && card.id === "written-" + active.dataset.writtenOpen);
+      })()`, 5000);
+      if (!globalDown) problems.push("global ArrowDown did not select next");
+      if (!globalUp) problems.push("global ArrowUp did not return");
     }
 
     await evaluate(send, `(() => {

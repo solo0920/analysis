@@ -1135,6 +1135,11 @@
     return parseRoute().parts[0] === "review";
   }
 
+  function isWrittenRoute() {
+    const route = parseRoute();
+    return route.parts[0] === "past-exams" && route.parts[1] === "written";
+  }
+
   function toggleReviewItem(key) {
     if (!reviewLoaded) {
       reviewReady.then(function () {
@@ -8454,7 +8459,7 @@
       '  <input id="written-search-input" class="past-exam-search-input" type="search" data-written-search-input value="' + escapeHtml(query) + '" placeholder="模糊搜尋計算／申論題庫：題幹、題型或關鍵字…" autocomplete="off" enterkeyhint="search" aria-controls="written-search-results" aria-describedby="written-search-hint">',
       '  <button class="past-exam-search-clear" type="button" data-written-search-clear aria-label="清除申論題搜尋"' + (query ? "" : " hidden") + '>✕</button>',
       "</div>",
-      '<p class="past-exam-search-hint" id="written-search-hint">與右上角搜尋相同的模糊比對，異體字會視為相同；只搜計算／申論題庫，並套用上方年度與科目篩選。按 Enter 開啟第一筆，Esc 清除。</p>'
+      '<p class="past-exam-search-hint" id="written-search-hint">與右上角搜尋相同的模糊比對，異體字會視為相同；只搜計算／申論題庫，並套用上方年度與科目篩選。按 Enter 開啟第一筆，↑↓ 可換題，Esc 清除。</p>'
     ].join("");
   }
 
@@ -13142,6 +13147,7 @@
       const typing = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
       const isSearchOpen = searchOverlay && !searchOverlay.hidden;
       const sidebarQuestionButton = target && target.closest ? target.closest("[data-past-open]") : null;
+      const writtenQuestionButton = target && target.closest ? target.closest("[data-written-open]") : null;
 
       if (isSearchOpen && event.key === "Tab") {
         const focusables = searchFocusableElements();
@@ -13203,6 +13209,15 @@
       if (!typing && !isSearchOpen && !event.metaKey && !event.ctrlKey && !event.altKey && isReviewRoute() &&
         (event.key === "ArrowDown" || event.key === "ArrowUp")) {
         if (moveReviewSelection(event.key === "ArrowDown" ? 1 : -1)) {
+          event.preventDefault();
+          return;
+        }
+      }
+
+      if (!writtenQuestionButton && !typing && !isSearchOpen && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey &&
+        !document.querySelector(".scope-editor-panel") && isWrittenRoute() &&
+        (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+        if (writtenMoveSelection(event.key === "ArrowDown" ? 1 : -1)) {
           event.preventDefault();
           return;
         }
