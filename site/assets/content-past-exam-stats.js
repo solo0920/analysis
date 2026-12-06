@@ -2,16 +2,19 @@
 
 window.PAST_EXAM_STATS = {
   "meta": {
-    "generated": "2026-10-23",
+    "generated": "2026-12-06",
     "note": "輕量統計，供科目頁與練習頁年度概況使用。"
   },
   "practice": {
-    "total": 3710,
+    "total": 7168,
     "subjects": {
       "law": 910,
       "investment": 924,
       "accounting": 882,
-      "macro": 994
+      "macro": 994,
+      "futures-law": 1155,
+      "futures-risk": 1155,
+      "futures-derivatives": 1148
     },
     "chapters": {
       "law-02": {
@@ -1812,135 +1815,248 @@ window.PAST_EXAM_STATS = {
       "114Q2": 140,
       "114Q3": 133,
       "115Q1": 126,
-      "115Q2": 126
+      "115Q2": 126,
+      "futures-105Q1": 98,
+      "futures-105Q2": 105,
+      "futures-105Q3": 105,
+      "futures-105Q4": 105,
+      "futures-106Q1": 105,
+      "futures-106Q2": 105,
+      "futures-106Q4": 105,
+      "futures-107Q1": 105,
+      "futures-107Q2": 105,
+      "futures-107Q3": 105,
+      "futures-107Q4": 105,
+      "futures-108Q1": 105,
+      "futures-109Q1": 105,
+      "futures-109Q2": 105,
+      "futures-109Q3": 105,
+      "futures-109Q4": 105,
+      "futures-110Q1": 105,
+      "futures-110Q2": 105,
+      "futures-110Q3": 105,
+      "futures-111Q1": 105,
+      "futures-111Q2": 105,
+      "futures-111Q3": 105,
+      "futures-112Q1": 105,
+      "futures-112Q2": 105,
+      "futures-112Q3": 105,
+      "futures-113Q1": 105,
+      "futures-113Q2": 105,
+      "futures-113Q3": 105,
+      "futures-114Q1": 105,
+      "futures-114Q2": 105,
+      "futures-114Q3": 105,
+      "futures-115Q1": 105,
+      "futures-115Q2": 105
     },
     "years": {
+      "105": {
+        "count": 413,
+        "subjects": {
+          "futures-law": 140,
+          "futures-risk": 140,
+          "futures-derivatives": 133
+        },
+        "sessions": {
+          "futures-105Q1": 98,
+          "futures-105Q2": 105,
+          "futures-105Q3": 105,
+          "futures-105Q4": 105
+        }
+      },
+      "106": {
+        "count": 315,
+        "subjects": {
+          "futures-law": 105,
+          "futures-risk": 105,
+          "futures-derivatives": 105
+        },
+        "sessions": {
+          "futures-106Q1": 105,
+          "futures-106Q2": 105,
+          "futures-106Q4": 105
+        }
+      },
       "107": {
-        "count": 497,
+        "count": 917,
         "subjects": {
           "law": 126,
           "investment": 119,
           "accounting": 119,
-          "macro": 133
+          "macro": 133,
+          "futures-law": 140,
+          "futures-risk": 140,
+          "futures-derivatives": 140
         },
         "sessions": {
           "107Q1": 126,
           "107Q2": 126,
           "107Q3": 119,
-          "107Q4": 126
+          "107Q4": 126,
+          "futures-107Q1": 105,
+          "futures-107Q2": 105,
+          "futures-107Q3": 105,
+          "futures-107Q4": 105
         }
       },
       "108": {
-        "count": 511,
+        "count": 616,
         "subjects": {
           "law": 126,
           "investment": 126,
           "accounting": 119,
-          "macro": 140
+          "macro": 140,
+          "futures-law": 35,
+          "futures-risk": 35,
+          "futures-derivatives": 35
         },
         "sessions": {
           "108Q1": 126,
           "108Q2": 126,
           "108Q3": 126,
-          "108Q4": 133
+          "108Q4": 133,
+          "futures-108Q1": 105
         }
       },
       "109": {
-        "count": 525,
+        "count": 945,
         "subjects": {
           "law": 126,
           "investment": 133,
           "accounting": 126,
-          "macro": 140
+          "macro": 140,
+          "futures-law": 140,
+          "futures-risk": 140,
+          "futures-derivatives": 140
         },
         "sessions": {
           "109Q1": 133,
           "109Q2": 133,
           "109Q3": 126,
-          "109Q4": 133
+          "109Q4": 133,
+          "futures-109Q1": 105,
+          "futures-109Q2": 105,
+          "futures-109Q3": 105,
+          "futures-109Q4": 105
         }
       },
       "110": {
-        "count": 385,
+        "count": 700,
         "subjects": {
           "law": 91,
           "investment": 98,
           "accounting": 91,
-          "macro": 105
+          "macro": 105,
+          "futures-law": 105,
+          "futures-risk": 105,
+          "futures-derivatives": 105
         },
         "sessions": {
           "110Q1": 126,
           "110Q2": 133,
-          "110Q3": 126
+          "110Q3": 126,
+          "futures-110Q1": 105,
+          "futures-110Q2": 105,
+          "futures-110Q3": 105
         }
       },
       "111": {
-        "count": 378,
+        "count": 693,
         "subjects": {
           "law": 91,
           "investment": 84,
           "accounting": 98,
-          "macro": 105
+          "macro": 105,
+          "futures-law": 105,
+          "futures-risk": 105,
+          "futures-derivatives": 105
         },
         "sessions": {
           "111Q1": 119,
           "111Q2": 126,
-          "111Q3": 133
+          "111Q3": 133,
+          "futures-111Q1": 105,
+          "futures-111Q2": 105,
+          "futures-111Q3": 105
         }
       },
       "112": {
-        "count": 385,
+        "count": 700,
         "subjects": {
           "law": 98,
           "investment": 98,
           "accounting": 91,
-          "macro": 98
+          "macro": 98,
+          "futures-law": 105,
+          "futures-risk": 105,
+          "futures-derivatives": 105
         },
         "sessions": {
           "112Q1": 126,
           "112Q2": 126,
-          "112Q3": 133
+          "112Q3": 133,
+          "futures-112Q1": 105,
+          "futures-112Q2": 105,
+          "futures-112Q3": 105
         }
       },
       "113": {
-        "count": 392,
+        "count": 707,
         "subjects": {
           "law": 91,
           "investment": 105,
           "accounting": 91,
-          "macro": 105
+          "macro": 105,
+          "futures-law": 105,
+          "futures-risk": 105,
+          "futures-derivatives": 105
         },
         "sessions": {
           "113Q1": 126,
           "113Q2": 140,
-          "113Q3": 126
+          "113Q3": 126,
+          "futures-113Q1": 105,
+          "futures-113Q2": 105,
+          "futures-113Q3": 105
         }
       },
       "114": {
-        "count": 385,
+        "count": 700,
         "subjects": {
           "law": 98,
           "investment": 98,
           "accounting": 91,
-          "macro": 98
+          "macro": 98,
+          "futures-law": 105,
+          "futures-risk": 105,
+          "futures-derivatives": 105
         },
         "sessions": {
           "114Q1": 112,
           "114Q2": 140,
-          "114Q3": 133
+          "114Q3": 133,
+          "futures-114Q1": 105,
+          "futures-114Q2": 105,
+          "futures-114Q3": 105
         }
       },
       "115": {
-        "count": 252,
+        "count": 462,
         "subjects": {
           "law": 63,
           "investment": 63,
           "accounting": 56,
-          "macro": 70
+          "macro": 70,
+          "futures-law": 70,
+          "futures-risk": 70,
+          "futures-derivatives": 70
         },
         "sessions": {
           "115Q1": 126,
-          "115Q2": 126
+          "115Q2": 126,
+          "futures-115Q1": 105,
+          "futures-115Q2": 105
         }
       }
     },

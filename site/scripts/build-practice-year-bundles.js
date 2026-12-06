@@ -80,6 +80,6 @@ const writtenStats = { total: written.questions.length, subjects: {}, chapters: 
     stats.sessions[question.sessionId] = (stats.sessions[question.sessionId] || 0) + 1;
   });
 });
-const stats = { meta: { generated: "2026-10-23", note: "輕量統計，供科目頁與練習頁年度概況使用。" }, practice: practice, written: writtenStats };
+const stats = { meta: { generated: "2026-12-06", note: "輕量統計，供科目頁與練習頁年度概況使用。" }, practice: practice, written: writtenStats };
 fs.writeFileSync(path.join(assetsDir, "content-past-exam-stats.js"), "// 考古題章節統計（輕量資料；完整題庫由 bootstrap 按路由載入）\n\nwindow.PAST_EXAM_STATS = " + JSON.stringify(stats, null, 2) + ";\n");
 console.log("stats", Object.keys(practice.years).length, "years, latest", latestYear);

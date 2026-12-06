@@ -1135,6 +1135,30 @@ a.landing-item:hover {
   --accent-soft: #f1e5eb;
 }
 
+.subject-futures-law {
+  --subject-color: #6b4f1d;
+  --subject-soft: #f1eadb;
+  --accent: #6b4f1d;
+  --accent-ink: #513b12;
+  --accent-soft: #f1eadb;
+}
+
+.subject-futures-risk {
+  --subject-color: #2f6d5f;
+  --subject-soft: #e1efe9;
+  --accent: #2f6d5f;
+  --accent-ink: #235246;
+  --accent-soft: #e1efe9;
+}
+
+.subject-futures-derivatives {
+  --subject-color: #4c4f8a;
+  --subject-soft: #e6e7f4;
+  --accent: #4c4f8a;
+  --accent-ink: #3a3d6e;
+  --accent-soft: #e6e7f4;
+}
+
 [data-theme="dark"] .subject-macro {
   --subject-color: #66c9ba;
   --subject-soft: #17302e;
@@ -1165,6 +1189,30 @@ a.landing-item:hover {
   --accent: #d79ab8;
   --accent-ink: #efbdd4;
   --accent-soft: #34202b;
+}
+
+[data-theme="dark"] .subject-futures-law {
+  --subject-color: #e2c17e;
+  --subject-soft: #332a19;
+  --accent: #e2c17e;
+  --accent-ink: #f1d79d;
+  --accent-soft: #332a19;
+}
+
+[data-theme="dark"] .subject-futures-risk {
+  --subject-color: #86cbb0;
+  --subject-soft: #18312a;
+  --accent: #86cbb0;
+  --accent-ink: #a6e0c8;
+  --accent-soft: #18312a;
+}
+
+[data-theme="dark"] .subject-futures-derivatives {
+  --subject-color: #aeb4ea;
+  --subject-soft: #22243d;
+  --accent: #aeb4ea;
+  --accent-ink: #c8cdf7;
+  --accent-soft: #22243d;
 }
 
 .subject-card {
@@ -12363,7 +12411,7 @@ html.is-routing body {
 }
 
 /* 非紙感風格：科目卡也使用同一組強調色，避免四科色彩破壞全站一致性 */
-[data-site-style]:not([data-site-style="paper"]) :is(.subject-macro, .subject-investment, .subject-accounting, .subject-law) {
+[data-site-style]:not([data-site-style="paper"]) :is(.subject-macro, .subject-investment, .subject-accounting, .subject-law, .subject-futures-law, .subject-futures-risk, .subject-futures-derivatives) {
   --subject-color: var(--style-accent);
   --subject-soft: var(--style-accent-soft);
   --accent: var(--style-accent);

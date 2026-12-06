@@ -88,13 +88,13 @@
   }
 
   function practiceYearForQuery(query) {
-    // 章節考古題範圍要跨 107–115 年，直接載入完整選擇題庫。
+    // 章節考古題範圍要跨所有年度，直接載入完整選擇題庫。
     if (query.get("chapter")) return "all";
     const explicit = query.get("year");
     if (explicit === "all") return "all";
     if (/^\d{3}$/.test(explicit || "") && manifest["content-past-exams-year-" + explicit + ".js"]) return explicit;
     const question = query.get("question") || "";
-    const match = question.match(/^(\d{3})/);
+    const match = question.match(/^(?:futures-)?(\d{3})/);
     if (match && manifest["content-past-exams-year-" + match[1] + ".js"]) return match[1];
     return storedPracticeFilterYear() || "115";
   }

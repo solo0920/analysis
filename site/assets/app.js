@@ -357,7 +357,10 @@
     macro: { name: "總體經濟學", short: "總體", colorClass: "subject-macro" },
     investment: { name: "投資學", short: "投資學", colorClass: "subject-investment" },
     accounting: { name: "會計學", short: "會計", colorClass: "subject-accounting" },
-    law: { name: "證券法規", short: "證券法規", colorClass: "subject-law" }
+    law: { name: "證券法規", short: "證券法規", colorClass: "subject-law" },
+    "futures-law": { name: "期貨法規與自律規範", short: "期貨法規", colorClass: "subject-futures-law" },
+    "futures-risk": { name: "衍生性商品之風險管理", short: "風險管理", colorClass: "subject-futures-risk" },
+    "futures-derivatives": { name: "期貨、選擇權與其他衍生性商品", short: "期貨與選擇權", colorClass: "subject-futures-derivatives" }
   };
 
   let progress = loadProgress();
@@ -1687,13 +1690,20 @@
     }
   }
 
-  const REVIEW_TAB_DEFS = [
-    { id: "all", label: "全部" },
-    { id: "macro", label: "總體經濟學" },
-    { id: "investment", label: "投資學" },
-    { id: "accounting", label: "會計學" },
-    { id: "law", label: "證券法規" }
-  ];
+  function reviewTabDefs() {
+    const defs = [{ id: "all", label: "全部" }];
+    const sources = practiceSubjects.length ? practiceSubjects : ["macro", "investment", "accounting", "law"].map(function (id) {
+      return Object.assign({ id: id }, REVIEW_SUBJECTS[id]);
+    });
+    sources.forEach(function (subject) {
+      const isFutures = String(subject.id).indexOf("futures-") === 0;
+      if (isFutures && reviewTabCount(subject.id) === 0 && reviewState.subject !== subject.id) {
+        return;
+      }
+      defs.push({ id: subject.id, label: subject.short || subject.name || subject.id });
+    });
+    return defs;
+  }
 
   function reviewFilteredItems() {
     if (reviewState.subject === "all") {
@@ -2149,7 +2159,7 @@
   function renderReviewTabs() {
     return [
       '<nav class="review-subject-tabs" aria-label="複習題科目篩選">',
-      REVIEW_TAB_DEFS.map(function (tab) {
+      reviewTabDefs().map(function (tab) {
         const active = tab.id === reviewState.subject;
         return [
           '<button class="review-subject-tab' + (active ? " is-active" : "") + '" type="button" data-review-subject="' + tab.id + '" aria-pressed="' + (active ? "true" : "false") + '">',
@@ -2175,7 +2185,7 @@
   }
 
   function selectReviewSubject(subjectId) {
-    if (!REVIEW_TAB_DEFS.some(function (tab) { return tab.id === subjectId; })) {
+    if (!reviewTabDefs().some(function (tab) { return tab.id === subjectId; })) {
       return;
     }
     reviewState.subject = subjectId;
@@ -2626,6 +2636,12 @@
   function renderReviewChoiceAnalysis(item, options) {
     const analysis = reviewAnalysisFor(item);
     if (!analysis) {
+      const question = practiceQuestions.find(function (candidate) {
+        return candidate.id === item.questionId;
+      });
+      if (question && practiceExamTypeFor(question) === "futures") {
+        return renderPastExamAnalysis(question, false);
+      }
       return '<p class="review-analysis-hint">完整選項解析請回原題庫頁面查看。</p>';
     }
     const optionAnalysis = (options || []).map(function (option) {
@@ -5013,7 +5029,8 @@
         year: saved.year === "all"
           ? "all"
           : (/^\d{3}$/.test(String(saved.year || "")) ? Number(saved.year) : null),
-        subject: typeof saved.subject === "string" && saved.subject ? saved.subject : "all"
+        subject: typeof saved.subject === "string" && saved.subject ? saved.subject : "all",
+        examType: saved.examType === "securities" || saved.examType === "futures" ? saved.examType : "all"
       };
     } catch (error) {
       return null;
@@ -5027,7 +5044,8 @@
     try {
       window.localStorage.setItem(PRACTICE_FILTER_KEY, JSON.stringify({
         year: practiceState.year,
-        subject: practiceState.subject
+        subject: practiceState.subject,
+        examType: practiceState.examType || "all"
       }));
     } catch (error) {
       /* localStorage 可能被停用；不影響本次篩選。 */
@@ -5108,11 +5126,15 @@
     const questionId = route.query.get("question") || "";
     const requestedChapter = route.query.get("chapter") || "";
     const requestedSubject = route.query.get("subject") || "";
+    const requestedExamType = route.query.get("exam") || "";
     const scopedChapter = requestedChapter ? getChapter(requestedChapter) : null;
     const chapterId = scopedChapter ? scopedChapter.id : "";
     const explicitSubject = requestedSubject === "all"
       ? "all"
       : (practiceSubjectMap.has(requestedSubject) ? requestedSubject : "");
+    const explicitExamType = requestedExamType === "securities" || requestedExamType === "futures"
+      ? requestedExamType
+      : "";
     let targetYear = /^\d{3}$/.test(requestedYear || "") ? Number(requestedYear) : null;
     if (!targetYear && requestedYear !== "all") {
       const match = questionId.match(/^(\d{3})/);
@@ -5147,6 +5169,7 @@
       subject: chapterId
         ? chapterSubject
         : (explicitSubject || (savedSubjectAvailable && !questionId ? saved.subject : "all")),
+      examType: chapterId ? "securities" : (explicitExamType || (saved && saved.examType ? saved.examType : "all")),
       topic: "",
       fuzzyQuery: pastFuzzyQuery,
       mode: "practice",
@@ -5163,6 +5186,12 @@
       wrongPreviousIndex: null,
       mock: null
     };
+    if (practiceState.subject !== "all" && practiceState.year !== "all" &&
+        !practiceSessions.some(function (session) {
+          return session.year === Number(practiceState.year) && session.counts && session.counts[practiceState.subject];
+        })) {
+      practiceState.subject = "all";
+    }
     practiceLoadCurrent(practiceFilteredQuestions());
   }
 
@@ -5177,6 +5206,7 @@
     practiceState.chapter = "";
     practiceState.year = question.year;
     practiceState.subject = question.subject;
+    practiceState.examType = practiceExamTypeFor(question);
     practiceState.topic = "";
     pastFuzzyQuery = "";
     practiceState.fuzzyQuery = "";
@@ -5258,6 +5288,9 @@
       if (subject !== "all" && question.subject !== subject) {
         return false;
       }
+      if (!practiceQuestionMatchesExamType(question)) {
+        return false;
+      }
       return Array.isArray(question.options) && question.options.length > 0 &&
         Array.isArray(question.answer) && question.answer.length > 0;
     });
@@ -5313,6 +5346,34 @@
     mock.typeLimited = availableTypes < maxSets * size;
   }
 
+  function practiceExamTypeFor(question) {
+    if (!question) {
+      return "";
+    }
+    const session = practiceSessionMap.get(question.sessionId);
+    if (session && session.examType) {
+      return session.examType;
+    }
+    return String(question.subject || "").indexOf("futures-") === 0 ? "futures" : "securities";
+  }
+
+  function practiceQuestionMatchesExamType(question) {
+    if (!practiceState || !practiceState.examType || practiceState.examType === "all") {
+      return true;
+    }
+    return practiceExamTypeFor(question) === practiceState.examType;
+  }
+
+  function practiceExamTypeLabel() {
+    if (!practiceState || practiceState.examType === "securities") {
+      return "證券投資分析人員";
+    }
+    if (practiceState.examType === "futures") {
+      return "期貨交易分析人員";
+    }
+    return "全部考試";
+  }
+
   function practiceScopeQuestions() {
     if (!practiceState) {
       return [];
@@ -5328,6 +5389,9 @@
         return false;
       }
       if (practiceState.subject !== "all" && question.subject !== practiceState.subject) {
+        return false;
+      }
+      if (!practiceQuestionMatchesExamType(question)) {
         return false;
       }
       if (practiceState.topic && !questionMatchesTopic(question, practiceState.topic)) {
@@ -5752,10 +5816,11 @@
     const subjectLabel = subject ? (subject.short || subject.name) : "全部科目";
     const total = questions.length;
     const searchCount = pastFuzzyQuery.trim() ? (pastFuzzyState.total || 0) : total;
+    const examSuffix = practiceState.examType !== "all" ? " · " + practiceExamTypeLabel() : "";
     const topicSuffix = practiceState.topic ? " · 題型「" + escapeHtml(topicLabel(practiceState.topic)) + "」" : "";
     const chapterSuffix = escapeHtml(chapterScopeSummarySuffix(practiceChapterScopeChapter()));
     return '<span id="past-exam-search-status" role="status" aria-live="polite"><strong>' + searchCount + "</strong>/" + total + "</span> 題 · " +
-      sessionCount + " 次考試 · " + escapeHtml(yearLabel) + " · " + escapeHtml(subjectLabel) + topicSuffix + chapterSuffix;
+      sessionCount + " 個場次 · " + escapeHtml(yearLabel) + " · " + escapeHtml(subjectLabel) + examSuffix + topicSuffix + chapterSuffix;
   }
 
   function practiceSummaryHtml() {
@@ -5780,9 +5845,12 @@
       return true;
     }
     const bundles = window.PAST_EXAMS_YEAR_BUNDLES || {};
+    const years = Array.from(new Set(practiceSessions.map(function (session) {
+      return session.year;
+    })));
     if (year === "all") {
-      return ["107", "108", "109", "110", "111", "112", "113", "114", "115"].every(function (item) {
-        return Boolean(bundles[item]);
+      return years.length > 0 && years.every(function (item) {
+        return Boolean(bundles[String(item)]);
       });
     }
     return Boolean(bundles[String(year)]);
@@ -5800,6 +5868,11 @@
     });
     document.querySelectorAll("[data-practice-subject]").forEach(function (button) {
       const active = button.dataset.practiceSubject === practiceState.subject;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    document.querySelectorAll("[data-practice-exam]").forEach(function (button) {
+      const active = button.dataset.practiceExam === (practiceState.examType || "all");
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", active ? "true" : "false");
     });
@@ -5835,6 +5908,42 @@
     practiceRefreshPanel(true);
   }
 
+  function practiceExamTypeHasYear(examType, year) {
+    if (examType === "all" || year === "all") {
+      return true;
+    }
+    return practiceSessions.some(function (session) {
+      return session.year === Number(year) && (session.examType || "securities") === examType;
+    });
+  }
+
+  function practiceSetExamType(examType) {
+    if (!practiceState) {
+      return;
+    }
+    practiceState.examType = examType === "securities" || examType === "futures" ? examType : "all";
+    if (practiceState.subject !== "all") {
+      const subject = practiceSubjectMap.get(practiceState.subject);
+      const isFutures = String(practiceState.subject).indexOf("futures-") === 0;
+      if (subject && practiceState.examType !== "all" &&
+          ((practiceState.examType === "futures") !== isFutures)) {
+        practiceState.subject = "all";
+      }
+    }
+    if (!practiceExamTypeHasYear(practiceState.examType, practiceState.year)) {
+      practiceSetYear("all");
+      return;
+    }
+    practiceSyncTopic();
+    practiceRefreshTopicRow();
+    practiceResetCursor(practiceFilteredQuestions());
+    practiceSyncFilterChips();
+    practiceRefreshPastSearch(true);
+    practiceRefreshSummary();
+    practiceRefreshPanel(true);
+    savePracticeFilterState();
+  }
+
   function practiceSetYear(targetYear, options) {
     if (!practiceState || practiceYearLoading) {
       return;
@@ -5856,6 +5965,7 @@
     const previous = {
       year: practiceState.year,
       subject: practiceState.subject,
+      examType: practiceState.examType,
       index: practiceState.index,
       browsePage: practiceState.browsePage
     };
@@ -5865,6 +5975,21 @@
       /* file:// 或舊瀏覽器可能不允許 replaceState；不影響本次篩選。 */
     }
     practiceState.year = target;
+    if (!practiceExamTypeHasYear(practiceState.examType, target)) {
+      practiceState.examType = "all";
+    }
+    if (practiceState.subject !== "all") {
+      const subjectId = practiceState.subject;
+      const isFutures = String(subjectId).indexOf("futures-") === 0;
+      if (practiceState.examType !== "all" &&
+          ((practiceState.examType === "futures") !== isFutures)) {
+        practiceState.subject = "all";
+      } else if (target !== "all" && !practiceSessions.some(function (session) {
+        return session.year === Number(target) && session.counts && session.counts[subjectId];
+      })) {
+        practiceState.subject = "all";
+      }
+    }
     practiceState.index = 0;
     practiceState.browsePage = 0;
     practiceSyncFilterChips();
@@ -5908,6 +6033,7 @@
       }
       practiceState.year = previous.year;
       practiceState.subject = previous.subject;
+      practiceState.examType = previous.examType;
       practiceState.index = previous.index;
       practiceState.browsePage = previous.browsePage;
       practiceLoadCurrent(practiceFilteredQuestions());
@@ -5975,6 +6101,9 @@
       return false;
     }
     if (practiceState.subject !== "all" && question.subject !== practiceState.subject) {
+      return false;
+    }
+    if (!practiceQuestionMatchesExamType(question)) {
       return false;
     }
     if (practiceState.topic && !questionMatchesTopic(question, practiceState.topic)) {
@@ -6765,6 +6894,9 @@
       if (practiceState.subject !== "all" && question.subject !== practiceState.subject) {
         return false;
       }
+      if (!practiceQuestionMatchesExamType(question)) {
+        return false;
+      }
       return true;
     });
   }
@@ -6989,7 +7121,7 @@
     practiceRefreshMockToggle();
     const summary = document.getElementById("past-exam-filter-summary");
     if (summary) {
-      summary.textContent = "正在載入 107–115 年模擬考題庫…";
+      summary.textContent = "正在載入 105–115 年模擬考題庫…";
     }
     window.__loadPastYear("all").then(function () {
       hydrateData();
@@ -7169,9 +7301,31 @@
     }
     const subjectButtons = [
       '<button class="past-exam-chip' + (practiceState.subject === "all" ? " is-active" : "") + '" type="button" data-practice-subject="all" aria-pressed="' + (practiceState.subject === "all") + '">全部科目</button>'
-    ].concat(practiceSubjects.map(function (subject) {
+    ].concat(practiceSubjects.filter(function (subject) {
+      if (practiceState.year !== "all" && !practiceSessions.some(function (session) {
+        return session.year === Number(practiceState.year) && session.counts && session.counts[subject.id];
+      })) {
+        return false;
+      }
+      if (!practiceState.examType || practiceState.examType === "all") {
+        return true;
+      }
+      const isFutures = String(subject.id).indexOf("futures-") === 0;
+      return practiceState.examType === "futures" ? isFutures : !isFutures;
+    }).map(function (subject) {
       return '<button class="past-exam-chip' + (practiceState.subject === subject.id ? " is-active" : "") + '" type="button" data-practice-subject="' + escapeHtml(subject.id) + '" aria-pressed="' + (practiceState.subject === subject.id) + '">' + escapeHtml(subject.short || subject.name) + "</button>";
     })).join("");
+    const examButtons = [
+      '<button class="past-exam-chip' + ((practiceState.examType || "all") === "all" ? " is-active" : "") + '" type="button" data-practice-exam="all" aria-pressed="' + ((practiceState.examType || "all") === "all") + '">全部考試</button>',
+      '<button class="past-exam-chip' + (practiceState.examType === "securities" ? " is-active" : "") + '" type="button" data-practice-exam="securities" aria-pressed="' + (practiceState.examType === "securities") + '">證券投資分析人員</button>',
+      '<button class="past-exam-chip' + (practiceState.examType === "futures" ? " is-active" : "") + '" type="button" data-practice-exam="futures" aria-pressed="' + (practiceState.examType === "futures") + '">期貨交易分析人員</button>'
+    ].join("");
+    const examRow = [
+      '<div class="past-exam-filter-row past-exam-filter-row-exam">',
+      '  <span class="past-exam-filter-label">考試</span>',
+      '  <div class="past-exam-chips">' + examButtons + "</div>",
+      "</div>"
+    ].join("");
     const subjectRow = [
       '<div class="past-exam-filter-row past-exam-filter-row-subject">',
       '  <span class="past-exam-filter-label">科目</span>',
@@ -7191,6 +7345,7 @@
       return '<button class="past-exam-chip' + (practiceState.year === year ? " is-active" : "") + '" type="button" data-practice-year="' + year + '" aria-pressed="' + (practiceState.year === year) + '">' + year + " 年</button>";
     })).join("");
     return [
+      examRow,
       '<div class="past-exam-filter-row">',
       '  <span class="past-exam-filter-label">年度</span>',
       '  <div class="past-exam-chips">' + yearButtons + "</div>",
@@ -7330,8 +7485,9 @@
       return "";
     }
     const explanation = pastExamExplanationFor(question);
+    const officialOnly = practiceExamTypeFor(question) === "futures";
     const summary = pastExamAnalysisContent(explanation) || "本題官方答案為 " + question.answer.join("、") + "。";
-    const explanationNotice = explanation || lawMode
+    const explanationNotice = explanation || lawMode || officialOnly
       ? ""
       : '<div class="past-exam-analysis-notice"><span>完整解析尚未載入；目前先顯示官方答案與基本說明。</span><button class="btn btn-small" type="button" data-practice-load-explanations>載入完整解析</button></div>';
     const items = question.options.map(function (text, index) {
@@ -7352,7 +7508,7 @@
     }).join("");
     return [
       '<section class="past-exam-analysis" aria-label="選項分析">',
-      '  <div class="past-exam-analysis-head"><h3>選項分析</h3><span>本站參考解析（非官方）</span></div>',
+      '  <div class="past-exam-analysis-head"><h3>選項分析</h3><span>' + (officialOnly ? "官方答案對照" : "本站參考解析（非官方）") + "</span></div>",
       explanationNotice,
       '  <div class="past-exam-analysis-summary analysis-rich">' + renderPastExamAnalysisBody(summary) + "</div>",
       '  <ul class="past-exam-analysis-list">' + items + "</ul>",
@@ -9342,18 +9498,35 @@
         return question.year === year;
       });
       const yearStats = pastExamStats && pastExamStats.practice && pastExamStats.practice.years ? pastExamStats.practice.years[year] : null;
-      const counts = practiceSubjects.map(function (subject) {
+      const subjectCounts = practiceSubjects.map(function (subject) {
         const count = yearStats && yearStats.subjects
           ? (yearStats.subjects[subject.id] || 0)
           : questions.filter(function (question) { return question.subject === subject.id; }).length;
-        return (subject.short || subject.name) + " " + count;
-      }).join(" · ");
+        return { subject: subject, count: count };
+      }).filter(function (entry) {
+        return entry.count > 0;
+      });
+      const countText = function (entries) {
+        return entries.map(function (entry) {
+          return (entry.subject.short || entry.subject.name) + " " + entry.count;
+        }).join("、");
+      };
+      const securities = subjectCounts.filter(function (entry) {
+        return String(entry.subject.id).indexOf("futures-") !== 0;
+      });
+      const futures = subjectCounts.filter(function (entry) {
+        return String(entry.subject.id).indexOf("futures-") === 0;
+      });
+      const counts = [
+        securities.length ? "證券：" + countText(securities) : "",
+        futures.length ? "期貨：" + countText(futures) : ""
+      ].filter(Boolean).join(" · ");
       const total = yearStats ? yearStats.count : questions.length;
       return [
         '<button class="past-exam-year-card" type="button" data-practice-year-jump="' + year + '">',
         '  <span class="past-exam-year-label">' + year + " 年</span>",
         "  <strong>" + total + " 題</strong>",
-        "  <span>" + sessions.length + " 次考試 · " + sessions.map(function (session) { return escapeHtml(session.shortLabel || session.label); }).join("、") + "</span>",
+        "  <span>" + sessions.length + " 個場次 · " + sessions.map(function (session) { return escapeHtml(session.shortLabel || session.label); }).join("、") + "</span>",
         '  <span class="past-exam-year-counts">' + escapeHtml(counts) + "</span>",
         "</button>"
       ].join("");
@@ -9391,7 +9564,7 @@
       "      <h1>考古題練習庫</h1>",
       '      <aside class="past-exam-stats" aria-label="練習庫規模">',
       stat((pastExamStats && pastExamStats.practice && pastExamStats.practice.total) || practiceQuestions.length, "選擇題"),
-      stat(practiceSessions.length, "考試次別"),
+      stat(practiceSessions.length, "場次"),
       stat(practiceSubjects.length, "專業科目"),
       stat(yearRange, "收錄年度"),
       "      </aside>",
@@ -9637,6 +9810,16 @@
       return true;
     }
 
+    const examButton = event.target.closest("[data-practice-exam]");
+    if (examButton) {
+      event.preventDefault();
+      if (practiceState.mock && practiceState.mock.active) {
+        return true;
+      }
+      practiceSetExamType(examButton.dataset.practiceExam || "all");
+      return true;
+    }
+
     const yearButton = event.target.closest("[data-practice-year]");
     if (yearButton) {
       event.preventDefault();
@@ -9830,7 +10013,7 @@
           practiceRefreshPanel();
         }
       };
-      if (question && !window.PAST_EXAM_EXPLANATIONS) {
+      if (question && !window.PAST_EXAM_EXPLANATIONS && practiceExamTypeFor(question) !== "futures") {
         submitButton.disabled = true;
         toast("解析載入中…");
         ensurePastExamExplanations().then(reveal).catch(function () {
@@ -9894,6 +10077,9 @@
     if (revealButton) {
       event.preventDefault();
       const id = revealButton.dataset.practiceReveal;
+      const revealQuestion = practiceQuestions.find(function (candidate) {
+        return candidate.id === id;
+      });
       const reveal = function () {
         practiceState.browseRevealed.add(id);
         practiceRefreshBrowseCard(id);
@@ -9901,7 +10087,7 @@
       if (practiceState.browseRevealed.has(id)) {
         practiceState.browseRevealed.delete(id);
         practiceRefreshBrowseCard(id);
-      } else if (!window.PAST_EXAM_EXPLANATIONS) {
+      } else if (!window.PAST_EXAM_EXPLANATIONS && !(revealQuestion && practiceExamTypeFor(revealQuestion) === "futures")) {
         revealButton.disabled = true;
         toast("解析載入中…");
         ensurePastExamExplanations().then(reveal).catch(function () {
@@ -10087,7 +10273,7 @@
     },
     {
       question: "有考古題與完整解答嗎？",
-      answer: "有。收錄 107–115 年 29 次考試、3,710 題選擇題與 348 題計算／申論題；選擇題提供逐選項解析，計算／申論題提供完整參考解答。"
+      answer: "有。收錄證券投資分析人員 107–115 年 29 次、3,710 題選擇題，以及期貨交易分析人員 105–115 年 33 次、3,458 題選擇題；合計 7,168 題，並含 348 題計算／申論題。選擇題提供官方答案對照，證券題另附逐選項解析。"
     },
     {
       question: "公式與法規如何呈現？",
@@ -10159,8 +10345,8 @@
       '        <div>',
       '          <p class="eyebrow">歷屆試題</p>',
       '          <strong>用考古題練習庫檢查吸收程度</strong>',
-      "          <span>收錄 107–115 年共 29 次、3,710 題選擇題；可依年度與科目篩選，先作答再看答案，練習紀錄只存在你的瀏覽器。</span>",
-      '          <span class="subject-written-cta-note">4 科 · 9 個年度 · 29 次考試</span>',
+      "          <span>收錄證券四科 3,710 題與期貨三科 3,458 題選擇題，可依考試、年度與科目篩選；先作答再看答案，練習紀錄只存在你的瀏覽器。</span>",
+      '          <span class="subject-written-cta-note">7 科 · 11 個年度 · 62 個場次</span>',
       "        </div>",
       '        <span class="subject-written-cta-arrow">開始練考古題 →</span>',
       "      </a>",
@@ -11344,7 +11530,7 @@
       "      <li>四個科目的來源目錄不同：總體經濟學使用 <code>gross_economics_contents.md</code>（第 11–13 章為金融市場）；投資學使用 <code>investment_contents.md</code>；會計學章節使用 <code>accounting_toc.md</code>、財務分析圖表使用 <code>accounting_contents.md</code>；證券法規使用 <code>securities_law_contents.md</code>；不以其中一科的章節補另一科。</li>",
       "      <li>依投資學來源目錄，章號由第十一章直接跳到第十三章；本站保留原始編號，不自行補章。</li>",
       "      <li>總體經濟學另設「模型總覽」（#/models/macro），依 13 章集中 33 張章節圖（含 1 張國民所得流程圖、1 張 NFIA 觀念圖、1 張 MMD 總體模型地圖、5 張學派模型補充與 4 張題庫導向圖）；「歷年諾貝爾經濟學獎」（#/nobel）則以 17 張模型模組呈現 58 屆資料，每組左右 1:1 排列屆別資料、模型圖與變數／參數，兩頁共用同一份模型資料。</li>",
-      "      <li>「考古題練習庫」（#/past-exams）收錄 107–115 年共 29 次、3,710 題選擇題；可依年度與科目篩選，先作答再看答案。練習紀錄只存在瀏覽器，換裝置不會同步；申論題與計算題請點原始試題連結。</li>",
+      "      <li>「考古題練習庫」（#/past-exams）收錄證券四科 107–115 年 3,710 題與期貨三科 105–115 年 3,458 題選擇題；可依考試、年度與科目篩選，先作答再看答案。練習紀錄只存在瀏覽器，換裝置不會同步；申論題與計算題請點原始試題連結。</li>",
       "      <li>名詞與公式以臺灣官方網站（主計總處、中央銀行、金管會、證交所、期交所等）與繁體中文公開資料交叉核對。</li>",
       "      <li>同一公式若在不同來源有不同符號定義，應先確認假設與適用條件，再以官方或正式教材為準。</li>",
       "      <li>可將同一節內容交給 ChatGPT、Gemini 或 Claude 做獨立比較，特別檢查定義、公式符號、適用條件與數值例子；跨模型一致不代表一定正確，仍要回到原始來源。</li>",
@@ -11476,7 +11662,7 @@
     readingProgress.style.width = percent + "%";
   }
 
-  const DEFAULT_DESCRIPTION = "證券投資分析人員考試備考站：總體經濟學、投資學、會計學與證券法規的章節筆記、名詞、KaTeX 公式、1,507 條法規、107–115 年 3,710 題考古題與考前猜題。";
+  const DEFAULT_DESCRIPTION = "證券投資分析人員與期貨交易分析人員考試備考站：總體經濟學、投資學、會計學、證券法規與期貨三科的章節筆記、名詞、KaTeX 公式、1,507 條法規、105–115 年 7,168 題考古題與考前猜題。";
 
   function routeDescription(route) {
     const parts = route.parts || [];
@@ -11513,7 +11699,7 @@
       return "107–115 年 348 題計算／申論題，附完整參考解答、章節出處與題意檢核。";
     }
     if (parts[0] === "past-exams") {
-      return "107–115 年 29 次、3,710 題選擇題，逐選項解析與年度／科目篩選。";
+      return "105–115 年 62 次、7,168 題選擇題（證券四科與期貨三科），官方答案對照與考試／年度／科目篩選。";
     }
     if (parts[0] === "macro-current") {
       return "15 個近二年總經時事、20 則美國重大經濟新聞摘要、KaTeX 公式與考試框架。";
@@ -12197,7 +12383,7 @@
       return;
     }
     pastSearchLoading = true;
-    updatePastSearchStatus("正在載入 3,710 題考古題索引…");
+    updatePastSearchStatus("正在載入 7,168 題考古題索引…");
     window.__loadPastSearch().then(function () {
       appendPastExamSearchIndex();
     }).catch(function (error) {
@@ -12678,7 +12864,7 @@
         '<a class="search-result" href="#/macro/special"><span class="result-type">圖解</span><span><strong>總體經濟特殊情形圖解</strong><small>' + (Array.isArray(window.MACRO_SPECIAL_CASES) ? window.MACRO_SPECIAL_CASES.length : 21) + ' 張特殊情形圖、' + (Array.isArray(window.MACRO_SPECIAL_GROUPS) ? window.MACRO_SPECIAL_GROUPS.length : 15) + ' 個模型組別與對照總表</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/subject/investment"><span class="result-type">科目</span><span><strong>投資學</strong><small>金融體系、利率與各類金融工具</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/subject/accounting"><span class="result-type">科目</span><span><strong>會計學</strong><small>現金與存貨、金融資產、報表分析與資本預算</small></span><span class="result-arrow">→</span></a>',
-        '<a class="search-result" href="#/past-exams"><span class="result-type">題庫</span><span><strong>考古題練習庫</strong><small>107–115 年選擇題；進入後可用題幹關鍵字搜尋</small></span><span class="result-arrow">→</span></a>',
+        '<a class="search-result" href="#/past-exams"><span class="result-type">題庫</span><span><strong>考古題練習庫</strong><small>105–115 年證券與期貨選擇題；進入後可用題幹關鍵字搜尋</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/models/macro"><span class="result-type">模型</span><span><strong>總體經濟模型總覽</strong><small>' + macroModelTotal + ' 張章節模型圖，依 ' + (macroSubject ? macroSubject.chapters.length : 13) + ' 章整理；諾貝爾 17 組模型另見模型頁</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/nobel"><span class="result-type">年表</span><span><strong>歷年諾貝爾經濟學獎</strong><small>' + nobelYears + ' 屆得主、代表模型與 ' + nobelTotal + ' 組 SVG 圖解</small></span><span class="result-arrow">→</span></a>',
         '<div class="search-group-label">試試這些名詞</div>',

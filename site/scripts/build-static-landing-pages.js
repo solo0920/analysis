@@ -690,14 +690,14 @@ function pastExamsPage() {
   const practice = stats.practice || {};
   const written = stats.written || {};
   const years = Object.keys(practice.years || {}).sort();
-  const subjectsMap = { macro: "總體經濟學", investment: "投資學", accounting: "會計學", law: "證券法規" };
+  const subjectsMap = { macro: "總體經濟學", investment: "投資學", accounting: "會計學", law: "證券法規", "futures-law": "期貨法規與自律規範", "futures-risk": "衍生性商品之風險管理", "futures-derivatives": "期貨、選擇權與其他衍生性商品" };
   const yearItems = years.map(function (year) {
     const info = practice.years[year] || {};
     return [
       '<div class="landing-item">',
       "  <strong>" + year + " 年</strong>",
       "  <span>" + formatNumber(info.count || 0) + " 題選擇題</span>",
-      "  <span>" + ((info.sessions && Object.keys(info.sessions).length) || 0) + " 次考試</span>",
+      "  <span>" + ((info.sessions && Object.keys(info.sessions).length) || 0) + " 個場次</span>",
       "</div>"
     ].join("");
   }).join("");
@@ -711,20 +711,20 @@ function pastExamsPage() {
     ].join("");
   }).join("");
   const faqs = [
-    { question: "可以只看答案嗎？", answer: "可以。除了練習模式，也有瀏覽模式；第一次看答案時才會載入逐選項解析。" },
+    { question: "可以只看答案嗎？", answer: "可以。除了練習模式，也有瀏覽模式；證券題第一次看答案時載入逐選項解析，期貨題顯示官方答案對照。" },
     { question: "練習紀錄會上傳嗎？", answer: "不會。作答紀錄只存在瀏覽器的 localStorage，不會送到任何伺服器。" },
     { question: "有計算／申論題嗎？", answer: "有。另收錄 107–115 年 348 題計算／申論題，附完整參考解答與章節出處。" }
   ];
   const body = [
     '<section class="landing-hero">',
-    '  <p class="eyebrow">題庫總覽 · 證券投資分析人員考試</p>',
+    '  <p class="eyebrow">題庫總覽 · 證券與期貨分析人員考試</p>',
     "  <h1>考古題練習庫</h1>",
-    '  <p class="lede">收錄 107–115 年 29 次考試、3,710 題選擇題與 348 題計算／申論題；可依年度、科目與考試次別篩選，先作答再看答案。</p>',
+    `  <p class="lede">收錄證券四科 107–115 年與期貨三科 105–115 年，共 ${formatNumber(practice.total || 0)} 題選擇題與 ${formatNumber(written.total || 0)} 題計算／申論題；可依考試、年度、科目與考試次別篩選，先作答再看答案。</p>`,
     '  <div class="landing-stats">',
-    "    <div><strong>3,710</strong><span>選擇題</span></div>",
-    "    <div><strong>348</strong><span>計算／申論</span></div>",
-    "    <div><strong>29</strong><span>考試次別</span></div>",
-    "    <div><strong>9</strong><span>年度</span></div>",
+    "    <div><strong>" + formatNumber(practice.total || 0) + "</strong><span>選擇題</span></div>",
+    "    <div><strong>" + formatNumber(written.total || 0) + "</strong><span>計算／申論</span></div>",
+    "    <div><strong>" + Object.keys(practice.sessions || {}).length + "</strong><span>考試次別</span></div>",
+    "    <div><strong>" + years.length + "</strong><span>年度</span></div>",
     "  </div>",
     '  <div class="landing-actions">',
     '    <a class="btn btn-primary" href="' + rootHref(1, "#/past-exams") + '">開始練考古題 →</a>',
@@ -745,8 +745,8 @@ function pastExamsPage() {
     relativePath: "past-exams",
     html: pageHtml({
       depth: 1,
-      title: "考古題練習庫｜證券投資分析人員考試｜分析師備考站",
-      description: "107–115 年 29 次、3,710 題選擇題與 348 題計算／申論題；逐選項解析、年度／科目／次別篩選與完整參考解答。",
+      title: "考古題練習庫｜證券與期貨分析人員考試｜分析師備考站",
+      description: "證券四科 107–115 年與期貨三科 105–115 年，共 " + formatNumber(practice.total || 0) + " 題選擇題與 " + formatNumber(written.total || 0) + " 題計算／申論題；官方答案對照、考試／年度／科目篩選與完整參考解答。",
       canonical: BASE_URL + "/past-exams/",
       label: "考古題練習庫",
       body: body,

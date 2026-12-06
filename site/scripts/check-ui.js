@@ -291,6 +291,135 @@ async function checkPastExamAnalysis(send, events, args, options = {}) {
   return failures;
 }
 
+async function checkFuturesPastExam(send, events, args) {
+  let failures = 0;
+  for (const viewport of [
+    { width: 1280, height: 1000, mobile: false, theme: "light" },
+    { width: 390, height: 900, mobile: true, theme: "dark" }
+  ]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: viewport.width,
+      height: viewport.height,
+      deviceScaleFactor: 1,
+      mobile: viewport.mobile
+    });
+    events.length = 0;
+    const questionId = "futures-105Q1-futures-law-01";
+    await send("Page.navigate", { url: urlFor(args.base, "/#/past-exams?question=" + questionId) });
+    const ready = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector(".past-exam-card")) && document.querySelectorAll("[data-practice-option]").length === 4`, 15000);
+    await evaluate(send, `document.documentElement.setAttribute("data-theme", ${JSON.stringify(viewport.theme)})`);
+    await sleep(250);
+    const initial = await evaluate(send, `(() => ({
+      examActive: (() => { const b = document.querySelector('[data-practice-exam="futures"]'); return Boolean(b && b.classList.contains("is-active")); })(),
+      yearActive: (() => { const b = document.querySelector('[data-practice-year="105"]'); return Boolean(b && b.classList.contains("is-active")); })(),
+      subjectActive: (() => { const b = document.querySelector('[data-practice-subject="futures-law"]'); return Boolean(b && b.classList.contains("is-active")); })(),
+      stem: document.querySelector(".past-exam-stem") ? document.querySelector(".past-exam-stem").textContent.trim() : "",
+      loadExplanations: Boolean(document.querySelector("[data-practice-load-explanations]")),
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      katexErrors: document.querySelectorAll(".katex-error").length
+    }))()`);
+    const problems = [];
+    if (!ready) problems.push("card not ready");
+    if (!initial.examActive) problems.push("futures exam filter not active");
+    if (!initial.yearActive) problems.push("105 year filter not active");
+    if (!initial.subjectActive) problems.push("futures law subject not active");
+    if (!initial.stem || initial.stem.indexOf("期貨交易法") === -1) problems.push("futures stem missing");
+    if (initial.loadExplanations) problems.push("futures explanation loader visible");
+    if (initial.overflow > 1) problems.push("overflow " + initial.overflow);
+    if (initial.katexErrors) problems.push("katex errors " + initial.katexErrors);
+
+    if (await evaluate(send, `Boolean(document.querySelector("[data-practice-submit]"))`)) {
+      await evaluate(send, `document.querySelector("[data-practice-option='C']").click()`);
+      await evaluate(send, `document.querySelector("[data-practice-submit]").click()`);
+    }
+    const analysisReady = await waitFor(send, `Boolean(document.querySelector(".past-exam-analysis-head"))`, 5000);
+    const analysis = await evaluate(send, `(() => ({
+      head: document.querySelector(".past-exam-analysis-head") ? document.querySelector(".past-exam-analysis-head").textContent.replace(/\\s+/g, " ").trim() : "",
+      notice: Boolean(document.querySelector(".past-exam-analysis-notice")),
+      feedback: document.querySelector(".past-exam-feedback") ? document.querySelector(".past-exam-feedback").textContent.replace(/\\s+/g, " ").trim() : "",
+      katexErrors: document.querySelectorAll(".katex-error").length
+    }))()`);
+    if (!analysisReady) problems.push("analysis missing");
+    if (analysis.head.indexOf("官方答案對照") === -1) problems.push("analysis head " + analysis.head);
+    if (analysis.notice) problems.push("futures analysis notice visible");
+    if (analysis.feedback.indexOf("答對了") === -1) problems.push("feedback " + analysis.feedback);
+    if (analysis.katexErrors) problems.push("analysis katex errors " + analysis.katexErrors);
+
+    await send("Page.navigate", { url: urlFor(args.base, "/#/past-exams?question=futures-113Q2-futures-derivatives-01") });
+    const threeReady = await waitFor(send, `document.readyState === "complete" && document.querySelectorAll("[data-practice-option]").length === 3`, 15000);
+    if (!threeReady) problems.push("three-option futures question not rendered");
+
+    if (problems.length) failures += 1;
+    console.log((problems.length ? "FAIL" : "ok  ") + " futures past exam " + viewport.width + "px " + viewport.theme +
+      (problems.length ? " — " + problems.join("; ") : ""));
+  }
+  return failures;
+}
+
+async function checkFuturesReview(send, events, args) {
+  let failures = 0;
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 1280,
+    height: 1000,
+    deviceScaleFactor: 1,
+    mobile: false
+  });
+  events.length = 0;
+  const questionId = "futures-105Q1-futures-law-01";
+  const key = "exam::" + questionId;
+  await send("Page.navigate", { url: urlFor(args.base, "/#/past-exams?question=" + questionId) });
+  const ready = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector('[data-review-toggle="${key}"]'))`, 20000);
+  const pressed = await evaluate(send, `(() => {
+    const button = document.querySelector('[data-review-toggle="${key}"]');
+    return button ? button.getAttribute("aria-pressed") : null;
+  })()`);
+  if (pressed === "false") {
+    await evaluate(send, `document.querySelector('[data-review-toggle="${key}"]').click()`);
+    await waitFor(send, `document.querySelector('[data-review-toggle="${key}"]') && document.querySelector('[data-review-toggle="${key}"]').getAttribute("aria-pressed") === "true"`, 5000);
+  }
+  await send("Page.navigate", { url: urlFor(args.base, "/#/review?question=" + encodeURIComponent(key)) });
+  const reviewReady = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector("#review-detail")) && Boolean(document.querySelector('[data-review-subject="futures-law"]'))`, 20000);
+  if (await evaluate(send, `Boolean(document.querySelector("[data-review-submit]"))`)) {
+    await evaluate(send, `document.querySelector("[data-review-option='C']").click()`);
+    if (await evaluate(send, `Boolean(document.querySelector("[data-review-submit]"))`)) {
+      await evaluate(send, `document.querySelector("[data-review-submit]").click()`);
+    }
+    await waitFor(send, `Boolean(document.querySelector("#review-detail .past-exam-analysis-head"))`, 5000);
+  }
+  await sleep(300);
+  const state = await evaluate(send, `(() => {
+    const detail = document.querySelector("#review-detail");
+    const tab = document.querySelector('[data-review-subject="futures-law"]');
+    return {
+      tab: Boolean(tab),
+      tabCount: tab ? tab.querySelector(".review-subject-tab-count") ? tab.querySelector(".review-subject-tab-count").textContent.trim() : "" : "",
+      text: detail ? detail.textContent.replace(/\\s+/g, " ").trim() : "",
+      options: detail ? detail.querySelectorAll("[data-review-option]").length : 0,
+      official: detail ? detail.textContent.indexOf("官方答案對照") !== -1 : false,
+      hint: detail ? detail.textContent.indexOf("完整選項解析請回原題庫頁面查看") !== -1 : false,
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      katexErrors: document.querySelectorAll(".katex-error").length
+    };
+  })()`);
+  const problems = [];
+  if (!ready) problems.push("futures question not ready");
+  if (!reviewReady) problems.push("futures review tab missing");
+  if (!state.tab) problems.push("futures law tab missing");
+  if (state.options !== 4) problems.push("review options " + state.options);
+  if (state.text.indexOf("國內、外期貨交易契約") === -1) problems.push("review stem missing");
+  if (!state.official) problems.push("official answer panel missing");
+  if (state.hint) problems.push("explanations hint shown");
+  if (state.overflow > 1) problems.push("overflow " + state.overflow);
+  if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
+  await evaluate(send, `document.querySelector('[data-review-subject="futures-law"]').click()`);
+  const switched = await waitFor(send, `document.querySelector('[data-review-subject="futures-law"]').classList.contains("is-active") && document.querySelectorAll(".review-subject-tab.is-active").length === 1`, 5000);
+  if (!switched) problems.push("futures law tab did not activate");
+  if (problems.length) failures += 1;
+  console.log((problems.length ? "FAIL" : "ok  ") + " futures review" +
+    (problems.length ? " — " + problems.join("; ") : ""));
+  return failures;
+}
+
 async function checkReviewAnalysis(send, events, args) {
   let failures = 0;
   const questionId = "109Q4-investment-20";
@@ -549,7 +678,7 @@ async function checkChapterExamScope(send, events, args) {
       if (!back.scope) problems.push("choice scope missing after switch");
 
       await evaluate(send, `document.querySelector("[data-chapter-scope-all]").click()`);
-      const choiceAllReady = await waitFor(send, `location.hash === "#/past-exams?year=all&subject=all" && Boolean(document.querySelector("[data-practice-year]")) && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 3710`, 20000);
+      const choiceAllReady = await waitFor(send, `location.hash === "#/past-exams?year=all&subject=all" && Boolean(document.querySelector("[data-practice-year]")) && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 7168`, 20000);
       const choiceAll = await evaluate(send, `({
         hash: location.hash,
         scope: Boolean(document.querySelector("#past-exam-chapter-scope")),
@@ -562,9 +691,9 @@ async function checkChapterExamScope(send, events, args) {
       if (!choiceAllReady) problems.push("choice clear not ready");
       if (choiceAll.hash !== "#/past-exams?year=all&subject=all") problems.push("choice clear hash " + choiceAll.hash);
       if (choiceAll.scope) problems.push("choice scope visible after clear");
-      if (choiceAll.count !== 3710) problems.push("choice all count " + choiceAll.count);
+      if (choiceAll.count !== 7168) problems.push("choice all count " + choiceAll.count);
       if (choiceAll.summary.indexOf("全部年度") === -1 || choiceAll.summary.indexOf("全部科目") === -1) problems.push("choice all summary " + choiceAll.summary);
-      if (choiceAll.yearChips < 9 || choiceAll.subjectChips < 4) problems.push("choice filters missing after clear");
+      if (choiceAll.yearChips < 11 || choiceAll.subjectChips < 7) problems.push("choice filters missing after clear");
       if (choiceAll.saved !== JSON.stringify({ year: 113, subject: "accounting" })) problems.push("saved filters changed after choice clear " + choiceAll.saved);
 
       await evaluate(send, `location.hash = "#/chapter/investment-17"`);
@@ -665,7 +794,7 @@ async function checkPracticeSidebar(send, events, args) {
     if (initial.smallCount) problems.push("sidebar metadata count " + initial.smallCount);
     if (viewport.width > 900 && initial.cardHeight > 58) problems.push("sidebar card height " + initial.cardHeight);
     if (initial.sessionControls) problems.push("session controls " + initial.sessionControls);
-    if (initial.filterLabels !== "年度|科目") problems.push("filter labels " + initial.filterLabels);
+    if (initial.filterLabels !== "考試|年度|科目") problems.push("filter labels " + initial.filterLabels);
     if (initial.exactSearch) problems.push("exact search controls " + initial.exactSearch);
     if (viewport.width > 900) {
       if (!(initial.sidebarLeft < initial.panelLeft)) problems.push("sidebar is not left of panel");
@@ -1877,9 +2006,9 @@ async function checkAllSearchResults(send, events, args, names) {
       })`);
       if (!variantFound) problems.push("variant 收歛 not found");
       if (variantState.query !== "收歛") problems.push("variant query " + variantState.query);
-      if (variantState.count !== 1) problems.push("variant count " + variantState.count);
-      if (!/^1\/\d+$/.test(variantState.status)) problems.push("variant status " + variantState.status);
-      console.log((variantFound && variantState.count === 1 ? "ok  " : "FAIL") + " all fuzzy results variant 收歛 " + variantState.count);
+      if (variantState.count < 1) problems.push("variant count " + variantState.count);
+      if (!/^\d+\/\d+$/.test(variantState.status)) problems.push("variant status " + variantState.status);
+      console.log((variantFound && variantState.count >= 1 ? "ok  " : "FAIL") + " all fuzzy results variant 收歛 " + variantState.count);
       if (previousYear) {
         await evaluate(send, `(() => {
           const button = document.querySelector('[data-practice-year="${previousYear}"]');
@@ -1904,7 +2033,7 @@ async function checkExamTopicRanking(send, events, args, names) {
   });
   let failures = 0;
   const configs = [
-    { name: "past", route: "/#/past-exams", toggle: "[data-practice-topics-toggle]", prefix: "practice", list: "#past-exam-search-results [data-past-open]", summary: "#past-exam-filter-summary", total: 252 },
+    { name: "past", route: "/#/past-exams", toggle: "[data-practice-topics-toggle]", prefix: "practice", list: "#past-exam-search-results [data-past-open]", summary: "#past-exam-filter-summary", total: 462 },
     { name: "written", route: "/#/past-exams/written", toggle: "[data-written-topics-toggle]", prefix: "written", list: "#written-search-results [data-written-open]", summary: "#written-filter-summary", total: 348 }
   ].filter(function (config) {
     return !names || names.indexOf(config.name) !== -1;
@@ -2373,7 +2502,7 @@ async function checkMockExam(send, events, args) {
   })()`);
   const uniqueTypes = typeIds ? new Set(typeIds) : new Set();
   const typeMapCount = await evaluate(send, `window.PAST_EXAM_TYPES && window.PAST_EXAM_TYPES.byQuestion ? Object.keys(window.PAST_EXAM_TYPES.byQuestion).length : 0`);
-  if (typeMapCount !== 3710) problems.push("type map count " + typeMapCount);
+  if (typeMapCount !== 7168) problems.push("type map count " + typeMapCount);
   if (setQuestionIds.length !== 700) problems.push("total questions " + setQuestionIds.length);
   if (uniqueIds.size !== 700) problems.push("unique questions " + uniqueIds.size);
   if (!typeIds) problems.push("type map missing");
@@ -2880,6 +3009,7 @@ async function main() {
     if (args.only.indexOf("past-exam") !== -1) {
       failed += await checkPracticeNext(send, events, args);
       failed += await checkPastExamAnalysis(send, events, args);
+      failed += await checkFuturesPastExam(send, events, args);
       failed += await checkPastExamAnalysis(send, events, args, {
         questionId: "114Q1-investment-28",
         headings: 7,
@@ -2992,6 +3122,7 @@ async function main() {
     }
     if (args.only.indexOf("review") !== -1 || args.only.indexOf("review-search") !== -1) {
       failed += await checkReviewLayout(send, events, args);
+      failed += await checkFuturesReview(send, events, args);
       failed += await checkReviewBackup(send, events, args);
       failed += await checkReviewSearchScope(send, events, args);
     }
@@ -3413,6 +3544,7 @@ async function main() {
   failed += await checkWrittenSearchSidebar(send, events, args);
   failed += await checkPracticeNext(send, events, args);
   failed += await checkPastExamAnalysis(send, events, args);
+  failed += await checkFuturesPastExam(send, events, args);
   failed += await checkPastExamAnalysis(send, events, args, {
     questionId: "114Q1-investment-28",
     headings: 7,
@@ -3527,6 +3659,7 @@ async function main() {
   failed += await checkMacroSpecialLayout(send, events, args);
   failed += await checkMacroSpecialNavigation(send, events, args);
   failed += await checkReviewLayout(send, events, args);
+  failed += await checkFuturesReview(send, events, args);
   failed += await checkReviewSearchScope(send, events, args);
   if (!args.only || args.only.some(function (name) {
     return name === "chapter" || name === "subject" || name.indexOf("quick-nav") !== -1;

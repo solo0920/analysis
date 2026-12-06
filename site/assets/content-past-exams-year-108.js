@@ -2,10 +2,12 @@
 window.PAST_EXAMS_YEAR_BUNDLES = window.PAST_EXAMS_YEAR_BUNDLES || {};
 window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
   "meta": {
-    "title": "證券投資分析人員歷屆考古題練習庫",
-    "examName": "證券投資分析人員資格測驗",
-    "updated": "2026-10-21",
+    "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
+    "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
+    "updated": "2026-12-06",
     "years": [
+      105,
+      106,
       107,
       108,
       109,
@@ -16,13 +18,19 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       114,
       115
     ],
-    "sessionCount": 29,
-    "questionCount": 3710,
-    "subjectCount": 4,
-    "scopeNote": "收錄 107–115 年共 29 次筆試、四個專業科目的選擇題；申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題。115 年第 1、2 次連結證基會官方檔案；107–114 年連結公開題庫鏡像，107–108 年解答另連結文字版 PDF。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "sessionCount": 62,
+    "questionCount": 7168,
+    "subjectCount": 7,
+    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。"
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "explanationSubjects": [
+      "law",
+      "investment",
+      "accounting",
+      "macro"
+    ]
   },
   "subjects": [
     {
@@ -48,6 +56,27 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "name": "總體經濟及金融市場",
       "short": "總體",
       "colorClass": "subject-macro"
+    },
+    {
+      "id": "futures-law",
+      "name": "期貨法規與自律規範",
+      "short": "期貨法規",
+      "colorClass": "subject-futures-law",
+      "examType": "futures"
+    },
+    {
+      "id": "futures-risk",
+      "name": "衍生性商品之風險管理",
+      "short": "風險管理",
+      "colorClass": "subject-futures-risk",
+      "examType": "futures"
+    },
+    {
+      "id": "futures-derivatives",
+      "name": "期貨、選擇權與其他衍生性商品",
+      "short": "期貨與選擇權",
+      "colorClass": "subject-futures-derivatives",
+      "examType": "futures"
     }
   ],
   "sessions": [
@@ -68,7 +97,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://www.gocharter.com.tw/csia/image/CSIA_107Q1_Answer.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/107Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/107Q1a.jpg",
-      "sourceName": "證基會歷屆試題公開鏡像／解答文字版"
+      "sourceName": "證基會歷屆試題公開鏡像／解答文字版",
+      "examType": "securities"
     },
     {
       "id": "107Q2",
@@ -87,7 +117,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://www.gocharter.com.tw/csia/image/CSIA_107Q2_Answer.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/107Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/107Q2a.jpg",
-      "sourceName": "證基會歷屆試題公開鏡像／解答文字版"
+      "sourceName": "證基會歷屆試題公開鏡像／解答文字版",
+      "examType": "securities"
     },
     {
       "id": "107Q3",
@@ -106,7 +137,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://www.gocharter.com.tw/csia/image/CSIA_107Q3_Answer.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/107Q3.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/107Q3a.jpg",
-      "sourceName": "證基會歷屆試題公開鏡像／解答文字版"
+      "sourceName": "證基會歷屆試題公開鏡像／解答文字版",
+      "examType": "securities"
     },
     {
       "id": "107Q4",
@@ -125,7 +157,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://www.gocharter.com.tw/csia/image/CSIA_107Q4_Answer.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/107Q4.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/107Q4a.jpg",
-      "sourceName": "證基會歷屆試題公開鏡像／解答文字版"
+      "sourceName": "證基會歷屆試題公開鏡像／解答文字版",
+      "examType": "securities"
     },
     {
       "id": "108Q1",
@@ -144,7 +177,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://www.gocharter.com.tw/csia/image/CSIA_108Q1_Answer.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/108Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/108Q1a.jpg",
-      "sourceName": "證基會歷屆試題公開鏡像／解答文字版"
+      "sourceName": "證基會歷屆試題公開鏡像／解答文字版",
+      "examType": "securities"
     },
     {
       "id": "108Q2",
@@ -163,7 +197,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://www.gocharter.com.tw/csia/image/CSIA_108Q2_Answer.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/108Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/108Q2a.jpg",
-      "sourceName": "證基會歷屆試題公開鏡像／解答文字版"
+      "sourceName": "證基會歷屆試題公開鏡像／解答文字版",
+      "examType": "securities"
     },
     {
       "id": "108Q3",
@@ -182,7 +217,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://www.gocharter.com.tw/csia/image/CSIA_108Q3_Answer.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/108Q3.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/108Q3a.jpg",
-      "sourceName": "證基會歷屆試題公開鏡像／解答文字版"
+      "sourceName": "證基會歷屆試題公開鏡像／解答文字版",
+      "examType": "securities"
     },
     {
       "id": "108Q4",
@@ -201,7 +237,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://www.gocharter.com.tw/csia/image/CSIA_108Q4_Answer.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/108Q4.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/108Q4a.pdf",
-      "sourceName": "證基會歷屆試題公開鏡像／解答文字版"
+      "sourceName": "證基會歷屆試題公開鏡像／解答文字版",
+      "examType": "securities"
     },
     {
       "id": "109Q1",
@@ -220,7 +257,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://lidapon.azurewebsites.net/files/E1/109Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/109Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/109Q1a.pdf",
-      "sourceName": "證基會歷屆試題公開鏡像"
+      "sourceName": "證基會歷屆試題公開鏡像",
+      "examType": "securities"
     },
     {
       "id": "109Q2",
@@ -239,7 +277,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://lidapon.azurewebsites.net/files/E1/109Q2a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/109Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/109Q2a.pdf",
-      "sourceName": "證基會歷屆試題公開鏡像"
+      "sourceName": "證基會歷屆試題公開鏡像",
+      "examType": "securities"
     },
     {
       "id": "109Q3",
@@ -258,7 +297,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://lidapon.azurewebsites.net/files/E1/109Q3a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/109Q3.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/109Q3a.pdf",
-      "sourceName": "證基會歷屆試題公開鏡像"
+      "sourceName": "證基會歷屆試題公開鏡像",
+      "examType": "securities"
     },
     {
       "id": "109Q4",
@@ -277,7 +317,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://lidapon.azurewebsites.net/files/E1/109Q4a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/109Q4.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/109Q4a.pdf",
-      "sourceName": "證基會歷屆試題公開鏡像"
+      "sourceName": "證基會歷屆試題公開鏡像",
+      "examType": "securities"
     },
     {
       "id": "110Q1",
@@ -296,7 +337,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://lidapon.azurewebsites.net/files/E1/110Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/110Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/110Q1a.pdf",
-      "sourceName": "證基會歷屆試題公開鏡像"
+      "sourceName": "證基會歷屆試題公開鏡像",
+      "examType": "securities"
     },
     {
       "id": "110Q2",
@@ -315,7 +357,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://lidapon.azurewebsites.net/files/E1/110Q2a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/110Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/110Q2a.pdf",
-      "sourceName": "證基會歷屆試題公開鏡像"
+      "sourceName": "證基會歷屆試題公開鏡像",
+      "examType": "securities"
     },
     {
       "id": "110Q3",
@@ -334,7 +377,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://lidapon.azurewebsites.net/files/E1/110Q3a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/110Q3.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/110Q3a.pdf",
-      "sourceName": "證基會歷屆試題公開鏡像"
+      "sourceName": "證基會歷屆試題公開鏡像",
+      "examType": "securities"
     },
     {
       "id": "111Q1",
@@ -353,7 +397,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://lidapon.azurewebsites.net/files/E1/111Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/111Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/111Q1a.pdf",
-      "sourceName": "證基會歷屆試題公開鏡像"
+      "sourceName": "證基會歷屆試題公開鏡像",
+      "examType": "securities"
     },
     {
       "id": "111Q2",
@@ -372,7 +417,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://lidapon.azurewebsites.net/files/E1/111Q2a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/111Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/111Q2a.pdf",
-      "sourceName": "證基會歷屆試題公開鏡像"
+      "sourceName": "證基會歷屆試題公開鏡像",
+      "examType": "securities"
     },
     {
       "id": "111Q3",
@@ -391,7 +437,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://lidapon.azurewebsites.net/files/E1/111Q3a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/111Q3.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/111Q3a.pdf",
-      "sourceName": "證基會歷屆試題公開鏡像"
+      "sourceName": "證基會歷屆試題公開鏡像",
+      "examType": "securities"
     },
     {
       "id": "112Q1",
@@ -410,7 +457,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://lidapon.azurewebsites.net/files/E1/112Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/112Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/112Q1a.pdf",
-      "sourceName": "證基會歷屆試題公開鏡像"
+      "sourceName": "證基會歷屆試題公開鏡像",
+      "examType": "securities"
     },
     {
       "id": "112Q2",
@@ -429,7 +477,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://lidapon.azurewebsites.net/files/E1/112Q2a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/112Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/112Q2a.pdf",
-      "sourceName": "證基會歷屆試題公開鏡像"
+      "sourceName": "證基會歷屆試題公開鏡像",
+      "examType": "securities"
     },
     {
       "id": "112Q3",
@@ -448,7 +497,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://lidapon.azurewebsites.net/files/E1/112Q3a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/112Q3.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/112Q3a.pdf",
-      "sourceName": "證基會歷屆試題公開鏡像"
+      "sourceName": "證基會歷屆試題公開鏡像",
+      "examType": "securities"
     },
     {
       "id": "113Q1",
@@ -467,7 +517,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://lidapon.azurewebsites.net/files/E1/113Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/113Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/113Q1a.pdf",
-      "sourceName": "證基會歷屆試題公開鏡像"
+      "sourceName": "證基會歷屆試題公開鏡像",
+      "examType": "securities"
     },
     {
       "id": "113Q2",
@@ -486,7 +537,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://lidapon.azurewebsites.net/files/E1/113Q2a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/113Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/113Q2a.pdf",
-      "sourceName": "證基會歷屆試題公開鏡像"
+      "sourceName": "證基會歷屆試題公開鏡像",
+      "examType": "securities"
     },
     {
       "id": "113Q3",
@@ -505,7 +557,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://lidapon.azurewebsites.net/files/E1/113Q3a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/113Q3.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/113Q3a.pdf",
-      "sourceName": "證基會歷屆試題公開鏡像"
+      "sourceName": "證基會歷屆試題公開鏡像",
+      "examType": "securities"
     },
     {
       "id": "114Q1",
@@ -524,7 +577,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://lidapon.azurewebsites.net/files/E1/114Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/114Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/114Q1a.pdf",
-      "sourceName": "證基會歷屆試題公開鏡像"
+      "sourceName": "證基會歷屆試題公開鏡像",
+      "examType": "securities"
     },
     {
       "id": "114Q2",
@@ -543,7 +597,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://lidapon.azurewebsites.net/files/E1/114Q2a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/114Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/114Q2a.pdf",
-      "sourceName": "證基會歷屆試題公開鏡像"
+      "sourceName": "證基會歷屆試題公開鏡像",
+      "examType": "securities"
     },
     {
       "id": "114Q3",
@@ -562,7 +617,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://lidapon.azurewebsites.net/files/E1/114Q3a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/114Q3.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/114Q3a.pdf",
-      "sourceName": "證基會歷屆試題公開鏡像"
+      "sourceName": "證基會歷屆試題公開鏡像",
+      "examType": "securities"
     },
     {
       "id": "115Q1",
@@ -581,7 +637,8 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題"
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
     },
     {
       "id": "115Q2",
@@ -600,7 +657,569 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
       "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
-      "sourceName": "證基會官方試題"
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "futures-105Q1",
+      "examType": "futures",
+      "year": 105,
+      "session": 1,
+      "label": "105 年第 1 次（期貨交易分析人員）",
+      "shortLabel": "105 Q1 期貨",
+      "questionCount": 98,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 28
+      },
+      "questionUrl": "https://drive.google.com/file/d/1m2QjEJ4Qy-0eJ5Hvs_BR-OjaGNn2Uaoh/view",
+      "answerUrl": "https://drive.google.com/file/d/149vuyZHHtQUxZFkcNW1JWhmCLJyOMmtg/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-105Q2",
+      "examType": "futures",
+      "year": 105,
+      "session": 2,
+      "label": "105 年第 2 次（期貨交易分析人員）",
+      "shortLabel": "105 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1Jgytvsbp8loBzFMnlHmZkTYctcx49GKg/view",
+      "answerUrl": "https://drive.google.com/file/d/1cjRxt6iH7jP_cbYdGRWkuP9-jXU3ha1j/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-105Q3",
+      "examType": "futures",
+      "year": 105,
+      "session": 3,
+      "label": "105 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "105 Q3 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1eP48iC9zTKZrB_IQzi-7P9g6w-FYEWWC/view",
+      "answerUrl": "https://drive.google.com/file/d/1BPJYc3GlSe3NYvC72I01PGuOswf0GJ8O/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-105Q4",
+      "examType": "futures",
+      "year": 105,
+      "session": 4,
+      "label": "105 年第 4 次（期貨交易分析人員）",
+      "shortLabel": "105 Q4 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1Ej41MK3iMZLC-t9-X0DOk4oKBEZb8ySP/view",
+      "answerUrl": "https://drive.google.com/file/d/1MI6FDOYlbKEIxwiRnO7O5R72NKpVdItK/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-106Q1",
+      "examType": "futures",
+      "year": 106,
+      "session": 1,
+      "label": "106 年第 1 次（期貨交易分析人員）",
+      "shortLabel": "106 Q1 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1PTqTxk2163wu_Wp3uRr3dU9_8QmcgfHn/view",
+      "answerUrl": "https://drive.google.com/file/d/1pj5J2j2tuoH9kBv9vV49Uwmm85MbFRvn/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-106Q2",
+      "examType": "futures",
+      "year": 106,
+      "session": 2,
+      "label": "106 年第 2 次（期貨交易分析人員）",
+      "shortLabel": "106 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1Nc-daPfOafTxiZhWFKF-opOTQOgC5eIh/view",
+      "answerUrl": "https://drive.google.com/file/d/1idWtNka_U4-HMf3vp5r4K4PXCyLpV29z/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-106Q4",
+      "examType": "futures",
+      "year": 106,
+      "session": 4,
+      "label": "106 年第 4 次（期貨交易分析人員）",
+      "shortLabel": "106 Q4 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1jQ33eOPTnTYnPuM8w6qLZ7N3aAgloXs7/view",
+      "answerUrl": "https://drive.google.com/file/d/1jsdTghaIUoBeT0ZxXnvAnq1RE9kWro6z/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-107Q1",
+      "examType": "futures",
+      "year": 107,
+      "session": 1,
+      "label": "107 年第 1 次（期貨交易分析人員）",
+      "shortLabel": "107 Q1 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1V5Bp35VQmCZyLyfQeH-_YHlr93NVg8HM/view",
+      "answerUrl": "https://drive.google.com/file/d/1LyP2rQoGJ-Qu6VymSKevCzBpU5yNCUm2/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-107Q2",
+      "examType": "futures",
+      "year": 107,
+      "session": 2,
+      "label": "107 年第 2 次（期貨交易分析人員）",
+      "shortLabel": "107 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1j5prvejT5FXRXmTRu1OsEOQHQj-MS5na/view",
+      "answerUrl": "https://drive.google.com/file/d/1NvGfvXjLD6XLDYGI2OSdX2NTCp50IJBv/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-107Q3",
+      "examType": "futures",
+      "year": 107,
+      "session": 3,
+      "label": "107 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "107 Q3 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1-vjIxoq7Ipvoj0WaXPZoUAex61TMjBFu/view",
+      "answerUrl": "https://drive.google.com/file/d/1RcPdeEQoiYBdrxZYyjD7BKqsC5DEPs3L/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-107Q4",
+      "examType": "futures",
+      "year": 107,
+      "session": 4,
+      "label": "107 年第 4 次（期貨交易分析人員）",
+      "shortLabel": "107 Q4 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1YmfCFy-Lv443CvcmrRm7_5Cml5amGjBO/view",
+      "answerUrl": "https://drive.google.com/file/d/1OzKODYml0ddGP6T1tXt5W8KZpfrSYsBd/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-108Q1",
+      "examType": "futures",
+      "year": 108,
+      "session": 1,
+      "label": "108 年第 1 次（期貨交易分析人員）",
+      "shortLabel": "108 Q1 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1GN0nYDatDff2oTObhbxb3BdzY47RVIqQ/view",
+      "answerUrl": "https://drive.google.com/file/d/1Nt_PsBU-aRU0rsKQWq083onmzva6UmEa/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-109Q1",
+      "examType": "futures",
+      "year": 109,
+      "session": 1,
+      "label": "109 年第 1 次（期貨交易分析人員）",
+      "shortLabel": "109 Q1 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1UkeOgUGxNJACq2dV9mcyZbGEWDC0yMbF/view",
+      "answerUrl": "https://drive.google.com/file/d/17cu63aLWqLTPn7LDEXA0_y20pzqX43P2/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-109Q2",
+      "examType": "futures",
+      "year": 109,
+      "session": 2,
+      "label": "109 年第 2 次（期貨交易分析人員）",
+      "shortLabel": "109 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1-Gm6V_QU-zIah-Gci_VuAadDcME_SMpg/view",
+      "answerUrl": "https://drive.google.com/file/d/19ADWBO9Z5U2LTOtOQbR5mW3fJ8VlunsL/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-109Q3",
+      "examType": "futures",
+      "year": 109,
+      "session": 3,
+      "label": "109 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "109 Q3 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1mYVuqSAQsMc613TObFi3xFbppatWyGZK/view",
+      "answerUrl": "https://drive.google.com/file/d/1ZNxHESZXpaTXi1SfbRw-7Nl0dh-4OSPz/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-109Q4",
+      "examType": "futures",
+      "year": 109,
+      "session": 4,
+      "label": "109 年第 4 次（期貨交易分析人員）",
+      "shortLabel": "109 Q4 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1tY8E24Zj0nou3nLeUAK5D-EZzhjYaQlm/view",
+      "answerUrl": "https://drive.google.com/file/d/1Y1Uazfsx0rYWUMmoC0U2G7fqwC7w6_KP/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-110Q1",
+      "examType": "futures",
+      "year": 110,
+      "session": 1,
+      "label": "110 年第 1 次（期貨交易分析人員）",
+      "shortLabel": "110 Q1 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1Kw2vsOXA7s7coDDlQHOelSMA2BxpfKg4/view",
+      "answerUrl": "https://drive.google.com/file/d/1idEh5Dpy5MyuDNKtBRBxNQSOWSY6Iw9x/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-110Q2",
+      "examType": "futures",
+      "year": 110,
+      "session": 2,
+      "label": "110 年第 2 次（期貨交易分析人員）",
+      "shortLabel": "110 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/128WVWrmAiOZq3Tu5QPfYeNjStu9rcaPz/view",
+      "answerUrl": "https://drive.google.com/file/d/12CBzyfNDDWq8HlAwN5VDrLKrAEJOGHxH/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-110Q3",
+      "examType": "futures",
+      "year": 110,
+      "session": 3,
+      "label": "110 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "110 Q3 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/15NDxPdMx5ngLBNNYy36_gf_URy1-FwU0/view",
+      "answerUrl": "https://drive.google.com/file/d/15QLV6uIXw67L9r4dI277634NSDuurnD9/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-111Q1",
+      "examType": "futures",
+      "year": 111,
+      "session": 1,
+      "label": "111 年第 1 次（期貨交易分析人員）",
+      "shortLabel": "111 Q1 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/15cwx0MFMsAFl777jYoEv11NIJP4_qlFQ/view",
+      "answerUrl": "https://drive.google.com/file/d/15elSEuqSGe2kHPNLgQguC2FOGmyj2seC/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-111Q2",
+      "examType": "futures",
+      "year": 111,
+      "session": 2,
+      "label": "111 年第 2 次（期貨交易分析人員）",
+      "shortLabel": "111 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/18gUa3VfdYDfgIpYKCFHsSkkxMA5YLhxF/view",
+      "answerUrl": "https://drive.google.com/file/d/18ixvBLgOLZTHsFg0Ds08xU6iuPQbdglf/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-111Q3",
+      "examType": "futures",
+      "year": 111,
+      "session": 3,
+      "label": "111 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "111 Q3 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1KakVqo7kZwZFh89SMqk0gKTld_80gUSe/view",
+      "answerUrl": "https://drive.google.com/file/d/1KjidqM3el5jYjJgJxeJQRVOlIkOgkabK/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-112Q1",
+      "examType": "futures",
+      "year": 112,
+      "session": 1,
+      "label": "112 年第 1 次（期貨交易分析人員）",
+      "shortLabel": "112 Q1 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1OeQHKb9MEsEN9rQNOruKiK8OSICQcb0e/view",
+      "answerUrl": "https://drive.google.com/file/d/1OgdBcaf_Rzo_uSO08dJZSdBl84fEM-od/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-112Q2",
+      "examType": "futures",
+      "year": 112,
+      "session": 2,
+      "label": "112 年第 2 次（期貨交易分析人員）",
+      "shortLabel": "112 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1R5bX8Hz_6i2XSAmkjcaDhWbMXs_XyAyY/view",
+      "answerUrl": "https://drive.google.com/file/d/1R7f6YP5-9FdVkwylPpOOocMY37E3lFIh/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-112Q3",
+      "examType": "futures",
+      "year": 112,
+      "session": 3,
+      "label": "112 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "112 Q3 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1ZtBgXwYsZixMtJw8dJLIneRxzRQfdvyk/view",
+      "answerUrl": "https://drive.google.com/file/d/1ZwoA58vPLZYZxpygiy-4UQthoT0yBp1r/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-113Q1",
+      "examType": "futures",
+      "year": 113,
+      "session": 1,
+      "label": "113 年第 1 次（期貨交易分析人員）",
+      "shortLabel": "113 Q1 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/13PEnWKa6BgTUiMTe1pEG-FY_K679kqij/view",
+      "answerUrl": "https://drive.google.com/file/d/13SqlZLRWVc9DhTt0dTgKdptrPQsaOoLm/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-113Q2",
+      "examType": "futures",
+      "year": 113,
+      "session": 2,
+      "label": "113 年第 2 次（期貨交易分析人員）",
+      "shortLabel": "113 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/15lNiu_dF2IviqFE6wNzziuGq4g6Aq0GG/view",
+      "answerUrl": "https://drive.google.com/file/d/15pZOQHKeQhr0l6swoBVl6Dz-sdsLKksb/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-113Q3",
+      "examType": "futures",
+      "year": 113,
+      "session": 3,
+      "label": "113 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "113 Q3 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/14DIKC-CULxZG7FUNw1zfsiD1lnjr4itm/view",
+      "answerUrl": "https://drive.google.com/file/d/14FFygHIze8IlDn-T8IgVCmJL-grWMZQQ/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-114Q1",
+      "examType": "futures",
+      "year": 114,
+      "session": 1,
+      "label": "114 年第 1 次（期貨交易分析人員）",
+      "shortLabel": "114 Q1 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1AAQse86pV3EZV3r-xHq7mKUcxziPnSzJ/view",
+      "answerUrl": "https://drive.google.com/file/d/1A8HUUvqVFOB0KgoWFoOmDxw1xObHNLc0/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-114Q2",
+      "examType": "futures",
+      "year": 114,
+      "session": 2,
+      "label": "114 年第 2 次（期貨交易分析人員）",
+      "shortLabel": "114 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1ozCns3mrBjlP22A64Z0smWpMOHbHtKUw/view",
+      "answerUrl": "https://drive.google.com/file/d/1vXNDstu32ESSJ5q-Bqm6aIHc-BWrbQj_/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-114Q3",
+      "examType": "futures",
+      "year": 114,
+      "session": 3,
+      "label": "114 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "114 Q3 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://drive.google.com/file/d/1IH_OIF7JgmxAvD111Er9OCLLNr5XE7UV/view",
+      "answerUrl": "https://drive.google.com/file/d/142QZ-ZKrqnWWxXuVcVUJXa-coAElHgY-/view",
+      "sourceName": "證基會歷屆試題（Google Drive 公開備份）"
+    },
+    {
+      "id": "futures-115Q1",
+      "examType": "futures",
+      "year": 115,
+      "session": 1,
+      "label": "115 年第 1 次（期貨交易分析人員）",
+      "shortLabel": "115 Q1 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q2",
+      "examType": "futures",
+      "year": 115,
+      "session": 2,
+      "label": "115 年第 2 次（期貨交易分析人員）",
+      "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
     }
   ],
   "questions": [
@@ -15047,6 +15666,1896 @@ window.PAST_EXAMS_YEAR_BUNDLES["108"] = {
           "chapterId": "macro-03",
           "sectionIndex": 1
         }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-01",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 1,
+      "stem": "依我國期貨交易法對於槓桿保證金契約定義之敘述，下列何者正確？",
+      "options": [
+        "當事人約定於未來特定期間，依特定價格及數量等交易條件買賣約定標的物，或於到期前或到期時結算差價之契約",
+        "當事人約定一方支付價金一定成數之款項或取得他方授與之一定信用額度，雙方於未來特定期間内，依約定方式結算差價或交付約定物之契約",
+        "當事人約定選擇權買方支付權利金，取得購入或售出之權利，得於特定期間内，依特定價格數量等交易條件買賣期貨契約",
+        "當事人約定選擇權買方支付權利金，取得購入或售出之權利，得於特定期間內，依特定價格及數量等交易條件買賣約定標的物；選擇權賣方於買方要求履約時，有依約履行義務"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-02",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 2,
+      "stem": "依我國期貨交易法之規定，下列何種交易不適用期貨交易法？ I.外匯經紀商經核准在其營業處所經營之換匯交易；II.金融機構經核准在營業處所經營之換匯換利交易；III.金融機構經核准在營業處所經營之貨幣選擇權；IV.金融機構經核准在營業處所經營之利率選擇權；V.基於金融、貨幣、外匯、公債等政策考量，非在期貨交易所進行之期貨交易， 且經財政部於主管事項範圍内或中央銀行於掌理事項範圍内公告者",
+      "options": [
+        "I、II、III、IV、V",
+        "僅 I、III、IV",
+        "僅 I、II、III",
+        "僅 I、II、III、IV"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-03",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 3,
+      "stem": "依期貨交易所管理規則之規定，期貨交易所對期貨商財務、業務查核情形，應如何處理？",
+      "options": [
+        "通知期貨公會對有缺失之期貨商進行輔導即可",
+        "為適當處置並按月彙報主管機關備查",
+        "逕行對期貨商處分即可",
+        "僅提董事會報告"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-04",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 4,
+      "stem": "會員或期貨商不能履行結算交割義務時，期貨交易所應採取下列何種措施？ I.督導承受之會員或期貨商接辦相關事務；II.立刻通知該會員或期貨商追加交割結算基金； III.會同期貨結算機構進行專案檢查；IV.交由金管會進行專案檢查",
+      "options": [
+        "I、III",
+        "II、III",
+        "II、III、IV",
+        "I、III、IV"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-05",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 5,
+      "stem": "依期貨交易所管理規則之規定，下列何者屬期貨交易所製作之期貨交易行情表内容？ I.開市、最高、最低價；II.結算價或收市價；III.與前一營業日收市價比較後之漲跌情形； IV.保證金、權利金金額",
+      "options": [
+        "I、II、III、IV",
+        "僅 I、II、III",
+        "僅 II、III、IV",
+        "僅 I、III、IV"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-06",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 6,
+      "stem": "期貨結算機構所擬訂的制度或辦法，哪些須向主管機關申報備查？ I.取得或處分不動產及設備處理程序；II.年度業務計畫與預算；III.結算會員財務、業務查核辦法；IV.結算會員業務委員會之組織及職掌",
+      "options": [
+        "僅 I、II",
+        "僅 III",
+        "僅 I、II、III",
+        "I、II、III、IV"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-07",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 7,
+      "stem": "結算會員不能履行結算、交割義務時，期貨結算機構應即採取下列何種措施？",
+      "options": [
+        "僅專案檢查並予輔導",
+        "僅立即提高保證金額度",
+        "暫停其於結算機構之結算交割",
+        "專案檢查並督導承受結算會員接辦其結算交割事務"
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-08",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 8,
+      "stem": "對於結算會員之結算、交割行為違背誠實信用，以致他人受損害者，期貨結算機構得採取下列何種處分？ I.限制其交易數量；II.課以違約金；III.停止或限制其於期貨結算機構所為結算、交割；IV.命令該結算會員追加交割結算基金",
+      "options": [
+        "I、IV",
+        "III、IV",
+        "I、III",
+        "II、III"
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-09",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 9,
+      "stem": "期貨商得自客戶保證金專戶内提領款項的情形，下列何者正確？ I.購買非營業用之不動產；II.為期貨交易人預先扣繳稅額；III.為期貨交易人支付必須支付之清算差額；IV.依期貨交易人指示，交付賸餘保證金；V.為交易人支付期貨經紀商之佣金、利息",
+      "options": [
+        "II、III、IV",
+        "I、III、IV",
+        "III、IV、V",
+        "I、II、IV"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-10",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 10,
+      "stem": "期貨商之業主權益低於最低實收資本額一定成數時，主管機關得採取下列何種措施？ I.追加營業保證金；II.限期令其改善；III.限制其部分業務；IV.撤銷其許可",
+      "options": [
+        "I、III、IV",
+        "II、III、IV",
+        "I、II、IV",
+        "I、IV"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-11",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 11,
+      "stem": "本國期貨商之調整後淨資本額少於期貨交易人未沖銷部位所需之客戶保證金總額多少時，應即向主管機關與主管機關指定之機構申報？",
+      "options": [
+        "百分之四十",
+        "百分之二十",
+        "百分之十五",
+        "百分之十"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-12",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 12,
+      "stem": "依期貨商管理規則之規定，有關期貨商宣傳資料、廣告物之形式及内容之審核程序，下列何項敘述正確？",
+      "options": [
+        "不須審核，但應保留備查",
+        "須經期貨業商業同業公會審核、簽章後，始可使用",
+        "須經期貨商經理人審核、簽章後，始可使用",
+        "須經期貨交易所審核、簽章後，始可使用"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-13",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 13,
+      "stem": "有關期貨商相關紀錄之保存年限，下列敘述何者錯誤？",
+      "options": [
+        "期貨商之宣傳資料、廣告物及相關紀錄應保存二年",
+        "期貨商以電話受理及執行期貨交易委託時之錄音内容至少應保存二個月",
+        "期貨商以傳真機、電報、電腦系統或其他設備傳輸買賣委託書内容至少應保存二個月",
+        "期貨商之對帳單應保存二年"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-14",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 14,
+      "stem": "依我國期貨交易法之規定：期貨商接受期貨交易人委託時，故意詐欺期貨交易人或對其隱匿期貨交易人相關事項導致期貨交易人產生誤信行為時，該行為之法定刑可處多少？",
+      "options": [
+        "七年以下有期徒刑，得併科新臺幣三百萬元以下罰金",
+        "五年以下有期徒刑、拘役或科或併科新臺幣二百四十萬元以下罰金",
+        "三年以下有期徒刑、拘役或科或併科新臺幣二百萬元以下罰金",
+        "一年以下有期徒刑、拘役或科或併科新臺幣一百八十萬元以下罰金"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-15",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 15,
+      "stem": "若曾違反期貨交易法，而受罰金以上刑之宣告及執行完畢後滿幾年以上，才能擔任期貨商之發起人、董事、監察人、經理人或業務員？",
+      "options": [
+        "五年",
+        "十年",
+        "十五年",
+        "二十年"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-16",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 16,
+      "stem": "期貨經紀商接受所屬業務員開戶從事期貨交易時，下列何者正確？",
+      "options": [
+        "應由其他業務員執行，且其執行程序不得優於其他客戶之任何委託",
+        "應由其他業務員執行，且其執行程序不得優於其他客戶同種類期貨交易之委託",
+        "得由其他業務員執行，且其執行程序不得優於其他客戶之任何買賣委託",
+        "得由其他業務員執行，且其執行程序不得優於其他客戶同種類期貨交易之委託"
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-17",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 17,
+      "stem": "有關期貨商内部稽核人員應具備之資格條件，下列敘述何者錯誤？",
+      "options": [
+        "取得期貨交易分析人員資格者即可擔任",
+        "取得期貨商業務員資格者，須具備證券、期貨、金融或保險機構兩年以上之工作經驗",
+        "期貨商負責人及業務員管理規則修正發布時之現任内部稽核人員如不符規定者，得於修正發布日起一年内參加特定單位舉辦之稽核相關專業訓練課程三十小時以上",
+        "期貨商負責人及業務員管理規則修正發布時，現任超過一年以上之内部稽核人員如不符規定者， 免予參加稽核相關專業訓練課程"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-18",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 18,
+      "stem": "下列何者兼營期貨顧問事業應設置獨立專責顧問部門，並指派專責部門主管及業務員辦理？ I.期貨經紀商；II.證券經紀商；III.證券投資顧問事業；IV.期貨經理事業",
+      "options": [
+        "I、II",
+        "III、IV",
+        "II、III",
+        "II、IV"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-19",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 19,
+      "stem": "有關期貨顧問事業相關紀錄之保存年限，下列敘述何者錯誤？",
+      "options": [
+        "與委任人訂定之契約，應自委任關係消滅之日起，保存五年",
+        "與委任人訂定之契約，除應自委任關係消滅之日起，保存五年外，有爭議者應保存至該爭議消除為止",
+        "交易分析報告之副本、紀錄，應自提供之日起保存二年",
+        "宣傳資料、廣告物及相關紀錄應保存二年"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-20",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 20,
+      "stem": "期貨顧問事業於各種傳播媒體從事期貨交易解盤之人員，應取得下列何種資格？",
+      "options": [
+        "期貨交易分析人員",
+        "取得期貨商業務員資格，並在證券或期貨機構從事證券或期貨相關工作經驗二年以上",
+        "取得期貨商業務員資格，並在證券或期貨機構從事證券或期貨相關工作經驗三年以上",
+        "選項(A)(B)(C)皆可"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-21",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 21,
+      "stem": "期貨經理事業接受委任人全權委託期貨交易前，應提供委任人書面資料，向委任人詳細說明之事項，不包括下列何者？",
+      "options": [
+        "交易或投資標的之特性、可能之風險及法令限制",
+        "期貨經理事業每一從事全權委託交易決定人員之學歷與經歷",
+        "最近二年全權委託交易決定人員因從事全權委託證券投資或期貨交易業務而發生或進行中之訴訟、非訟事件之情形",
+        "期貨經理事業或其負責人受主管機關處分之情形"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-22",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 22,
+      "stem": "依期貨經理事業管理規則之規定，期貨經理事業運用全權委託資產買賣外國有價證券之標的，不包括下列何者？",
+      "options": [
+        "在國内募集及銷售之境外基金",
+        "外國證券交易所交易之股票",
+        "外國店頭市場交易之股票",
+        "經主管機關認可之信用評等公司評等為適當等級以上之債券"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-23",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 23,
+      "stem": "有關期貨經理事業為委任人編製交易報告等書件之規定，下列敘述何者錯誤？",
+      "options": [
+        "應每月定期編製相關交易報告等書件並送達委任人",
+        "報告書件包括交易紀錄及現況報告書",
+        "委任人委託資產之淨值，減損達原委託資產 20%以上時，應即編製報告書件通知委任人",
+        "日後委任人委託資產之淨值，每較前次報告資產減損達 20%以上時，應即編製報告書件通知委任人"
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-24",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 24,
+      "stem": "期貨信託事業為因應期貨信託基金管理辦法第 74 條第 1 項但書及期貨信託契約鉅額受益憑證之買回條款所規定之事由，得依規定以該期貨信託基金之資產為擔保向金融機構辦理借款，下列有關該借款之相關敘述何者為非？",
+      "options": [
+        "期貨信託事業辦理該借款期間，受益人申請買回應支付買回價金百分之二之買回費用",
+        "受益人支付之買回費用應歸入期貨信託基金資產",
+        "借款所產生之利息費用由期貨信託事業負擔",
+        "期貨信託事業辦理該借款，其相關借款決策作業，應作成書面紀錄並建檔，至少保存三年"
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-25",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 25,
+      "stem": "下列有關傘型及組合型期貨信託基金之敘述何者有誤？",
+      "options": [
+        "傘型期貨信託基金之子期貨信託基金數不得超過三檔",
+        "組合型期貨信託基金應至少投資五檔以上子基金",
+        "傘型期貨信託基金間不得有自動轉換機制，應由受益人申請方得辦理",
+        "向不特定人募集之組合型期貨信託基金投資標的可為私募證券投資信託基金、期貨信託基金及外國期貨基金"
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-26",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 26,
+      "stem": "下列有關期貨信託基金從事店頭市場期貨交易之敘述何者不符合法規？",
+      "options": [
+        "如未經主管機關核准，對特定人募集者，其交易總風險暴露超過本期貨信託基金淨資產價值之百分之十",
+        "計算總風險暴露時，排除避險性外匯期貨交易",
+        "對不特定人募集者從事選擇權契約賣出買權交易時，有適足擔保",
+        "交易時取得公平合理價格，並通知基金保管機構"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-27",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 27,
+      "stem": "期貨交易輔助人接受期貨商之委任，所從事之業務包括下列何項？ I.招攬期貨交易人從事期貨交易；II.代理期貨商接受期貨交易人開戶；III.通知期貨交易人繳交追加保證金及代為沖銷交易；IV.接受並執行期貨交易人期貨交易之委託單",
+      "options": [
+        "I、II、III、IV",
+        "I、II、III",
+        "II、III、IV",
+        "I、II、IV"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-28",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 28,
+      "stem": "關於委任期貨商與期貨交易輔助人之規定，下列何者正確？ I.委任期貨商經營國內期貨經紀業務者，應具本國期貨結算機構之結算會員資格；II.委任期貨商每委任一家期貨交易輔助人或其分支機構時，應依本國期貨結算機構規定，繳交交割結算基金； III.期貨交易輔助人得接受一家以上期貨之委任；IV.為維持市場均衡，期貨商僅可同時委任一家期貨交易輔助人",
+      "options": [
+        "I、III、IV",
+        "II、III",
+        "I、II",
+        "III、IV"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-29",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 29,
+      "stem": "關於期貨交易輔助人業務員之規定，下列何者正確？ I.同時具有證券及期貨業務員資格的業務員，得同時受託從事證券及期貨買賣；II.業務員非經登記，不得執行業務；III.業務員之登記、異動，應由業務員自己辦理登記事項；IV.有事實證明從事或涉及不誠信活動，顯示其不適合擔任業務員者，不得辦理登記",
+      "options": [
+        "II、III、IV",
+        "I、III、IV",
+        "I、II、IV",
+        "I、II、III"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-30",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 30,
+      "stem": "有關期貨商登記受託買賣執行之業務員轉介槓桿保證金契約，下列何者錯誤？",
+      "options": [
+        "期貨商登記受託買賣執行之業務員轉介槓桿保證金契約，除法令或另有規定外，應依槓桿交易商經營槓桿保證金契約交易業務規則之規定辦理",
+        "槓桿交易商經營槓桿保證金契約業務，應訂定經營策略及作業準則，報經董事會核准，修改時則無須報經董事會核准",
+        "槓桿保證金契約原則上不得連結大陸地區證券市場有價證券作為其標的",
+        "槓桿交易商與一般客戶承作槓桿保證金契約交易時，應於書面契約載明如遇金融消費爭議時， 是否適用「金融消費者保護法」之爭議處理程序"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-31",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 31,
+      "stem": "依我國期貨交易法之規定，若期貨市場因天災導致市場發生重大波動，足以嚴重妨礙期貨市場交易，且情況特殊時，主管機關可採取下列何種因應措施？ I.調整保證金額度；II.限制期貨交易人交易數量；III.限制期貨交易人持有部位；IV.停止全部之期貨交易",
+      "options": [
+        "僅 I、II、III",
+        "僅 II、III",
+        "僅 I、II、IV",
+        "I、II、III、IV"
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-32",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 32,
+      "stem": "依我國期貨交易法之規定，主管機關為維護公益或市場秩序所得採取之措施，下列何者正確？ I.得命令期貨交易所提出業務報告資料；II.主管機關檢查業務或財務報告資料的對象不含期貨業商業同業公會；III.關係人之範圍依商業團體法之規定；IV.得命令與期貨結算機構有財務往來的關係人提出財務報告資料",
+      "options": [
+        "I、III",
+        "I、IV",
+        "II、IV",
+        "III、IV"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-33",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 33,
+      "stem": "某甲委託地下期貨業者從事期貨交易，請問某甲的行為將面臨期貨交易法之何種罰責？",
+      "options": [
+        "警告",
+        "處新臺幣十二萬至六十萬元罰鍰",
+        "處三年以下有期徒刑、拘役或科或併科新臺幣二百萬元以下罰金",
+        "處七年以下有期徒刑，得併科新臺幣三百萬元以下罰金"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-34",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 34,
+      "stem": "依我國期貨交易法有關仲裁之規定，下列何者正確？",
+      "options": [
+        "期貨交易所可辦理仲裁",
+        "期貨商間採強制仲裁",
+        "期貨交易所與期貨商間採強制仲裁",
+        "期貨商與期貨交易人間採約定仲裁"
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-35",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 35,
+      "stem": "美國商品期貨交易法委員會原則上不監督下列何種期貨交易所？",
+      "options": [
+        "指定的契約市場(DCMs)",
+        "衍生性交易執行設施(DTEF)",
+        "豁免的交易所(EBOT)",
+        "未設有結算部門之期貨交易所(BOT)"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-01",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 1,
+      "stem": "假設一履約價為 40 元的價外買權以 Black-Scholes 公式所推估的價格為 4 元。若一出售買權之交易員欲執行停損策略，而計畫以 40.2 元的股價買入，39.8 元賣出。試問此股票被買入或賣出的次數約為：",
+      "options": [
+        "20",
+        "15",
+        "10",
+        "5"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-02",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 2,
+      "stem": "若期貨選擇權四個月後到期，標的期貨契約五個月後到期，目前期貨價格與選擇權履約價同為 7 元，無風險利率為 10%，標的資產波動度為 16%，若出售 1,000 單位之歐式期貨買權，其 delta 約為多少？ \\(N(0.0525)=0.5210\\)、\\(N(0.0462)=0.5184\\)、\\(e^{-0.1/2}=0.951229\\)、\\(e^{-0.1/3}=0.967216\\)。",
+      "options": [
+        "-501",
+        "-518",
+        "501",
+        "518"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-03",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 3,
+      "stem": "欲以人工合成賣權的方式形成投資組合保險，應以何種方式操作? 當股價下跌時又應如何動態調整持有部位？",
+      "options": [
+        "以無風險利率借錢，並買入佔投資組合 [1 − N (d1)] 比率的股票; 當股價下跌時，加碼買進",
+        "賣出佔投資組合 [1 − N (d1)] 比率的股票，並投資無風險性資產; 當股價下跌時，加碼賣出",
+        "以無風險利率借錢，並買入佔投資組合 N (d1) 比率的股票; 當股價下跌時，加碼買進",
+        "賣出佔投資組合 N (d1) 比率的股票，並投資無風險性資產; 當股價下跌時，加碼賣出"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-04",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 4,
+      "stem": "假設一交易員售出買權，則當股價上升時，此交易員應如何避險？",
+      "options": [
+        "維持原有多頭部位",
+        "維持原有空頭部位",
+        "買入股票",
+        "賣出股票"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-05",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 5,
+      "stem": "進口商爲規避匯率風險，應採取何種策略？",
+      "options": [
+        "買外匯買權",
+        "買外匯賣權",
+        "賣外匯買權",
+        "賣外匯賣權"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-06",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 6,
+      "stem": "何種選擇權 gamma 風險最高？",
+      "options": [
+        "深價內賣權",
+        "價平賣權",
+        "深價外買權",
+        "無從比較"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-07",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 7,
+      "stem": "以發行賣權的角度而言，delta=-0.25 表示: 每出售一賣權，必須:",
+      "options": [
+        "出售 4 張股票",
+        "出售 0.25 張股票",
+        "購入 4 張股票",
+        "購入 0.25 張股票"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-08",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 8,
+      "stem": "就一個 delta-neutral 的投資組合而言，下列何者可作為 gamma 的代理指標？",
+      "options": [
+        "sigma",
+        "rho",
+        "vega",
+        "theta"
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-09",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 9,
+      "stem": "假設一公司之投資組合價值為 2 千 5 百萬，而系統風險為 1.2。目前指數為 1,000 點，而指數期貨合約每點 200 元，則該公司應如何操作指數期貨，使其投資組合的市場風險降至 1？",
+      "options": [
+        "買入 25 口",
+        "放空 25 口",
+        "買入 10 口",
+        "放空 10 口"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-10",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 10,
+      "stem": "關於選擇權的 delta 與 gamma，以下何者為真？",
+      "options": [
+        "買入買權，為負 delta 與正 gamma",
+        "買入賣權，為正 delta 與負 gamma",
+        "賣出買權，為負 delta 與負 gamma",
+        "賣出賣權，為正 delta 與正 gamma"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-11",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 11,
+      "stem": "下列何者非固定收益型資產的風險衡量測度？",
+      "options": [
+        "gamma",
+        "duration",
+        "convexity",
+        "一個基本點的價值"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-12",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 12,
+      "stem": "若目前價值 63 萬的某一投資組合與 S&P500 指數同方向且同幅度變動。目前 S&P500 指數為 2,100。 則須如何操作指數選擇權，才能使投資組合價值不低於 60 萬？",
+      "options": [
+        "賣出履約價為 2,000 的買權",
+        "賣出履約價為 1,800 的買權",
+        "買入履約價為 2,000 的賣權",
+        "買入履約價為 1,800 的賣權"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-13",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 13,
+      "stem": "出售買權時，可利用下列何者達成 vega-neutral？",
+      "options": [
+        "政府公債",
+        "標的物",
+        "標的物之期貨契約",
+        "相同標的之賣權"
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-14",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 14,
+      "stem": "兩資產之風險值各為 VaR1 及 VaR2，則包括這兩資產的投資組合之風險值最可能為下列何者？",
+      "options": [
+        "≥ VaR1 + VaR2",
+        "= VaR1 + VaR2",
+        "≤ VaR1 + VaR2",
+        "無法判斷"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-15",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 15,
+      "stem": "若資產價格的變化應為厚尾的 t 分配，則假設為常態分配會使風險值估算產生何種影響?",
+      "options": [
+        "高估",
+        "低估",
+        "沒影響",
+        "無法判斷"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-16",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 16,
+      "stem": "一個殖利率為 10%的永續年金債券，每年付息$100，試問其存續期間為?",
+      "options": [
+        "1 年",
+        "10 年",
+        "11 年",
+        "無窮期"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-17",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 17,
+      "stem": "若某資產 5 天 99%的風險值為 1,555，則其 1 天 95%的風險值為何？ N (−1.65) = 0.05 , N (−1.96) = 0.025 , N (−2.33) = 0.01",
+      "options": [
+        "176",
+        "492",
+        "585",
+        "784"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-18",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 18,
+      "stem": "下列何種風險值的計算方法不需假設模型的分配型態？",
+      "options": [
+        "Delta-Gamma 法",
+        "Delta-Normal 法",
+        "歷史模擬法",
+        "蒙地卡羅法"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-19",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 19,
+      "stem": "沒有考慮債券凸性，而僅用存續期間計算之持有債券的風險值，會有何種偏誤?",
+      "options": [
+        "低估風險值",
+        "高估風險值",
+        "沒有影響",
+        "無法判斷"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-20",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 20,
+      "stem": "倘若某機構估算其 1 天 95%的風險值為 1 百萬。然而，過去 10 年間有 7%的樣本揭示一天的損失超過 1 百萬，因而，可判定其風險值的估算可能有誤。關於上述方式，係屬於何種檢視風險值估算的方法？",
+      "options": [
+        "模擬分析",
+        "情境分析",
+        "壓力測試",
+        "回溯測試"
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-21",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 21,
+      "stem": "假設一金融機構之投資組合為一美元對歐元匯率選擇權，此投資組合的 delta 為 30，目前匯率為 1.2，若每日匯率變動率之波動度為 2%，試問：10 天期 95%的風險值為何？ N (−1.65) = 0.05 , N (−1.96) = 0.025 , N (−2.33) = 0.01",
+      "options": [
+        "3.76",
+        "4.68",
+        "5.29",
+        "7.85"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-22",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 22,
+      "stem": "假設投資組合中 1 千萬投資於資產 A，5 百萬投資於資產 B。假設兩資產每日波動度各為 2%及 1%， 而兩資產的相關係數為 0.3。試問：此投資組合 10 天 95%的風險值為何？ N (−1.65) = 0.05 , N (−1.96) = 0.025 , N (−2.33) = 0.01",
+      "options": [
+        "965,187",
+        "1,149,091",
+        "1,368,405",
+        "1,513,129"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-23",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 23,
+      "stem": "假設投資組合中有 A、B 兩資產。假設兩資產的價格各為 120 元及 30 元。而此投資組合對兩資產的 delta 值依次為 1,000 及 20,000。假設兩資產每日波動度各為 2%及 1%，而兩資產的相關係數為 0.3。試問：此投資組合 10 天 95%的風險值為何？ N (−1.65) = 0.05 , N (−1.96) = 0.025 , N (−2.33) = 0.01",
+      "options": [
+        "11,714",
+        "17,099",
+        "37,041",
+        "52,306"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-24",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 24,
+      "stem": "承上題，此投資組合風險分散的效果為何？",
+      "options": [
+        "5,701",
+        "6,788",
+        "9,578",
+        "無顯著效果"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-25",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 25,
+      "stem": "若普通型的信用違約交換(Credit Default Swap)的價差(Spread)為 124 個基準點，違約回復率為 30%，則二元型信用違約交換價差(Binary CDS Spread)應為幾個基準點?",
+      "options": [
+        "37",
+        "135",
+        "177",
+        "204"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-26",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 26,
+      "stem": "某廠商之資本成本為 900 萬，利潤為 1,500 萬，經濟資本為 12,000 萬，試問其風險調整後之資本報酬率(RAROC)為何？",
+      "options": [
+        "2.5%",
+        "5%",
+        "7.5%",
+        "10%"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-27",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 27,
+      "stem": "某公司欲依新版巴塞爾協定計提作業風險適足資本，若該公司過去三年營業毛利依次為 5,000,000、-3,000,000、100,000，則該公司若採行基本指標法來計提，計提的金額應為何？",
+      "options": [
+        "135,000",
+        "285,000",
+        "382,500",
+        "700,000"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-28",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 28,
+      "stem": "基礎內部評等法允許銀行自行估計下列何項數值？",
+      "options": [
+        "違約率",
+        "違約損失率",
+        "違約曝險額",
+        "到期期間"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-29",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 29,
+      "stem": "下列敘述何者為真?",
+      "options": [
+        "無法即時賣出持有部位或籌集資金以建立欲持有的部位，稱之為基差風險",
+        "若最小變異避險比例為 1，則為完全避險",
+        "若沒有基差風險，則最小變異避險比例恆為 1",
+        "選項(A)(B)(C)皆非"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-30",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 30,
+      "stem": "在 KMV 信用模型架構之下，若一公司資產為 300 萬，負債為 240 萬，資產標準差為 30 萬，則其違約標準差距離為：",
+      "options": [
+        "1 個標準差",
+        "2 個標準差",
+        "3 個標準差",
+        "條件不足，無法計算"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-31",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 31,
+      "stem": "假設一個信評 BB 級之五年期公司債，價值 600 萬。違約回復率為 75%，預期信用風險損失為 30,000， 試問其隱含違約率為多少？",
+      "options": [
+        "2%",
+        "4%",
+        "6%",
+        "8%"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-32",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 32,
+      "stem": "下列何項信用風險的衡量模型係建立在信用風險與企業資本結構的關係上？",
+      "options": [
+        "CreditMetrics 法",
+        "CreditRisk+法",
+        "CreditPortfolio View 法",
+        "KMV 法"
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-33",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 33,
+      "stem": "J. P. Morgan 的 RiskMetrics 資料庫使用 Exponentially Weighted Moving Average (EWMA)模型並代入衰退因子 λ = 0.94，若一金融機構使用 λ = 0.95 代入相同模型，請解釋該公司的調整 λ 值的原因。",
+      "options": [
+        "該公司認為模型變異數的估計較不易受到最近期資訊的影響",
+        "該公司認為模型變異數的估計較易受到最近期資訊的影響",
+        "該公司認為模型變異數的估計較不易受到長期變異數的影響",
+        "該公司認為模型變異數的估計較易受到長期變異數的影響"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-34",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 34,
+      "stem": "在 Merton (1974)的模型中，利用公司股價來計算違約機率；期初公司股價為 \\(E_0=V_0N(d_1)-De^{-rT}N(d_2)\\)。其中，\\(V_0\\) 為期初公司資產價值，\\(D\\) 為期末應償還之公司債面額，\\(N(\\cdot)\\) 為標準常態累加機率密度函數，\\(d_1=\\frac{\\ln(V_0/D)+(r+\\sigma_v^2/2)T}{\\sigma_v\\sqrt{T}}\\)、\\(d_2=d_1-\\sigma_v\\sqrt{T}\\)，\\(r\\) 為無風險利率，\\(\\sigma_v^2\\) 為資產價值之波動度。以下何者代表公司違約之風險中立機率？",
+      "options": [
+        "N (d1)",
+        "N (d 2)",
+        "N (−d1)",
+        "N (−d 2)"
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-35",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 35,
+      "stem": "企業在避險開始及避險期間中，若可預期之避險工具之公平價值或現金流量之變動，抵銷被避險項目之公平價值或現金流量之變動，在以下何區間視為高度避險有效性，適用財務會計準則第 34 號會計公報之避險會計？",
+      "options": [
+        "實際抵銷結果超過 100%",
+        "實際抵銷結果超過 125%",
+        "實際抵銷結果介於 90%與 100%間",
+        "實際抵銷結果介於 80%與 125%間"
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-01",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 1,
+      "stem": "股價指數目前的水準是 250，該指數的年股利率 4%，無風險利率亦是每年 4%，假設有一歐式指數買權契約，履約價格 245，到期期間是三個月，該指數買權市價 10 元，假設今有一到期期間與履約價格都相同的指數賣權契約。請問該賣權的價格最接近多少?(e −1% = 0.9900，e −3% = 0.9704， e −4% = 0.9608)",
+      "options": [
+        "5.0000",
+        "5.0498",
+        "5.1478",
+        "5.1961"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-02",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 2,
+      "stem": "請問信用違約交換(CDS)契約與無風險債券、公司債券部位間的關係，最為接近下列何種?",
+      "options": [
+        "信用違約交換(CDS)契約的買方部位=買進無風險公司債+賣出公司債部位",
+        "信用違約交換(CDS)契約的買方部位=買進無風險公司債+買進公司債部位",
+        "信用違約交換(CDS)契約的賣方部位=賣出無風險公司債+買進公司債部位",
+        "信用違約交換(CDS)契約的賣方部位=賣出無風險公司債+賣出公司債部位"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-03",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 3,
+      "stem": "企業簽訂總報酬交換(total return swap)合約，該企業可以收取本金之票面利率 5%之利息，並支付 LIBOR 之利息。請問該合約與一般性利率交換合約(收取本金之票面利率 5%之利息，並支付 LIBOR 之利息)的主要差別為：",
+      "options": [
+        "總報酬交換需支付本金，一般性利率交換不需支付本金",
+        "總報酬交換需支付本金部位的利得或損失，一般性利率交換不需支付",
+        "總報酬交換之交換利率部位方向與一般利率交換的交換方向相反",
+        "總報酬交換之票面 5%利息是浮動計息，一般性利率交換則是固定計息"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-04",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 4,
+      "stem": "假設所有資金支付均發生於相同時間，在無套利機會的情境下，請問標準型信用違約交換合約價差(CDS spread)，與同樣條件之二元式信用違約交換合約價差(CDS spread)、R 回收比率間，有何關係?",
+      "options": [
+        "標準型信用違約交換合約價差=R×(二元式信用違約交換合約價差)",
+        "標準型信用違約交換合約價差=(1-R)×(二元式信用違約交換合約價差)",
+        "R×標準型信用違約交換合約價差=(二元式信用違約交換合約價差)",
+        "標準型信用違約交換合約價差=R/2×(二元式信用違約交換合約價差)"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-05",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 5,
+      "stem": "假設差距選擇權(gap option)買權，於到期日時，若市價 ST > 參考價 K2，則所得收益(payoffs) 為市價 ST –參考價 K1。請問該差距選擇權與同類型標準化一般型買權、二元式買權的收益有何關聯性?",
+      "options": [
+        "差距買權之收益=一般型買權(履約價格 K2) +二元式買權(履約收益 K1–K2)",
+        "一般型買權(履約價格 K2)=差距買權之收益+二元式買權(履約收益 K1)",
+        "二元式買權(履約收益 K1–K2)=差距買權之收益+一般型買權(履約價格 K1)",
+        "差距買權之收益=一般型買權(履約價格 K2) +二元式買權(履約收益 K2–K1)"
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-06",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 6,
+      "stem": "假設觀察期間，標的物最高價Smax，最低價為Smin，最後收盤價ST。請問在相同到期期間，持有一單位浮動回顧買權(floating lookback call)合約與一單位浮動回顧賣權(floating lookback put)合約，其資產組合的收益(payoffs)為?",
+      "options": [
+        "Smax − ST",
+        "ST − S min",
+        "Smax − Smin",
+        "(Smax − Smin)/2"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-07",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 7,
+      "stem": "有關買權之歐式買權與買權之歐式賣權、賣權之歐式買權與賣權之歐式賣權，此四類合約價格， 在相同情境下，是否符合賣權-買權平價(put-call parity)關係?",
+      "options": [
+        "僅買權之歐式買權與買權之歐式賣權符合",
+        "僅賣權之歐式買權與買權之歐式賣權符合",
+        "兩者皆符合",
+        "兩者皆不符合"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-08",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 8,
+      "stem": "浮動回顧買權(floating lookback call)合約在計算資產最高或最低價格時，如果將觀察價格的頻率增加(假設其他條件不變)，請問此浮動回顧買權的價值將有何影響?",
+      "options": [
+        "上升",
+        "下降",
+        "不變",
+        "視該買權是否能夠履約而定"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-09",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 9,
+      "stem": "障礙選擇權(barriers options)合約在判定資產價格是否碰觸障礙價格時，如果將觀察價格的頻率增加，試問”下跌敲出買權”(down-and-out call)的價值是上升或下降?同樣情況下，”下跌敲入買權”(down-and-in call)的價值是上升或下降?",
+      "options": [
+        "下跌敲出買權價值上升、下跌敲入買權價值上升",
+        "下跌敲出買權價值上升、下跌敲入買權價值下降",
+        "下跌敲出買權價值下降、下跌敲入買權價值上升",
+        "下跌敲出買權價值下降、下跌敲入買權價值下降"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-10",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 10,
+      "stem": "運用選擇權 BS 模型，敬請估算歐式無股利選擇權之買權的價值：標的物市價＄100，履約價格＄ 110，無風險利率為 10％，期間一年，N(d1)=0.55，N(d2)=0.35，e −0.1=0.90。",
+      "options": [
+        "＄10.00",
+        "＄11.00",
+        "＄16.50",
+        "＄20.35"
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-11",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 11,
+      "stem": "考慮一 FRA 契約，名目本金為＄100M 美元，合約規定該公司在 3 年後可以 4.00%固定年利率收取利息，期間三個月。如果三年後，結算利率（settlement rate）的 LIBOR 為 4.50％，請問該公司在 3.25 年時的現金流量最接近多少？",
+      "options": [
+        "－＄125,000",
+        "－＄123,609",
+        "＋＄125,000",
+        "＋＄123,609"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-12",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 12,
+      "stem": "考慮一單純型（plain-vanilla）利率交換契約，甲方以半年為基礎付出固定利率 5.00％，乙方則付出 LIBOR。目前 6M LIBOR 為年利率 4.20％，該契約名目本金為＄100M，請問半年後甲方應付出的利率交換淨額最接近多少？",
+      "options": [
+        "視半年後的 LIBOR 而定",
+        "-＄400,000",
+        "-＄391,773",
+        "+＄391,773"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-13",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 13,
+      "stem": "假設今天 S＆P 指數為 2,645 點，如果無風險年利率為 5.00％，每年股利率預期為 2.50％，假設市場中無套利機會，請問三個月後到期之 S＆P 指數期貨契約價格(可採單利計算)，理論上最接近多少？",
+      "options": [
+        "2,578.88",
+        "2,628.47",
+        "2,661.53",
+        "2,711.13"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-14",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 14,
+      "stem": "一家銅礦公司預計三個月後將銷售 1,000mt 銅礦，銅礦價格三個月的標準差為 0.0263，該公司決定採用三個月後到期的銅礦期貨來避險。假設每口銅礦期貨契約為 25mt，銅礦期貨價格標準差為 0.0313，期貨與現貨價格的相關性（correlation）為 0.928，請問該公司應買進或賣出多少口銅礦期貨？",
+      "options": [
+        "賣出 44 口",
+        "買進 44 口",
+        "買進 31 口",
+        "賣出 31 口"
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-15",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 15,
+      "stem": "某航空公司預計一個月後採購 210 萬加侖的飛機燃油，目前資料呈現：燃油現貨價格之年標準差為 12％。該公司預計採用西德州燃油期貨合約來避險，但每口燃油期貨 1,000 桶，每桶 42 加侖， 燃油期貨價格之年標準差 16％，而燃油現貨與期貨價格間的相關係數（correlation coefficient） 為 0.75，請問最小變異避險比例（minimum variance hedge ratio）最接近多少？",
+      "options": [
+        "1.00",
+        "0.56",
+        "0.28",
+        "0.50"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-16",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 16,
+      "stem": "假設 USD：NTD 即期匯率 30.80-90 USD 匯率 5.25% (貸) 3.75% (存) p.(A) NTD 匯率 3.00% (貸) 2.25% (存) p.(A) 某出口商與國外進口商簽訂一筆貿易契約，預計六個月後將收 USD1,000,000，為避免六個月後 USD 貶值造成收入減少的損失，擬以即期避險方式固定匯率，請問其美元避險匯率最接近下列何者?",
+      "options": [
+        "31.26",
+        "30.35",
+        "30.56",
+        "30.67"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-17",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 17,
+      "stem": "假設 USD：NTD 即期匯率 30.80-90 USD：NTD 6M 遠匯 30.50-60 USD 匯率 5.25% (貸) 3.75% (存) p.(A) NTD 匯率 3.00% (貸) 2.25% (存) p.(A) 某出口商與國外進口商簽訂一筆貿易契約，預計六個月後將收 USD1,000,000，為避免六個月後 USD 貶值造成收入減少的損失，考量以即期或者遠期外匯避險美元匯率，請問遠期避險匯率為何?與即期避險方式比較何種匯率較優?",
+      "options": [
+        "遠期避險匯率 30.50，即期避險匯率較優",
+        "遠期避險匯率 30.50，遠期避險匯率較優",
+        "遠期避險匯率 30.60，即期避險匯率較優",
+        "遠期避險匯率 30.60，遠期避險匯率較優"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-18",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 18,
+      "stem": "老王目前持有 1 口美國長期公債期貨的空頭部位即將到期，正在煩惱該如何選擇市場上哪一種公債供作交割的標的。假設目前市場上有以下可供交割的公債，且到期時美國長期公債期貨的報價為 93.25，請問老王應該選擇下列哪一種公債交割？ 可供交割公債市場報價轉換因子",
+      "options": [
+        "99.50 1.0382",
+        "143.50 1.5188",
+        "119.75 1.2615",
+        "121.25 1.2955"
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-19",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 19,
+      "stem": "美商花花銀行擁有英鎊現貨部位，並持有所列店頭市場英鎊選擇權投資組合： 類型部位選擇權 Delta 選擇權 Gamma 選擇權 Vega A Call -1,000 +0.50 2.20 1.80 B Call -500 +0.80 0.60 0.20 C Call -500 +0.70 1.80 1.40 該銀行今天收盤結算前，希望能夠調整部位成為 Delta 中立，請問以下何種方式，最能達成?",
+      "options": [
+        "買進 A Call 2,250 單位",
+        "買進 B Call 1,550 單位",
+        "買進 C Call 1,750 單位",
+        "買進英鎊現貨 1,250 單位"
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-20",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 20,
+      "stem": "(承上題) 今尚有一可供交易的 D 選擇權，其 Dalta 是 0.90，Gamma 是 2.00，Vega 是 1.00。該銀行希望能夠調整部位成為 Gamma 中立，請問以下何種方式，最能達成?",
+      "options": [
+        "買進 D Call 1,700 單位",
+        "買進 D Call 625 單位",
+        "買進 D Call 1,389 單位",
+        "買進英鎊現貨 3,400 單位"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-21",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 21,
+      "stem": "銀行間報價 USD : NTD 即期匯率 30.8230-80，兩個月遠期匯率點為 20-50，若採直接匯率報價法，兩個月遠期匯率應為：",
+      "options": [
+        "30.8250-30.8230",
+        "30.8250-30.8330",
+        "30.8220-30.8250",
+        "30.8210-30.8230"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-22",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 22,
+      "stem": "某銀行持有 100 萬美元部位的投資組合，該資產的日價格波動率 1.00%，請問該部位之 10 天 99% 信心水準風險值Var(10 天，99%) 最接近下列何者?(N(2.33)=99%)",
+      "options": [
+        "$10,000",
+        "$23,300",
+        "$73,681",
+        "$233,000"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-23",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 23,
+      "stem": "某一到期期間六個月的標準型股票選擇權，假設其價格波動率具有高度不確定性，並與其標的物股價呈現正向相關的關係，請問其波動率曲線的最可能型態為何?",
+      "options": [
+        "微笑型態",
+        "倒微笑曲線型態",
+        "左下右上型態",
+        "左上右下型態"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-24",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 24,
+      "stem": "某一到期期間六個月的標準型公司股票選擇權，假設其公司股票價格波動率具有高度不確定性。 市場預期該公司幾天之後將有重大購併訊息公告，如果購併案成功，該公司股價將大幅上揚；若是購併案不成功，該公司股價將可能大幅下修。請問該公司股價波動率曲線的最可能型態為何?",
+      "options": [
+        "微笑型態",
+        "倒微笑曲線型態",
+        "左下右上型態",
+        "左上右下型態"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-25",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 25,
+      "stem": "某交易商想要保守性操作公司股票選擇權，但該交易商預期最近市場股價與波動率幾乎都不會變動，請問下列何種類型選擇權部位最適合該交易商?",
+      "options": [
+        "買進 Delta”高正值”的股票選擇權",
+        "買進 Gamma 接近 0 的股票選擇權",
+        "賣出 Theta 接近 0 的股票選擇權",
+        "賣出”高負值”之 Theta 的股票選擇權"
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-26",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 26,
+      "stem": "某銀行持有一個以甲債券與乙債券各投資 50 萬元的投資組合，甲、乙兩張債券一年內的違約機率分別為 5%與 6%，兩張債券同時違約的機率為 0.30%，若兩張債券違約後損失率分別為 30%與 60%， 則此一債券投資組合的預期信用損失為何？",
+      "options": [
+        "$25,500",
+        "$25,665",
+        "$55,000",
+        "$165"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-27",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 27,
+      "stem": "某股票型基金經理人持有 NT$50 億元的股票投資組合，其 beta=1.20。他認為近期股票市場可能重挫，但受限於法規，無法賣出股票，所以他決定以指數期貨來避險。目前股票指數約為 10,000 點，臺股指數期貨每點 200 元，請問此基金經理人應買賣多少口臺指期貨來避險？",
+      "options": [
+        "買進 2,500 口",
+        "賣出 3,000 口",
+        "買進 2,083 口",
+        "賣出 2,083 口"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-28",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 28,
+      "stem": "若市場投資組合的風險溢酬為 11%，市場投資組合的波動性為 14%，無風險利率為 1.5%，甲投資組合的貝他值（β）為 1.5。若以 CAPM 模型來計算甲投資組合的預期報酬率，請問下列哪一選項為真？",
+      "options": [
+        "甲投資組合的波動性低於市場投資組合的波動性",
+        "甲投資組合的預期報酬率低於市場投資組合的預期報酬率",
+        "甲投資組合的預期報酬率 18%，市場投資組合的預期報酬率 12.5%",
+        "甲投資組合的預期報酬率 18%，市場投資組合的預期報酬率 22.5%"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-29",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 29,
+      "stem": "假設某母公司擁有一間子公司，當母公司發生信用違約時，該子公司也將連帶發生信用違約。而當子公司發生信用違約時，母公司不必然發生信用違約。假設未來一年內，母公司發生信用違約的機率為 5.0%，子公司發生信用違約機率為 8.0%。請問母、子公司一年內同時發生信用違約的機率為何？",
+      "options": [
+        "0.4%",
+        "3.0%",
+        "5.0%",
+        "13%"
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-30",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 30,
+      "stem": "某企業持有一個由外幣買權與賣權所組成的投資組合，且這兩種選擇權都是長部位。當公司採用 Delta 避險策略時，試問下列兩種情境下，何者會有較佳的結果? I.即期匯率幾乎都沒有變動；II.即期匯率有大幅的波動",
+      "options": [
+        "I 情境較佳",
+        "II 情境較佳",
+        "I、II 情境一樣好",
+        "無法由題意判斷"
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-31",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 31,
+      "stem": "今有一到期日為兩個月後的期貨買權，契約的履約價格$40，無風險年利率 10%，日前該期貨市場價格$47，請問此一選擇權為歐式或美式時，(e −10%×2/12=0.983)該期貨買權的價格下限分別為多少?",
+      "options": [
+        "歐式下限$6.88、美式下限$7.00",
+        "歐式下限$7.00、美式下限$6.88",
+        "歐式下限$6.20、美式下限$7.00",
+        "歐式下限$7.68、美式下限$7.00"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-32",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 32,
+      "stem": "今有一到期日為四個月後的期貨賣權，契約的履約價格$50，無風險年利率 10%，日前該期貨市場價格$47，請問此一選擇權為歐式或美式時，(e −10%×4/12=0.967)該期貨賣權的價格下限分別為多少?",
+      "options": [
+        "歐式下限$2.90、美式下限$3.00",
+        "歐式下限$3.00、美式下限$2.90",
+        "歐式下限$4.55、美式下限$3.00",
+        "歐式下限$1.35、美式下限$3.00"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-33",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 33,
+      "stem": "今有一到期日為三個月後的期貨賣權，契約的履約價格$28，無風險年利率 5%，日前該期貨市場價格$30。請問此一選擇權為美式時，若同一條件之買權價格為$4，(e −5%×3/12=0.9875)該期貨賣權的價格上下限最接近多少?",
+      "options": [
+        "下限$1.60、上限$2.40",
+        "下限$2.00、上限$2.00",
+        "下限$1.63、上限$2.35",
+        "下限$1.65、上限$2.37"
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-34",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 34,
+      "stem": "當投資人預測新臺幣（NT$）對美元（US$）短期未來將貶值，擬透過美元之外匯選擇權交易獲利， 但又不希望承擔太多可能的損失風險時，可選擇哪種交易方式？",
+      "options": [
+        "買入 call options",
+        "賣出 call options",
+        "買入 put options",
+        "賣出 put options"
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-35",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 35,
+      "stem": "當投資者擁有歐元外匯長部位時，可利用以下哪一種歐元選擇權交易方式，於可承受的風險下增加其外匯收益？",
+      "options": [
+        "買入 call options",
+        "賣出 call options",
+        "買入 put options",
+        "賣出 put options"
+      ],
+      "answer": [
+        "B"
       ]
     }
   ]

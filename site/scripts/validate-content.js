@@ -1305,14 +1305,22 @@ check(evolutionNobelYears.size === 15, "學派演進圖應包含 15 個不同的
 check(evolutionNodes.every(function (node) { return Array.isArray(node.modelAnchors) && node.modelAnchors.length > 0; }), "學派演進圖的每個節點都應綁定至少一個模型");
 
 
-/* 歷屆考古題練習庫：確認 107–115 年四個科目、29 次考試與 3,710 題的結構與答案。 */
+/* 歷屆考古題練習庫：確認證券四科 107–115 年、期貨三科 105–115 年，共 62 次、7,168 題。 */
 const pastExamMeta = pastExams.meta || {};
 const pastExamSubjects = Array.isArray(pastExams.subjects) ? pastExams.subjects : [];
 const pastExamSessions = Array.isArray(pastExams.sessions) ? pastExams.sessions : [];
 const pastExamQuestions = Array.isArray(pastExams.questions) ? pastExams.questions : [];
-const pastExamSubjectIds = ["law", "investment", "accounting", "macro"];
-const pastExamExpectedSubjectTotals = { law: 910, investment: 924, accounting: 882, macro: 994 };
-const pastExamExpectedYearTotals = { 107: 497, 108: 511, 109: 525, 110: 385, 111: 378, 112: 385, 113: 392, 114: 385, 115: 252 };
+const pastExamSecuritiesSubjectIds = ["law", "investment", "accounting", "macro"];
+const pastExamFuturesSubjectIds = ["futures-law", "futures-risk", "futures-derivatives"];
+const pastExamSubjectIds = pastExamSecuritiesSubjectIds.concat(pastExamFuturesSubjectIds);
+const pastExamExpectedSubjectTotals = {
+  law: 910, investment: 924, accounting: 882, macro: 994,
+  "futures-law": 1155, "futures-risk": 1155, "futures-derivatives": 1148
+};
+const pastExamExpectedYearTotals = {
+  105: 413, 106: 315, 107: 917, 108: 616, 109: 945, 110: 700,
+  111: 693, 112: 700, 113: 707, 114: 700, 115: 462
+};
 const pastExamChapterMap = {};
 content.subjects.forEach(function (subject) {
   subject.chapters.forEach(function (chapter) {
@@ -1358,7 +1366,7 @@ const pastExamExpectedChapterTotals = {
 };
 const pastSearchIndex = loaded.pastSearchIndex || [];
 check(Array.isArray(pastSearchIndex), "考古題搜尋索引格式錯誤");
-check(pastSearchIndex.length === pastExamQuestions.length, "考古題搜尋索引應包含全部 3,710 題（目前 " + pastSearchIndex.length + " 題）");
+check(pastSearchIndex.length === pastExamQuestions.length, "考古題搜尋索引應包含全部 7,168 題（目前 " + pastSearchIndex.length + " 題）");
 const pastSearchIndexById = new Map();
 pastSearchIndex.forEach(function (item, index) {
   check(Boolean(item) && typeof item.id === "string" && item.id.length > 0, "考古題搜尋索引缺少題目 ID：" + (index + 1));
@@ -1368,7 +1376,7 @@ pastSearchIndex.forEach(function (item, index) {
   check(!pastSearchIndexById.has(item.id), "考古題搜尋索引題目重複：" + item.id);
   pastSearchIndexById.set(item.id, item);
   check(typeof item.stem === "string" && item.stem.trim().length > 0, "考古題搜尋索引題幹為空：" + item.id);
-  check(Array.isArray(item.options) && item.options.length === 4, "考古題搜尋索引選項應為四個：" + item.id);
+  check(Array.isArray(item.options) && (item.options.length === 3 || item.options.length === 4), "考古題搜尋索引選項應為三或四個：" + item.id);
   check(Array.isArray(item.answer) && item.answer.length >= 1 && item.answer.length <= 4, "考古題搜尋索引答案數量錯誤：" + item.id);
 });
 pastExamQuestions.forEach(function (question) {
@@ -1385,21 +1393,24 @@ const pastExamChapterTotals = {};
 const pastExamSessionMap = {};
 const pastExamQuestionIds = new Set();
 const pastExamQuestionKeys = new Set();
-const pastExamSubjectTotals = { law: 0, investment: 0, accounting: 0, macro: 0 };
+const pastExamSubjectTotals = {
+  law: 0, investment: 0, accounting: 0, macro: 0,
+  "futures-law": 0, "futures-risk": 0, "futures-derivatives": 0
+};
 const pastExamYearTotals = {};
 const pastExamSessionSubjectCounts = {};
 const pastExamSessionQuestionCounts = {};
 const pastExamTextIssues = [];
 const pastExamOptionContextIssues = [];
 
-check(pastExamSessions.length === 29, "考古題練習庫應有 29 次考試（目前 " + pastExamSessions.length + " 次）");
-check(pastExamQuestions.length === 3710, "考古題練習庫應有 3,710 題（目前 " + pastExamQuestions.length + " 題）");
-check(pastExamSubjects.length === 4, "考古題練習庫應有四個專業科目");
-check(pastExamSubjects.map(function (subject) { return subject.id; }).join(",") === pastExamSubjectIds.join(","), "考古題科目順序應為 law、investment、accounting、macro");
-check(pastExamMeta.sessionCount === 29, "考古題 meta.sessionCount 應為 29");
-check(pastExamMeta.questionCount === 3710, "考古題 meta.questionCount 應為 3,710");
-check(pastExamMeta.subjectCount === 4, "考古題 meta.subjectCount 應為 4");
-check(JSON.stringify(pastExamMeta.years) === JSON.stringify([107, 108, 109, 110, 111, 112, 113, 114, 115]), "考古題年度應為 107–115");
+check(pastExamSessions.length === 62, "考古題練習庫應有 62 次考試（目前 " + pastExamSessions.length + " 次）");
+check(pastExamQuestions.length === 7168, "考古題練習庫應有 7,168 題（目前 " + pastExamQuestions.length + " 題）");
+check(pastExamSubjects.length === 7, "考古題練習庫應有七個專業科目");
+check(pastExamSubjects.map(function (subject) { return subject.id; }).join(",") === pastExamSubjectIds.join(","), "考古題科目順序應為證券四科、期貨三科");
+check(pastExamMeta.sessionCount === 62, "考古題 meta.sessionCount 應為 62");
+check(pastExamMeta.questionCount === 7168, "考古題 meta.questionCount 應為 7,168");
+check(pastExamMeta.subjectCount === 7, "考古題 meta.subjectCount 應為 7");
+check(JSON.stringify(pastExamMeta.years) === JSON.stringify([105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115]), "考古題年度應為 105–115");
 
 const pastExamExpectedSessionIds = [
   "107Q1", "107Q2", "107Q3", "107Q4",
@@ -1410,12 +1421,24 @@ const pastExamExpectedSessionIds = [
   "112Q1", "112Q2", "112Q3",
   "113Q1", "113Q2", "113Q3",
   "114Q1", "114Q2", "114Q3",
-  "115Q1", "115Q2"
+  "115Q1", "115Q2",
+  "futures-105Q1", "futures-105Q2", "futures-105Q3", "futures-105Q4",
+  "futures-106Q1", "futures-106Q2", "futures-106Q4",
+  "futures-107Q1", "futures-107Q2", "futures-107Q3", "futures-107Q4",
+  "futures-108Q1",
+  "futures-109Q1", "futures-109Q2", "futures-109Q3", "futures-109Q4",
+  "futures-110Q1", "futures-110Q2", "futures-110Q3",
+  "futures-111Q1", "futures-111Q2", "futures-111Q3",
+  "futures-112Q1", "futures-112Q2", "futures-112Q3",
+  "futures-113Q1", "futures-113Q2", "futures-113Q3",
+  "futures-114Q1", "futures-114Q2", "futures-114Q3",
+  "futures-115Q1", "futures-115Q2"
 ];
-check(pastExamSessions.map(function (session) { return session.id; }).sort().join(",") === pastExamExpectedSessionIds.slice().sort().join(","), "考古題考試次別應為 107Q1–115Q2 共 29 次");
+check(pastExamSessions.map(function (session) { return session.id; }).sort().join(",") === pastExamExpectedSessionIds.slice().sort().join(","), "考古題考試次別應為證券 29 次與期貨 33 次，共 62 次");
 
 pastExamSessions.forEach(function (session) {
-  check(typeof session.id === "string" && /^\d{3}Q\d$/.test(session.id), "考古題考試次別 ID 格式錯誤：" + session.id);
+  check(typeof session.id === "string" && /^(?:futures-)?\d{3}Q\d$/.test(session.id), "考古題考試次別 ID 格式錯誤：" + session.id);
+  check(session.examType === "securities" || session.examType === "futures", "考古題考試類別錯誤：" + session.id);
   check(!pastExamSessionMap[session.id], "考古題考試次別 ID 重複：" + session.id);
   pastExamSessionMap[session.id] = session;
   check(pastExamMeta.years.indexOf(session.year) !== -1, "考古題考試年度不在範圍內：" + session.id);
@@ -1426,7 +1449,7 @@ pastExamSessions.forEach(function (session) {
   check(typeof session.answerUrl === "string" && session.answerUrl.indexOf("https://") === 0, "考古題解答連結應為 https：" + session.id);
   check(typeof session.sourceName === "string" && session.sourceName.length > 0, "考古題考試次別缺少來源名稱：" + session.id);
   check(Number.isInteger(session.questionCount) && session.questionCount > 0, "考古題考試次別題數錯誤：" + session.id);
-  pastExamSessionSubjectCounts[session.id] = { law: 0, investment: 0, accounting: 0, macro: 0 };
+  pastExamSessionSubjectCounts[session.id] = { law: 0, investment: 0, accounting: 0, macro: 0, "futures-law": 0, "futures-risk": 0, "futures-derivatives": 0 };
   pastExamSessionQuestionCounts[session.id] = 0;
 });
 
@@ -1444,34 +1467,37 @@ pastExamQuestions.forEach(function (question) {
   const session = pastExamSessionMap[question.sessionId];
   check(Boolean(session), "考古題題目參照不存在的考試次別：" + question.sessionId);
   check(pastExamSubjectIds.indexOf(question.subject) !== -1, "考古題題目科目錯誤：" + question.id);
-  const sourceIds = Array.isArray(question.sourceIds) && question.sourceIds.length
-    ? Array.from(new Set(question.sourceIds))
-    : (question.sourceId ? [question.sourceId] : []);
-  check(typeof question.sourceId === "string" && sourceIds.indexOf(question.sourceId) !== -1, "考古題題目主要出處錯誤：" + question.id);
-  sourceIds.forEach(function (sourceId) {
-    const sourceInfo = pastExamChapterMap[sourceId];
-    check(Boolean(sourceInfo) && sourceInfo.subjectId === question.subject, "考古題題目出處錯誤：" + question.id + " / " + sourceId);
-    if (sourceInfo) {
-      pastExamChapterTotals[sourceId] = (pastExamChapterTotals[sourceId] || 0) + 1;
-    }
-  });
-  const sourceRefs = Array.isArray(question.sourceRefs) ? question.sourceRefs : [];
-  check(sourceRefs.length === sourceIds.length, "考古題題目節次出處數量錯誤：" + question.id);
-  check(JSON.stringify(sourceRefs.map(function (ref) { return ref.chapterId; }).sort()) === JSON.stringify(sourceIds.slice().sort()), "考古題題目章節與節次出處不一致：" + question.id);
-  sourceRefs.forEach(function (ref) {
-    const refInfo = pastExamChapterMap[ref.chapterId];
-    check(Boolean(refInfo) && refInfo.subjectId === question.subject && Number.isInteger(ref.sectionIndex) && ref.sectionIndex >= 1 && ref.sectionIndex <= refInfo.chapter.sections.length, "考古題題目節次出處錯誤：" + question.id + " / " + ref.chapterId + "#" + ref.sectionIndex);
-    if (ref.articleNo) {
-      const articleSet = pastExamLawArticleSets[ref.chapterId];
-      check(Boolean(articleSet) && articleSet.has(normalizeLawArticleNo(ref.articleNo)), "考古題題目條號出處不存在：" + question.id + " / " + ref.chapterId + " 第" + ref.articleNo + "條");
-    }
-  });
+  const isFuturesQuestion = Boolean(session) && session.examType === "futures";
+  if (!isFuturesQuestion) {
+    const sourceIds = Array.isArray(question.sourceIds) && question.sourceIds.length
+      ? Array.from(new Set(question.sourceIds))
+      : (question.sourceId ? [question.sourceId] : []);
+    check(typeof question.sourceId === "string" && sourceIds.indexOf(question.sourceId) !== -1, "考古題題目主要出處錯誤：" + question.id);
+    sourceIds.forEach(function (sourceId) {
+      const sourceInfo = pastExamChapterMap[sourceId];
+      check(Boolean(sourceInfo) && sourceInfo.subjectId === question.subject, "考古題題目出處錯誤：" + question.id + " / " + sourceId);
+      if (sourceInfo) {
+        pastExamChapterTotals[sourceId] = (pastExamChapterTotals[sourceId] || 0) + 1;
+      }
+    });
+    const sourceRefs = Array.isArray(question.sourceRefs) ? question.sourceRefs : [];
+    check(sourceRefs.length === sourceIds.length, "考古題題目節次出處數量錯誤：" + question.id);
+    check(JSON.stringify(sourceRefs.map(function (ref) { return ref.chapterId; }).sort()) === JSON.stringify(sourceIds.slice().sort()), "考古題題目章節與節次出處不一致：" + question.id);
+    sourceRefs.forEach(function (ref) {
+      const refInfo = pastExamChapterMap[ref.chapterId];
+      check(Boolean(refInfo) && refInfo.subjectId === question.subject && Number.isInteger(ref.sectionIndex) && ref.sectionIndex >= 1 && ref.sectionIndex <= refInfo.chapter.sections.length, "考古題題目節次出處錯誤：" + question.id + " / " + ref.chapterId + "#" + ref.sectionIndex);
+      if (ref.articleNo) {
+        const articleSet = pastExamLawArticleSets[ref.chapterId];
+        check(Boolean(articleSet) && articleSet.has(normalizeLawArticleNo(ref.articleNo)), "考古題題目條號出處不存在：" + question.id + " / " + ref.chapterId + " 第" + ref.articleNo + "條");
+      }
+    });
+  }
   check(Number.isInteger(question.number) && question.number >= 1, "考古題題號錯誤：" + question.id);
   if (session) {
     check(question.year === session.year && question.session === session.session, "考古題題目的年度／次別與考試次別不一致：" + question.id);
   }
   check(typeof question.stem === "string" && question.stem.trim().length > 0, "考古題題幹為空：" + question.id);
-  check(Array.isArray(question.options) && question.options.length === 4, "考古題選項應為四個：" + question.id);
+  check(Array.isArray(question.options) && (question.options.length === 3 || question.options.length === 4), "考古題選項應為三或四個：" + question.id);
   check(Array.isArray(question.answer) && question.answer.length >= 1 && question.answer.length <= 4, "考古題答案數量錯誤：" + question.id);
   if (Array.isArray(question.answer)) {
     check(new Set(question.answer).size === question.answer.length, "考古題答案不得重複：" + question.id);
@@ -1503,11 +1529,15 @@ check(pastExamOptionContextIssues.length === 0, "考古題選項不應包含共�
 
 const pastExamExplanations = loaded.pastExamExplanations || {};
 const pastExamExplanationIds = Object.keys(pastExamExplanations);
-check(pastExamExplanationIds.length === pastExamQuestions.length, "選擇題逐選項解析應涵蓋全部 3,710 題（目前 " + pastExamExplanationIds.length + " 題）");
+const pastExamSecurityQuestions = pastExamQuestions.filter(function (question) {
+  const session = pastExamSessionMap[question.sessionId];
+  return !session || session.examType !== "futures";
+});
+check(pastExamExplanationIds.length === pastExamSecurityQuestions.length, "選擇題逐選項解析應涵蓋證券四科 3,710 題（目前 " + pastExamExplanationIds.length + " 題）");
 pastExamExplanationIds.forEach(function (id) {
   check(pastExamQuestionIds.has(id), "選擇題逐選項解析指向不存在的題目：" + id);
 });
-pastExamQuestions.forEach(function (question) {
+pastExamSecurityQuestions.forEach(function (question) {
   const explanation = pastExamExplanations[question.id];
   check(Boolean(explanation) && typeof explanation === "object", "選擇題缺少逐選項解析：" + question.id);
   if (!explanation) {
@@ -1529,7 +1559,8 @@ pastExamQuestions.forEach(function (question) {
 
 pastExamSessions.forEach(function (session) {
   check(session.questionCount === pastExamSessionQuestionCounts[session.id], "考古題考試次別題數與題目數不一致：" + session.id);
-  pastExamSubjectIds.forEach(function (subjectId) {
+  const subjectIds = session.examType === "futures" ? pastExamFuturesSubjectIds : pastExamSecuritiesSubjectIds;
+  subjectIds.forEach(function (subjectId) {
     check(session.counts && session.counts[subjectId] === pastExamSessionSubjectCounts[session.id][subjectId], "考古題科目題數不一致：" + session.id + " / " + subjectId);
     const numbers = pastExamQuestions.filter(function (question) {
       return question.sessionId === session.id && question.subject === subjectId;
@@ -1557,7 +1588,25 @@ Object.keys(pastExamExpectedChapterTotals).forEach(function (chapterId) {
   ["109Q1-law-30", ["B", "D"]],
   ["112Q3-investment-16", ["A", "B", "C", "D"]],
   ["112Q3-accounting-15", ["A", "B", "C", "D"]],
-  ["114Q1-macro-14", ["B", "C"]]
+  ["114Q1-macro-14", ["B", "C"]],
+  ["futures-105Q2-futures-risk-19", ["A", "B"]],
+  ["futures-105Q4-futures-derivatives-23", ["A", "B", "C", "D"]],
+  ["futures-106Q2-futures-risk-04", ["A", "D"]],
+  ["futures-106Q2-futures-risk-06", ["A", "D"]],
+  ["futures-107Q4-futures-law-28", ["A", "B", "C", "D"]],
+  ["futures-109Q2-futures-risk-28", ["B", "D"]],
+  ["futures-109Q2-futures-risk-35", ["B", "D"]],
+  ["futures-111Q2-futures-derivatives-27", ["A", "B", "C", "D"]],
+  ["futures-112Q2-futures-derivatives-16", ["A", "D"]],
+  ["futures-112Q2-futures-derivatives-33", ["A"]],
+  ["futures-113Q1-futures-derivatives-20", ["A", "B", "C", "D"]],
+  ["futures-113Q2-futures-risk-24", ["A", "B", "C", "D"]],
+  ["futures-114Q1-futures-derivatives-09", ["A", "C"]],
+  ["futures-114Q1-futures-derivatives-10", ["A", "C"]],
+  ["futures-114Q1-futures-derivatives-14", ["B", "C"]],
+  ["futures-115Q2-futures-risk-02", ["B", "D"]],
+  ["futures-115Q2-futures-derivatives-04", ["A", "B", "C", "D"]],
+  ["futures-115Q2-futures-derivatives-31", ["A", "B", "C", "D"]]
 ].forEach(function (entry) {
   const question = pastExamQuestions.find(function (item) { return item.id === entry[0]; });
   check(Boolean(question), "考古題特殊答案題目不存在：" + entry[0]);
@@ -1619,11 +1668,26 @@ Object.keys(pastExamExpectedChapterTotals).forEach(function (chapterId) {
     check(session.answerUrl.indexOf("https://examweb.sfi.org.tw/Download/") === 0, "115 年解答應連到證基會官方檔案：" + sessionId);
   }
 });
-pastExamSessions.filter(function (session) { return session.year < 115; }).forEach(function (session) {
-  check(session.questionUrl.indexOf("https://lidapon.azurewebsites.net/files/E1/") === 0, "107–114 年試題應連到公開鏡像：" + session.id);
+["futures-115Q1", "futures-115Q2"].forEach(function (sessionId) {
+  const session = pastExamSessionMap[sessionId];
+  check(Boolean(session), "考古題缺少 115 年期貨官方試題次別：" + sessionId);
+  if (session) {
+    check(session.questionUrl.indexOf("/34.pdf") !== -1, "115 年期貨試題應連到期貨類科官方檔案：" + sessionId);
+    check(session.answerUrl.indexOf("/34a.pdf") !== -1, "115 年期貨解答應連到期貨類科官方檔案：" + sessionId);
+  }
 });
-pastExamSessions.filter(function (session) { return session.year === 107 || session.year === 108; }).forEach(function (session) {
-  check(session.answerUrl.indexOf("https://www.gocharter.com.tw/csia/image/CSIA_") === 0, "107–108 年解答應連到公開文字版 PDF：" + session.id);
+pastExamSessions.filter(function (session) { return session.year < 115; }).forEach(function (session) {
+  if (session.examType === "futures") {
+    check(session.questionUrl.indexOf("https://drive.google.com/file/d/") === 0, "105–114 年期貨試題應連到 Google Drive 備份：" + session.id);
+  } else {
+    check(session.questionUrl.indexOf("https://lidapon.azurewebsites.net/files/E1/") === 0, "107–114 年證券試題應連到公開鏡像：" + session.id);
+  }
+});
+pastExamSessions.filter(function (session) { return session.examType !== "futures" && (session.year === 107 || session.year === 108); }).forEach(function (session) {
+  check(session.answerUrl.indexOf("https://www.gocharter.com.tw/csia/image/CSIA_") === 0, "107–108 年證券解答應連到公開文字版 PDF：" + session.id);
+});
+pastExamSessions.filter(function (session) { return session.examType === "futures" && session.year < 115; }).forEach(function (session) {
+  check(session.answerUrl.indexOf("https://drive.google.com/file/d/") === 0, "105–114 年期貨解答應連到 Google Drive 備份：" + session.id);
 });
 
 // 繁體中文守門：只列出不易與臺灣繁體用字混淆的簡體字。
@@ -1690,7 +1754,7 @@ writtenQuestions.forEach(function (question) {
   writtenIds.add(question.id);
   const session = pastExamSessionMap[question.sessionId];
   check(Boolean(session), "計算／申論題參照不存在的考試次別：" + question.sessionId);
-  check(pastExamSubjectIds.indexOf(question.subject) !== -1, "計算／申論題科目錯誤：" + question.id);
+  check(pastExamSecuritiesSubjectIds.indexOf(question.subject) !== -1, "計算／申論題科目錯誤：" + question.id);
   check(Number.isInteger(question.number) && question.number >= 1 && question.number <= 3, "計算／申論題題號錯誤：" + question.id);
   check(typeof question.stem === "string" && question.stem.trim().length > 0, "計算／申論題題幹為空：" + question.id);
   check(Array.isArray(question.answer) && question.answer.length > 0 && question.answer.every(function (text) { return typeof text === "string" && text.trim().length > 0; }), "計算／申論題缺少參考解答：" + question.id);
@@ -1708,8 +1772,11 @@ writtenQuestions.forEach(function (question) {
   writtenGroupCounts[groupKey] = (writtenGroupCounts[groupKey] || 0) + 1;
 });
 pastExamSessions.forEach(function (session) {
+  if (session.examType === "futures") {
+    return;
+  }
   const sessionId = session.id;
-  pastExamSubjectIds.forEach(function (subjectId) {
+  pastExamSecuritiesSubjectIds.forEach(function (subjectId) {
     check(writtenGroupCounts[sessionId + "|" + subjectId] === 3, "計算／申論題每科每次應有 3 題：" + sessionId + " / " + subjectId);
   });
 });
@@ -2021,10 +2088,10 @@ pastExamQuestions.forEach(function (question) {
 });
 
 const lazyPastStats = loaded.pastExamStats || { practice: { total: 0, subjects: {}, chapters: {} }, written: { total: 0, subjects: {}, chapters: {} } };
-check(lazyPastStats.practice.total === 3710, "延遲載入用考古題統計的選擇題總數應為 3710");
+check(lazyPastStats.practice.total === 7168, "延遲載入用考古題統計的選擇題總數應為 7168");
 check(lazyPastStats.written.total === 348, "延遲載入用考古題統計的計算／申論總數應為 348");
 check(lazyPastStats.practice.latestYear === 115, "延遲載入用考古題統計最新年度應為 115");
-check(Object.keys(lazyPastStats.practice.years || {}).length === 9, "延遲載入用考古題統計應涵蓋 9 個年度");
+check(Object.keys(lazyPastStats.practice.years || {}).length === 11, "延遲載入用考古題統計應涵蓋 11 個年度");
 Object.keys(lazyPastStats.practice.years || {}).forEach(function (year) {
   const yearContext = { window: {} };
   vm.createContext(yearContext);
@@ -2036,8 +2103,10 @@ Object.keys(lazyPastStats.practice.years || {}).forEach(function (year) {
 });
 check(Object.keys(lazyPastStats.practice.chapters || {}).length === 74, "延遲載入用考古題統計應涵蓋 74 個章節（新章可為 0 題）");
 check(Object.keys(lazyPastStats.written.chapters || {}).length === 55, "延遲載入用考古題統計應涵蓋 55 個申論章節");
+["macro", "investment", "accounting", "law", "futures-law", "futures-risk", "futures-derivatives"].forEach(function (subject) {
+  check(lazyPastStats.practice.subjects[subject] === { macro: 994, investment: 924, accounting: 882, law: 910, "futures-law": 1155, "futures-risk": 1155, "futures-derivatives": 1148 }[subject], "延遲載入用考古題統計科目數錯誤：" + subject);
+});
 ["macro", "investment", "accounting", "law"].forEach(function (subject) {
-  check(lazyPastStats.practice.subjects[subject] === { macro: 994, investment: 924, accounting: 882, law: 910 }[subject], "延遲載入用考古題統計科目數錯誤：" + subject);
   check(lazyPastStats.written.subjects[subject] === 87, "延遲載入用申論題統計科目數錯誤：" + subject);
 });
 
@@ -2353,4 +2422,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log("驗證通過：總體經濟學（14 章、61 節）、投資學（16 章、69 個重點）、會計學（23 章、65 個單元）、證券法規（21 章、52 節、1,507 條官方全文）、" + totalChapterDiagrams + " 張章節教學圖（總體 " + totalMacroDiagrams + "、投資 " + totalInvestmentDiagrams + "、會計 " + totalAccountingDiagrams + "；含 " + mermaidNewEntries.length + " 張 Mermaid 新推導圖）、129 個 KaTeX 公式、諾貝爾年表（1969–2026）與 107–115 年 3,710 題考古題練習庫結構一致。");
+console.log("驗證通過：總體經濟學（14 章、61 節）、投資學（16 章、69 個重點）、會計學（23 章、65 個單元）、證券法規（21 章、52 節、1,507 條官方全文）、" + totalChapterDiagrams + " 張章節教學圖（總體 " + totalMacroDiagrams + "、投資 " + totalInvestmentDiagrams + "、會計 " + totalAccountingDiagrams + "；含 " + mermaidNewEntries.length + " 張 Mermaid 新推導圖）、129 個 KaTeX 公式、諾貝爾年表（1969–2026），以及 105–115 年證券四科與期貨三科 7,168 題考古題練習庫結構一致。");
