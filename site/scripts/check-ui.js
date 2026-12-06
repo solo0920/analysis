@@ -85,6 +85,10 @@ function urlFor(base, route) {
 const ROUTES = [
   { name: "home", path: "/#/", selector: ".hero", expect: null },
   { name: "subject", path: "/#/subject/macro", selector: ".subject-hero", expect: null },
+  { name: "futures-law", path: "/#/subject/futures-law", selector: ".subject-hero", expect: null },
+  { name: "futures-risk", path: "/#/subject/futures-risk", selector: ".subject-hero", expect: null },
+  { name: "futures-derivatives", path: "/#/subject/futures-derivatives", selector: ".subject-hero", expect: null },
+  { name: "futures-derivatives-chapter", path: "/#/chapter/futures-derivatives-02", selector: "#section-1", expect: 1 },
   { name: "chapter", path: "/#/chapter/macro-10?section=3", selector: "#section-3 .model-diagram", expect: 2 },
   { name: "macro-special", path: "/#/macro/special", selector: "#macro-special", expect: 1 },
   { name: "investment-09-binomial-hedging", path: "/#/chapter/investment-09?section=4", selector: "#section-4", expect: 1 },
@@ -2173,7 +2177,7 @@ async function checkHeaderFontScale(send, events, args) {
   const cases = [
     { width: 1280, height: 900, collapsed: true },
     { width: 1440, height: 900, collapsed: true },
-    { width: 1460, height: 900, collapsed: false }
+    { width: 1580, height: 900, collapsed: false }
   ];
   try {
     await send("Page.setFontSizes", { fontSizes: { standard: 20, fixed: 13 } });

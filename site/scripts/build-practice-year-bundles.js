@@ -20,7 +20,7 @@ vm.createContext(contentContext);
 [
   "content-macro.js", "content-macro-2.js", "content-macro-3.js",
   "content-investment.js", "content-accounting.js", "content-accounting-2.js",
-  "content-law.js", "content-chapter-supplements.js", "content-law-deepdive.js",
+  "content-law.js", "content-futures.js", "content-chapter-supplements.js", "content-law-deepdive.js",
   "content-law-deepdive-2.js", "content-law-quickread.js", "content.js"
 ].forEach(function (file) {
   vm.runInContext(fs.readFileSync(path.join(assetsDir, file), "utf8"), contentContext, { filename: file });

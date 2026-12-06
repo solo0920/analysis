@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-site-style="apple">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>衍生性商品之風險管理｜期貨交易分析人員考試備考筆記｜分析師備考站</title>
+  <meta name="description" content="衍生性商品之風險管理：從風險概論、IFRS 避險、回顧與壓力測試，到 VaR 模型與衍生性商品投資組合風險計算。 共 7 章、7 個學習單元；含名詞、考試重點、公式與考古題。">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="author" content="分析師備考站">
+  <meta name="theme-color" content="#f5f5f7">
+  <link rel="canonical" href="https://analysis.ragdemo.win/subjects/futures-risk/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="分析師備考站">
+  <meta property="og:title" content="衍生性商品之風險管理｜期貨交易分析人員考試備考筆記｜分析師備考站">
+  <meta property="og:description" content="衍生性商品之風險管理：從風險概論、IFRS 避險、回顧與壓力測試，到 VaR 模型與衍生性商品投資組合風險計算。 共 7 章、7 個學習單元；含名詞、考試重點、公式與考古題。">
+  <meta property="og:url" content="https://analysis.ragdemo.win/subjects/futures-risk/">
+  <meta property="og:image" content="https://analysis.ragdemo.win/assets/og-cover.jpg">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="分析師備考站：證券投資分析人員考試備考">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="衍生性商品之風險管理｜期貨交易分析人員考試備考筆記｜分析師備考站">
+  <meta name="twitter:description" content="衍生性商品之風險管理：從風險概論、IFRS 避險、回顧與壓力測試，到 VaR 模型與衍生性商品投資組合風險計算。 共 7 章、7 個學習單元；含名詞、考試重點、公式與考古題。">
+  <meta name="twitter:image" content="https://analysis.ragdemo.win/assets/og-cover.jpg">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("analyst-theme");
+        var siteStyle = localStorage.getItem("analyst-site-style") || localStorage.getItem("analyst-pele-style");
+        var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+        document.documentElement.dataset.siteStyle = siteStyle || "apple";
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.siteStyle = "apple";
+      }
+    })();
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://analysis.ragdemo.win/subjects/futures-risk/#webpage",
+      "url": "https://analysis.ragdemo.win/subjects/futures-risk/",
+      "name": "衍生性商品之風險管理｜期貨交易分析人員考試備考筆記｜分析師備考站",
+      "description": "衍生性商品之風險管理：從風險概論、IFRS 避險、回顧與壓力測試，到 VaR 模型與衍生性商品投資組合風險計算。 共 7 章、7 個學習單元；含名詞、考試重點、公式與考古題。",
+      "inLanguage": "zh-Hant-TW"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://analysis.ragdemo.win/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "衍生性商品之風險管理",
+          "item": "https://analysis.ragdemo.win/subjects/futures-risk/"
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://analysis.ragdemo.win/subjects/futures-risk/#resource",
+      "name": "衍生性商品之風險管理",
+      "description": "衍生性商品之風險管理：從風險概論、IFRS 避險、回顧與壓力測試，到 VaR 模型與衍生性商品投資組合風險計算。 共 7 章、7 個學習單元；含名詞、考試重點、公式與考古題。",
+      "url": "https://analysis.ragdemo.win/subjects/futures-risk/",
+      "inLanguage": "zh-Hant-TW",
+      "isAccessibleForFree": true,
+      "learningResourceType": "備考筆記與題庫",
+      "educationalLevel": "證券投資分析人員考試",
+      "provider": {
+        "@type": "EducationalOrganization",
+        "name": "分析師備考站",
+        "url": "https://analysis.ragdemo.win/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://analysis.ragdemo.win/subjects/futures-risk/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "這一科包含幾章？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "衍生性商品之風險管理共 7 章、7 個學習單元。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "有考古題可以練習嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有。考古題練習庫收錄 105–115 年 1,155 題衍生性商品之風險管理選擇題。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "需要先讀完所有章節嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不必。建議先看章節地圖與考試重點，再用名詞卡與考古題找出弱點；完整內容仍在互動版章節頁。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="landing-header">
+  <div class="landing-header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark" aria-hidden="true">析</span>
+      <span class="brand-text"><strong>分析師備考站</strong><small>證券投資分析人員備考</small></span>
+    </a>
+<nav class="landing-nav" aria-label="主要導覽">  <a href="../../index.html">首頁</a>  <a href="../macro/">總體經濟學</a>  <a href="../investment/">投資學</a>  <a href="../accounting/">會計學</a>  <a href="../law/">證券法規</a>  <a href="../futures-law/">期貨法規</a>  <a href="../futures-risk/">風險管理</a>  <a href="../futures-derivatives/">期貨選擇權</a>  <a href="../../chapters/">章節索引</a>  <a href="../../past-exams/">考古題</a>  <a href="../../exam-forecast/">考前猜題</a></nav>
+  </div>
+</header>
+<main class="page landing-page">
+<nav class="subject-quick-nav" aria-label="快速切換章節">  <div class="subject-quick-nav-list">    <a class="subject-quick-nav-home is-active" href="../../index.html#/subject/futures-risk" aria-current="page">衍生性商品之風險管理首頁</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/futures-risk-01" data-tooltip="第 1 章 風險概論與專業風險" aria-label="第 1 章 風險概論與專業風險">01</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/futures-risk-02" data-tooltip="第 2 章 IFRS 會計避險議題" aria-label="第 2 章 IFRS 會計避險議題">02</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/futures-risk-03" data-tooltip="第 3 章 回顧測試與壓力測試" aria-label="第 3 章 回顧測試與壓力測試">03</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/futures-risk-04" data-tooltip="第 4 章 風險值衡量方法" aria-label="第 4 章 風險值衡量方法">04</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/futures-risk-05" data-tooltip="第 5 章 風險值與風險值模型" aria-label="第 5 章 風險值與風險值模型">05</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/futures-risk-06" data-tooltip="第 6 章 衍生性商品風險計算" aria-label="第 6 章 衍生性商品風險計算">06</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/futures-risk-07" data-tooltip="第 7 章 衍生性商品投資組合風險" aria-label="第 7 章 衍生性商品投資組合風險">07</a>  </div></nav><section class="landing-hero">  <p class="eyebrow">科目總覽 · 期貨交易分析人員考試</p>  <h1>衍生性商品之風險管理</h1>  <p class="lede">依期貨交易分析人員「衍生性商品之風險管理」測驗範圍整理：風險概論與專業風險、IFRS 會計避險議題、回顧測試與壓力測試、風險值衡量方法與模型、期貨與選擇權風險計算、權益與固定收益商品風險，以及投資組合風險。共 7 章，強調風險衡量與計算題的答題流程。</p>  <div class="landing-stats">    <div><strong>7</strong><span>章</span></div>    <div><strong>7</strong><span>學習單元</span></div>    <div><strong>68</strong><span>名詞卡</span></div>    <div><strong>1,155</strong><span>選擇題</span></div>  </div>  <div class="landing-actions">    <a class="btn btn-primary" href="../../index.html#/subject/futures-risk">進入互動版 →</a>    <a class="btn" href="../../past-exams/">練考古題</a>    <a class="btn" href="../../exam-forecast/">看考前猜題</a>  </div></section><section class="landing-section">  <div class="section-heading"><div><p class="eyebrow">章節範圍</p><h2>7 章完整目錄</h2><p>點章節可直接進入互動版，閱讀名詞、考試重點、公式與考古題。</p></div></div>  <div class="landing-chapter-list"><article class="landing-chapter">  <div class="landing-chapter-head"><span>01</span><h3>風險概論與專業風險</h3></div>  <p>建立風險、暴露、損失機率與幅度的基本觀念，並區分市場、信用、系統、流動性、模型、營運與法令風險。</p>  <div class="landing-chapter-meta"><span>1 節</span><span>10 個名詞</span><a href="../../chapters/futures-risk-01/">閱讀章節 →</a></div></article><article class="landing-chapter">  <div class="landing-chapter-head"><span>02</span><h3>IFRS 會計避險議題</h3></div>  <p>以選擇題概念掌握避險會計的目的、避險工具、被避險項目、三種避險關係與有效性。</p>  <div class="landing-chapter-meta"><span>1 節</span><span>10 個名詞</span><a href="../../chapters/futures-risk-02/">閱讀章節 →</a></div></article><article class="landing-chapter">  <div class="landing-chapter-head"><span>03</span><h3>回顧測試與壓力測試</h3></div>  <p>理解回顧測試的目的、例外次數與模型驗證，以及壓力測試的情境設計、方法與功能。</p>  <div class="landing-chapter-meta"><span>1 節</span><span>9 個名詞</span><a href="../../chapters/futures-risk-03/">閱讀章節 →</a></div></article><article class="landing-chapter">  <div class="landing-chapter-head"><span>04</span><h3>風險值衡量方法</h3></div>  <p>比較變異數—共變異數法、歷史模擬法與蒙地卡羅模擬法的假設、計算與限制。</p>  <div class="landing-chapter-meta"><span>1 節</span><span>10 個名詞</span><a href="../../chapters/futures-risk-04/">閱讀章節 →</a></div></article><article class="landing-chapter">  <div class="landing-chapter-head"><span>05</span><h3>風險值與風險值模型</h3></div>  <p>掌握 VaR 參數轉換、期間與信賴水準、模型驗證、限制與 Expected Shortfall。</p>  <div class="landing-chapter-meta"><span>1 節</span><span>10 個名詞</span><a href="../../chapters/futures-risk-05/">閱讀章節 →</a></div></article><article class="landing-chapter">  <div class="landing-chapter-head"><span>06</span><h3>衍生性商品風險計算</h3></div>  <p>整理期貨、選擇權、權益商品與固定收益商品的風險衡量與敏感度。</p>  <div class="landing-chapter-meta"><span>1 節</span><span>10 個名詞</span><a href="../../chapters/futures-risk-06/">閱讀章節 →</a></div></article><article class="landing-chapter">  <div class="landing-chapter-head"><span>07</span><h3>衍生性商品投資組合風險</h3></div>  <p>從個別部位風險延伸到投資組合 VaR、相關性、分散效果與非線性風險。</p>  <div class="landing-chapter-meta"><span>1 節</span><span>9 個名詞</span><a href="../../chapters/futures-risk-07/">閱讀章節 →</a></div></article></div></section><section class="landing-section">  <h2>準備方式</h2>  <ol class="landing-steps">    <li><strong>先建立章節地圖：</strong>從目錄掌握先後順序，不從第一頁硬背。</li>    <li><strong>用名詞與考點收斂：</strong>每章先讀核心概念，再用名詞卡與考試重點確認定義。</li>    <li><strong>用考古題驗收：</strong>先作答再看解析，把錯題連回對應章節補強。</li>  </ol></section><section class="landing-section">  <h2>常見問題</h2>  <div class="home-faq"><details>  <summary>這一科包含幾章？</summary>  <p>衍生性商品之風險管理共 7 章、7 個學習單元。</p></details><details>  <summary>有考古題可以練習嗎？</summary>  <p>有。考古題練習庫收錄 105–115 年 1,155 題衍生性商品之風險管理選擇題。</p></details><details>  <summary>需要先讀完所有章節嗎？</summary>  <p>不必。建議先看章節地圖與考試重點，再用名詞卡與考古題找出弱點；完整內容仍在互動版章節頁。</p></details>  </div></section>
+</main>
+<footer class="landing-footer">  <div class="landing-footer-inner">    <p><strong>分析師備考站</strong> — 證券投資分析人員與期貨交易分析人員考試的靜態備考筆記與題庫；內容以臺灣官方與繁體中文公開資料整理。</p>    <nav class="landing-footer-links" aria-label="頁尾導覽">      <a href="../../index.html">首頁</a>      <a href="../macro/">總體經濟學</a>      <a href="../investment/">投資學</a>      <a href="../accounting/">會計學</a>      <a href="../law/">證券法規</a>      <a href="../futures-law/">期貨法規</a>      <a href="../futures-risk/">風險管理</a>      <a href="../futures-derivatives/">期貨選擇權</a>      <a href="../../chapters/">章節索引</a>      <a href="../../past-exams/">考古題</a>      <a href="../../exam-forecast/">考前猜題</a>    </nav>    <p class="landing-footer-copy">© 2026 分析師備考站 · 靜態網站，無追蹤、無廣告。內容僅供考試複習，不代表官方認證。</p>  </div></footer>
+<script src="../../assets/quick-nav-tooltip.js"></script>
+</body>
+</html>

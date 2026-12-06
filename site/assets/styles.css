@@ -220,7 +220,7 @@ p {
   margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
 }
 
 .brand {
@@ -296,6 +296,73 @@ p {
 .main-nav a[aria-current="page"] {
   color: var(--accent);
   background: var(--accent-soft);
+}
+
+.main-nav .nav-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.main-nav .nav-dropdown > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 9px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+  transition: color 150ms ease, background 150ms ease;
+}
+
+.main-nav .nav-dropdown > summary::-webkit-details-marker {
+  display: none;
+}
+
+.main-nav .nav-dropdown > summary::after {
+  content: "▾";
+  font-size: 0.62em;
+  line-height: 1;
+  transform: translateY(1px);
+}
+
+.main-nav .nav-dropdown > summary:hover,
+.main-nav .nav-dropdown[open] > summary {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.main-nav .nav-dropdown > summary[aria-current="page"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 120;
+  display: grid;
+  gap: 2px;
+  min-width: 250px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.nav-dropdown-menu a {
+  padding: 9px 10px;
+  border-radius: 7px;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  white-space: normal;
 }
 
 .header-actions {
@@ -5243,9 +5310,9 @@ html.is-search-jump {
   }
 }
 
-/* 10 個導覽項目在 781–1160px 會超過 header 寬度，提前收合為選單。
+/* 導覽項目在 781–1248px 會超過 header 寬度，提前收合為選單。
    使用 rem 斷點，瀏覽器預設字級放大時（例如 20px）會同步提前收合，避免 header 溢出。 */
-@media (max-width: 72.5rem) {
+@media (max-width: 78rem) {
   .main-nav {
     position: absolute;
     top: calc(var(--header-h) - 1px);
@@ -5269,6 +5336,33 @@ html.is-search-jump {
   .main-nav a {
     padding: 11px 12px;
     border-radius: 8px;
+  }
+
+  .main-nav .nav-dropdown {
+    display: block;
+    width: 100%;
+  }
+
+  .main-nav .nav-dropdown > summary {
+    padding: 11px 12px;
+    border-radius: 8px;
+  }
+
+  .nav-dropdown-menu {
+    position: static;
+    min-width: 0;
+    margin: 2px 0 4px 12px;
+    padding: 2px 0 2px 8px;
+    border: 0;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .nav-dropdown-menu a {
+    padding: 9px 10px;
+    font-size: 0.84rem;
   }
 
   .menu-btn {

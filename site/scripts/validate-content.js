@@ -106,7 +106,7 @@ const mermaidFiles = ["diagrams-mermaid.js", "diagrams-mermaid-static.js"];
 function loadContent() {
   const context = { window: {} };
   vm.createContext(context);
-  ["content-macro.js", "content-macro-2.js", "content-macro-3.js", "content-macro-special.js", "content-macro-evolution.js", "content-investment.js", "content-investment-formulas.js", "content-investment-technical.js", "content-accounting.js", "content-accounting-2.js", "content-law.js", "content-law-articles.js", "content-chapter-supplements.js", "content-exam-gap-supplements.js", "content-law-deepdive.js", "content-law-deepdive-2.js", "content-law-quickread.js", "content-formula-tex.js", "content.js", "content-nobel.js", "content-macro-current.js", "content-exam-forecast.js", "content-exam-forecast-answers.js", "content-past-exam-stats.js", "content-past-exams-written.js", "content-written-layouts.js", "content-past-exams.js", "content-past-exam-search.js", "content-past-exams-explanations.js", "content-exam-solutions-115.js", "content-exam-solutions-114.js", "content-exam-solutions-113.js", "content-exam-solutions-112.js", "content-exam-solutions-111.js", "content-exam-solutions-110.js", "content-exam-solutions-109.js", "content-exam-solutions-108.js", "content-exam-solutions-107.js"].forEach(function (file) {
+  ["content-macro.js", "content-macro-2.js", "content-macro-3.js", "content-macro-special.js", "content-macro-evolution.js", "content-investment.js", "content-investment-formulas.js", "content-investment-technical.js", "content-accounting.js", "content-accounting-2.js", "content-law.js", "content-futures.js", "content-law-articles.js", "content-chapter-supplements.js", "content-exam-gap-supplements.js", "content-law-deepdive.js", "content-law-deepdive-2.js", "content-law-quickread.js", "content-formula-tex.js", "content.js", "content-nobel.js", "content-macro-current.js", "content-exam-forecast.js", "content-exam-forecast-answers.js", "content-past-exam-stats.js", "content-past-exams-written.js", "content-written-layouts.js", "content-past-exams.js", "content-past-exam-search.js", "content-past-exams-explanations.js", "content-exam-solutions-115.js", "content-exam-solutions-114.js", "content-exam-solutions-113.js", "content-exam-solutions-112.js", "content-exam-solutions-111.js", "content-exam-solutions-110.js", "content-exam-solutions-109.js", "content-exam-solutions-108.js", "content-exam-solutions-107.js"].forEach(function (file) {
     const fullPath = path.join(siteDir, "assets", file);
     vm.runInContext(fs.readFileSync(fullPath, "utf8"), context, { filename: file });
   });
@@ -298,20 +298,32 @@ const macro = content.subjects.find(function (subject) { return subject.id === "
 const investment = content.subjects.find(function (subject) { return subject.id === "investment"; });
 const accounting = content.subjects.find(function (subject) { return subject.id === "accounting"; });
 const law = content.subjects.find(function (subject) { return subject.id === "law"; });
+const futuresLaw = content.subjects.find(function (subject) { return subject.id === "futures-law"; });
+const futuresRisk = content.subjects.find(function (subject) { return subject.id === "futures-risk"; });
+const futuresDerivatives = content.subjects.find(function (subject) { return subject.id === "futures-derivatives"; });
 const macroSource = parseMacroSource();
 const investmentSource = parseInvestmentSource();
 const accountingSource = parseAccountingSource();
 
-check(content.subjects.length === 4, "應有四個科目");
+check(content.subjects.length === 7, "應有七個科目（證券四科＋期貨三科）");
 check(Boolean(macro), "應有總體經濟學科目");
 check(Boolean(investment), "應有投資學科目");
 check(Boolean(accounting), "應有會計學科目");
 check(Boolean(law), "應有證券交易法規與實務科目");
+check(Boolean(futuresLaw), "應有期貨法規與自律規範科目");
+check(Boolean(futuresRisk), "應有衍生性商品之風險管理科目");
+check(Boolean(futuresDerivatives), "應有期貨、選擇權與其他衍生性商品科目");
 
 const macroSections = macro.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
 const investmentSections = investment.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
 const accountingSections = accounting.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
 const lawSections = law.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
+const futuresLawSections = futuresLaw.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
+const futuresRiskSections = futuresRisk.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
+const futuresDerivativesSections = futuresDerivatives.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
+check(futuresLaw.parts.length === 3 && futuresLaw.chapters.length === 7 && futuresLawSections === 7, "期貨法規與自律規範應為 3 Part、7 章、7 個學習單元");
+check(futuresRisk.parts.length === 3 && futuresRisk.chapters.length === 7 && futuresRiskSections === 7, "衍生性商品之風險管理應為 3 Part、7 章、7 個學習單元");
+check(futuresDerivatives.parts.length === 3 && futuresDerivatives.chapters.length === 7 && futuresDerivativesSections === 7, "期貨、選擇權與其他衍生性商品應為 3 Part、7 章、7 個學習單元");
 
 check(macro.parts.length === macroSource.parts.length, "總體經濟學 Part 數應與來源一致（" + macroSource.parts.length + "）");
 check(macro.chapters.length === macroSource.chapters.length, "總體經濟學章數應與來源一致（" + macroSource.chapters.length + "）");
@@ -2101,7 +2113,7 @@ Object.keys(lazyPastStats.practice.years || {}).forEach(function (year) {
   check(yearData.questions.length === lazyPastStats.practice.years[year].count, "考古題年度分包題數與統計不一致：" + year);
   check(yearData.questions.every(function (question) { return question.year === Number(year); }), "考古題年度分包混入其他年度：" + year);
 });
-check(Object.keys(lazyPastStats.practice.chapters || {}).length === 74, "延遲載入用考古題統計應涵蓋 74 個章節（新章可為 0 題）");
+check(Object.keys(lazyPastStats.practice.chapters || {}).length === 95, "延遲載入用考古題統計應涵蓋 95 個章節（新章可為 0 題）");
 check(Object.keys(lazyPastStats.written.chapters || {}).length === 55, "延遲載入用考古題統計應涵蓋 55 個申論章節");
 ["macro", "investment", "accounting", "law", "futures-law", "futures-risk", "futures-derivatives"].forEach(function (subject) {
   check(lazyPastStats.practice.subjects[subject] === { macro: 994, investment: 924, accounting: 882, law: 910, "futures-law": 1155, "futures-risk": 1155, "futures-derivatives": 1148 }[subject], "延遲載入用考古題統計科目數錯誤：" + subject);
@@ -2393,8 +2405,8 @@ const totalAccountingDiagrams = accountingDiagramKeys.length + mermaidNewAccount
 const totalChapterDiagrams = totalMacroDiagrams + totalInvestmentDiagrams + totalAccountingDiagrams;
 
 console.log("科目：" + content.subjects.length);
-console.log("章節：" + allChapters.length + "（總體經濟學 " + macro.chapters.length + "、投資學 " + investment.chapters.length + "、會計學 " + accounting.chapters.length + "、證券法規 " + law.chapters.length + "）");
-console.log("學習單元：" + totalSections + "（總體經濟學 " + macroSections + " 節、投資學 " + investmentSections + " 個重點、會計學 " + accountingSections + " 個單元、證券法規 " + lawSections + " 節）");
+console.log("章節：" + allChapters.length + "（總體經濟學 " + macro.chapters.length + "、投資學 " + investment.chapters.length + "、會計學 " + accounting.chapters.length + "、證券法規 " + law.chapters.length + "、期貨三科 " + (futuresLaw.chapters.length + futuresRisk.chapters.length + futuresDerivatives.chapters.length) + "）");
+console.log("學習單元：" + totalSections + "（總體經濟學 " + macroSections + " 節、投資學 " + investmentSections + " 個重點、會計學 " + accountingSections + " 個單元、證券法規 " + lawSections + " 節、期貨三科 " + (futuresLawSections + futuresRiskSections + futuresDerivativesSections) + " 節）");
 console.log("名詞卡：" + totalTerms);
 console.log("章節圖：" + totalMacroDiagrams + "（總體經濟學；含 1 張教學流程圖、1 張 NFIA 觀念圖與 1 張 MMD 模型地圖）");
 console.log("教學圖：" + (totalInvestmentDiagrams + totalAccountingDiagrams) + "（投資學 " + totalInvestmentDiagrams + "、會計學 " + totalAccountingDiagrams + "）");
@@ -2422,4 +2434,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log("驗證通過：總體經濟學（14 章、61 節）、投資學（16 章、69 個重點）、會計學（23 章、65 個單元）、證券法規（21 章、52 節、1,507 條官方全文）、" + totalChapterDiagrams + " 張章節教學圖（總體 " + totalMacroDiagrams + "、投資 " + totalInvestmentDiagrams + "、會計 " + totalAccountingDiagrams + "；含 " + mermaidNewEntries.length + " 張 Mermaid 新推導圖）、129 個 KaTeX 公式、諾貝爾年表（1969–2026），以及 105–115 年證券四科與期貨三科 7,168 題考古題練習庫結構一致。");
+console.log("驗證通過：總體經濟學（14 章、61 節）、投資學（16 章、69 個重點）、會計學（23 章、65 個單元）、證券法規（21 章、52 節、1,507 條官方全文）、期貨三科（21 章、21 節）、" + totalChapterDiagrams + " 張章節教學圖（總體 " + totalMacroDiagrams + "、投資 " + totalInvestmentDiagrams + "、會計 " + totalAccountingDiagrams + "；含 " + mermaidNewEntries.length + " 張 Mermaid 新推導圖）、129 個 KaTeX 公式、諾貝爾年表（1969–2026），以及 105–115 年證券四科與期貨三科 7,168 題考古題練習庫結構一致。");

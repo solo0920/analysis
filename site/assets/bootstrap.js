@@ -117,7 +117,7 @@
       else if (subjectId === "investment") list.push("diagramsInvestment");
       else if (subjectId === "accounting") list.push("diagramsAccounting");
       else if (subjectId === "law") list.push("lawArticle:" + chapterId);
-      else list.push("diagrams");
+      else if (subjectId !== "futures") list.push("diagrams");
     } else if (top === "lab" && parts[1] === "mermaid") {
       list.push("diagrams");
     } else if (top === "subject" && parts[1] === "macro") {

@@ -1,4 +1,4 @@
-/* 網站共用資料：考試資訊、資料來源與四個科目 */
+/* 網站共用資料：考試資訊、資料來源與證券四科＋期貨三科 */
 
 window.EXAM_SOURCES = [
   {
@@ -238,9 +238,9 @@ window.EXAM_SOURCES = [
 window.EXAM_CONTENT = {
   meta: {
     title: "分析師備考站",
-    subtitle: "把總體經濟學、投資學、會計學與證券法規，變成一張可以考試的地圖。",
-    examName: "證券投資分析人員考試",
-    subjectsLabel: "總體經濟學、投資學、會計學與證券法規",
+    subtitle: "把證券四科與期貨三科，變成一張可以考試的地圖。",
+    examName: "證券投資分析人員與期貨交易分析人員考試",
+    subjectsLabel: "證券四科與期貨三科",
     sourceDocuments: [
       "documents/gross_economics_contents.md",
       "documents/investment_contents.md",
@@ -248,12 +248,12 @@ window.EXAM_CONTENT = {
       "documents/accounting_contents.md",
       "documents/securities_law_contents.md"
     ],
-    updated: "2026-10-22",
-    description: "各科目依《證券投資分析人員考試概要》的章節整理。四個科目各自獨立，不混用章節。另收錄證券四科 107–115 年 3,710 題與期貨三科 105–115 年 3,458 題歷屆選擇題，依考試、年度與科目練習；每題可標示多個章節出處與考試次別，科目頁顯示各章出題次數與頻率；章節各節列出該節題目與年度／次別，可直接開啟該題；另收錄 107–115 年 348 題計算／申論題與近二年總經時事。內容以臺灣官方與繁體中文公開資料為主。",
+    updated: "2026-12-06",
+    description: "證券四科依《證券投資分析人員考試概要》整理；期貨三科依期貨交易分析人員測驗範圍整理。七個科目各自獨立，不混用章節。另收錄證券四科 107–115 年 3,710 題與期貨三科 105–115 年 3,458 題歷屆選擇題，依考試、年度與科目練習；每題可標示章節出處與考試次別；另收錄 107–115 年 348 題計算／申論題與近二年總經時事。內容以臺灣官方與繁體中文公開資料為主。",
     formulaNote: "公式以 KaTeX 排版，並以繁體中文教材常見定義整理，優先對照臺灣官方統計與金融監理資料。使用前仍應以原始教材確認符號定義與適用條件，也可用 ChatGPT、Gemini 或 Claude 做獨立比較。",
     disclaimer: "本站為考試複習整理，不構成投資建議。考試範圍、法規與統計數據請以主管機關與考試主辦單位最新公告為準。"
   },
-  subjects: [window.MACRO_SUBJECT, window.INVESTMENT_SUBJECT, window.ACCOUNTING_SUBJECT, window.LAW_SUBJECT],
+  subjects: [window.MACRO_SUBJECT, window.INVESTMENT_SUBJECT, window.ACCOUNTING_SUBJECT, window.LAW_SUBJECT, window.FUTURES_LAW_SUBJECT, window.FUTURES_RISK_SUBJECT, window.FUTURES_DERIVATIVES_SUBJECT],
   sources: window.EXAM_SOURCES,
   sourceGroups: [
     {

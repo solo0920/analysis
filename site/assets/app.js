@@ -4328,7 +4328,7 @@
       "    <p>" + renderInlineMath(chapter.summary) + "</p>",
       "  </div>",
       '  <div class="chapter-row-side">',
-      renderChapterExamStats(chapter, subject),
+      String(subject.id).indexOf("futures-") === 0 ? "" : renderChapterExamStats(chapter, subject),
       '    <span class="done-pill" data-done-pill="' + escapeHtml(chapter.id) + '"' + (done ? "" : " hidden") + ">✓ 已完成</span>",
       "  </div>",
       "</a>"
@@ -5752,6 +5752,9 @@
   }
 
   function renderChapterExamStats(chapter, subject) {
+    if (String(subject.id).indexOf("futures-") === 0) {
+      return "";
+    }
     const choiceStats = practiceChapterStatsFor(chapter.id);
     const writtenStats = writtenChapterStatsFor(chapter.id);
     const choiceTotal = practiceSubjectQuestionCount(subject.id);
@@ -5768,6 +5771,20 @@
   }
 
   function renderChapterExamSourceBlock(chapter) {
+    if (String(chapter.subjectId).indexOf("futures-") === 0) {
+      return [
+        '<section class="chapter-exam-sources" id="chapter-exam-sources" aria-labelledby="chapter-exam-sources-heading">',
+        '  <div class="chapter-exam-sources-head">',
+        "    <div>",
+        '      <p class="eyebrow">考古題出處</p>',
+        '      <h2 id="chapter-exam-sources-heading">本科考古題</h2>',
+        "    </div>",
+        "  </div>",
+        '  <p class="chapter-exam-note">期貨三科的選擇題以考試、年度與科目篩選練習，目前未建立逐章出處；請由考古題練習庫切換到「期貨交易分析人員」後作答。</p>',
+        '  <a class="text-link" href="#/past-exams?year=all&amp;exam=futures&amp;subject=' + encodeURIComponent(chapter.subjectId) + '">前往本科考古題 →</a>',
+        "</section>"
+      ].join("");
+    }
     const choiceStats = practiceChapterStatsFor(chapter.id);
     const writtenStats = writtenChapterStatsFor(chapter.id);
     const choiceRate = practicePercentText(choiceStats.count, practiceSubjectQuestionCount(chapter.subjectId));
@@ -10265,11 +10282,11 @@
   const homeFaqs = [
     {
       question: "這個網站適合誰？",
-      answer: "適合準備證券投資分析人員考試的考生，以及需要快速複習總體經濟學、投資學、會計學與證券法規的人。"
+      answer: "適合準備證券投資分析人員與期貨交易分析人員考試的考生，以及需要快速複習證券四科與期貨三科的人。"
     },
     {
       question: "網站包含哪些科目與章節？",
-      answer: "四科共 73 章、230 個學習單元、1,519 張名詞卡：總體經濟學 13 章、投資學 16 章、會計學 23 章、證券法規 21 章。"
+      answer: "七科共 95 章、268 個學習單元、2,047 張名詞卡：總體經濟學 14 章、投資學 16 章、會計學 23 章、證券法規 21 章、期貨法規 7 章、風險管理 7 章、期貨與選擇權 7 章。"
     },
     {
       question: "有考古題與完整解答嗎？",
@@ -10293,19 +10310,26 @@
     const forecastCounts = forecastData.meta && forecastData.meta.counts ? forecastData.meta.counts : {};
     const forecastSeries = Number(forecastCounts.series) || (Array.isArray(forecastData.questions) ? forecastData.questions.length : 97);
     const forecastParts = Number(forecastCounts.parts) || 118;
+    const securitiesSubjects = content.subjects.filter(function (subject) {
+      return String(subject.id).indexOf("futures-") !== 0;
+    });
+    const futuresSubjects = content.subjects.filter(function (subject) {
+      return String(subject.id).indexOf("futures-") === 0;
+    });
     return [
       '<div class="page">',
       '  <section class="hero">',
       '    <div class="hero-grid">',
       '      <div class="hero-copy">',
-      '        <p class="eyebrow">證券投資分析人員 · 考試備考</p>',
-      "        <h1>把 <em>總體經濟</em>、<em>投資學</em><br>與 <em>會計學</em>、<em>證券法規</em><br>變成考試地圖。</h1>",
+      '        <p class="eyebrow">證券四科 × 期貨三科 · 考試備考</p>',
+      "        <h1>把 <em>證券四科</em><br>與 <em>期貨三科</em><br>變成考試地圖。</h1>",
       '        <p class="lede">' + escapeHtml(content.meta.description) + "</p>",
       '        <div class="hero-actions">',
       '          <a class="btn btn-primary" href="#/subject/macro">前往總體經濟</a>',
       '          <a class="btn" href="#/subject/investment">前往投資學</a>',
       '          <a class="btn" href="#/subject/accounting">前往會計學</a>',
       '          <a class="btn" href="#/subject/law">前往證券法規</a>',
+      '          <a class="btn" href="#/subject/futures-law">前往期貨三科</a>',
       "        </div>",
       "      </div>",
       '      <div class="hero-aside">',
@@ -10332,12 +10356,22 @@
       '  <section class="home-section">',
       '    <div class="section-heading">',
       "      <div>",
-      '        <p class="eyebrow">科目</p>',
-      "        <h2>四個科目，一條準備主線</h2>",
+      '        <p class="eyebrow">證券投資分析人員</p>',
+      "        <h2>證券四科，一條準備主線</h2>",
       "        <p>先建立總體框架，再進入投資學的金融體系、商品與分析工具，用會計學的分錄與報表把數字落回企業，最後用證券法規補足市場實務與自律規範；四科交會的地方，往往就是考題所在。</p>",
       "      </div>",
       "    </div>",
-      '    <div class="subject-grid">' + content.subjects.map(renderSubjectCard).join("") + "</div>",
+      '    <div class="subject-grid">' + securitiesSubjects.map(renderSubjectCard).join("") + "</div>",
+      "  </section>",
+      '  <section class="home-section">',
+      '    <div class="section-heading">',
+      "      <div>",
+      '        <p class="eyebrow">期貨交易分析人員</p>',
+      "        <h2>期貨三科，補齊法規、風險與衍生性商品</h2>",
+      "        <p>期貨法規與自律規範建立法規架構；衍生性商品之風險管理訓練 VaR、壓力測試與避險思維；期貨、選擇權與其他衍生性商品則整理訂價、策略與主要商品。三科都附 105–115 年歷屆選擇題。</p>",
+      "      </div>",
+      "    </div>",
+      '    <div class="subject-grid">' + futuresSubjects.map(renderSubjectCard).join("") + "</div>",
       "  </section>",
       '  <section class="home-section">',
       '    <div class="home-cta-grid">',
@@ -11511,7 +11545,7 @@
       renderPageHead("操作指南", "使用說明", "這是一個純靜態的考試複習網站：沒有帳號、沒有廣告，完成進度只存在你的瀏覽器。"),
       '  <div class="prose">',
       "    <h2>這個網站是什麼</h2>",
-      "    <p>總體經濟學依《證券投資分析人員考試概要》的目錄整理；投資學依《投資學》目錄的 16 章整理；會計學依《會計學》目錄的 23 章整理；證券交易相關法規與實務依測驗範圍整理為 21 章、21 節。四個科目各自獨立，不互相混用章節。全站共 " + content.subjects.length + " 個科目、" + allChapters.length + " 章、" + totalSections + " 個學習單元。每個章節包含核心概念、名詞速查、考試重點、記憶句與關鍵公式。</p>",
+      "    <p>總體經濟學依《證券投資分析人員考試概要》的目錄整理；投資學依《投資學》目錄的 16 章整理；會計學依《會計學》目錄的 23 章整理；證券交易相關法規與實務依測驗範圍整理為 21 章、21 節。期貨三科依期貨交易分析人員測驗範圍各整理為 7 章。七個科目各自獨立，不互相混用章節。全站共 " + content.subjects.length + " 個科目、" + allChapters.length + " 章、" + totalSections + " 個學習單元。每個章節包含核心概念、名詞速查、考試重點、記憶句與關鍵公式。</p>",
       "    <h2>怎麼使用</h2>",
       "    <ol>",
       "      <li>先從科目頁看章節地圖，確認章節的順序。</li>",
@@ -11527,7 +11561,7 @@
       "      <li>總體經濟學的章節、節名與頁碼以 <code>documents/gross_economics_contents.md</code> 為依據，共 13 章、49 個來源節次（另加 1 個補充單元，共 50 節）。</li>",
       "      <li>投資學的章名與順序以 <code>documents/investment_contents.md</code> 為依據；該目錄只提供章名，頁面上的「學習重點」是本站編寫的複習單元，不冒充原書節名。</li>",
       "      <li>會計學的章名、順序與頁碼以 <code>documents/accounting_toc.md</code> 為依據；有列節名的章節照原節名呈現，未列節名的章節以「學習重點」標示，不冒充原書節名。第 23 章來源註明原書章號印為 22，本站依順序列為第 23 章。財務分析總架構、杜邦分析與四表連結的圖表內容另參考 <code>documents/accounting_contents.md</code>。</li>",
-      "      <li>四個科目的來源目錄不同：總體經濟學使用 <code>gross_economics_contents.md</code>（第 11–13 章為金融市場）；投資學使用 <code>investment_contents.md</code>；會計學章節使用 <code>accounting_toc.md</code>、財務分析圖表使用 <code>accounting_contents.md</code>；證券法規使用 <code>securities_law_contents.md</code>；不以其中一科的章節補另一科。</li>",
+      "      <li>證券四科的來源目錄不同：總體經濟學使用 <code>gross_economics_contents.md</code>（第 11–13 章為金融市場）；投資學使用 <code>investment_contents.md</code>；會計學章節使用 <code>accounting_toc.md</code>、財務分析圖表使用 <code>accounting_contents.md</code>；證券法規使用 <code>securities_law_contents.md</code>。期貨三科依期貨交易分析人員測驗範圍整理；不以其中一科的章節補另一科。</li>",
       "      <li>依投資學來源目錄，章號由第十一章直接跳到第十三章；本站保留原始編號，不自行補章。</li>",
       "      <li>總體經濟學另設「模型總覽」（#/models/macro），依 13 章集中 33 張章節圖（含 1 張國民所得流程圖、1 張 NFIA 觀念圖、1 張 MMD 總體模型地圖、5 張學派模型補充與 4 張題庫導向圖）；「歷年諾貝爾經濟學獎」（#/nobel）則以 17 張模型模組呈現 58 屆資料，每組左右 1:1 排列屆別資料、模型圖與變數／參數，兩頁共用同一份模型資料。</li>",
       "      <li>「考古題練習庫」（#/past-exams）收錄證券四科 107–115 年 3,710 題與期貨三科 105–115 年 3,458 題選擇題；可依考試、年度與科目篩選，先作答再看答案。練習紀錄只存在瀏覽器，換裝置不會同步；申論題與計算題請點原始試題連結。</li>",
@@ -11574,16 +11608,22 @@
 
     if (route.parts[0] === "subject") {
       active[route.parts[1]] = true;
+      if (String(route.parts[1]).indexOf("futures-") === 0) {
+        active.futures = true;
+      }
     }
 
     if (route.parts[0] === "chapter") {
       const chapter = getChapter(route.parts[1]);
       if (chapter) {
         active[chapter.subjectId] = true;
+        if (String(chapter.subjectId).indexOf("futures-") === 0) {
+          active.futures = true;
+        }
       }
     }
 
-    document.querySelectorAll(".main-nav a").forEach(function (link) {
+    document.querySelectorAll(".main-nav a, .main-nav summary[data-nav]").forEach(function (link) {
       if (active[link.dataset.nav]) {
         link.setAttribute("aria-current", "page");
       } else {
@@ -13263,6 +13303,10 @@
     if (mainNav) {
       mainNav.addEventListener("click", function (event) {
         if (event.target.closest("a")) {
+          const dropdown = event.target.closest(".nav-dropdown");
+          if (dropdown) {
+            dropdown.removeAttribute("open");
+          }
           closeMobileMenu();
         }
       });

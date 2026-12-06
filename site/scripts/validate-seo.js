@@ -69,6 +69,9 @@ check(indexHtml.includes("https://analysis.ragdemo.win/subjects/macro/"), "首�
 check(indexHtml.includes("https://analysis.ragdemo.win/subjects/investment/"), "首頁 JSON-LD 缺少投資學靜態頁");
 check(indexHtml.includes("https://analysis.ragdemo.win/subjects/accounting/"), "首頁 JSON-LD 缺少會計學靜態頁");
 check(indexHtml.includes("https://analysis.ragdemo.win/subjects/law/"), "首頁 JSON-LD 缺少證券法規靜態頁");
+check(indexHtml.includes("https://analysis.ragdemo.win/subjects/futures-law/"), "首頁 JSON-LD 缺少期貨法規靜態頁");
+check(indexHtml.includes("https://analysis.ragdemo.win/subjects/futures-risk/"), "首頁 JSON-LD 缺少風險管理靜態頁");
+check(indexHtml.includes("https://analysis.ragdemo.win/subjects/futures-derivatives/"), "首頁 JSON-LD 缺少期貨選擇權靜態頁");
 const indexJsonLd = parseJsonLd(indexHtml);
 check(indexJsonLd && typeof indexJsonLd === "object", "首頁 JSON-LD 無法解析");
 

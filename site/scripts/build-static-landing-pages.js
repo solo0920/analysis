@@ -65,7 +65,10 @@ const subjects = [
   { slug: "macro", data: data.MACRO_SUBJECT },
   { slug: "investment", data: data.INVESTMENT_SUBJECT },
   { slug: "accounting", data: data.ACCOUNTING_SUBJECT },
-  { slug: "law", data: data.LAW_SUBJECT }
+  { slug: "law", data: data.LAW_SUBJECT },
+  { slug: "futures-law", data: data.FUTURES_LAW_SUBJECT },
+  { slug: "futures-risk", data: data.FUTURES_RISK_SUBJECT },
+  { slug: "futures-derivatives", data: data.FUTURES_DERIVATIVES_SUBJECT }
 ].filter(function (entry) { return entry.data; });
 const forecast = data.EXAM_FORECAST;
 const currentEvents = data.MACRO_CURRENT_EVENTS;
@@ -383,6 +386,9 @@ function navHtml(depth, subjectBase) {
     '  <a href="' + subjectHref(subjectBase, "investment") + '">投資學</a>',
     '  <a href="' + subjectHref(subjectBase, "accounting") + '">會計學</a>',
     '  <a href="' + subjectHref(subjectBase, "law") + '">證券法規</a>',
+    '  <a href="' + subjectHref(subjectBase, "futures-law") + '">期貨法規</a>',
+    '  <a href="' + subjectHref(subjectBase, "futures-risk") + '">風險管理</a>',
+    '  <a href="' + subjectHref(subjectBase, "futures-derivatives") + '">期貨選擇權</a>',
     '  <a href="' + staticHref(depth, "chapters") + '">章節索引</a>',
     '  <a href="' + staticHref(depth, "past-exams") + '">考古題</a>',
     '  <a href="' + staticHref(depth, "exam-forecast") + '">考前猜題</a>',
@@ -394,13 +400,16 @@ function footerHtml(depth, subjectBase) {
   return [
     '<footer class="landing-footer">',
     '  <div class="landing-footer-inner">',
-    "    <p><strong>分析師備考站</strong> — 證券投資分析人員考試的靜態備考筆記與題庫；內容以臺灣官方與繁體中文公開資料整理。</p>",
+    "    <p><strong>分析師備考站</strong> — 證券投資分析人員與期貨交易分析人員考試的靜態備考筆記與題庫；內容以臺灣官方與繁體中文公開資料整理。</p>",
     '    <nav class="landing-footer-links" aria-label="頁尾導覽">',
     '      <a href="' + rootHref(depth) + '">首頁</a>',
     '      <a href="' + subjectHref(subjectBase, "macro") + '">總體經濟學</a>',
     '      <a href="' + subjectHref(subjectBase, "investment") + '">投資學</a>',
     '      <a href="' + subjectHref(subjectBase, "accounting") + '">會計學</a>',
     '      <a href="' + subjectHref(subjectBase, "law") + '">證券法規</a>',
+    '      <a href="' + subjectHref(subjectBase, "futures-law") + '">期貨法規</a>',
+    '      <a href="' + subjectHref(subjectBase, "futures-risk") + '">風險管理</a>',
+    '      <a href="' + subjectHref(subjectBase, "futures-derivatives") + '">期貨選擇權</a>',
     '      <a href="' + staticHref(depth, "chapters") + '">章節索引</a>',
     '      <a href="' + staticHref(depth, "past-exams") + '">考古題</a>',
     '      <a href="' + staticHref(depth, "exam-forecast") + '">考前猜題</a>',
@@ -594,8 +603,10 @@ function subjectQuickNav(subject, slug, activeChapterId) {
 
 function subjectPage(subject, slug) {
   const statsForSubject = subjectStats(subject);
+  const isFutures = String(slug).indexOf("futures-") === 0;
   const questions = Number((stats.practice.subjects || {})[slug]) || 0;
   const written = Number((stats.written.subjects || {})[slug]) || 0;
+  const yearRange = isFutures ? "105–115" : "107–115";
   const tagline = cleanText(subject.tagline || subject.description || "");
   const description = cleanText(subject.description || subject.tagline || "");
   const canonical = BASE_URL + "/subjects/" + slug + "/";
@@ -606,7 +617,7 @@ function subjectPage(subject, slug) {
     },
     {
       question: "有考古題可以練習嗎？",
-      answer: "有。考古題練習庫收錄 107–115 年 " + formatNumber(questions) + " 題" + subject.name + "選擇題，並可搭配 " + formatNumber(written) + " 題計算／申論題。"
+      answer: "有。考古題練習庫收錄 " + yearRange + " 年 " + formatNumber(questions) + " 題" + subject.name + "選擇題" + (written ? "，並可搭配 " + formatNumber(written) + " 題計算／申論題" : "") + "。"
     },
     {
       question: "需要先讀完所有章節嗎？",
@@ -617,11 +628,14 @@ function subjectPage(subject, slug) {
     const chapterStats = subjectStats({ chapters: [chapter] });
     const chapterPractice = Number(((stats.practice.chapters || {})[chapter.id] || {}).count) || 0;
     const chapterWritten = Number(((stats.written.chapters || {})[chapter.id] || {}).count) || 0;
+    const meta = isFutures
+      ? '<span>' + chapterStats.sections + " 節</span><span>" + chapterStats.terms + ' 個名詞</span><a href="' + chapterHref("../../chapters/", chapter.id) + '">閱讀章節 →</a>'
+      : '<span>' + chapterStats.sections + " 節</span><span>" + chapterStats.terms + ' 個名詞</span><span>選擇題 ' + formatNumber(chapterPractice) + " 題 · 頻率 " + percentText(chapterPractice, questions) + '</span><span>申論題 ' + formatNumber(chapterWritten) + " 題 · 頻率 " + percentText(chapterWritten, written) + '</span><a href="' + chapterHref("../../chapters/", chapter.id) + '">閱讀章節 →</a>';
     return [
       '<article class="landing-chapter">',
       '  <div class="landing-chapter-head"><span>' + escapeHtml(String(chapter.number || "").padStart(2, "0")) + "</span><h3>" + escapeHtml(cleanText(chapter.title)) + "</h3></div>",
       "  <p>" + escapeHtml(cleanText(chapter.summary || "")) + "</p>",
-      '  <div class="landing-chapter-meta"><span>' + chapterStats.sections + " 節</span><span>" + chapterStats.terms + ' 個名詞</span><span>選擇題 ' + formatNumber(chapterPractice) + " 題 · 頻率 " + percentText(chapterPractice, questions) + '</span><span>申論題 ' + formatNumber(chapterWritten) + " 題 · 頻率 " + percentText(chapterWritten, written) + '</span><a href="' + chapterHref("../../chapters/", chapter.id) + '">閱讀章節 →</a></div>',
+      '  <div class="landing-chapter-meta">' + meta + "</div>",
       "</article>"
     ].join("");
   }).join("");
@@ -641,7 +655,7 @@ function subjectPage(subject, slug) {
   const body = [
     subjectQuickNav(subject, slug),
     '<section class="landing-hero">',
-    '  <p class="eyebrow">科目總覽 · 證券投資分析人員考試</p>',
+    '  <p class="eyebrow">科目總覽 · ' + (isFutures ? "期貨交易分析人員考試" : "證券投資分析人員考試") + "</p>",
     "  <h1>" + escapeHtml(subject.name) + "</h1>",
     '  <p class="lede">' + escapeHtml(description) + "</p>",
     '  <div class="landing-stats">',
@@ -675,7 +689,7 @@ function subjectPage(subject, slug) {
     relativePath: "subjects/" + slug,
     html: pageHtml({
       depth: 2,
-      title: subject.name + "｜證券投資分析人員考試備考筆記｜分析師備考站",
+      title: subject.name + "｜" + (isFutures ? "期貨交易分析人員考試" : "證券投資分析人員考試") + "備考筆記｜分析師備考站",
       description: subject.name + "：" + tagline + " 共 " + statsForSubject.chapters + " 章、" + statsForSubject.sections + " 個學習單元；含名詞、考試重點、公式與考古題。",
       canonical: canonical,
       label: subject.name,
@@ -931,6 +945,7 @@ function nobelPage() {
 }
 
 function chapterPage(subject, slug, chapter, index) {
+  const isFutures = String(subject.id).indexOf("futures-") === 0;
   const formulaTex = data.FORMULA_TEX || {};
   const sections = Array.isArray(chapter.sections) ? chapter.sections : [];
   const terms = [];
@@ -976,7 +991,7 @@ function chapterPage(subject, slug, chapter, index) {
     },
     {
       question: "這章有考古題嗎？",
-      answer: "107–115 年考古題中，本章共有 " + formatNumber(practice) + " 題選擇題與 " + formatNumber(written) + " 題計算／申論題可練習。"
+      answer: isFutures ? "期貨三科考古題以考試、年度與科目篩選練習；目前未建立逐章出處。" : "107–115 年考古題中，本章共有 " + formatNumber(practice) + " 題選擇題與 " + formatNumber(written) + " 題計算／申論題可練習。"
     },
     {
       question: "公式與名詞要到哪裡看？",
@@ -1057,8 +1072,8 @@ function chapterPage(subject, slug, chapter, index) {
     ].join("") : "",
     '<section class="landing-section">',
     "  <h2>考古題練習</h2>",
-    '  <p class="landing-note">107–115 年考古題中，本章共有 ' + formatNumber(practice) + " 題選擇題與 " + formatNumber(written) + " 題計算／申論題。可先作答再看解析，或回到章節頁複習。 </p>",
-    '  <div class="landing-actions"><a class="btn btn-primary" href="' + staticHref(2, "past-exams") + '">練考古題 →</a><a class="btn" href="' + rootHref(2, "#/chapter/" + chapter.id) + '">回互動版章節</a></div>',
+    '  <p class="landing-note">' + (isFutures ? "期貨三科考古題以考試、年度與科目篩選練習；目前未建立逐章出處。" : "107–115 年考古題中，本章共有 " + formatNumber(practice) + " 題選擇題與 " + formatNumber(written) + " 題計算／申論題。可先作答再看解析，或回到章節頁複習。") + " </p>",
+    '  <div class="landing-actions"><a class="btn btn-primary" href="' + (isFutures ? rootHref(2, "#/past-exams?year=all&exam=futures&subject=" + encodeURIComponent(subject.id)) : staticHref(2, "past-exams")) + '">' + (isFutures ? "練本科考古題 →" : "練考古題 →") + '</a><a class="btn" href="' + rootHref(2, "#/chapter/" + chapter.id) + '">回互動版章節</a></div>',
     "</section>",
     faqHtml(faqs),
     pager
@@ -1181,6 +1196,9 @@ const urls = [
   { loc: BASE_URL + "/subjects/investment/", priority: "0.9" },
   { loc: BASE_URL + "/subjects/accounting/", priority: "0.9" },
   { loc: BASE_URL + "/subjects/law/", priority: "0.9" },
+  { loc: BASE_URL + "/subjects/futures-law/", priority: "0.9" },
+  { loc: BASE_URL + "/subjects/futures-risk/", priority: "0.9" },
+  { loc: BASE_URL + "/subjects/futures-derivatives/", priority: "0.9" },
   { loc: BASE_URL + "/chapters/", priority: "0.8" },
   { loc: BASE_URL + "/past-exams/", priority: "0.8" },
   { loc: BASE_URL + "/exam-forecast/", priority: "0.8" },
