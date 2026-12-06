@@ -1,5 +1,5 @@
 /* 期貨法規與自律規範 — 官方條文與官方查詢連結
-   來源：全國法規資料庫 Open API（ChLaw.json、ChOrder.json），資料更新 2026-11-27。
+   來源：全國法規資料庫 Parquet（law/20261113/2f2e9aa838fdd82e、order/20261113/fcde306dda56da51，資料更新 2026-11-13）。
    公會自律規範非全國法規資料庫逐條條文，以官方查詢連結與摘要呈現。 */
 window.FUTURES_LAW_ARTICLES = {
   "futures-law-01": {
