@@ -9,7 +9,7 @@
 - [投資學](https://analysis.ragdemo.win/#/subject/investment)：16 章、67 個學習重點，含公式總表與 50 種技術分析指標。
 - [會計學](https://analysis.ragdemo.win/#/subject/accounting)：23 章、65 個單元，含 IFRS 教學流程圖與財務分析。
 - [證券法規](https://analysis.ragdemo.win/#/subject/law)：21 章、52 節，含 15 部、1,507 條官方條文全文與深度導讀。
-- [期貨法規與自律規範](https://analysis.ragdemo.win/#/subject/futures-law)：20 章，含期貨交易法、期貨商、顧問、經理、信託與公會自律。
+- [期貨法規與自律規範](https://analysis.ragdemo.win/#/subject/futures-law)：20 章，含期貨交易法、期貨商、顧問、經理、信託與公會自律；14 章提供 812 條官方全文。
 - [衍生性商品之風險管理](https://analysis.ragdemo.win/#/subject/futures-risk)：13 章，含風險分類、IFRS 避險、回顧與壓力測試、VaR 與投資組合風險。
 - [期貨、選擇權與其他衍生性商品](https://analysis.ragdemo.win/#/subject/futures-derivatives)：18 章，含持有成本、Black-Scholes、二元樹、避險套利與主要商品。
 - [考古題練習庫](https://analysis.ragdemo.win/#/past-exams)：證券四科 107–115 年 3,710 題與期貨三科 105–115 年 3,458 題選擇題，合計 62 個場次、7,168 題；證券題逐選項解析，期貨題官方答案對照。

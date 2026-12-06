@@ -10994,6 +10994,10 @@
   }
 
   function getLawArticleData(chapterId) {
+    const futures = window.FUTURES_LAW_ARTICLES || {};
+    if (futures[chapterId]) {
+      return futures[chapterId];
+    }
     const data = window.LAW_ARTICLES || {};
     return data[chapterId] || null;
   }
@@ -11357,7 +11361,8 @@
   }
 
   function renderLawArticles(chapter) {
-    if (chapter.subjectId !== "law") {
+    const isFuturesLaw = chapter.subjectId === "futures-law";
+    if (chapter.subjectId !== "law" && !isFuturesLaw) {
       return "";
     }
     const data = getLawArticleData(chapter.id);
@@ -11369,11 +11374,17 @@
     }
 
     const hasOfficial = official.length > 0;
-    const heading = hasOfficial ? "本章重點：法條與考古題" : "本章考古題";
-    const kicker = hasOfficial ? "依法條排序" : "考古題";
+    const heading = hasOfficial
+      ? (isFuturesLaw ? "本章重點：法條" : "本章重點：法條與考古題")
+      : (isFuturesLaw ? "本章法規與官方查詢" : "本章考古題");
+    const kicker = hasOfficial ? "依法條排序" : (isFuturesLaw ? "官方查詢" : "考古題");
     const note = hasOfficial
-      ? "以下依官方條號排序；題目預設收合，點選題目展開，再點「完整參考解答」查看答案與解析。題目或解答明確引用本章條號者列於該條之後；其餘 " + articleData.other.length + " 題集中在本章其他考古題。條文由全國法規資料庫 Open API 匯入（資料更新 2026-10-08，含「（刪除）」條文列），以官方網站最新公告為準。"
-      : "本章屬於自律規範或概括法規，沒有逐條全文；以下題目預設收合，點選後展開，再點「完整參考解答」查看答案與解析。實際內容以主管機關與公會最新公告為準。";
+      ? (isFuturesLaw
+        ? "以下依官方條號排序；期貨選擇題目前未建立逐條對應，完整題庫請由考古題練習庫練習。條文由全國法規資料庫 Open API 匯入（資料更新 2026-11-27，含「（刪除）」條文列），以官方網站最新公告為準。"
+        : "以下依官方條號排序；題目預設收合，點選題目展開，再點「完整參考解答」查看答案與解析。題目或解答明確引用本章條號者列於該條之後；其餘 " + articleData.other.length + " 題集中在本章其他考古題。條文由全國法規資料庫 Open API 匯入（資料更新 2026-10-08，含「（刪除）」條文列），以官方網站最新公告為準。")
+      : (isFuturesLaw
+        ? "本章屬於公會自律規範或概括法規，沒有全國法規資料庫逐條全文；以下提供官方查詢連結與重點摘要，實際內容以主管機關與期貨公會最新公告為準。"
+        : "本章屬於自律規範或概括法規，沒有逐條全文；以下題目預設收合，點選後展開，再點「完整參考解答」查看答案與解析。實際內容以主管機關與公會最新公告為準。");
 
     return [
       '<section class="section-block law-fulltext" id="section-fulltext">',
@@ -11394,7 +11405,7 @@
   }
 
   function renderChapterWrittenQuestions(chapter) {
-    if (!chapter || chapter.subjectId === "law" || !writtenQuestions.length) {
+    if (!chapter || chapter.subjectId === "law" || chapter.subjectId === "futures-law" || !writtenQuestions.length) {
       return "";
     }
     const context = "本章：" + chapter.title;
@@ -11424,14 +11435,14 @@
     const lawData = getLawArticleData(chapter.id);
     const lawOfficial = lawData && Array.isArray(lawData.official) ? lawData.official : [];
     const lawExternal = lawData && Array.isArray(lawData.external) ? lawData.external : [];
-    const hasLawStudy = chapter.subjectId === "law" &&
+    const hasLawStudy = (chapter.subjectId === "law" || chapter.subjectId === "futures-law") &&
       (lawOfficial.length || lawExternal.length || practiceQuestions.length || writtenQuestions.length);
     const lawToc = hasLawStudy ? [
       "<li>",
       '<a href="#/chapter/' + escapeHtml(chapter.id) + '?section=fulltext"',
       ' data-scroll-to="section-fulltext"',
       ' data-chapter-id="' + escapeHtml(chapter.id) + '"',
-      ' data-section="fulltext">' + (lawOfficial.length ? "法條與考古題" : "本章考古題") + "</a>",
+      ' data-section="fulltext">' + (chapter.subjectId === "futures-law" ? (lawOfficial.length ? "法條" : "法規查詢") : (lawOfficial.length ? "法條與考古題" : "本章考古題")) + "</a>",
       "</li>"
     ] : [];
     const sectionToc = chapter.sections.map(function (section, index) {
@@ -11446,7 +11457,7 @@
         "</li>"
       ].join("");
     });
-    const writtenToc = chapter.subjectId !== "law" && writtenQuestions.length ? [
+    const writtenToc = chapter.subjectId !== "law" && chapter.subjectId !== "futures-law" && writtenQuestions.length ? [
       "<li>",
       '<a href="#/chapter/' + escapeHtml(chapter.id) + '?section=written"',
       ' data-scroll-to="section-written"',

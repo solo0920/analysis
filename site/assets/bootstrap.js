@@ -117,6 +117,7 @@
       else if (subjectId === "investment") list.push("diagramsInvestment");
       else if (subjectId === "accounting") list.push("diagramsAccounting");
       else if (subjectId === "law") list.push("lawArticle:" + chapterId);
+      else if (chapterId.indexOf("futures-law-") === 0) list.push("futuresLawArticle:" + chapterId);
       else if (subjectId !== "futures") list.push("diagrams");
     } else if (top === "lab" && parts[1] === "mermaid") {
       list.push("diagrams");
@@ -151,6 +152,9 @@
     }
     if (name.indexOf("lawArticle:") === 0) {
       return ["content-law-articles-" + name.slice("lawArticle:".length) + ".js"];
+    }
+    if (name.indexOf("futuresLawArticle:") === 0) {
+      return ["content-futures-law-articles-" + name.slice("futuresLawArticle:".length) + ".js"];
     }
     return bundles[name] || [];
   }

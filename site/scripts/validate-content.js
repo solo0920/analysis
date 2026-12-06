@@ -106,7 +106,7 @@ const mermaidFiles = ["diagrams-mermaid.js", "diagrams-mermaid-static.js"];
 function loadContent() {
   const context = { window: {} };
   vm.createContext(context);
-  ["content-macro.js", "content-macro-2.js", "content-macro-3.js", "content-macro-special.js", "content-macro-evolution.js", "content-investment.js", "content-investment-formulas.js", "content-investment-technical.js", "content-accounting.js", "content-accounting-2.js", "content-law.js", "content-futures.js", "content-law-articles.js", "content-chapter-supplements.js", "content-exam-gap-supplements.js", "content-law-deepdive.js", "content-law-deepdive-2.js", "content-law-quickread.js", "content-formula-tex.js", "content.js", "content-nobel.js", "content-macro-current.js", "content-exam-forecast.js", "content-exam-forecast-answers.js", "content-past-exam-stats.js", "content-past-exams-written.js", "content-written-layouts.js", "content-past-exams.js", "content-past-exam-search.js", "content-past-exams-explanations.js", "content-exam-solutions-115.js", "content-exam-solutions-114.js", "content-exam-solutions-113.js", "content-exam-solutions-112.js", "content-exam-solutions-111.js", "content-exam-solutions-110.js", "content-exam-solutions-109.js", "content-exam-solutions-108.js", "content-exam-solutions-107.js"].forEach(function (file) {
+  ["content-macro.js", "content-macro-2.js", "content-macro-3.js", "content-macro-special.js", "content-macro-evolution.js", "content-investment.js", "content-investment-formulas.js", "content-investment-technical.js", "content-accounting.js", "content-accounting-2.js", "content-law.js", "content-futures.js", "content-law-articles.js", "content-futures-law-articles.js", "content-chapter-supplements.js", "content-exam-gap-supplements.js", "content-law-deepdive.js", "content-law-deepdive-2.js", "content-law-quickread.js", "content-formula-tex.js", "content.js", "content-nobel.js", "content-macro-current.js", "content-exam-forecast.js", "content-exam-forecast-answers.js", "content-past-exam-stats.js", "content-past-exams-written.js", "content-written-layouts.js", "content-past-exams.js", "content-past-exam-search.js", "content-past-exams-explanations.js", "content-exam-solutions-115.js", "content-exam-solutions-114.js", "content-exam-solutions-113.js", "content-exam-solutions-112.js", "content-exam-solutions-111.js", "content-exam-solutions-110.js", "content-exam-solutions-109.js", "content-exam-solutions-108.js", "content-exam-solutions-107.js"].forEach(function (file) {
     const fullPath = path.join(siteDir, "assets", file);
     vm.runInContext(fs.readFileSync(fullPath, "utf8"), context, { filename: file });
   });
@@ -132,6 +132,7 @@ function loadContent() {
     formulaLibrary: context.window.INVESTMENT_FORMULA_LIBRARY || { meta: {}, categories: [] },
     technicalIndicators: context.window.INVESTMENT_TECHNICAL_INDICATORS || { meta: {}, categories: [] },
     lawArticles: context.window.LAW_ARTICLES || {},
+    futuresLawArticles: context.window.FUTURES_LAW_ARTICLES || {},
     formulaTex: context.window.FORMULA_TEX || {},
     pastExams: context.window.PAST_EXAMS || { meta: {}, subjects: [], sessions: [], questions: [] },
     pastSearchIndex: Array.isArray(context.window.PAST_EXAM_SEARCH_INDEX) ? context.window.PAST_EXAM_SEARCH_INDEX : [],
@@ -288,6 +289,7 @@ const optionPriorities = loaded.optionPriorities;
 const formulaLibrary = loaded.formulaLibrary || { meta: {}, categories: [] };
 const technicalIndicators = loaded.technicalIndicators || { meta: {}, categories: [] };
 const lawArticles = loaded.lawArticles;
+const futuresLawArticles = loaded.futuresLawArticles || {};
 const formulaTex = loaded.formulaTex;
 const pastExams = loaded.pastExams;
 const pastWritten = loaded.pastWritten || { meta: {}, questions: [] };
@@ -665,6 +667,55 @@ check((lawArticles["law-02"].official || []).reduce(function (sum, source) {
 }, 0) === 534, "公司法應有 534 條");
 check((lawArticles["law-14"].external || []).length === 1, "全權委託操作辦法應以自律規範連結呈現");
 check((lawArticles["law-21"].external || []).length === 4, "其他主管機關法令應提供 4 個官方查詢入口");
+
+const futuresLawArticleKeys = Object.keys(futuresLawArticles);
+const futuresLawChapterKeys = futuresLaw.chapters.map(function (chapter) { return chapter.id; });
+const futuresLawOfficialPages = futuresLawArticleKeys.filter(function (key) {
+  return (futuresLawArticles[key].official || []).length > 0;
+}).length;
+const futuresLawOfficialSources = futuresLawArticleKeys.reduce(function (sum, key) {
+  return sum + (futuresLawArticles[key].official || []).length;
+}, 0);
+const futuresLawOfficialArticleCount = futuresLawArticleKeys.reduce(function (sum, key) {
+  return sum + (futuresLawArticles[key].official || []).reduce(function (sourceSum, source) {
+    return sourceSum + (source.articles || []).filter(function (article) { return article.type === "article"; }).length;
+  }, 0);
+}, 0);
+const futuresLawExternalPages = futuresLawArticleKeys.filter(function (key) {
+  return (futuresLawArticles[key].external || []).length > 0;
+}).length;
+const futuresLawExternalLinkCount = futuresLawArticleKeys.reduce(function (sum, key) {
+  return sum + (futuresLawArticles[key].external || []).length;
+}, 0);
+check(futuresLawArticleKeys.length === 20, "期貨法規應有 20 個法規全文資料頁");
+check(futuresLawChapterKeys.every(function (key) { return futuresLawArticleKeys.indexOf(key) >= 0; }), "每個期貨法規章節都應有對應的全文或官方查詢資料");
+check(futuresLawArticleKeys.every(function (key) {
+  const entry = futuresLawArticles[key] || {};
+  return (entry.official || []).length > 0 || (entry.external || []).length > 0;
+}), "每個期貨法規頁都應有官方全文或官方查詢連結");
+check(futuresLawOfficialPages === 14, "期貨法規應有 14 個頁面提供官方逐條全文");
+check(futuresLawOfficialSources === 17, "期貨法規官方全文來源應為 17 部法規");
+check(futuresLawOfficialArticleCount === 812, "期貨法規官方全文條文總數應為 812 條");
+check(futuresLawArticleKeys.every(function (key) {
+  return (futuresLawArticles[key].official || []).every(function (source) {
+    const articles = source.articles || [];
+    return /law\.moj\.gov\.tw\/LawClass\/LawAll\.aspx\?pcode=/.test(source.url || "") &&
+      articles.length > 0 &&
+      articles.some(function (article) { return article.type === "article" && article.no && article.text; });
+  });
+}), "期貨法規官方全文來源應指向全國法規資料庫並含條文");
+check(futuresLawExternalPages === 6, "期貨法規應有 6 個頁面以自律規範或主管機關連結呈現");
+check(futuresLawExternalLinkCount === 10, "期貨法規自律規範與其他法令連結應為 10 項");
+check(futuresLawArticleKeys.every(function (key) {
+  return (futuresLawArticles[key].external || []).every(function (item) {
+    return /^https:\/\//.test(item.url || "") && item.name && item.summary;
+  });
+}), "期貨法規外部連結應有 https 網址、名稱與摘要");
+check((futuresLawArticles["futures-law-01"].official || []).reduce(function (sum, source) {
+  return sum + (source.articles || []).filter(function (article) { return article.type === "article"; }).length;
+}, 0) === 129, "期貨交易法應有 129 條");
+check((futuresLawArticles["futures-law-19"].official || []).length === 4, "其他期貨制度頁應包含交易所與結算機構四部法規");
+
 
 const formulaSections = [];
 content.subjects.forEach(function (subject) {
@@ -2415,6 +2466,7 @@ console.log("諾貝爾年表：" + nobelRows.length + " 屆、 " + nobelDiagramK
 console.log("學派演進圖：" + evolutionStages.length + " 個階段、 " + evolutionNodes.length + " 個節點、 " + evolutionModelLinkCount + " 個模型連結、 " + evolutionNobelYears.size + " 個諾貝爾里程碑");
 console.log("資料來源：" + content.sources.length);
 console.log("法規條文：" + lawOfficialArticleCount + "（官方 " + lawOfficialSources + " 部；" + lawOfficialPages + " 頁全文、" + lawExternalPages + " 頁連結摘要）");
+console.log("期貨法規條文：" + futuresLawOfficialArticleCount + "（官方 " + futuresLawOfficialSources + " 部；" + futuresLawOfficialPages + " 頁全文、" + futuresLawExternalPages + " 頁連結摘要）");
 console.log("KaTeX 公式：" + formulaSections.length + " 個學習單元（" + formulaTexKeys.length + " 筆資料）");
 console.log("KaTeX 編譯：" + formulaTexCompiled + "/" + formulaTexKeys.length + " 筆公式、" + inlineMathCount + " 個行內公式、" + displayMathCount + " 個區塊公式");
 console.log("投資學公式庫：" + formulaLibraryStats.entries + " 條（" + formulaLibraryStats.categories + " 類）；技術分析指標：" + technicalIndicatorStats.entries + " 條（" + technicalIndicatorStats.categories + " 類）");
@@ -2434,4 +2486,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log("驗證通過：總體經濟學（14 章、61 節）、投資學（16 章、69 個重點）、會計學（23 章、65 個單元）、證券法規（21 章、52 節、1,507 條官方全文）、期貨三科（51 章、51 節）、" + totalChapterDiagrams + " 張章節教學圖（總體 " + totalMacroDiagrams + "、投資 " + totalInvestmentDiagrams + "、會計 " + totalAccountingDiagrams + "；含 " + mermaidNewEntries.length + " 張 Mermaid 新推導圖）、129 個 KaTeX 公式、諾貝爾年表（1969–2026），以及 105–115 年證券四科與期貨三科 7,168 題考古題練習庫結構一致。");
+console.log("驗證通過：總體經濟學（14 章、61 節）、投資學（16 章、69 個重點）、會計學（23 章、65 個單元）、證券法規（21 章、52 節、1,507 條官方全文）、期貨三科（51 章、51 節、812 條官方全文）、" + totalChapterDiagrams + " 張章節教學圖（總體 " + totalMacroDiagrams + "、投資 " + totalInvestmentDiagrams + "、會計 " + totalAccountingDiagrams + "；含 " + mermaidNewEntries.length + " 張 Mermaid 新推導圖）、129 個 KaTeX 公式、諾貝爾年表（1969–2026），以及 105–115 年證券四科與期貨三科 7,168 題考古題練習庫結構一致。");

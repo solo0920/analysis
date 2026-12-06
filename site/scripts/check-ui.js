@@ -89,6 +89,7 @@ const ROUTES = [
   { name: "futures-risk", path: "/#/subject/futures-risk", selector: ".subject-hero", expect: null },
   { name: "futures-derivatives", path: "/#/subject/futures-derivatives", selector: ".subject-hero", expect: null },
   { name: "futures-derivatives-chapter", path: "/#/chapter/futures-derivatives-02", selector: "#section-1", expect: 1 },
+  { name: "futures-law-article", path: "/#/chapter/futures-law-01", selector: ".law-fulltext", expect: 1 },
   { name: "chapter", path: "/#/chapter/macro-10?section=3", selector: "#section-3 .model-diagram", expect: 2 },
   { name: "macro-special", path: "/#/macro/special", selector: "#macro-special", expect: 1 },
   { name: "investment-09-binomial-hedging", path: "/#/chapter/investment-09?section=4", selector: "#section-4", expect: 1 },
