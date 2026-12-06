@@ -1813,6 +1813,58 @@ window.PAST_EXAM_STATS = {
         "count": 0,
         "sessions": {}
       },
+      "futures-law-08": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-law-09": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-law-10": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-law-11": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-law-12": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-law-13": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-law-14": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-law-15": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-law-16": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-law-17": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-law-18": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-law-19": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-law-20": {
+        "count": 0,
+        "sessions": {}
+      },
       "futures-risk-01": {
         "count": 0,
         "sessions": {}
@@ -1841,6 +1893,30 @@ window.PAST_EXAM_STATS = {
         "count": 0,
         "sessions": {}
       },
+      "futures-risk-08": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-risk-09": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-risk-10": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-risk-11": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-risk-12": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-risk-13": {
+        "count": 0,
+        "sessions": {}
+      },
       "futures-derivatives-01": {
         "count": 0,
         "sessions": {}
@@ -1866,6 +1942,50 @@ window.PAST_EXAM_STATS = {
         "sessions": {}
       },
       "futures-derivatives-07": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-derivatives-08": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-derivatives-09": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-derivatives-10": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-derivatives-11": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-derivatives-12": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-derivatives-13": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-derivatives-14": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-derivatives-15": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-derivatives-16": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-derivatives-17": {
+        "count": 0,
+        "sessions": {}
+      },
+      "futures-derivatives-18": {
         "count": 0,
         "sessions": {}
       }

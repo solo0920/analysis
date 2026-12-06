@@ -321,9 +321,9 @@ const lawSections = law.chapters.reduce(function (sum, chapter) { return sum + c
 const futuresLawSections = futuresLaw.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
 const futuresRiskSections = futuresRisk.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
 const futuresDerivativesSections = futuresDerivatives.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
-check(futuresLaw.parts.length === 3 && futuresLaw.chapters.length === 7 && futuresLawSections === 7, "期貨法規與自律規範應為 3 Part、7 章、7 個學習單元");
-check(futuresRisk.parts.length === 3 && futuresRisk.chapters.length === 7 && futuresRiskSections === 7, "衍生性商品之風險管理應為 3 Part、7 章、7 個學習單元");
-check(futuresDerivatives.parts.length === 3 && futuresDerivatives.chapters.length === 7 && futuresDerivativesSections === 7, "期貨、選擇權與其他衍生性商品應為 3 Part、7 章、7 個學習單元");
+check(futuresLaw.parts.length === 3 && futuresLaw.chapters.length === 20 && futuresLawSections === 20, "期貨法規與自律規範應為 3 Part、20 章、20 個學習單元");
+check(futuresRisk.parts.length === 3 && futuresRisk.chapters.length === 13 && futuresRiskSections === 13, "衍生性商品之風險管理應為 3 Part、13 章、13 個學習單元");
+check(futuresDerivatives.parts.length === 3 && futuresDerivatives.chapters.length === 18 && futuresDerivativesSections === 18, "期貨、選擇權與其他衍生性商品應為 3 Part、18 章、18 個學習單元");
 
 check(macro.parts.length === macroSource.parts.length, "總體經濟學 Part 數應與來源一致（" + macroSource.parts.length + "）");
 check(macro.chapters.length === macroSource.chapters.length, "總體經濟學章數應與來源一致（" + macroSource.chapters.length + "）");
@@ -2113,7 +2113,7 @@ Object.keys(lazyPastStats.practice.years || {}).forEach(function (year) {
   check(yearData.questions.length === lazyPastStats.practice.years[year].count, "考古題年度分包題數與統計不一致：" + year);
   check(yearData.questions.every(function (question) { return question.year === Number(year); }), "考古題年度分包混入其他年度：" + year);
 });
-check(Object.keys(lazyPastStats.practice.chapters || {}).length === 95, "延遲載入用考古題統計應涵蓋 95 個章節（新章可為 0 題）");
+check(Object.keys(lazyPastStats.practice.chapters || {}).length === 125, "延遲載入用考古題統計應涵蓋 125 個章節（新章可為 0 題）");
 check(Object.keys(lazyPastStats.written.chapters || {}).length === 55, "延遲載入用考古題統計應涵蓋 55 個申論章節");
 ["macro", "investment", "accounting", "law", "futures-law", "futures-risk", "futures-derivatives"].forEach(function (subject) {
   check(lazyPastStats.practice.subjects[subject] === { macro: 994, investment: 924, accounting: 882, law: 910, "futures-law": 1155, "futures-risk": 1155, "futures-derivatives": 1148 }[subject], "延遲載入用考古題統計科目數錯誤：" + subject);
@@ -2434,4 +2434,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log("驗證通過：總體經濟學（14 章、61 節）、投資學（16 章、69 個重點）、會計學（23 章、65 個單元）、證券法規（21 章、52 節、1,507 條官方全文）、期貨三科（21 章、21 節）、" + totalChapterDiagrams + " 張章節教學圖（總體 " + totalMacroDiagrams + "、投資 " + totalInvestmentDiagrams + "、會計 " + totalAccountingDiagrams + "；含 " + mermaidNewEntries.length + " 張 Mermaid 新推導圖）、129 個 KaTeX 公式、諾貝爾年表（1969–2026），以及 105–115 年證券四科與期貨三科 7,168 題考古題練習庫結構一致。");
+console.log("驗證通過：總體經濟學（14 章、61 節）、投資學（16 章、69 個重點）、會計學（23 章、65 個單元）、證券法規（21 章、52 節、1,507 條官方全文）、期貨三科（51 章、51 節）、" + totalChapterDiagrams + " 張章節教學圖（總體 " + totalMacroDiagrams + "、投資 " + totalInvestmentDiagrams + "、會計 " + totalAccountingDiagrams + "；含 " + mermaidNewEntries.length + " 張 Mermaid 新推導圖）、129 個 KaTeX 公式、諾貝爾年表（1969–2026），以及 105–115 年證券四科與期貨三科 7,168 題考古題練習庫結構一致。");
