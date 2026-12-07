@@ -166,7 +166,7 @@ window.__ASSET_MANIFEST__ = {
   "content-futures-law-articles-futures-law-19.js": "9bbf04fc2d29",
   "content-futures-law-articles-futures-law-20.js": "644276f58585",
   "content-futures-law-articles.js": "8009b5e37533",
-  "content-futures-written-layouts.js": "a561a4da0cad",
+  "content-futures-written-layouts.js": "a95b2f82d989",
   "content-futures.js": "3061c4a367b9",
   "content-investment-formulas.js": "f230ee57b03b",
   "content-investment-technical.js": "76b9462a4c8a",
