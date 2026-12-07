@@ -210,6 +210,7 @@ not_found_handling = "404-page"
 - `#/`：首頁
 - `#/subject/macro`：總體經濟學章節地圖（含學派演進圖 CTA）
 - `#/macro/evolution`：總體經濟學學派演進圖獨立頁
+- `#/macro/formulas`：總體經濟學公式專區（14 章、45 條；依章節順序排列、重複公式只保留第一次出現；每條可連回所屬章節與節次）
 - `#/subject/macro?evolution=1`：舊網址，仍會開啟學派演進圖獨立頁
 - `#/subject/law`：證券交易相關法規與實務章節地圖
 - `#/lab/mermaid`：Mermaid × Pele 圖表總覽（17 張流程／樹狀／推導圖的 SVG／MMD 對照、.mmd 下載與全站風格切換）
@@ -354,6 +355,7 @@ ExamSolutionData[] {
 - **投資學比例公式只有一份**：`window.INVESTMENT_RATIO_FORMULAS` 同時供 `#/investment/formulas` 的「比例分析公式列表」與對應章節使用：`investment-14` 顯示 26 條財務比率，`investment-17` 顯示 6 條風險調整績效與市場時機指標，`investment-04` 的 Sharpe 公式則以 `ratioFormulaId` 引用同一筆資料。每條公式以 `chapterId` 與 `sectionTitle` 綁定章節；修改名稱、公式、LaTeX、說明或綁定位置，公式總表頁與章節頁會同步更新。驗證器會檢查章節／節次是否存在、公式是否重複，以及綁定節次不得另有 `formula` 字串，避免雙來源。比例公式的分數以 `\dfrac` 排版，避免 KaTeX 行內模式把分子、分母縮成 0.7 倍，讓公式文字與表格其他欄位同級。第 17 章第 2 單元已改為九項風險調整指標比較表，公式仍保留在公式總表頁。
 - **選擇權評價優先順序只有一份**：`window.INVESTMENT_OPTION_PRIORITIES` 提供 `#/investment/formulas` 的 7 項準備順序、30 條 KaTeX 公式、54 項變數定義與說明；二項式（含 Put）、Black-Scholes、買賣權平價的公式與變數都從這份資料渲染。
 - **投資學核心公式庫只有一份**：`window.INVESTMENT_FORMULA_LIBRARY` 以 10 類、66 條公式整理貨幣時間價值、投資報酬與風險、投資組合、資產定價、股票評價、債券分析、衍生性商品與 Greeks、風險管理、績效評估與資本結構；每筆有 `latex`、`note`、`priority`、`examSkill`、`variables` 與選填 `chapterId`，公式總表頁與技術分析章節可共用。
+- **總體經濟學公式專區只有一份**：`window.MACRO_FORMULA_LIBRARY` 依第 1–14 章順序整理 45 條公式，涵蓋國民所得會計、古典學派、簡單凱因斯、貨幣與銀行、IS-LM、AD-AS、成長、失業與通膨、開放經濟、金融體系、利率與金融工具；每筆有 `latex`、`note`、`sectionTitle`，以正規化後 TeX 去重，重複公式只保留第一次出現的章節。`#/macro/formulas` 由同一份資料分章渲染，總體經濟學快速導覽最後新增「公式專區」按鈕，靜態 `/subjects/macro/` 與章節頁同步。
 - **技術分析指標只有一份**：`window.INVESTMENT_TECHNICAL_INDICATORS` 以 5 類、50 種指標整理趨勢、動能、波動率與通道、成交量與資金流、支撐壓力與複合指標；每筆有公式、參數、限制、優先級與選填章節連結，供獨立的 `#/investment/technical` 頁面與投資學第十五章使用；公式總表不再重複顯示技術指標。
 - `variables` 與 `parameters` 都是 `[符號, 名稱, 說明]` 陣列；`svg` 為內嵌的 SVG 字串。
 - 模型圖放在 `diagrams-macro*.js`（總體經濟 32 張，含 1 張教學流程圖、1 張 NFIA 觀念圖與 5 張學派模型補充）、`diagrams-investment.js`（投資學 15 張）與 `diagrams-accounting.js`（會計學 9 張）；另有 1 張總體與 4 張投資 Mermaid 推導圖由 `diagrams-mermaid.js` 建立，以「章節 ID#節次索引」對應；同一節次需要多張圖時，可用 `章節 ID#節次索引-序號`，渲染器會依序顯示。`sectionTitle` 由驗證器比對，避免節次搬動後把圖掛錯位置；總體圖只掛總體章節，投資圖只掛投資章節，會計圖只掛會計章節。
@@ -390,7 +392,7 @@ node site/scripts/check-ui.js
 node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 ```
 
-`check-ui.js` 會檢查 16 條路由（首頁、科目、章節、考古題、題庫模糊搜尋、計算／申論題、申論題模糊搜尋、複習題、複習題模糊搜尋、考前猜題、諾貝爾、模型總覽、總經時事）在 390／1280、深淺主題下的 selector、`.katex-error`、水平溢出與 console errors，並以 17 個內容斷言核對 2026 NKPC、已修正的會計例題、泰勒法則、古典學派新章、investment-04／macro-01 的 boxed 公式堆疊，以及四科科目首頁與章節頁的快速章節按鈕數量／active 章號；另檢查搜尋範圍「全部／章節名詞／考古題」的結果類型與 `aria-pressed`，以「跨代利他」檢查小節正文索引與「跨代莉他」錯字模糊搜尋，並檢查點選後跳到 `section-2-sub-1`、標示 `mark.search-highlight` 且仍在視窗內；另以題庫模糊搜尋實測「存續期間」可得到 12 筆結果，並檢查選擇題與計算／申論題切換年度／科目時 `#main` 子節點、搜尋框、篩選列與列表節點不變、沒有 route loader；練習模式另檢查「顯示答案／下一題／上一題」按鈕順序與下一題前進；選擇題另檢查 sidebar 題目列表、搜尋、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換、只有年度／科目兩列、無次別與精確篩選、115 年 252 題；計算／申論題另檢查未搜尋 645 題 sidebar、搜尋結果 sidebar、右側題卡、預設展開參考解答、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換與清除後恢復、只有年度／科目兩列、無次別與精確篩選；複習題另檢查「目前清單／全題庫」搜尋範圍、預設目前清單、全題庫加入一題後可在目前清單搜尋到、移除後恢復；另以「利率」實測選擇題 sidebar 52 筆、計算／申論題 sidebar 95 筆全部顯示，狀態「共 N 筆」等於實際題目數；並檢查兩頁「熱門題型排行」按鈕、題型 chips 依題數遞減、含利率／外匯／通膨、點選利率後清單數等於 chip 題數、全部題型恢復與收起後清除。
+`check-ui.js` 會檢查主要路由（首頁、科目、章節、考古題、題庫模糊搜尋、計算／申論題、申論題模糊搜尋、複習題、複習題模糊搜尋、考前猜題、諾貝爾、模型總覽、總經時事、總經公式專區）在 390／1280、深淺主題下的 selector、`.katex-error`、水平溢出與 console errors，並以 17 個內容斷言核對 2026 NKPC、已修正的會計例題、泰勒法則、古典學派新章、investment-04／macro-01 的 boxed 公式堆疊，以及四科科目首頁與章節頁的快速章節按鈕數量／active 章號；另檢查搜尋範圍「全部／章節名詞／考古題」的結果類型與 `aria-pressed`，以「跨代利他」檢查小節正文索引與「跨代莉他」錯字模糊搜尋，並檢查點選後跳到 `section-2-sub-1`、標示 `mark.search-highlight` 且仍在視窗內；另以題庫模糊搜尋實測「存續期間」可得到 12 筆結果，並檢查選擇題與計算／申論題切換年度／科目時 `#main` 子節點、搜尋框、篩選列與列表節點不變、沒有 route loader；練習模式另檢查「顯示答案／下一題／上一題」按鈕順序與下一題前進；選擇題另檢查 sidebar 題目列表、搜尋、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換、只有年度／科目兩列、無次別與精確篩選、115 年 252 題；計算／申論題另檢查未搜尋 645 題 sidebar、搜尋結果 sidebar、右側題卡、預設展開參考解答、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換與清除後恢復、只有年度／科目兩列、無次別與精確篩選；複習題另檢查「目前清單／全題庫」搜尋範圍、預設目前清單、全題庫加入一題後可在目前清單搜尋到、移除後恢復；另以「利率」實測選擇題 sidebar 52 筆、計算／申論題 sidebar 95 筆全部顯示，狀態「共 N 筆」等於實際題目數；並檢查兩頁「熱門題型排行」按鈕、題型 chips 依題數遞減、含利率／外匯／通膨、點選利率後清單數等於 chip 題數、全部題型恢復與收起後清除。
 
 可用 `--only <route>` 只跑指定路由與其互動檢查，例如 `node site/scripts/check-ui.js --only written-exams`；其他路由的內容、搜尋、申論題 smoke test 不會執行。完整 60 組只在路由／全域版面變更時跑。分級與指令見 [`documents/qa-playbook.md`](../documents/qa-playbook.md)；測試範圍規範見 [`specs/004-targeted-testing/spec.md`](../specs/004-targeted-testing/spec.md)。`--base` 指向正式站時另檢查 404 頁。`check-ui.js` 不在 `verify.sh` 內（GitHub Actions runner 不保證有 Chrome），屬部署前手動檢查；部署後改用 `check-live.sh`。
 
@@ -866,6 +868,8 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 2026-11-19 題庫導向補充 macro／investment：新增 `content-exam-gap-supplements.js`，以既有節次掛載 34 個小節與 151 個名詞條目（淨增 112 張名詞卡），不新增章節、不改變 `chapterId#sectionIndex`。macro 補央行資產負債表與貨幣基數、FOMC／我國央行、操作／中間／最終目標、銀行資產負債表、完整貨幣乘數、泰勒法則／QTM、準備金走廊／QT、通膨類型與國際費雪、Okun 法則與犧牲比率、匯率報價與利率平價、J 曲線／三元悖論、期限結構計算、金融工具地圖、債券應計利息、股票評價與基金 NAV；investment 補算術／幾何報酬、VaR 與最大回撤、CAL 槓桿、SML／CML／Alpha、債券價格與 YTM、期限結構、DDM／P/E／FCFE、除息除權／TDR／融資、期貨基差、避險比率與保證金、可轉債／權證、衍生品風險、ETF／ETN、Sharpe／Treynor／Jensen α。新增 10 張 inline SVG 題庫導向圖（macro 4、investment 6），皆含 `sectionTitle`、`title`、`caption`、`variables`、`parameters`、`note`，macro 另含 KaTeX 模型式；SVG 使用 `viewBox`、`role="img"`、`aria-labelledby`、`title` 與唯一 ID。靜態章節頁新增第一則補充小節摘要。實測 16 個 target 章節在 390px／1280px、深淺主題：0 `.katex-error`、0 頁面水平溢出、0 空圖、axe 0 violations（導覽造成的資源重置不計）；驗證器 159,651 項、失敗 0；全站名詞卡 1,648 張；章節教學圖 59 張（總體 33、投資 19、會計 7）。
 
 2026-10-27 依兩張圖補上 GDP 公式與比較：macro-01 第4節新增「一、實質 GDP（Real GDP）」「二、GDP 平減指數（GDP Deflator）」「三、三個公式比較」「四、證券分析人員考試記憶技巧」4 個子區塊；以 boxed KaTeX 呈現 `RGDP_t=\sum(P_0\times Q_t)`、`D_t=NGDP_t/RGDP_t×100`、`NGDP_t=\sum(P_t\times Q_t)`、`g=(RGDP_t-RGDP_{t-1})/RGDP_{t-1}×100%`，並加入 P0／Qt／NGDPt／RGDPt 名詞卡、三個公式比較表與記憶技巧。實測 macro-01 第4節在 390px／1280px、深淺主題：4 個子區塊、3 個公式區塊、1 張比較表、0 `.katex-error`、0 水平溢出、axe 0 violations；驗證器 157,567 項、失敗 0（3,143 個行內公式）；全站名詞卡 1,536 張。
+
+2026-12-07 總體經濟學新增「公式專區」：`#/macro/formulas` 依第 1–14 章順序整理 45 條 KaTeX 公式，涵蓋國民所得會計、古典學派、簡單凱因斯、貨幣與銀行、IS-LM、AD-AS、成長、失業與通膨、開放經濟、金融體系、利率與金融工具；每條附公式名稱、說明與所屬節次連結，重複公式以正規化 TeX 去重，只保留第一次出現。總體經濟學快速導覽在 15 個章節連結後新增「公式專區」按鈕，靜態 `/subjects/macro/` 與各章靜態頁同步；公式頁另提供 14 章索引，點選後在頁內捲動，不改變 SPA 路由。1280／390、深淺主題：14 章分組、45 列、59 個 KaTeX、0 `.katex-error`、0 頁面水平溢出；驗證器 368,086 項、失敗 0，`check-ui.js` 新增公式頁與快速導覽 active 狀態檢查。
 
 ## 更新流程
 

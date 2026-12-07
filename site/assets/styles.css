@@ -1547,7 +1547,8 @@ a.landing-item:hover {
 }
 
 .subject-quick-nav-home,
-.subject-quick-nav-num {
+.subject-quick-nav-num,
+.subject-quick-nav-formula {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1601,6 +1602,27 @@ a.landing-item:hover {
   color: var(--on-accent);
 }
 
+.subject-quick-nav-formula {
+  padding: 0 12px;
+  border-radius: 999px;
+  color: var(--accent-ink);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.subject-quick-nav-formula:hover,
+.subject-quick-nav-formula:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.subject-quick-nav-formula.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
 .quick-nav-tooltip {
   position: fixed;
   z-index: 350;
@@ -1631,7 +1653,8 @@ a.landing-item:hover {
 }
 
 .subject-quick-nav-home:focus-visible,
-.subject-quick-nav-num:focus-visible {
+.subject-quick-nav-num:focus-visible,
+.subject-quick-nav-formula:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -1824,6 +1847,58 @@ a.landing-item:hover {
 .formula-library-block {
   margin-top: 34px;
   min-width: 0;
+}
+
+.macro-formula-toc {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  margin-top: 22px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.macro-formula-toc-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.macro-formula-toc-link span {
+  flex: 0 0 auto;
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.macro-formula-toc-link small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.macro-formula-toc-link:hover,
+.macro-formula-toc-link:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.macro-formula-table {
+  min-width: 760px;
 }
 
 .formula-library-group {

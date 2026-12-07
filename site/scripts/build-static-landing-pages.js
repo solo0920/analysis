@@ -589,6 +589,12 @@ function writePage(relativePath, html) {
 function subjectQuickNav(subject, slug, activeChapterId) {
   const homeLabel = slug === "law" ? "證券法規首頁" : subject.name + "首頁";
   const homeActive = !activeChapterId;
+  const specialLink = slug === "macro"
+    ? '<a class="subject-quick-nav-num" href="' + rootHref(2, "#/macro/special") + '" data-tooltip="第 15 章 總體經濟特殊情形圖解（補充）" aria-label="第 15 章 總體經濟特殊情形圖解（補充）">15</a>'
+    : "";
+  const formulaLink = slug === "macro"
+    ? '<a class="subject-quick-nav-formula" href="' + rootHref(2, "#/macro/formulas") + '" data-tooltip="總體經濟學公式專區" aria-label="總體經濟學公式專區">公式專區</a>'
+    : "";
   return [
     '<nav class="subject-quick-nav" aria-label="快速切換章節">',
     '  <div class="subject-quick-nav-list">',
@@ -598,6 +604,8 @@ function subjectQuickNav(subject, slug, activeChapterId) {
       const active = chapter.id === activeChapterId;
       return '<a class="subject-quick-nav-num' + (active ? " is-active" : "") + '" href="' + rootHref(2, "#/chapter/" + chapter.id) + '" data-tooltip="' + escapeHtml(chapterLabel) + '" aria-label="' + escapeHtml(chapterLabel) + '"' + (active ? ' aria-current="page"' : "") + ">" + escapeHtml(String(chapter.number || "").padStart(2, "0")) + "</a>";
     }).join(""),
+    specialLink,
+    formulaLink,
     "  </div>",
     "</nav>"
   ].join("");
