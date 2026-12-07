@@ -726,7 +726,7 @@ function pastExamsPage() {
   const faqs = [
     { question: "可以只看答案嗎？", answer: "可以。除了練習模式，也有瀏覽模式；第一次看答案時載入逐選項參考解析，並保留官方答案對照。" },
     { question: "練習紀錄會上傳嗎？", answer: "不會。作答紀錄只存在瀏覽器的 localStorage，不會送到任何伺服器。" },
-    { question: "有計算／申論題嗎？", answer: "有。另收錄 107–115 年 348 題計算／申論題，附完整參考解答與章節出處。" }
+    { question: "有計算／申論題嗎？", answer: "有。另收錄 105–115 年 " + formatNumber(written.total || 0) + " 題計算／申論題，附完整參考解答與章節出處。" }
   ];
   const body = [
     '<section class="landing-hero">',

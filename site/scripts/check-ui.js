@@ -99,6 +99,7 @@ const ROUTES = [
   { name: "written-exams", path: "/#/past-exams/written", selector: ".written-page", expect: null },
   { name: "written-search", path: "/#/past-exams/written", selector: "#written-search-input", expect: 1 },
   { name: "written-exam", path: "/#/past-exams/written?question=107Q3-accounting-written-5", selector: "#written-107Q3-accounting-written-5", expect: 1 },
+  { name: "written-futures", path: "/#/past-exams/written?question=futures-115Q1-futures-risk-written-3", selector: "#written-futures-115Q1-futures-risk-written-3", expect: 1 },
   { name: "review", path: "/#/review", selector: ".review-hero", expect: null },
   { name: "review-search", path: "/#/review", selector: "#review-search-input", expect: 1 },
   { name: "exam-forecast", path: "/#/exam-forecast?subject=accounting", selector: ".forecast-page", expect: null },
@@ -393,6 +394,8 @@ async function checkFuturesChapterScope(send, events, args) {
     if (!chapterReady) problems.push("futures chapter totals missing");
     if (!chapter.totals[0] || chapter.totals[0].href !== "#/past-exams?chapter=futures-law-03") problems.push("futures chapter href " + JSON.stringify(chapter.totals[0] && chapter.totals[0].href));
     if (!chapter.totals[0] || chapter.totals[0].text.indexOf("163") === -1) problems.push("futures chapter count " + JSON.stringify(chapter.totals[0] && chapter.totals[0].text));
+    if (!chapter.totals[1] || chapter.totals[1].href !== "#/past-exams/written?chapter=futures-law-03") problems.push("futures chapter written href " + JSON.stringify(chapter.totals[1] && chapter.totals[1].href));
+    if (!chapter.totals[1] || chapter.totals[1].text.indexOf("1") === -1) problems.push("futures chapter written count " + JSON.stringify(chapter.totals[1] && chapter.totals[1].text));
     if (chapter.note.indexOf("105–115") === -1) problems.push("futures chapter year range " + chapter.note);
     if (!chapter.related) problems.push("futures chapter related questions missing");
     if (chapter.overflow > 1) problems.push("chapter overflow " + chapter.overflow);
@@ -414,12 +417,16 @@ async function checkFuturesChapterScope(send, events, args) {
     const subject = await evaluate(send, `(() => ({
       total: document.querySelector("#subject-exam-sources .chapter-exam-total"),
       href: document.querySelector("#subject-exam-sources .chapter-exam-total") ? document.querySelector("#subject-exam-sources .chapter-exam-total").getAttribute("href") : "",
+      written: document.querySelectorAll("#subject-exam-sources .chapter-exam-total")[1] ? document.querySelectorAll("#subject-exam-sources .chapter-exam-total")[1].textContent.trim() : "",
+      writtenHref: document.querySelectorAll("#subject-exam-sources .chapter-exam-total")[1] ? document.querySelectorAll("#subject-exam-sources .chapter-exam-total")[1].getAttribute("href") : "",
       text: document.querySelector("#subject-exam-sources") ? document.querySelector("#subject-exam-sources").textContent.replace(/\\s+/g, " ").trim() : "",
       overflow: document.documentElement.scrollWidth - window.innerWidth
     }))()`);
     if (!subjectReady) problems.push("futures subject exam block missing");
     if (subject.href !== "#/past-exams?year=all&exam=futures&subject=futures-risk") problems.push("futures subject href " + subject.href);
     if (subject.text.indexOf("1155") === -1 || subject.text.indexOf("第11章 權益商品風險計算") === -1) problems.push("futures subject exam text incomplete");
+    if (subject.written.indexOf("99") === -1) problems.push("futures subject written count " + JSON.stringify(subject.written));
+    if (subject.writtenHref !== "#/past-exams/written?subject=futures-risk") problems.push("futures subject written href " + subject.writtenHref);
     if (subject.overflow > 1) problems.push("subject overflow " + subject.overflow);
 
     if (problems.length) failures += 1;
@@ -793,8 +800,8 @@ async function checkChapterExamScope(send, events, args) {
       if (!allReady) problems.push("clear scope not ready");
       if (allCount.hash !== "#/past-exams/written") problems.push("clear hash " + allCount.hash);
       if (allCount.scope) problems.push("scope still visible after clear");
-      if (allCount.subjectChips < 4) problems.push("written subject filters missing");
-      if (allCount.count !== 348) problems.push("written all count " + allCount.count);
+      if (allCount.subjectChips < 7) problems.push("written subject filters missing");
+      if (allCount.count !== 645) problems.push("written all count " + allCount.count);
       if (allCount.saved !== JSON.stringify({ year: 113, subject: "accounting" })) problems.push("saved filters changed after clear " + allCount.saved);
     }
 
@@ -1184,7 +1191,7 @@ async function checkWrittenSearchSidebar(send, events, args) {
     if (initial.sessionControls) problems.push("session controls " + initial.sessionControls);
     if (initial.filterLabels !== "年度|科目") problems.push("filter labels " + initial.filterLabels);
     if (initial.exactSearch) problems.push("exact search controls " + initial.exactSearch);
-    if (initial.resultCount < 300) problems.push("question count " + initial.resultCount);
+    if (initial.resultCount !== 645) problems.push("question count " + initial.resultCount);
     if (initial.activeCount !== 1) problems.push("active question count " + initial.activeCount);
     if (initial.title) problems.push("sidebar title still present " + initial.title);
     if (!/^\d+\/\d+$/.test(initial.status)) problems.push("sidebar status " + initial.status);
@@ -2107,7 +2114,7 @@ async function checkExamTopicRanking(send, events, args, names) {
   let failures = 0;
   const configs = [
     { name: "past", route: "/#/past-exams", toggle: "[data-practice-topics-toggle]", prefix: "practice", list: "#past-exam-search-results [data-past-open]", summary: "#past-exam-filter-summary", total: 462 },
-    { name: "written", route: "/#/past-exams/written", toggle: "[data-written-topics-toggle]", prefix: "written", list: "#written-search-results [data-written-open]", summary: "#written-filter-summary", total: 348 }
+    { name: "written", route: "/#/past-exams/written", toggle: "[data-written-topics-toggle]", prefix: "written", list: "#written-search-results [data-written-open]", summary: "#written-filter-summary", total: 645 }
   ].filter(function (config) {
     return !names || names.indexOf(config.name) !== -1;
   });

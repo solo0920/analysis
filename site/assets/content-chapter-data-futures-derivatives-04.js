@@ -1847,17 +1847,22 @@ window.CHAPTER_DATA["futures-derivatives-04"] = {
 },
   written: {
   "meta": {
-    "title": "證券投資分析人員 107–115 年計算與申論題",
-    "updated": "2026-10-23",
-    "sessionCount": 29,
-    "questionCount": 348,
+    "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
+    "updated": "2026-12-07",
+    "sessionCount": 62,
+    "questionCount": 645,
     "subjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ],
     "years": [
+      105,
+      106,
       107,
       108,
       109,
@@ -1868,11 +1873,90 @@ window.CHAPTER_DATA["futures-derivatives-04"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 107–115 年、29 次考試、四個專業科目共 348 題計算與申論題；全部提供本站參考解答，並逐題檢核是否完整回答題幹子題。",
-    "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。",
-    "answerReview": "348 題已逐題檢核；套用 72 題補強（法規 27、投資學 10、會計 15、總經 20），其餘維持原解答。"
+    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
+    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-109Q2-futures-derivatives-written-2",
+      "sessionId": "futures-109Q2",
+      "year": 109,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 2,
+      "stem": "假設買賣權平價公式成立，若標的資產價格為 40 元，無風險利率為 3.5%（e-0.035=0.9656），則一年期相同標的資產、執行價為 38 元的歐式買權和歐式賣權之價值： (1)何者較高？（2 分） (2)相差多少元？（8 分）",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "kind": "計算題",
+      "answer": [
+        "由 Put-Call Parity \\(C-P=S_0-Ke^{-rT}=40-38e^{-0.035}=40-38(0.9656)=40-36.6928=3.3072\\)。因為 \\(C-P>0\\)，買權價值高於賣權。",
+        "買權比賣權高 \\(3.3072\\) 元，約 \\(3.31\\) 元；若契約單位為 1,000 股，每口差 \\(3{,}307.2\\) 元。"
+      ],
+      "answerType": "reference",
+      "note": "本站參考解答（非官方）"
+    },
+    {
+      "id": "futures-113Q1-futures-derivatives-written-2",
+      "sessionId": "futures-113Q1",
+      "year": 113,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 2,
+      "stem": "歐式買賣權平價(Put-Call Parity)公式如下 Co (K) − Po (K) = S0 − K(1 + r)−T (1)請定義上述Co、Po、r、S0、K與 T 等六個符號定義(每個 0.5 分，共 3 分) (2)請運用無套利觀點，建構合適的投資組合證明歐式買賣權平價公式 (7 分)",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "kind": "計算題",
+      "answer": [
+        "符號定義：\\(C_0(K)\\) 為今日履約價 \\(K\\) 的歐式買權價格；\\(P_0(K)\\) 為同條件歐式賣權價格；\\(r\\) 為無風險利率（與 \\((1+r)^{-T}\\) 同一計息基礎）；\\(S_0\\) 為標的股票今日價格；\\(K\\) 為履約價格；\\(T\\) 為距到期時間（年）。",
+        "無套利證明：建立 A、B 兩組合。A＝買進 1 口歐式買權＋存入現金 \\(K(1+r)^{-T}\\)；B＝買進 1 口歐式賣權＋買進 1 股股票。到期時 A 的價值 \\(=\\max(S_T-K,0)+K=\\max(S_T,K)\\)；B 的價值 \\(=\\max(K-S_T,0)+S_T=\\max(S_T,K)\\)。",
+        "兩組合到期價值完全相同，故今日成本應相同：\\(C_0+K(1+r)^{-T}=P_0+S_0\\)，移項即 \\(C_0-P_0=S_0-K(1+r)^{-T}\\)。此證明假設歐式選擇權、無股利、無交易成本與稅、無套利、利率固定且可自由借貸；若有股利，將 \\(S_0\\) 換成 \\(S_0-\\text{股利現值}\\)。"
+      ],
+      "answerType": "reference",
+      "note": "本站參考解答（非官方）"
+    },
+    {
+      "id": "futures-114Q1-futures-derivatives-written-3",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 3,
+      "stem": "歐式買賣權平價(Put-Call Parity)公式如下： Co (K) − Po (K) = S0 − K(1 + r)−T (1)請定義上述Co、Po、r、S0、K與 T 等六個符號定義。(每個 0.5 分，共 3 分) (2)請運用無套利觀點，建構合適的投資組合證明歐式買賣權平價公式。 (7 分)",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "kind": "計算題",
+      "answer": [
+        "符號定義：\\(C_0(K)\\) 為歐式買權今日價格；\\(P_0(K)\\) 為歐式賣權今日價格；\\(r\\) 為無風險利率；\\(S_0\\) 為標的股票今日價格；\\(K\\) 為履約價格；\\(T\\) 為距到期時間（年），\\((1+r)^{-T}\\) 為折現因子。",
+        "建立 A、B 兩組合：A＝買進歐式買權＋現金 \\(K(1+r)^{-T}\\)；B＝買進歐式賣權＋1 股股票。到期時 A＝\\(\\max(S_T-K,0)+K=\\max(S_T,K)\\)；B＝\\(\\max(K-S_T,0)+S_T=\\max(S_T,K)\\)。兩者到期價值相同，故今日成本相同：\\(C_0+K(1+r)^{-T}=P_0+S_0\\)。",
+        "移項得 \\(C_0-P_0=S_0-K(1+r)^{-T}\\)。此證明假設歐式選擇權、無股利、無交易成本與稅、無套利、利率固定且可自由借貸；若有股利，將 \\(S_0\\) 換成 \\(S_0-\\text{股利現值}\\)，即得含股利的平價關係。"
+      ],
+      "answerType": "reference",
+      "note": "本站參考解答（非官方）"
+    },
+    {
+      "id": "futures-114Q3-futures-derivatives-written-3",
+      "sessionId": "futures-114Q3",
+      "year": 114,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 3,
+      "stem": "假設買賣權平價公式成立，若標的資產價格為 100 元，無風險利率為 3.5% (e-0.035=0.9656)，則一年期執行價格為 98 元的歐式買權較相同條件之歐式賣權價值高或低多少元？（10 分）",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "kind": "計算題",
+      "answer": [
+        "由 Put-Call Parity \\(C-P=S_0-Ke^{-rT}=100-98\\times0.9656=100-94.6288=5.3712\\)。",
+        "故歐式買權比歐式賣權高 \\(5.3712\\) 元；若契約單位為 1,000 股，則每口差 \\(5{,}371.2\\) 元。"
+      ],
+      "answerType": "reference",
+      "note": "本站參考解答（非官方）"
+    }
+  ]
 },
   solutions: []
 };

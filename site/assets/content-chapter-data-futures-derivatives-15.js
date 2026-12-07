@@ -1287,17 +1287,22 @@ window.CHAPTER_DATA["futures-derivatives-15"] = {
 },
   written: {
   "meta": {
-    "title": "證券投資分析人員 107–115 年計算與申論題",
-    "updated": "2026-10-23",
-    "sessionCount": 29,
-    "questionCount": 348,
+    "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
+    "updated": "2026-12-07",
+    "sessionCount": 62,
+    "questionCount": 645,
     "subjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ],
     "years": [
+      105,
+      106,
       107,
       108,
       109,
@@ -1308,9 +1313,9 @@ window.CHAPTER_DATA["futures-derivatives-15"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 107–115 年、29 次考試、四個專業科目共 348 題計算與申論題；全部提供本站參考解答，並逐題檢核是否完整回答題幹子題。",
-    "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。",
-    "answerReview": "348 題已逐題檢核；套用 72 題補強（法規 27、投資學 10、會計 15、總經 20），其餘維持原解答。"
+    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
+    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": []
 },

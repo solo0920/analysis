@@ -1821,11 +1821,11 @@ const writtenMeta = pastWritten.meta || {};
 const writtenSessionMap = {};
 const writtenIds = new Set();
 const writtenGroupCounts = {};
-check(writtenQuestions.length === 348, "計算／申論題應有 348 題（目前 " + writtenQuestions.length + " 題）");
-check(writtenMeta.sessionCount === 29, "計算／申論題 meta.sessionCount 應為 29");
-check(writtenMeta.questionCount === 348, "計算／申論題 meta.questionCount 應為 348");
+check(writtenQuestions.length === 645, "計算／申論題應有 645 題（目前 " + writtenQuestions.length + " 題）");
+check(writtenMeta.sessionCount === 62, "計算／申論題 meta.sessionCount 應為 62");
+check(writtenMeta.questionCount === 645, "計算／申論題 meta.questionCount 應為 645");
 check(typeof writtenMeta.answerReview === "string" && writtenMeta.answerReview.length > 20, "計算／申論題 meta.answerReview 應記錄逐題檢核結果");
-check(JSON.stringify(writtenMeta.years) === JSON.stringify([107, 108, 109, 110, 111, 112, 113, 114, 115]), "計算／申論題年度應為 107–115");
+check(JSON.stringify(writtenMeta.years) === JSON.stringify([105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115]), "計算／申論題年度應為 105–115");
 writtenQuestions.forEach(function (question) {
   check(Boolean(question) && typeof question === "object", "計算／申論題資料格式錯誤");
   if (!question) {
@@ -1836,7 +1836,7 @@ writtenQuestions.forEach(function (question) {
   writtenIds.add(question.id);
   const session = pastExamSessionMap[question.sessionId];
   check(Boolean(session), "計算／申論題參照不存在的考試次別：" + question.sessionId);
-  check(pastExamSecuritiesSubjectIds.indexOf(question.subject) !== -1, "計算／申論題科目錯誤：" + question.id);
+  check(pastExamSubjectIds.indexOf(question.subject) !== -1, "計算／申論題科目錯誤：" + question.id);
   check(Number.isInteger(question.number) && question.number >= 1 && question.number <= 3, "計算／申論題題號錯誤：" + question.id);
   check(typeof question.stem === "string" && question.stem.trim().length > 0, "計算／申論題題幹為空：" + question.id);
   check(Array.isArray(question.answer) && question.answer.length > 0 && question.answer.every(function (text) { return typeof text === "string" && text.trim().length > 0; }), "計算／申論題缺少參考解答：" + question.id);
@@ -1854,12 +1854,22 @@ writtenQuestions.forEach(function (question) {
   writtenGroupCounts[groupKey] = (writtenGroupCounts[groupKey] || 0) + 1;
 });
 pastExamSessions.forEach(function (session) {
-  if (session.examType === "futures") {
-    return;
-  }
   const sessionId = session.id;
-  pastExamSecuritiesSubjectIds.forEach(function (subjectId) {
+  const subjectIds = session.examType === "futures" ? pastExamFuturesSubjectIds : pastExamSecuritiesSubjectIds;
+  subjectIds.forEach(function (subjectId) {
     check(writtenGroupCounts[sessionId + "|" + subjectId] === 3, "計算／申論題每科每次應有 3 題：" + sessionId + " / " + subjectId);
+  });
+});
+const futuresWrittenQuestions = writtenQuestions.filter(function (question) {
+  return String(question.id).indexOf("futures-") === 0;
+});
+check(futuresWrittenQuestions.length === 297, "期貨三科計算／申論題應有 297 題（目前 " + futuresWrittenQuestions.length + " 題）");
+futuresWrittenQuestions.forEach(function (question) {
+  check(!unicodeMathPattern.test(question.stem), "期貨申論題題幹不應使用 Unicode 數學字元：" + question.id);
+  check(question.note === "本站參考解答（非官方）", "期貨申論題缺少參考解答標示：" + question.id);
+  question.answer.forEach(function (text) {
+    check(text.trim().length >= 30, "期貨申論題參考解答段落過短：" + question.id);
+    checkRenderedMath(text, "期貨申論題參考解答：" + question.id);
   });
 });
 
@@ -1962,7 +1972,7 @@ Object.keys(solutionExpectedByYear).forEach(function (year) {
   const stats = solutionBatchStats[year] || { sections: 0, examples: 0 };
   check(stats.sections === expected.sections, year + " 年解題資料應有 " + expected.sections + " 個章節／節次（目前 " + stats.sections + " 個）");
   check(stats.examples === expected.examples, year + " 年解題資料應有 " + expected.examples + " 個例題（目前 " + stats.examples + " 個）");
-  const yearWritten = writtenQuestions.filter(function (question) { return question.year === Number(year); });
+  const yearWritten = writtenQuestions.filter(function (question) { return question.year === Number(year) && String(question.id).indexOf("futures-") !== 0; });
   check(yearWritten.length === expected.written, year + " 年計算／申論題應有 " + expected.written + " 題（目前 " + yearWritten.length + " 題）");
   yearWritten.forEach(function (question) {
     check(solutionQuestionIds.has(question.id), year + " 年計算／申論題未收錄解題：" + question.id);
@@ -2171,7 +2181,7 @@ pastExamQuestions.forEach(function (question) {
 
 const lazyPastStats = loaded.pastExamStats || { practice: { total: 0, subjects: {}, chapters: {} }, written: { total: 0, subjects: {}, chapters: {} } };
 check(lazyPastStats.practice.total === 7168, "延遲載入用考古題統計的選擇題總數應為 7168");
-check(lazyPastStats.written.total === 348, "延遲載入用考古題統計的計算／申論總數應為 348");
+check(lazyPastStats.written.total === 645, "延遲載入用考古題統計的計算／申論總數應為 645");
 check(lazyPastStats.practice.latestYear === 115, "延遲載入用考古題統計最新年度應為 115");
 check(Object.keys(lazyPastStats.practice.years || {}).length === 11, "延遲載入用考古題統計應涵蓋 11 個年度");
 Object.keys(lazyPastStats.practice.years || {}).forEach(function (year) {
@@ -2184,12 +2194,15 @@ Object.keys(lazyPastStats.practice.years || {}).forEach(function (year) {
   check(yearData.questions.every(function (question) { return question.year === Number(year); }), "考古題年度分包混入其他年度：" + year);
 });
 check(Object.keys(lazyPastStats.practice.chapters || {}).length === 125, "延遲載入用考古題統計應涵蓋 125 個章節（新章可為 0 題）");
-check(Object.keys(lazyPastStats.written.chapters || {}).length === 55, "延遲載入用考古題統計應涵蓋 55 個申論章節");
+check(Object.keys(lazyPastStats.written.chapters || {}).length === 92, "延遲載入用考古題統計應涵蓋 92 個申論章節");
 ["macro", "investment", "accounting", "law", "futures-law", "futures-risk", "futures-derivatives"].forEach(function (subject) {
   check(lazyPastStats.practice.subjects[subject] === { macro: 994, investment: 924, accounting: 882, law: 910, "futures-law": 1155, "futures-risk": 1155, "futures-derivatives": 1148 }[subject], "延遲載入用考古題統計科目數錯誤：" + subject);
 });
 ["macro", "investment", "accounting", "law"].forEach(function (subject) {
   check(lazyPastStats.written.subjects[subject] === 87, "延遲載入用申論題統計科目數錯誤：" + subject);
+});
+["futures-law", "futures-risk", "futures-derivatives"].forEach(function (subject) {
+  check(lazyPastStats.written.subjects[subject] === 99, "延遲載入用期貨申論題統計科目數錯誤：" + subject);
 });
 
 allChapters.forEach(function (chapter) {
@@ -2489,9 +2502,9 @@ console.log("期貨法規條文：" + futuresLawOfficialArticleCount + "（官�
 console.log("KaTeX 公式：" + formulaSections.length + " 個學習單元（" + formulaTexKeys.length + " 筆資料）");
 console.log("KaTeX 編譯：" + formulaTexCompiled + "/" + formulaTexKeys.length + " 筆公式、" + inlineMathCount + " 個行內公式、" + displayMathCount + " 個區塊公式");
 console.log("投資學公式庫：" + formulaLibraryStats.entries + " 條（" + formulaLibraryStats.categories + " 類）；技術分析指標：" + technicalIndicatorStats.entries + " 條（" + technicalIndicatorStats.categories + " 類）");
-console.log("考古題：" + pastExamSessions.length + " 次、 " + pastExamQuestions.length + " 題（107–115 年）");
+console.log("考古題：" + pastExamSessions.length + " 次、 " + pastExamQuestions.length + " 題（證券 107–115 年、期貨 105–115 年）");
 console.log("選擇題逐選項解析：" + pastExamExplanationIds.length + " 題");
-console.log("計算／申論題：" + writtenQuestions.length + " 題（107–115 年）");
+console.log("計算／申論題：" + writtenQuestions.length + " 題（證券 107–115 年、期貨 105–115 年）");
 console.log("總經時事：" + currentEvents.length + " 個主題");
 console.log("考前猜題：" + forecastIds.size + " 題組（總體 " + forecastSubjectCounts.macro + "、投資 " + forecastSubjectCounts.investment + "、會計 " + forecastSubjectCounts.accounting + "、法規 " + forecastSubjectCounts.law + "）；" + forecastPartAnswerIds.size + " 部分（基礎 " + forecastPartLevelCounts["基礎"] + "、進階 " + forecastPartLevelCounts["進階"] + "；多部分 " + forecastSeriesLevelCounts["多層"] + " 組）");
 console.log("考前猜題完整解答：" + forecastAnswerIds.length + " 個部分；整合公式 " + forecastFormulaCount + " 條");

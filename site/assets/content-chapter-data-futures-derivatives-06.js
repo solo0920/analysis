@@ -1399,17 +1399,22 @@ window.CHAPTER_DATA["futures-derivatives-06"] = {
 },
   written: {
   "meta": {
-    "title": "證券投資分析人員 107–115 年計算與申論題",
-    "updated": "2026-10-23",
-    "sessionCount": 29,
-    "questionCount": 348,
+    "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
+    "updated": "2026-12-07",
+    "sessionCount": 62,
+    "questionCount": 645,
     "subjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ],
     "years": [
+      105,
+      106,
       107,
       108,
       109,
@@ -1420,11 +1425,32 @@ window.CHAPTER_DATA["futures-derivatives-06"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 107–115 年、29 次考試、四個專業科目共 348 題計算與申論題；全部提供本站參考解答，並逐題檢核是否完整回答題幹子題。",
-    "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。",
-    "answerReview": "348 題已逐題檢核；套用 72 題補強（法規 27、投資學 10、會計 15、總經 20），其餘維持原解答。"
+    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
+    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-111Q1-futures-derivatives-written-1",
+      "sessionId": "futures-111Q1",
+      "year": 111,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 1,
+      "stem": "人工智慧 (AI) 與機器學習 (ML) 在金融上的應用越來越多，請簡述 (10 分)： (1)列舉兩項 AI 或 ML 可能帶來的風險 (2)列舉兩項 AI 或 ML 在期貨選擇權的應用",
+      "sourceIds": [
+        "futures-derivatives-06"
+      ],
+      "kind": "申論題",
+      "answer": [
+        "（1）AI／ML 的兩項主要風險：第一是模型風險與過度配適（overfitting）。金融市場具有非平穩性，模型若只學到歷史樣本的雜訊，回測績效會明顯優於實盤；深度學習的黑箱特性也使風險來源難以解釋與問責。第二是資料與系統性風險：資料偏差、缺失、前視偏誤或對抗性攻擊會誤導模型，且當多數機構採用相似策略時，可能造成擁擠交易、閃崩與順循環去槓桿。",
+        "（2）在期貨與選擇權的兩項應用：第一是交易執行與價格預測，例如以 ML 預測短期報酬、波動率或買賣壓力，用於演算法下單、最佳執行、做市報價與高頻交易。第二是風險管理與評價，例如以 AI 估計 VaR／壓力測試、即時監控保證金與流動性、配適選擇權隱含波動率曲面，以及動態調整 Delta 避險比率。",
+        "使用時應搭配模型治理：獨立驗證、可解釋性工具、人工覆核、壓力測試與緊急停止機制；AI 只能是輔助決策，不能取代風險限額與法遵。"
+      ],
+      "answerType": "reference",
+      "note": "本站參考解答（非官方）"
+    }
+  ]
 },
   solutions: []
 };

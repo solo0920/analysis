@@ -5804,7 +5804,7 @@
       '    <div class="chapter-exam-totals">',
       '      <a class="chapter-exam-total" href="' + escapeHtml(choiceHref) + '" title="在考古題練習庫查看本科 ' + choiceCount + ' 題選擇題" aria-label="在考古題練習庫查看本科 ' + choiceCount + ' 題選擇題"><strong>' + choiceCount + '</strong><span>選擇題 · ' + yearRange + ' <span class="chapter-exam-total-arrow" aria-hidden="true">→</span></span></a>',
       writtenCount
-        ? '      <a class="chapter-exam-total" href="' + escapeHtml(writtenHref) + '" title="在考古題練習庫查看本科 ' + writtenCount + ' 題申論／計算題" aria-label="在考古題練習庫查看本科 ' + writtenCount + ' 題申論／計算題"><strong>' + writtenCount + '</strong><span>申論題 · 107–115 <span class="chapter-exam-total-arrow" aria-hidden="true">→</span></span></a>'
+        ? '      <a class="chapter-exam-total" href="' + escapeHtml(writtenHref) + '" title="在考古題練習庫查看本科 ' + writtenCount + ' 題申論／計算題" aria-label="在考古題練習庫查看本科 ' + writtenCount + ' 題申論／計算題"><strong>' + writtenCount + '</strong><span>申論題 · ' + yearRange + ' <span class="chapter-exam-total-arrow" aria-hidden="true">→</span></span></a>'
         : "",
       "    </div>",
       "  </div>",
@@ -8310,7 +8310,7 @@
           return "<tr><td>" + escapeHtml(row.name) + "</td><td>" + row.chapters + "</td><td>" + row.mcq + "</td><td>" + row.written + "</td><td>" + row.forecast + "</td></tr>";
         }).join(""),
         "</tbody></table></div>",
-        '    <p class="forecast-count-note">證券四科 3,710 題選擇題均有逐選項解析，全站 7,168 題選擇題均可查看解析；348 題計算／申論均有參考解答；125 個章節均有名詞、重點與考古題出處。四科考前猜題合計 ' + totalQuestions + ' 題組、' + totalParts + ' 個部分。</p>',
+        '    <p class="forecast-count-note">證券四科 3,710 題選擇題均有逐選項解析，全站 7,168 題選擇題均可查看解析；645 題計算／申論均有參考解答；125 個章節均有名詞、重點與考古題出處。四科考前猜題合計 ' + totalQuestions + ' 題組、' + totalParts + ' 個部分。</p>',
         "  </section>"
       ].join("") : "",
       visibleSubjects.map(function (subject) {
@@ -8415,7 +8415,10 @@
     law: "證券法規",
     investment: "投資學",
     accounting: "會計",
-    macro: "總體"
+    macro: "總體",
+    "futures-law": "期貨法規",
+    "futures-risk": "風險管理",
+    "futures-derivatives": "期貨選擇權"
   };
 
   function writtenSessionEntry(question) {
@@ -8448,7 +8451,7 @@
   }
 
   function writtenSubjectList() {
-    const order = ["law", "investment", "accounting", "macro"];
+    const order = ["law", "investment", "accounting", "macro", "futures-law", "futures-risk", "futures-derivatives"];
     const ids = [];
     writtenQuestions.forEach(function (question) {
       if (ids.indexOf(question.subject) === -1) {
@@ -9507,7 +9510,7 @@
       '      <aside class="past-exam-stats" aria-label="計算與申論題規模">',
       '        <div class="past-exam-stat"><strong>' + writtenQuestions.length + '</strong><span>題</span></div>',
       '        <div class="past-exam-stat"><strong>' + new Set(writtenQuestions.map(function (q) { return q.sessionId; })).size + '</strong><span>考試次別</span></div>',
-      '        <div class="past-exam-stat"><strong>4</strong><span>專業科目</span></div>',
+      '        <div class="past-exam-stat"><strong>' + new Set(writtenQuestions.map(function (q) { return q.subject; })).size + '</strong><span>專業科目</span></div>',
       '        <div class="past-exam-stat"><strong>' + (years.length ? years[0] + "–" + years[years.length - 1] : "") + '</strong><span>年度</span></div>',
       '      </aside>',
       '      <div class="past-exam-hero-actions">',
@@ -9530,7 +9533,7 @@
       '      <div id="written-search-detail" aria-live="polite"></div>',
       "    </div>",
       "  </div>",
-      '  <div class="notice"><strong>解答說明：</strong>申論與計算題沒有官方公告解答；題卡均標示「參考解答」，107–115 年 348 題均已提供完整參考解答；若與補習班、教材或官方答案不同，請以官方與正式教材為準。</div>',
+      '  <div class="notice"><strong>解答說明：</strong>申論與計算題沒有官方公告解答；題卡均標示「參考解答」，' + (years.length ? years[0] + "–" + years[years.length - 1] : "105–115") + ' 年 ' + writtenQuestions.length + ' 題均已提供完整參考解答；若與補習班、教材或官方答案不同，請以官方與正式教材為準。</div>',
       '</div>'
     ].join("");
   }
@@ -10322,7 +10325,7 @@
     },
     {
       question: "有考古題與完整解答嗎？",
-      answer: "有。收錄證券投資分析人員 107–115 年 29 次、3,710 題選擇題，以及期貨交易分析人員 105–115 年 33 次、3,458 題選擇題；合計 7,168 題，並含 348 題計算／申論題。選擇題均提供官方答案對照與逐選項參考解析（本站整理，非官方）。"
+      answer: "有。收錄證券投資分析人員 107–115 年 29 次、3,710 題選擇題，以及期貨交易分析人員 105–115 年 33 次、3,458 題選擇題；合計 7,168 題，並含 645 題計算／申論題。選擇題均提供官方答案對照與逐選項參考解析（本站整理，非官方）。"
     },
     {
       question: "公式與法規如何呈現？",
@@ -11608,7 +11611,7 @@
       "      <li>證券四科的來源目錄不同：總體經濟學使用 <code>gross_economics_contents.md</code>（第 11–13 章為金融市場）；投資學使用 <code>investment_contents.md</code>；會計學章節使用 <code>accounting_toc.md</code>、財務分析圖表使用 <code>accounting_contents.md</code>；證券法規使用 <code>securities_law_contents.md</code>。期貨三科依期貨交易分析人員測驗範圍整理；不以其中一科的章節補另一科。</li>",
       "      <li>依投資學來源目錄，章號由第十一章直接跳到第十三章；本站保留原始編號，不自行補章。</li>",
       "      <li>總體經濟學另設「模型總覽」（#/models/macro），依 13 章集中 33 張章節圖（含 1 張國民所得流程圖、1 張 NFIA 觀念圖、1 張 MMD 總體模型地圖、5 張學派模型補充與 4 張題庫導向圖）；「歷年諾貝爾經濟學獎」（#/nobel）則以 17 張模型模組呈現 58 屆資料，每組左右 1:1 排列屆別資料、模型圖與變數／參數，兩頁共用同一份模型資料。</li>",
-      "      <li>「考古題練習庫」（#/past-exams）收錄證券四科 107–115 年 3,710 題與期貨三科 105–115 年 3,458 題選擇題；可依考試、年度與科目篩選，先作答再看答案。練習紀錄只存在瀏覽器，換裝置不會同步；申論題與計算題請點原始試題連結。</li>",
+      "      <li>「考古題練習庫」（#/past-exams）收錄證券四科 107–115 年 3,710 題與期貨三科 105–115 年 3,458 題選擇題；可依考試、年度與科目篩選，先作答再看答案。練習紀錄只存在瀏覽器，換裝置不會同步；申論題與計算題可在「計算／申論題」頁練習。</li>",
       "      <li>名詞與公式以臺灣官方網站（主計總處、中央銀行、金管會、證交所、期交所等）與繁體中文公開資料交叉核對。</li>",
       "      <li>同一公式若在不同來源有不同符號定義，應先確認假設與適用條件，再以官方或正式教材為準。</li>",
       "      <li>可將同一節內容交給 ChatGPT、Gemini 或 Claude 做獨立比較，特別檢查定義、公式符號、適用條件與數值例子；跨模型一致不代表一定正確，仍要回到原始來源。</li>",
@@ -11780,7 +11783,7 @@
       return chapterLabel(chapter) + " " + chapter.title + "：" + chapter.subjectName + "的名詞、考試重點、公式與考古題。";
     }
     if (parts[0] === "past-exams" && parts[1] === "written") {
-      return "107–115 年 348 題計算／申論題，附完整參考解答、章節出處與題意檢核。";
+      return "105–115 年 645 題計算／申論題，附完整參考解答、章節出處與題意檢核。";
     }
     if (parts[0] === "past-exams") {
       return "105–115 年 62 次、7,168 題選擇題（證券四科與期貨三科），逐選項解析、官方答案對照與考試／年度／科目篩選。";

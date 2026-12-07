@@ -3477,17 +3477,22 @@ window.CHAPTER_DATA["futures-derivatives-11"] = {
 },
   written: {
   "meta": {
-    "title": "證券投資分析人員 107–115 年計算與申論題",
-    "updated": "2026-10-23",
-    "sessionCount": 29,
-    "questionCount": 348,
+    "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
+    "updated": "2026-12-07",
+    "sessionCount": 62,
+    "questionCount": 645,
     "subjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ],
     "years": [
+      105,
+      106,
       107,
       108,
       109,
@@ -3498,11 +3503,31 @@ window.CHAPTER_DATA["futures-derivatives-11"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 107–115 年、29 次考試、四個專業科目共 348 題計算與申論題；全部提供本站參考解答，並逐題檢核是否完整回答題幹子題。",
-    "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。",
-    "answerReview": "348 題已逐題檢核；套用 72 題補強（法規 27、投資學 10、會計 15、總經 20），其餘維持原解答。"
+    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
+    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-112Q2-futures-derivatives-written-2",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 2,
+      "stem": "假設一年有 252 個交易日，股票的每日波動率=2.5%，則年波動率為？",
+      "sourceIds": [
+        "futures-derivatives-11"
+      ],
+      "kind": "申論題",
+      "answer": [
+        "年波動率 \\(=\\text{日波動率}\\times\\sqrt{\\text{每年交易日數}}=2.5\\%\\times\\sqrt{252}=0.025\\times15.8745=0.3969\\)。",
+        "即約 \\(39.69\\%\\)。此式假設日報酬率獨立同分配、無序列相關；若 2.5% 是日變異數而非標準差，則年變異數為 \\(0.025\\times252=6.3\\)，年波動率為 \\(\\sqrt{6.3}\\approx250.99\\%\\)，但題意應為日標準差。"
+      ],
+      "answerType": "reference",
+      "note": "本站參考解答（非官方）"
+    }
+  ]
 },
   solutions: []
 };

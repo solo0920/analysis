@@ -4424,17 +4424,22 @@ window.CHAPTER_DATA["futures-risk-02"] = {
 },
   written: {
   "meta": {
-    "title": "證券投資分析人員 107–115 年計算與申論題",
-    "updated": "2026-10-23",
-    "sessionCount": 29,
-    "questionCount": 348,
+    "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
+    "updated": "2026-12-07",
+    "sessionCount": 62,
+    "questionCount": 645,
     "subjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ],
     "years": [
+      105,
+      106,
       107,
       108,
       109,
@@ -4445,11 +4450,114 @@ window.CHAPTER_DATA["futures-risk-02"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 107–115 年、29 次考試、四個專業科目共 348 題計算與申論題；全部提供本站參考解答，並逐題檢核是否完整回答題幹子題。",
-    "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。",
-    "answerReview": "348 題已逐題檢核；套用 72 題補強（法規 27、投資學 10、會計 15、總經 20），其餘維持原解答。"
+    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
+    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-106Q1-futures-risk-written-2",
+      "sessionId": "futures-106Q1",
+      "year": 106,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 2,
+      "stem": "流動性風險通常可區分為哪兩類？請分別簡單介紹其意義。",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "kind": "申論題",
+      "answer": [
+        "流動性風險通常分為市場流動性風險（market liquidity risk）與資金流動性風險（funding liquidity risk）。市場流動性風險又稱商品流動性風險，指資產無法在短時間內以接近合理價格成交的風險，常用買賣價差、市場深度、成交時間與市場衝擊成本衡量。",
+        "資金流動性風險指機構無法及時取得現金、履行到期債務、保證金追繳或資金贖回的風險，常用現金流量缺口、融資到期結構、LCR 與 NSFR 衡量。兩者會互相強化：市場流動性枯竭時，資產折價與擔保品 haircut 上升，觸發追繳與拋售，進一步惡化資金流動性，形成流動性螺旋。"
+      ],
+      "answerType": "reference",
+      "note": "本站參考解答（非官方）"
+    },
+    {
+      "id": "futures-112Q1-futures-risk-written-1",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 1,
+      "stem": "信用風險依照嚴重性由輕到重可以分成哪幾類？ (10 分)",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "kind": "申論題",
+      "answer": [
+        "信用風險是交易對手或債務人未能依約履行義務，造成債權人損失的風險。若依損失嚴重性由輕到重，可用「信用品質變化、評等遷移、違約、回收不足」的層次理解。",
+        "最輕為信用價差風險（credit spread risk）：信用品質略為惡化，利差擴大、債券價格下跌，但尚未違約。次為信用遷移或降級風險（migration risk）：評等被調降，融資成本上升、價格下跌，損失擴大。",
+        "再重為違約風險（default risk）：無法按時付息或還本，債權人進入協商、重整或破產程序。最重為回收風險（recovery risk）或損失給定違約：違約後實際回收金額低於預期，甚至血本無歸。",
+        "另可按暴險來源分為交易對手風險、結算風險、國家或主權風險與集中度風險；其嚴重性取決於違約機率、暴險金額與損失給定違約，預期損失 \\(EL=PD\\times EAD\\times LGD\\)。"
+      ],
+      "answerType": "reference",
+      "note": "本站參考解答（非官方）"
+    },
+    {
+      "id": "futures-112Q3-futures-risk-written-3",
+      "sessionId": "futures-112Q3",
+      "year": 112,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 3,
+      "stem": "甲公司的移轉矩陣（transition matrix）如下表，信用等級 D 代表違約，假設甲公司在第 0 年之\n信用等級為 B，請回答下列問題：\n(1) 第 2 年累積違約機率（5 分）\n(2) 第 3 年違約機率（5 分）\n年初                        年底信用等級\n信用等級          A          B           C           D\nA          0.97       0.03        0.00        0.00\nB          0.02       0.93        0.02        0.03\nC          0.01       0.12        0.64        0.23\nD          0.00       0.00        0.00        1.00",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "kind": "申論題",
+      "answer": [
+        "移轉矩陣 \\(P\\) 的列為年初評等、行為年底評等。由 B 出發，一年後違約機率為 0.03。",
+        "兩年累積違約機率為 \\(P^2_{B,D}=0.02\\times0+0.93\\times0.03+0.02\\times0.23+0.03\\times1=0.0625=6.25\\%\\)。",
+        "三年累積違約機率 \\(P^3_{B,D}=0.0382\\times0+0.8679\\times0.03+0.0314\\times0.23+0.0625\\times1=0.095759=9.5759\\%\\)。第 3 年當年違約機率為 \\(9.5759\\%-6.25\\%=3.3259\\%\\)。"
+      ],
+      "answerType": "reference",
+      "note": "本站參考解答（非官方）"
+    },
+    {
+      "id": "futures-113Q1-futures-risk-written-2",
+      "sessionId": "futures-113Q1",
+      "year": 113,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 2,
+      "stem": "請說明與信用風險相關的五個名詞：1.違約風險（Default Risk）、2.暴露風險(Exposure risk)、3. 回收風險(Recovery risk)、4.違約概率（Probability of Default, PD）、5.損失給定違約（Loss Given Default, LGD）。(10 分)",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "kind": "申論題",
+      "answer": [
+        "違約風險（Default Risk）：債務人無法依約按時支付利息或償還本金的可能性。暴露風險（Exposure Risk）：違約發生時，債權人實際暴露於損失的金額，通常以 EAD 表示，會受額度動用、匯率與抵押品影響。",
+        "回收風險（Recovery Risk）：違約後實際回收金額低於預期，或回收時間拉長造成損失的風險；回收率越低，損失越大。違約概率（PD）：在特定期間內發生違約的機率，可由評等、歷史違約率、Merton 或 KMV 模型、CDS 利差推估。",
+        "損失給定違約（LGD）：違約發生時無法回收的比率，\\(LGD=1-R\\)。預期損失 \\(EL=PD\\times EAD\\times LGD\\)；例如 PD 為 2%、EAD 為 100 萬元、LGD 為 60%，則預期損失為 1.2 萬元。"
+      ],
+      "answerType": "reference",
+      "note": "本站參考解答（非官方）"
+    },
+    {
+      "id": "futures-113Q1-futures-risk-written-3",
+      "sessionId": "futures-113Q1",
+      "year": 113,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 3,
+      "stem": "簡述衍生性金融商品的五大風險：1.市場風險、2.信用風險、3.流動性風險、4.作業風險、5.法律風險，並概略描述衡量這些風險的方法。(10 分)",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "kind": "申論題",
+      "answer": [
+        "市場風險：利率、匯率、股價、商品與波動率變動。衡量方法包括存續期間、凸性、Beta、Delta、Gamma、Vega、VaR 與壓力測試。",
+        "信用風險：交易對手違約、降級或回收不足。衡量方法包括 PD、EAD、LGD、預期損失、信用評等與移轉矩陣、KMV、CreditMetrics 與信用 VaR。",
+        "流動性風險：市場流動性與資金流動性不足。衡量方法包括買賣價差、成交量與周轉率、市場深度、流動性覆蓋率、淨穩定資金比率與現金流缺口。",
+        "作業風險：人員、流程、系統與外部事件。衡量方法包括損失事件資料庫、關鍵風險指標、情境分析、自我風險評估，以及巴塞爾基本指標法、標準法與進階衡量法。",
+        "法律風險：契約無效、法規變動、訴訟、裁罰與交易對手無權限。衡量方法包括法律意見、合規檢查、契約審閱、準備金與情境分析；應與市場、信用、作業風險整合管理。"
+      ],
+      "answerType": "reference",
+      "note": "本站參考解答（非官方）"
+    }
+  ]
 },
   solutions: []
 };
