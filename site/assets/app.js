@@ -3737,7 +3737,7 @@
       "  </summary>",
       '  <div class="law-question-body">',
       context ? '    <p class="law-question-refs">' + escapeHtml(context) + "</p>" : "",
-      '    <div class="law-question-full-stem">' + renderInlineMath(question.stem) + "</div>",
+      '    <div class="law-question-full-stem">' + (isChoice ? renderInlineMath(question.stem) : renderWrittenStem(question)) + "</div>",
       options,
       '    <p class="law-question-hint">' + (isChoice ? "點開下方「完整參考解答」查看答案與選項解析。" : "點開下方「完整參考解答」查看參考解答與解題步驟。") + "</p>",
       '    <details class="law-answer" data-law-answer-question="' + escapeHtml(question.id) + '" data-law-answer-kind="' + (isChoice ? "choice" : "written") + '"' + (isChoice ? "" : ' data-law-answer-state="loaded"') + ">",
@@ -9443,13 +9443,79 @@
     if (block.type === "note") {
       return '<p class="written-stem-note">' + renderInlineMath(block.text || "") + '</p>';
     }
+    if (block.type === "figure") {
+      return '<figure class="written-stem-figure"' + (block.alt ? ' aria-label="' + escapeHtml(block.alt) + '"' : "") + '>' + (block.svg || "") + (block.caption ? '<figcaption>' + renderInlineMath(block.caption) + '</figcaption>' : "") + '</figure>';
+    }
     return '<p class="written-stem-p">' + renderInlineMath(block.text || "") + '</p>';
+  }
+
+  function normalizeWrittenFormulaHint(text) {
+    return String(text || "")
+      .replace(/\(\s*e\s*(-?\d+(?:\.\d+)?)\s*=?\s*([0-9.]+)\s*[,，]\s*e\s*(-?\d+(?:\.\d+)?)\s*=?\s*([0-9.]+)\s*\)/g, "\\(e^{$1}=$2,\\ e^{$3}=$4\\)")
+      .replace(/^e\s*(-?\d+(?:\.\d+)?)\s*[*×]\s*n\s*=?\s*$/g, "\\(e^{$1n}\\)")
+      .replace(/\be\s*(-?\d+(?:\.\d+)?)(\s*%?)\s*[*×]?\s*0\.25\b/g, function (match, number, percent) {
+        return "\\(e^{" + number + (percent ? "\\%" : "") + "\\times0.25}\\)";
+      })
+      .replace(/√\s*(\d+)\s*=\s*(\d+(?:\.\d+)?)/g, "\(\\sqrt{$1}=$2\)")
+      .replace(/N\(\s*(-?\d+(?:\.\d+)?)\s*\)\s*=\s*([0-9.]+)/g, "\(N($1)=$2\)");
+  }
+
+  function writtenTableLikeLine(line) {
+    return /\S\s{2,}\S/.test(String(line || ""));
+  }
+
+  function writtenTableCells(line) {
+    return String(line || "").trim().split(/\s{2,}/).map(function (cell) { return normalizeWrittenFormulaHint(cell.trim()); }).filter(function (cell) { return cell.length > 0; });
+  }
+
+  function renderAutoWrittenTable(lines) {
+    const rows = lines.map(writtenTableCells).filter(function (row) { return row.length > 0; });
+    if (rows.length < 2) {
+      return "";
+    }
+    const width = Math.max.apply(null, rows.map(function (row) { return row.length; }));
+    const padded = rows.map(function (row) {
+      const copy = row.slice();
+      while (copy.length < width) copy.push("");
+      return copy;
+    });
+    const columns = padded.shift();
+    return renderWrittenTableBlock({ columns: columns, rows: padded });
+  }
+
+  function renderAutoWrittenStem(stem) {
+    const normalized = String(stem || "").replace(/(\S[^\n]*\s{2,}[^\n]*)\n\s*\n(?=\S[^\n]*\s{2,})/g, "$1\n");
+    const blocks = normalized.split(/\n\s*\n/).map(function (block) {
+      return block.split(/\r?\n/).map(function (line) { return line.trim(); }).filter(Boolean);
+    }).filter(function (block) { return block.length > 0; });
+    for (let index = 0; index < blocks.length - 1; index += 1) {
+      while (blocks[index].length && writtenTableLikeLine(blocks[index][blocks[index].length - 1]) && writtenTableLikeLine(blocks[index + 1][0])) {
+        blocks[index + 1].unshift(blocks[index].pop());
+      }
+    }
+    return blocks.map(function (lines) {
+      if (lines.length >= 2 && lines.filter(writtenTableLikeLine).length >= 2) {
+        const table = renderAutoWrittenTable(lines);
+        if (table) {
+          return table;
+        }
+      }
+      const text = normalizeWrittenFormulaHint(lines.join(" ").replace(/\s+/g, " ").trim());
+      if (!text) {
+        return "";
+      }
+      const sub = /^(?:\([0-9]{1,2}\)|（[0-9]{1,2}）|\([A-Da-d]\)|（[A-Da-d]）|[0-9]{1,2}[.)、]|[一二三四五六七八九十]+、)/.test(text);
+      return '<p class="written-stem-p' + (sub ? " is-sub" : "") + '">' + renderInlineMath(text) + '</p>';
+    }).join("");
   }
 
   function renderWrittenStem(question) {
     const layout = writtenLayouts[question.id];
     if (Array.isArray(layout) && layout.length) {
       return '<div class="written-stem-body">' + layout.map(renderWrittenBlock).join("") + '</div>';
+    }
+    if (String(question.id).indexOf("futures-") === 0) {
+      return '<div class="written-stem-body">' + renderAutoWrittenStem(question.stem) + '</div>';
     }
     const paragraphs = splitWrittenStemParagraphs(question.stem);
     return '<div class="written-stem-body">' + paragraphs.map(function (paragraph) {
@@ -11249,7 +11315,7 @@
       "  </summary>",
       '  <div class="law-question-body">',
       contextLine ? '    <p class="law-question-refs">' + contextLine + "</p>" : "",
-      '    <div class="law-question-full-stem">' + renderInlineMath(question.stem) + "</div>",
+      '    <div class="law-question-full-stem">' + (isChoice ? renderInlineMath(question.stem) : renderWrittenStem(question)) + "</div>",
       options,
       isChoice ? '    <p class="law-question-hint">點開下方「完整參考解答」查看答案與選項解析。</p>' : "",
       '    <details class="law-answer" data-law-answer-question="' + escapeHtml(question.id) + '" data-law-answer-kind="' + (isChoice ? "choice" : "written") + '"' + (isChoice ? "" : ' data-law-answer-state="loaded"') + ">",

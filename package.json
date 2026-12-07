@@ -6,7 +6,8 @@
   "scripts": {
     "serve": "node site/scripts/serve-static.js",
     "verify": "bash site/scripts/verify.sh",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "check:futures-written": "node site/scripts/check-futures-written.js"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

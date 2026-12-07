@@ -106,7 +106,7 @@ const mermaidFiles = ["diagrams-mermaid.js", "diagrams-mermaid-static.js"];
 function loadContent() {
   const context = { window: {} };
   vm.createContext(context);
-  ["content-macro.js", "content-macro-2.js", "content-macro-3.js", "content-macro-special.js", "content-macro-evolution.js", "content-investment.js", "content-investment-formulas.js", "content-investment-technical.js", "content-accounting.js", "content-accounting-2.js", "content-law.js", "content-futures.js", "content-law-articles.js", "content-futures-law-articles.js", "content-chapter-supplements.js", "content-exam-gap-supplements.js", "content-law-deepdive.js", "content-law-deepdive-2.js", "content-law-quickread.js", "content-formula-tex.js", "content.js", "content-nobel.js", "content-macro-current.js", "content-exam-forecast.js", "content-exam-forecast-answers.js", "content-past-exam-stats.js", "content-past-exams-written.js", "content-written-layouts.js", "content-past-exams.js", "content-past-exam-search.js", "content-past-exams-explanations.js", "content-futures-explanations.js", "content-exam-solutions-115.js", "content-exam-solutions-114.js", "content-exam-solutions-113.js", "content-exam-solutions-112.js", "content-exam-solutions-111.js", "content-exam-solutions-110.js", "content-exam-solutions-109.js", "content-exam-solutions-108.js", "content-exam-solutions-107.js"].forEach(function (file) {
+  ["content-macro.js", "content-macro-2.js", "content-macro-3.js", "content-macro-special.js", "content-macro-evolution.js", "content-investment.js", "content-investment-formulas.js", "content-investment-technical.js", "content-accounting.js", "content-accounting-2.js", "content-law.js", "content-futures.js", "content-law-articles.js", "content-futures-law-articles.js", "content-chapter-supplements.js", "content-exam-gap-supplements.js", "content-law-deepdive.js", "content-law-deepdive-2.js", "content-law-quickread.js", "content-formula-tex.js", "content.js", "content-nobel.js", "content-macro-current.js", "content-exam-forecast.js", "content-exam-forecast-answers.js", "content-past-exam-stats.js", "content-past-exams-written.js", "content-written-layouts.js", "content-futures-written-layouts.js", "content-past-exams.js", "content-past-exam-search.js", "content-past-exams-explanations.js", "content-futures-explanations.js", "content-exam-solutions-115.js", "content-exam-solutions-114.js", "content-exam-solutions-113.js", "content-exam-solutions-112.js", "content-exam-solutions-111.js", "content-exam-solutions-110.js", "content-exam-solutions-109.js", "content-exam-solutions-108.js", "content-exam-solutions-107.js"].forEach(function (file) {
     const fullPath = path.join(siteDir, "assets", file);
     vm.runInContext(fs.readFileSync(fullPath, "utf8"), context, { filename: file });
   });
@@ -1790,6 +1790,7 @@ const languageSurface = [
   read("site/assets/content-past-exams-explanations.js"),
   read("site/assets/content-past-exams-written.js"),
   read("site/assets/content-written-layouts.js"),
+  read("site/assets/content-futures-written-layouts.js"),
   read("site/assets/content-macro-current.js"),
   read("site/assets/content-exam-forecast.js"),
   read("site/assets/content-exam-forecast-answers.js"),
@@ -2025,7 +2026,7 @@ writtenQuestions.forEach(function (question) {
     if (!block) {
       return;
     }
-    check(["plain", "p", "table", "list", "formula", "note"].includes(block.type), label + " 類型錯誤");
+    check(["plain", "p", "table", "list", "formula", "note", "figure"].includes(block.type), label + " 類型錯誤");
     if (block.type === "table") {
       check(Array.isArray(block.columns) && block.columns.length > 0, label + " 缺少欄位");
       check(Array.isArray(block.rows) && block.rows.length > 0, label + " 缺少列資料");
@@ -2051,6 +2052,12 @@ writtenQuestions.forEach(function (question) {
     } else if (block.type === "formula") {
       check(typeof block.tex === "string" && block.tex.trim().length > 0, label + " 缺少公式");
       checkRenderedMath("\\(" + (block.tex || "") + "\\)", label + " 公式");
+    } else if (block.type === "figure") {
+      check(typeof block.svg === "string" && /^\s*<svg[\s>]/.test(block.svg) && /<\/svg>\s*$/.test(block.svg), label + " 缺少有效 SVG");
+      check(typeof block.alt === "string" && block.alt.trim().length > 0, label + " 缺少圖形說明");
+      if (block.caption) {
+        checkRenderedMath(block.caption, label + " 圖說");
+      }
     } else {
       check(typeof block.text === "string" && block.text.trim().length > 0, label + " 缺少文字");
       checkRenderedMath(block.text, label + " 文字");

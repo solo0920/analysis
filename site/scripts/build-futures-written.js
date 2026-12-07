@@ -92,6 +92,16 @@ function cleanAnswer(answer) {
   return blocks;
 }
 
+function cleanStemText(text) {
+  return String(text == null ? "" : text)
+    .replace(/\uF03D/g, "=")
+    .replace(/\uF02D/g, "-")
+    .replace(/\uF02B/g, "+")
+    .replace(/\uF0CD/g, "×")
+    .replace(/\uF0B4/g, "×")
+    .replace(/\uF02F/g, "/");
+}
+
 const futures = questions.map(function (question) {
   const answer = cleanAnswer(answers[question.id]);
   if (!answer.length) {
@@ -104,7 +114,7 @@ const futures = questions.map(function (question) {
     session: question.session,
     subject: question.subject,
     number: question.number,
-    stem: String(question.stem || "").trim(),
+    stem: cleanStemText(question.stem).trim(),
     sourceIds: question.sourceIds,
     kind: question.kind,
     answer: answer,

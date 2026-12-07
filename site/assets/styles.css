@@ -9811,6 +9811,41 @@ body.scope-editor-open {
   padding: 2px 0;
 }
 
+.written-stem-figure {
+  margin: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.written-stem-figure svg {
+  display: block;
+  width: 100%;
+  min-width: 520px;
+  height: auto;
+}
+
+.written-stem-figure figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .written-stem-figure {
+    padding: 8px;
+  }
+
+  .written-stem-figure svg {
+    min-width: 480px;
+  }
+}
+
 .written-table-wrap {
   max-width: 100%;
   overflow-x: auto;
