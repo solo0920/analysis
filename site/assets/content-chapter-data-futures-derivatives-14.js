@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-derivatives-14"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,400 @@ window.CHAPTER_DATA["futures-derivatives-14"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-105Q2-futures-derivatives-01",
+      "sessionId": "futures-105Q2",
+      "year": 105,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 1,
+      "stem": "有關下列管控措施，何者並非銀行對於信用衍生性商品之使用？",
+      "options": [
+        "對於頂級理財客戶之存款提供信用上的保障",
+        "降低經濟與法定資本的要求",
+        "管控授信組合之風險特質",
+        "降低往來客戶之集中度"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-14",
+      "sourceIds": [
+        "futures-derivatives-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-14",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q2-futures-derivatives-02",
+      "sessionId": "futures-105Q2",
+      "year": 105,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 2,
+      "stem": "下列何種情況是信用衍生性商品無法達到的功能？",
+      "options": [
+        "吸引資金投資於企業放款",
+        "降低信用集中的風險",
+        "預防企業放款之往來對手破產的影響",
+        "轉化信用風險為利基"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-14",
+      "sourceIds": [
+        "futures-derivatives-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-14",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q4-futures-derivatives-12",
+      "sessionId": "futures-107Q4",
+      "year": 107,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 12,
+      "stem": "臺灣期貨交易所一口布蘭特原油期貨的契約規模是多少？",
+      "options": [
+        "100 桶",
+        "200 桶",
+        "500 桶",
+        "1,000 桶"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-14",
+      "sourceIds": [
+        "futures-derivatives-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-14",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q1-futures-derivatives-29",
+      "sessionId": "futures-109Q1",
+      "year": 109,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 29,
+      "stem": "以下何者並非做為 ESG ETF 之指數在選擇成分股的考慮",
+      "options": [
+        "再生能源",
+        "社會優先",
+        "性別平等",
+        "菸草"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-14",
+      "sourceIds": [
+        "futures-derivatives-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-14",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q3-futures-derivatives-13",
+      "sessionId": "futures-109Q3",
+      "year": 109,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 13,
+      "stem": "某一美國進出口廠商，預計三個月後須支付一筆大額日圓，擬以下列金融商品規避日圓幣值風險， 請問此公司應如何操作？",
+      "options": [
+        "買進日幣期貨買權",
+        "賣出日幣期貨買權",
+        "賣出日幣期貨",
+        "買進歐洲日圓期貨"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-14",
+      "sourceIds": [
+        "futures-derivatives-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-14",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q3-futures-derivatives-15",
+      "sessionId": "futures-109Q3",
+      "year": 109,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 15,
+      "stem": "若目前 CME 的英鎊期貨報價為 1.3288，歐元期貨為 1.1936。若預期一年內英鎊相對於歐元將會貶值，該如何運用此兩種商品，從事交易策略？",
+      "options": [
+        "賣出英鎊期貨，賣出歐元期貨",
+        "買進英鎊期貨，買進歐元期貨",
+        "賣出英鎊期貨，買進歐元期貨",
+        "買進英鎊期貨，賣出歐元期貨"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-14",
+      "sourceIds": [
+        "futures-derivatives-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-14",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q1-futures-derivatives-28",
+      "sessionId": "futures-111Q1",
+      "year": 111,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 28,
+      "stem": "以下何者商品或指數是由選擇權所形成的投資組合？",
+      "options": [
+        "SPX",
+        "TXO",
+        "ETF",
+        "VIX"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-14",
+      "sourceIds": [
+        "futures-derivatives-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-14",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-derivatives-19",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 19,
+      "stem": "台灣期貨交易所交易的商品，下列哪一個契約的最後交易日與其它三個契約最不相同",
+      "options": [
+        "東證期貨",
+        "美國那斯達克 100 期貨",
+        "英國富時 100 期貨",
+        "美國道瓊期貨"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-14",
+      "sourceIds": [
+        "futures-derivatives-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-14",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q2-futures-derivatives-19",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 19,
+      "stem": "假設黃金期貨市場只有甲、乙、丙 3 位交易人，第一天甲買入 3 口期貨，乙賣出 2 口期貨，丙賣出 1 口期貨，如果第二天甲賣出 2 口期貨而丙買入 2 口期貨，問第二天的未平倉合約應為？",
+      "options": [
+        "1 口",
+        "2 口",
+        "4 口",
+        "5 口"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-14",
+      "sourceIds": [
+        "futures-derivatives-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-14",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q2-futures-derivatives-35",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 35,
+      "stem": "能源期貨的標的物不包括？",
+      "options": [
+        "原油",
+        "天然氣",
+        "煤油",
+        "木材投資者"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-14",
+      "sourceIds": [
+        "futures-derivatives-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-14",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q3-futures-derivatives-18",
+      "sessionId": "futures-112Q3",
+      "year": 112,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 18,
+      "stem": "以下為關於某一衍生性金融商品 XYZ 市場交易之未平倉合約(Open Interests, OI)，數據如下表： 時間市場交易行為交易量 OI 變化量市場總 OI 0 (準備開市) 0 0 0 交易者 A 做多 1 口 XYZ， 1 1 1 1 交易者 B 放空 1 口 XYZ 交易者 C 做多 3 口 XYZ， 2 3 3 a 交易者 D 放空 3 口 XYZ 交易者 A 賣出 1 口 XYZ， 3 1 -1 3 交易者 D 買回 1 口 XYZ 交易者 C 賣出 1 口 XYZ， 4 1 -1+1=0 b 交易者 E 做多 1 口 XYZ 交易者 C 賣出 1 口 XYZ， 5 1 -1+1=0 c 交易者 F 做多 1 口 XYZ 交易所電腦中時間 5 收盤後的統計資料紀錄： 交易者多頭部位空頭部位 A 0 d B 0 1 C 1 0 D 0 e E 1 0 F 1 0 所有交易者 3 3 a, b, c 數值滿足：",
+      "options": [
+        "b>c",
+        "a=b",
+        "a+b=6",
+        "b+c=6"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-14",
+      "sourceIds": [
+        "futures-derivatives-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-14",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q3-futures-derivatives-19",
+      "sessionId": "futures-112Q3",
+      "year": 112,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 19,
+      "stem": "以下為關於某一衍生性金融商品 XYZ 市場交易之未平倉合約(Open Interests, OI)，數據如下表： 時間市場交易行為交易量 OI 變化量市場總 OI 0 (準備開市) 0 0 0 交易者 A 做多 1 口 XYZ， 1 1 1 1 交易者 B 放空 1 口 XYZ 交易者 C 做多 3 口 XYZ， 2 3 3 a 交易者 D 放空 3 口 XYZ 交易者 A 賣出 1 口 XYZ， 3 1 -1 3 交易者 D 買回 1 口 XYZ 交易者 C 賣出 1 口 XYZ， 4 1 -1+1=0 b 交易者 E 做多 1 口 XYZ 交易者 C 賣出 1 口 XYZ， 5 1 -1+1=0 c 交易者 F 做多 1 口 XYZ 交易所電腦中時間 5 收盤後的統計資料紀錄： 交易者多頭部位空頭部位 A 0 d B 0 1 C 1 0 D 0 e E 1 0 F 1 0 所有交易者 3 3 d, e 數值滿足：",
+      "options": [
+        "e-d=1",
+        "d+e=3",
+        "e+d=2",
+        "e-d=3"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-14",
+      "sourceIds": [
+        "futures-derivatives-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-14",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-derivatives-05",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 5,
+      "stem": "關於選擇權的觀念中，下列何者正確？",
+      "options": [
+        "付出權利金的一方是選擇權的賣方",
+        "選擇權的買方於契約到期日或到期日前一段時內，對商品有買或賣的權利",
+        "選擇權的賣方有義務，也有執行選擇權的權利",
+        "選擇權的損益與標的物價格之間，呈現線性報酬關係"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-14",
+      "sourceIds": [
+        "futures-derivatives-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-14",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q1-futures-derivatives-11",
+      "sessionId": "futures-115Q1",
+      "year": 115,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 11,
+      "stem": "當商品期貨合約標的物的便利收益率(convenience yield)減少時，下列敘述何者正確？",
+      "options": [
+        "期貨價格上升",
+        "期貨價格下跌",
+        "期貨價格不變",
+        "以上情形都有可能發生"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-14",
+      "sourceIds": [
+        "futures-derivatives-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-14",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

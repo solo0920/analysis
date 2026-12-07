@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-derivatives-04"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,624 @@ window.CHAPTER_DATA["futures-derivatives-04"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-105Q4-futures-derivatives-27",
+      "sessionId": "futures-105Q4",
+      "year": 105,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 27,
+      "stem": "賣出 11 月期貨買權，履約價格 9000，買進 12 月期貨買權，履約價格 9000，此稱為：",
+      "options": [
+        "水平價差交易(Horizontal Spread)",
+        "垂直價差交易(Vertical Spread)",
+        "對角價差交易(Diagnoal Spread)",
+        "買入跨式交易(Long Straddle)"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q1-futures-derivatives-27",
+      "sessionId": "futures-106Q1",
+      "year": 106,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 27,
+      "stem": "買進 10 月履約價 9000 點的買權，並賣出 12 月履約價 9100 點的買權，此稱為：",
+      "options": [
+        "水平價差交易(Horizontal Spread)",
+        "垂直價差交易(Vertical Spread)",
+        "對角價差交易(Diagonal Spread)",
+        "買入跨式交易(Long Straddle)"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q2-futures-derivatives-15",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 15,
+      "stem": "假設目前臺指指數為 10,000 點，無風險利率為 1.0%，預期本年度臺股現金殖利率為 3.0%。 請問尚有 3 個月到期的臺指期貨公平價格最為接近下列何者？ (e0.005 = 1.0050 , e −0.005 = 0.9950)",
+      "options": [
+        "9,802 點",
+        "10,050 點",
+        "10,202 點",
+        "9,950 點"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q2-futures-derivatives-31",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 31,
+      "stem": "假設賣權-買權-遠期平價條件不成立，如：\\(P+Ee^{-rT}<C+Fe^{-rT}\\)，其中 P 為賣權價格、C 為買權價格、F 為遠期價格、E 為履約價格、r 為無風險利率、T 為期間。則此時為套利而進行的交易行為會使賣權價格_____，遠期價格_____ 及買權價格_____，最後使賣權-買權-遠期平價條件恢復成立。",
+      "options": [
+        "上漲；下降；下跌",
+        "下跌；上升；上漲",
+        "上漲；上升；下跌",
+        "下跌；下降；上漲"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q4-futures-derivatives-27",
+      "sessionId": "futures-106Q4",
+      "year": 106,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 27,
+      "stem": "賣出 11 月份賣權，履約價格 10,500，買進 12 月份賣權，履約價格 10,500，此稱為：",
+      "options": [
+        "水平價差交易(Horizontal Spread)",
+        "垂直價差交易(Vertical Spread)",
+        "對角價差交易(Diagnoal Spread)",
+        "買入跨式交易(Long Straddle)"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q1-futures-derivatives-21",
+      "sessionId": "futures-107Q1",
+      "year": 107,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 21,
+      "stem": "依據買權賣權平價理論（Put-Call Parity），賣出一單位買權（Call Option）如同：",
+      "options": [
+        "買一單位賣權（Put Option），買一單位股票，借出資金（lending）",
+        "賣一單位賣權（Put Option），買一單位股票，借入資金（borrowing）",
+        "賣一單位賣權（Put Option），賣一單位股票，借出資金（lending）",
+        "買一單位賣權（Put Option），買一單位股票，借入資金（borrowing）"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q2-futures-derivatives-23",
+      "sessionId": "futures-107Q2",
+      "year": 107,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 23,
+      "stem": "某人買進五月份到期的臺股買權契約之履約價格為 10,600，同時賣出六月份到期的臺股買權契約之履約價格為 10,600，這是一種：",
+      "options": [
+        "水平價差交易",
+        "垂直價差交易",
+        "跨式交易",
+        "掩護性買權交易"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q3-futures-derivatives-24",
+      "sessionId": "futures-107Q3",
+      "year": 107,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 24,
+      "stem": "有關利率期限結構，下列敘述何者錯誤？",
+      "options": [
+        "附息公債之殖利率又稱為即期利率(Spot Rate)，所形成的即期利率曲線(Spot Rate Curve) 稱作「利率期限結構」",
+        "利率期限結構描述無風險即期利率與期限的關係",
+        "投資人只需加上適當的風險溢酬，便可決定出各種債券的理論殖利率與公平價格",
+        "可用以推導市場對於遠期利率(Forward Rate)的預期"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q3-futures-derivatives-30",
+      "sessionId": "futures-107Q3",
+      "year": 107,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 30,
+      "stem": "依據賣權買權平價定理 (put-call parity)，買進一個賣權相當於：",
+      "options": [
+        "賣出一個買權、買股票現貨、借入款項",
+        "買入一個買權、賣股票現貨、借出款項",
+        "賣出一個買權、買股票現貨、借出款項",
+        "賣出一個買權、賣股票現貨、借入款項"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q4-futures-derivatives-17",
+      "sessionId": "futures-107Q4",
+      "year": 107,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 17,
+      "stem": "依據買權賣權平價理論（Put-Call Parity），賣出一單位買權(Call Option)如同：",
+      "options": [
+        "賣一單位賣權(Put Option)，賣一單位股票，借出資金(Lending)",
+        "買一單位賣權(Put Option)，買一單位股票，借出資金(Lending)",
+        "賣一單位賣權(Put Option)，買一單位股票，借入資金(Borrowing)",
+        "買一單位賣權(Put Option)，買一單位股票，借入資金(Borrowing)"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q4-futures-derivatives-21",
+      "sessionId": "futures-107Q4",
+      "year": 107,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 21,
+      "stem": "買進 10 月履約價 9,000 的買權，並賣出 12 月履約價 9,100 的買權，此稱為：",
+      "options": [
+        "水平價差交易(Horizontal Spread)",
+        "垂直價差交易(Vertical Spread)",
+        "對角價差交易(Diagonal Spread)",
+        "買入跨式交易(Long Straddle)"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-07",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 7,
+      "stem": "有關買權之歐式買權與買權之歐式賣權、賣權之歐式買權與賣權之歐式賣權，此四類合約價格， 在相同情境下，是否符合賣權-買權平價(put-call parity)關係?",
+      "options": [
+        "僅買權之歐式買權與買權之歐式賣權符合",
+        "僅賣權之歐式買權與買權之歐式賣權符合",
+        "兩者皆符合",
+        "兩者皆不符合"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q1-futures-derivatives-03",
+      "sessionId": "futures-109Q1",
+      "year": 109,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 3,
+      "stem": "股票的現行價格為 200，連續複利的年化無風險利率為 4％，在接下來的 3 年中，每季將支付一次股息，而從現在起的 3 個月內將發放第一次股息。首期股息為 1.50，但隨後的每期股息將比之前支付的股息高 1％，此股票的 3 年遠期合約的公平價格(fair price)為何？ (e 0.04 = 1.0408， e 0.12 = 1.1275， e 0.04(2.75) + e 0.04(2.5) 1.01 + … + e 0.04(0.25) 1.0110 + 1.0111 = 13.3917)",
+      "options": [
+        "200",
+        "205",
+        "210",
+        "215"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q2-futures-derivatives-18",
+      "sessionId": "futures-109Q2",
+      "year": 109,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 18,
+      "stem": "買進 12 月期貨買權，履約價格$780，同時賣出 12 月期貨買權，履約價格$800，此種交易策略是：",
+      "options": [
+        "水平價差交易（Horizontal Spread）",
+        "垂直價差交易（Vertical Spread）",
+        "對角價差交易（Diagonal Spread）",
+        "下跨式交易（Bottom Straddle）"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q2-futures-derivatives-22",
+      "sessionId": "futures-109Q2",
+      "year": 109,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 22,
+      "stem": "依據買權賣權平價理論（Put-Call Parity），買進一單位買權（Call Option）如同：",
+      "options": [
+        "買一單位賣權（Put Option），買一單位股票，借入資金（Borrowing）",
+        "賣一單位賣權（Put Option），買一單位股票，借出資金（Lending）",
+        "賣一單位賣權（Put Option），賣一單位股票，借入資金（Borrowing）",
+        "買一單位賣權（Put Option），買一單位股票，借出資金（Lending）"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q4-futures-derivatives-14",
+      "sessionId": "futures-109Q4",
+      "year": 109,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 14,
+      "stem": "針對買賣權平價公式(Put-Call Parity Formula，A + Be−rT = D + S0 e−qT)，其中S0 代表目前股票價格，A、B、D 均為非負的實數(Non-negative Real Number)，且 A、B、D 符號只會代表履約價格、買權價格與賣權價格三種價格中的一個，下列敘述何種錯誤？",
+      "options": [
+        "若支付股利情況，q 為連續股利支付率",
+        "r是國內貨幣無風險利率",
+        "若評價外幣選擇權，q 為外國貨幣無風險利率",
+        "若r > q，則一般情況下A > D"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q2-futures-derivatives-27",
+      "sessionId": "futures-110Q2",
+      "year": 110,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 27,
+      "stem": "依據買權賣權平價理論（Put-call parity），買進一單位買權（Call option）如同：",
+      "options": [
+        "賣一單位賣權（Put option），買一單位股票，借出資金（lending）",
+        "賣一單位賣權（Put option），賣一單位股票，借入資金（borrowing）",
+        "買一單位賣權（Put option），買一單位股票，借出資金（lending）",
+        "買一單位賣權（Put option），買一單位股票，借入資金（borrowing）"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q3-futures-derivatives-11",
+      "sessionId": "futures-110Q3",
+      "year": 110,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 11,
+      "stem": "投資人買進十一月履約價格 17,000 點之臺指買權，同時賣出十二月履約價格 17,100 點之臺指買權，請問此種選擇權交易策略稱為：",
+      "options": [
+        "水平價差交易(Horizontal Spread)",
+        "垂直價差交易(Vertical Spread)",
+        "對角價差交易(Diagonal Spread)",
+        "買入跨式交易(Long Straddle)"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-derivatives-23",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 23,
+      "stem": "歐式買賣權平價公式(Put-Call Parity Formula)為 A + Be −rT = C + S0 e −qT 其中S0 代表目前股票價格，A、B、C 均為非負的實數(Non-negative Real Number)，且 A、B、C 符號只會代表履約價格、歐式買權價格與歐式賣權價格三種價格中的一個，下列敘述何種正確？",
+      "options": [
+        "A 為歐式賣權價格",
+        "若評價外幣選擇權，q 為國內貨幣無風險利率",
+        "B 為履約價格",
+        "若r > q，則一般情況下C > A"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q1-futures-derivatives-07",
+      "sessionId": "futures-115Q1",
+      "year": 115,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 7,
+      "stem": "下列對遠期利率的敘述何項是正確的？",
+      "options": [
+        "遠期利率是隱含在利率期限結構中，未來某一段時間的利率",
+        "遠期利率是從今天開始持續一段長時間的利率",
+        "遠期利率是讓債券未來現金流量的折現值加總等於債券價格的折現率",
+        "遠期利率是讓債券價格等於平價的票面利率"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q2-futures-derivatives-02",
+      "sessionId": "futures-115Q2",
+      "year": 115,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 2,
+      "stem": "外匯期貨的定價，主要依據下列何種理論？",
+      "options": [
+        "利率平價理論(Interest Rate Parity)",
+        "購買力平價理論",
+        "費雪效應",
+        "預期理論"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q2-futures-derivatives-09",
+      "sessionId": "futures-115Q2",
+      "year": 115,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 9,
+      "stem": "假設美元對澳幣匯率今日報價 0.7939，美元與澳幣一年期利率分別為 1%與 3%，一年期遠期匯率為何？(假設市場服從利率平價公式)",
+      "options": [
+        "0.7939",
+        "0.8096",
+        "0.7785",
+        "0.7881"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-derivatives-05"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,1100 @@ window.CHAPTER_DATA["futures-derivatives-05"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-105Q1-futures-derivatives-27",
+      "sessionId": "futures-105Q1",
+      "year": 105,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 27,
+      "stem": "歐式期貨買權(a European call on a futures)價格的下限為何？假設f0為期貨價格，X為執行價(exercise price)，且f0>X。",
+      "options": [
+        "f0-X",
+        "零",
+        "(f0-X)的現值(present value)",
+        "f0 和 X 的比值(the ratio of f0 to X)"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q4-futures-derivatives-03",
+      "sessionId": "futures-105Q4",
+      "year": 105,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 3,
+      "stem": "投資者購買下列哪一種商品可能不用支付權利金？",
+      "options": [
+        "利率下限",
+        "利率上限",
+        "利率上下限",
+        "利率買權"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q4-futures-derivatives-24",
+      "sessionId": "futures-105Q4",
+      "year": 105,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 24,
+      "stem": "一個利率交換合約可以視為下列哪一種商品的投資組合？",
+      "options": [
+        "利率上限",
+        "利率下限",
+        "遠期利率協定",
+        "利率上下限"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q4-futures-derivatives-26",
+      "sessionId": "futures-105Q4",
+      "year": 105,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 26,
+      "stem": "一個 3 年期的利率上限，每個子期為半年，則它一共可以拆成幾個 Caplet？",
+      "options": [
+        "3 個",
+        "5 個",
+        "7 個",
+        "9 個"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q1-futures-derivatives-20",
+      "sessionId": "futures-106Q1",
+      "year": 106,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 20,
+      "stem": "若目前股價為 150 元，履約價格 120 元，還有一年到期，市場利率為 3％，求歐式買權價格的上、 下限各為何？",
+      "options": [
+        "150 與 30",
+        "150 與 33.5",
+        "120 與 30",
+        "120 與 33.5"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q2-futures-derivatives-14",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 14,
+      "stem": "某一歐式選擇權買權契約，其標的物指數目前 5,100 點，履約指數為 5,000 點，到期期間半年，無風險年利率為 12%，年度股利率 0%。請問該選擇權之價格（點數）下限最接近下列何項？ (e −0.06 = 0.9417 , e −0.12 = 0.8869)",
+      "options": [
+        "106 點",
+        "112 點",
+        "391 點",
+        "665 點"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q4-futures-derivatives-02",
+      "sessionId": "futures-106Q4",
+      "year": 106,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 2,
+      "stem": "一個利率交換合約可以視為下列那一種商品的投資組合？",
+      "options": [
+        "利率上限",
+        "利率下限",
+        "遠期利率協定",
+        "利率上下限"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q4-futures-derivatives-03",
+      "sessionId": "futures-106Q4",
+      "year": 106,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 3,
+      "stem": "上限型權證(Cap warrants)的特色為何？",
+      "options": [
+        "是一種具有停利機制的權證",
+        "是一種具有停損機制的權證",
+        "是一種具有停利及停損機制的權證",
+        "和一般權證一樣"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q4-futures-derivatives-05",
+      "sessionId": "futures-106Q4",
+      "year": 106,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 5,
+      "stem": "投資者購買下列那一種商品可能不用支付權利金？",
+      "options": [
+        "利率下限",
+        "利率上限",
+        "利率上下限",
+        "利率買權"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q4-futures-derivatives-25",
+      "sessionId": "futures-106Q4",
+      "year": 106,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 25,
+      "stem": "一個 4 年期的利率上限，每個子期為半年，則它一共可以拆成幾個 Caplet：",
+      "options": [
+        "3 個",
+        "5 個",
+        "7 個",
+        "9 個"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q2-futures-derivatives-16",
+      "sessionId": "futures-107Q2",
+      "year": 107,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 16,
+      "stem": "若目前台積電股票市價$250 元，某一台積電股票歐式買權契約(半年後到期)之履約價格$202，假設半年內台積電公司不發放任何股利，而無風險年利率 2%(單利折現)，請問此台積電股票買權的價格合理上下限應為多少?",
+      "options": [
+        "下限$48，上限$50",
+        "下限$50，上限$200",
+        "下限$50，上限$202",
+        "下限$50，上限$250"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q3-futures-derivatives-25",
+      "sessionId": "futures-107Q3",
+      "year": 107,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 25,
+      "stem": "某一年期歐式買權，其履約標的物市價＄90，履約價格為＄80，年預期無風險利率為 5％，請問該歐式買權價格下限最接近下列何項？",
+      "options": [
+        "＄14.90",
+        "＄13.80",
+        "＄10.20",
+        "＄8.90"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q3-futures-derivatives-35",
+      "sessionId": "futures-107Q3",
+      "year": 107,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 35,
+      "stem": "一個 3 年期的利率上限，每個子期為半年，則它一共可以拆成幾個 Caplet？",
+      "options": [
+        "3 個",
+        "5 個",
+        "7 個",
+        "9 個"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q4-futures-derivatives-13",
+      "sessionId": "futures-107Q4",
+      "year": 107,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 13,
+      "stem": "投資者購買下列那一種商品可能不用支付權利金？",
+      "options": [
+        "利率買權",
+        "利率下限",
+        "利率上限",
+        "利率上下限"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-31",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 31,
+      "stem": "今有一到期日為兩個月後的期貨買權，契約的履約價格$40，無風險年利率 10%，日前該期貨市場價格$47，請問此一選擇權為歐式或美式時，(e −10%×2/12=0.983)該期貨買權的價格下限分別為多少?",
+      "options": [
+        "歐式下限$6.88、美式下限$7.00",
+        "歐式下限$7.00、美式下限$6.88",
+        "歐式下限$6.20、美式下限$7.00",
+        "歐式下限$7.68、美式下限$7.00"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-32",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 32,
+      "stem": "今有一到期日為四個月後的期貨賣權，契約的履約價格$50，無風險年利率 10%，日前該期貨市場價格$47，請問此一選擇權為歐式或美式時，(e −10%×4/12=0.967)該期貨賣權的價格下限分別為多少?",
+      "options": [
+        "歐式下限$2.90、美式下限$3.00",
+        "歐式下限$3.00、美式下限$2.90",
+        "歐式下限$4.55、美式下限$3.00",
+        "歐式下限$1.35、美式下限$3.00"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-33",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 33,
+      "stem": "今有一到期日為三個月後的期貨賣權，契約的履約價格$28，無風險年利率 5%，日前該期貨市場價格$30。請問此一選擇權為美式時，若同一條件之買權價格為$4，(e −5%×3/12=0.9875)該期貨賣權的價格上下限最接近多少?",
+      "options": [
+        "下限$1.60、上限$2.40",
+        "下限$2.00、上限$2.00",
+        "下限$1.63、上限$2.35",
+        "下限$1.65、上限$2.37"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q3-futures-derivatives-16",
+      "sessionId": "futures-109Q3",
+      "year": 109,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 16,
+      "stem": "假設台泥股票現價 50 元，台泥股票選擇權買權契約，履約價值 40 元，無風險年利率 2%，該選擇權一年到期(期間無發放股利)。請問該選擇權買權價格的合理上下限為何？",
+      "options": [
+        "價格上限 40.8、價格下限 9.2",
+        "價格上限 49.1、價格下限 9.1",
+        "價格上限 50.0、價格下限 10.8",
+        "價格上限 51.0、價格下限 11.0"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q2-futures-derivatives-11",
+      "sessionId": "futures-110Q2",
+      "year": 110,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 11,
+      "stem": "假設某一不支付現金股利的歐式買權履約價格為 50，目前股價為 52，到期日為六個月，無風險利率為 1.5%（年），請計算此一買權價格的下限？（e0.015= 1.0151、e-0.015 = 0.9851、e0.0075 = 1.0075、e-0.0075 = 0.9925）",
+      "options": [
+        "2.475",
+        "2.375",
+        "1.985",
+        "0"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q3-futures-derivatives-17",
+      "sessionId": "futures-110Q3",
+      "year": 110,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 17,
+      "stem": "假設某一不支付現金股利的歐式賣權履約價格為$100，而標的物股票價格$90，到期日為 6 個月， 無風險利率為 10%(年)。請問此一賣權價格的下限最接近下列何項(e5%=1.0513)？",
+      "options": [
+        "$15.13",
+        "$10.00",
+        "$9.51",
+        "$5.12"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q3-futures-derivatives-32",
+      "sessionId": "futures-110Q3",
+      "year": 110,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 32,
+      "stem": "下列選擇權的權利金何者最低(假設其他情境相同)？請說明。",
+      "options": [
+        "利率上限選擇權(Cap)，上限利率為 4.0%",
+        "利率上限選擇權(Cap)，上限利率為 5.0%",
+        "利率下限選擇權(Floor)，下限利率為 5.0%",
+        "利率區間選擇權(Collar)，上、下限利率都為 5.0%"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q3-futures-derivatives-35",
+      "sessionId": "futures-110Q3",
+      "year": 110,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 35,
+      "stem": "有一年期歐式賣權，執行價為$50，標的股價為$55，連續無風險利率為 3%。請問，此歐式賣權的價格上限與價格下限應各為多少(e3%=1.0305)？",
+      "options": [
+        "上限：$48.52；下限：$4.85",
+        "上限：$5.15；下限：$0",
+        "上限：$50；下限：$4.85",
+        "上限：$48.52；下限：$0"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q1-futures-derivatives-07",
+      "sessionId": "futures-111Q1",
+      "year": 111,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 7,
+      "stem": "考慮存在一到期日為三個月後、履約價 CHF 20 的歐式買權，其標的股票的現在股價為 CHF 25。 假設連續無風險利率為 3%且在到期日前無股利，則為了避免套利機會(arbitrage opportunities)，該買權價格的下限為何？",
+      "options": [
+        "CHF 0.00",
+        "CHF 5.00",
+        "CHF 5.15",
+        "CHF 5.59"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q2-futures-derivatives-14",
+      "sessionId": "futures-111Q2",
+      "year": 111,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 14,
+      "stem": "假設某一不支付現金股利的歐式買權履約價格為 45，目前股價為 50，到期日為六個月，無風險利率為 1.5% (年)，請計算此一買權價格的下限？(e 0.015 = 1.0151、e 0.0075 = 1.0075)",
+      "options": [
+        "5.3350",
+        "5",
+        "4.6625",
+        "0"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-derivatives-04",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 4,
+      "stem": "有某一上限終止型賣權契約，履約價格 100 元，上限價格為 150 元，到期期間為 3 個月，到期日標的物收盤價為 123 元。請問該賣權何時會失效：",
+      "options": [
+        "當標的物價格觸及 100 元",
+        "當標的物價格觸及 123 元",
+        "當標的物價格觸及 150 元",
+        "只有等到 3 個月後才會失效"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-derivatives-27",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 27,
+      "stem": "假設台積電股票市價 500 元，有一歐式台積電股票賣權，履約價格 550 元，市場年利率 5%，一年後到期(無股利分配)，請問該台積電股票賣權價格上下限為何(請用單利計算)?",
+      "options": [
+        "上界$550 元，下界$50 元",
+        "上界$523.81 元，下界$23.81 元",
+        "上界$523.81 元，下界$50 元",
+        "上界$476.19 元，下界$47.62 元"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-derivatives-28",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 28,
+      "stem": "假設台積電股票市價 500 元，有一歐式台積電股票賣權，履約價格 550 元，市場年利率 5%，一年後到期(無股利分配)。該台積電股票賣權市價為 100 元，該如何運用賣權上下限理念進行套利？",
+      "options": [
+        "買進股票現貨，賣出股票賣權",
+        "賣出股票現貨，賣出股票賣權",
+        "賣出股票賣權，當被執行時，買進股票現貨",
+        "無法進行"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q2-futures-derivatives-27",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 27,
+      "stem": "一履約價 45 元，3 個月到期的歐式股票選擇買權，現在股價 48 元，3 個月無風險利率 2%， 則這個歐式股票選擇買權的價格上限為？",
+      "options": [
+        "3.22 元",
+        "3 元",
+        "2.78 元",
+        "2 元"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q3-futures-derivatives-27",
+      "sessionId": "futures-112Q3",
+      "year": 112,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 27,
+      "stem": "一個 4 年期的利率上限，每個子期為半年，則它一共可以拆成幾個 Caplet？",
+      "options": [
+        "3 個",
+        "5 個",
+        "7 個",
+        "9 個"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q2-futures-derivatives-03",
+      "sessionId": "futures-113Q2",
+      "year": 113,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 3,
+      "stem": "利率上限的選擇權為：",
+      "options": [
+        "一種基於價格的選擇權",
+        "一種對於折價債券的買權所組合而成的投資組合",
+        "由利率的歐式賣權偏空跨式(Strip)策略",
+        "提供利率走升時的保護與利率走跌時有能力獲利的金融商品"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q2-futures-derivatives-25",
+      "sessionId": "futures-113Q2",
+      "year": 113,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 25,
+      "stem": "不支付股息股票的買權溢價上限為：",
+      "options": [
+        "美式選擇權的股票價格和歐式選擇權的執行價格",
+        "歐式選擇權的股票價格和美式選擇權的執行價格",
+        "歐式選擇權和美式選擇權的股票價格",
+        "歐式選擇權和美式選擇權的執行價格"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q2-futures-derivatives-30",
+      "sessionId": "futures-113Q2",
+      "year": 113,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 30,
+      "stem": "一個投資者選擇要以保護性賣權(Protective Put)來確保她的股票部位。如果 P 是賣權的價格、 S 是到期日的現貨價格、K 是賣權的履約價、F 是期望的價格下限(Floor Price)，則該保險的成本為：",
+      "options": [
+        "F",
+        "K-S",
+        "P",
+        "S-K"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q3-futures-derivatives-15",
+      "sessionId": "futures-113Q3",
+      "year": 113,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 15,
+      "stem": "有關臺灣期貨選擇權市場所實施之動態價格穩定措施，下列敍述何者錯誤？",
+      "options": [
+        "根據委託條件，交易人以 ROD 限價委託買進 5 口臺股期貨最近月契約，若其中 3 口可能成交價格未高於即時價格區間上限，2 口可能成交價格高於即時價格區間上限，則該筆委託 5 口均退單",
+        "動態價格穩定措施適用於逐筆撮合時段，不適用於集合競價時段",
+        "動態價格穩定措施之適用商品，亦包括個股選擇權",
+        "根據此措施，新進賣出委託之可能成交價低於即時價格區間下限時，將予以退單"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q3-futures-derivatives-35",
+      "sessionId": "futures-113Q3",
+      "year": 113,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 35,
+      "stem": "為因應央行可能降息，導致浮動利率放款在未來的利息收入減少，公司可透過下列何種方式達到避險效果？",
+      "options": [
+        "買入利率上限型契約 (Cap)",
+        "取得支付浮動利率、收取固定利率之遠期利率協定部位",
+        "取得支付固定利率、收取浮動利率之息票利率交換 (Fixed vs. Floating Swap)部位",
+        "取得政府公債期貨短部位"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-derivatives-20",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 20,
+      "stem": "一個投資者選擇要以保護性賣權(Protective Put)來確保他的股票部位。如果 P 是賣權的價格、S 是到期日的現貨價格、K 是賣權的履約價、F 是期望的價格下限(Floor Price)，則該保險的成本為：",
+      "options": [
+        "F",
+        "K-S",
+        "P",
+        "S-K"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-derivatives-29",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 29,
+      "stem": "利率上限的選擇權為：",
+      "options": [
+        "一種基於價格的選擇權",
+        "一種基於折價債券的買權所組合而成的投資組合",
+        "由利率的歐式賣權偏空跨式(Strip)策略",
+        "提供利率走升時的保護與利率走跌時有能力獲利的金融商品"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q3-futures-derivatives-11",
+      "sessionId": "futures-114Q3",
+      "year": 114,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 11,
+      "stem": "假設某一不支付現金股利的歐式買權履約價格為 100，目前股價為 105，到期日為六個月，無風險利率為 1.5%(年)，請計算此一買權價格的下限？(e0.015 = 1.0151、e0.0075 = 1.0075)",
+      "options": [
+        "6.49",
+        "5.74",
+        "4.25",
+        "3.49"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q1-futures-derivatives-18",
+      "sessionId": "futures-115Q1",
+      "year": 115,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 18,
+      "stem": "兩年到期標的物為股票之不支付股利的歐式股票買權，履約價為$102，股票市價$100，無風險利率為 5%，在無套利之下，這個股票買權的價格下限最接近為？",
+      "options": [
+        "$2.05",
+        "$3.58",
+        "$5.98",
+        "$7.48"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q2-futures-derivatives-11",
+      "sessionId": "futures-115Q2",
+      "year": 115,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 11,
+      "stem": "對於不支付股息的股票，美式買權的價格上限為：",
+      "options": [
+        "履約價格",
+        "標的股票價格",
+        "履約價格的現值",
+        "無限大"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

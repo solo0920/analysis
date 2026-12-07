@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-law-06"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,1072 @@ window.CHAPTER_DATA["futures-law-06"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-105Q1-futures-law-12",
+      "sessionId": "futures-105Q1",
+      "year": 105,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 12,
+      "stem": "期貨顧問事業為招攬業務，以文字、圖畫或口頭所為之宣傳或在報章、雜誌、廣播電台、 電視、電傳系統或其他大眾傳播媒體製作之廣告，得有下列何種行為?",
+      "options": [
+        "於廣告中平衡揭示對公司本身有利及不利之事項",
+        "強調獲利，但未同時說明相對之風險",
+        "使用圖表、公式、電腦軟體或其他期貨技術分析工具為宣傳時，未說明其功能限制",
+        "引用各種推薦書、感謝函、過去績效等使人認為確可獲利之類似文字或表示"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q1-futures-law-15",
+      "sessionId": "futures-105Q1",
+      "year": 105,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 15,
+      "stem": "期貨顧問事業之業務員得從事之業務範圍須依主管機關之規定，期貨顧問事業不包括從事下列何項業務之項目?",
+      "options": [
+        "對期貨交易提供推介建議者",
+        "對期貨信託基金之投資提供研究分析意見者",
+        "辦理期貨相關現貨商品之講習者",
+        "對新台幣、美金與人民幣匯率走勢提供研究分析意見者"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q1-futures-law-35",
+      "sessionId": "futures-105Q1",
+      "year": 105,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 35,
+      "stem": "期貨顧問事業從事宣傳及廣告等業務行為，其相關宣傳資料、廣告物及相關紀錄應保存多久?",
+      "options": [
+        "一年",
+        "二年",
+        "三年",
+        "七年"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q2-futures-law-19",
+      "sessionId": "futures-105Q2",
+      "year": 105,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 19,
+      "stem": "有關期貨顧問事業相關紀錄之保存年限，下列敘述何者正確？",
+      "options": [
+        "與委任人訂定之契約，應自委任關係消滅之日起，保存三年",
+        "與委任人訂定之契約，除應自委任關係消滅之日起，保存四年外，有爭議者應保存至該爭議消除為止",
+        "交易分析報告之副本、紀錄，應自提供之日起保存五年",
+        "宣傳資料、廣告物及相關紀錄應保存五年"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q3-futures-law-17",
+      "sessionId": "futures-105Q3",
+      "year": 105,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 17,
+      "stem": "有關期貨顧問事業相關文件之保存期限規定，下列敘述何者錯誤？",
+      "options": [
+        "宣傳資料、廣告物及相關紀錄應保存 2 年",
+        "與委任人簽署之委任契約，應自簽署之日起保存 5 年",
+        "若有爭議情事，則與客戶簽署之委任契約，應保存至該爭議消除為止",
+        "交易分析報告之副本、紀錄，應自提供之日起保存 5 年"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q3-futures-law-33",
+      "sessionId": "futures-105Q3",
+      "year": 105,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 33,
+      "stem": "期貨相關契約簽署之規定，下列敘述何者正確？",
+      "options": [
+        "使用期貨集中交易市場契約由期貨商與期貨結算會員簽署",
+        "期貨顧問委任契約由期貨顧問事業與委任人簽署",
+        "期貨交易全權委任契約由期貨經理事業與保管機構簽署",
+        "期貨信託契約由期貨信託事業與基金銷售機構簽署"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q2-futures-law-14",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 14,
+      "stem": "期貨經紀商若未兼營期貨經理事業，不得從事代客操作之行為，有關期貨交易之代客操作行為，下列敘述何者錯誤？",
+      "options": [
+        "代為期貨交易商品種類之決定",
+        "代為期貨交易數量之決定",
+        "代為期貨交易商品價格之決定",
+        "代為繳交保證金"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q2-futures-law-15",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 15,
+      "stem": "期貨顧問事業之業務員得從事之業務範圍須依主管機關之規定，現行期貨顧問事業之業務不包括為從事下列何種項目？",
+      "options": [
+        "對期貨交易提供推介建議者",
+        "對期貨信託基金之投資提供研究分析意見者，其以非經主管機關依期貨交易法第五條公告期貨商受託從事之期貨交易及核准募集之期貨信託基金為對象",
+        "辦理接受委任，對期貨交易、期貨信託基金、期貨相關現貨商品、或其他經主管機關公告或核准項目之交易或投資有關事項提供研究分析意見或推介建議之講習",
+        "辦理接受委任，對期貨交易、期貨信託基金、期貨相關現貨商品、或其他經主管機關公告或核准項目之交易或投資有關事項提供研究分析意見或推介建議之出版品"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q2-futures-law-34",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 34,
+      "stem": "期貨商及期貨交易輔助人從事業務廣告活動，其應遵守之事項，下列何者錯誤？",
+      "options": [
+        "不得以減免或優惠之手續費，鼓勵當沖或短線交易",
+        "不得涉及手續費之不當競爭，手續費廣告中不得使用「最低」、「唯一」、「最佳」、「終身」 或與其字義相同之最高級用語。使用「超低」、「超優」、「法人級」、「意想不到」或與其字義相當之比較級用語，應載明合理且具體之說明",
+        "期貨交易輔助人從事業務廣告活動，應先徵得委任期貨商之書面同意，並於向同業公會申報生效後，始得以期貨交易輔助人之名義為之",
+        "期貨顧問事業從事業務廣告活動，應遵守不得以主力外圍、集團炒作、內線消息、其他不正當或違反法令之內容，作為招攬之訴求"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q4-futures-law-19",
+      "sessionId": "futures-106Q4",
+      "year": 106,
+      "session": 4,
+      "subject": "futures-law",
+      "number": 19,
+      "stem": "期貨顧問事業與委託人簽訂之書面委任契約，除有爭議者外，應自委任關係消滅之日起，保存幾年？",
+      "options": [
+        "1 年",
+        "2 年",
+        "3 年",
+        "5 年"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q4-futures-law-20",
+      "sessionId": "futures-106Q4",
+      "year": 106,
+      "session": 4,
+      "subject": "futures-law",
+      "number": 20,
+      "stem": "期貨顧問事業從事宣傳及廣告等業務行為，其相關宣傳資料、廣告物及相關紀錄應保存多久？",
+      "options": [
+        "1 年",
+        "2 年",
+        "3 年",
+        "5 年"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q4-futures-law-32",
+      "sessionId": "futures-106Q4",
+      "year": 106,
+      "session": 4,
+      "subject": "futures-law",
+      "number": 32,
+      "stem": "期貨顧問事業應與委任人簽訂書面委任契約，其主要內容應包括一定事項，以下何事項並不在其中？",
+      "options": [
+        "業務員姓名",
+        "提供服務之方式",
+        "研究分析意見或建議範圍之約定",
+        "解約之事由及期限"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q1-futures-law-14",
+      "sessionId": "futures-107Q1",
+      "year": 107,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 14,
+      "stem": "期貨顧問事業得經營業務範圍，下列何者錯誤？",
+      "options": [
+        "接受期貨交易人委託下單",
+        "接受委任對期貨交易提供研究分析意見",
+        "接受委任對期貨信託基金提供研究分析意見或推介建議",
+        "辦理期貨交易相關講習及出版品"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q1-futures-law-15",
+      "sessionId": "futures-107Q1",
+      "year": 107,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 15,
+      "stem": "期貨顧問事業之宣傳資料及廣告物，應至少保存多久？",
+      "options": [
+        "三年",
+        "二年",
+        "一年",
+        "六個月"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q2-futures-law-19",
+      "sessionId": "futures-107Q2",
+      "year": 107,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 19,
+      "stem": "期貨顧問事業管理規則所稱之期貨顧問事業業務員，不包括期貨顧問事業從事下列何項業務之人員？",
+      "options": [
+        "對期貨交易提供推介建議者",
+        "對期貨信託基金之投資提供研究分析意見者",
+        "辦理期貨相關現貨商品之講習者",
+        "對新臺幣匯率走勢提供研究分析意見者"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q2-futures-law-20",
+      "sessionId": "futures-107Q2",
+      "year": 107,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 20,
+      "stem": "有關期貨顧問事業資料保存年限之規定，下列敘述何者錯誤？",
+      "options": [
+        "宣傳資料、廣告物及相關紀錄應保存二年",
+        "交易分析報告之紀錄應自提供之日起，保存五年",
+        "委任契約應自委任關係消滅之日起，保存五年",
+        "於營業處所備置所有有關業務之憑證、單據、帳簿、表冊、紀錄、契約及相關證明文件，其保存期限為五年。但有爭議者，應保存至爭議消除為止"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-law-19",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 19,
+      "stem": "有關期貨顧問事業相關紀錄之保存年限，下列敘述何者錯誤？",
+      "options": [
+        "與委任人訂定之契約，應自委任關係消滅之日起，保存五年",
+        "與委任人訂定之契約，除應自委任關係消滅之日起，保存五年外，有爭議者應保存至該爭議消除為止",
+        "交易分析報告之副本、紀錄，應自提供之日起保存二年",
+        "宣傳資料、廣告物及相關紀錄應保存二年"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q2-futures-law-16",
+      "sessionId": "futures-109Q2",
+      "year": 109,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 16,
+      "stem": "期貨顧問事業接受委任，對期貨交易、期貨信託基金、期貨相關現貨商品、或其他經主管機關公告或核准項目之交易或投資有關事項提供研究分析意見或推介建議，下列何者錯誤？",
+      "options": [
+        "期貨顧問事業接受委任人委任提供期貨顧問服務前，應告知各種期貨商品之性質、交易條件及可能之風險",
+        "期貨顧問事業應與委任人簽訂書面委任契約",
+        "期貨顧問事業提供顧問服務時，應作成交易分析報告，但無需載明分析基礎及根據",
+        "交易分析報告之副本、紀錄，應自提供之日起保存五年，其保存方式得以電子媒體形式為之"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q2-futures-law-17",
+      "sessionId": "futures-109Q2",
+      "year": 109,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 17,
+      "stem": "期貨顧問事業之規定，下列何者正確？",
+      "options": [
+        "對委任人以外之不特定人以發行出版品、舉辦講習等方式或透過電視、電話、電報、傳真、 網際網路、其他電傳系統、傳播媒體等媒介，從事顧問服務，其不得涉及個別期貨交易契約未來交易價位之研判、建議或提供交易策略之建議",
+        "涉有利益衝突仍得提供建議但不得下單",
+        "對市場之行情研判或分析，只要有分析師證照即可以個人名義進行分析",
+        "選項(A)、(B)、(C)皆是"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q3-futures-law-02",
+      "sessionId": "futures-109Q3",
+      "year": 109,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 2,
+      "stem": "有關期貨顧問事業之規定，下列何者「錯誤」？",
+      "options": [
+        "期貨顧問事業之宣傳資料及廣告物，其形式、內容、製作及傳播等相關事項，由同業公會訂定管理辦法，申報主管機關備查即可",
+        "其宣傳資料、廣告物及相關紀錄應保存 5 年",
+        "主管機關得隨時抽查期貨顧問事業之宣傳資料、廣告物及相關紀錄，期貨顧問事業不得拒絕或妨礙",
+        "其廣告不得有願負擔損失之表示"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q4-futures-law-27",
+      "sessionId": "futures-109Q4",
+      "year": 109,
+      "session": 4,
+      "subject": "futures-law",
+      "number": 27,
+      "stem": "有關期貨顧問事業資料保存年限之規定，下列敘述何者錯誤?",
+      "options": [
+        "宣傳資料、廣告物及相關紀錄應保存二年",
+        "風險預告書應自簽署之日起，保存五年",
+        "委任契約應自委任關係消滅之日起，保存五年",
+        "交易分析報告之紀錄應自提供之日起，保存五年"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q1-futures-law-34",
+      "sessionId": "futures-110Q1",
+      "year": 110,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 34,
+      "stem": "下列哪些事項應經中央銀行同意？ Ⅰ.集中結算之期貨交易範圍涉及外匯事項者 Ⅱ.涉及新臺幣與外幣間兌換之貨幣期貨交易契約上市 Ⅲ.期貨顧問事業解盤標的涉及外幣期貨契約 Ⅳ.期貨經理事業運用全權委託資產涉及外匯業務者 Ⅴ.期貨信託基金如為國外募集投資於國內或為國內募集投資於國外者",
+      "options": [
+        "僅Ⅰ、Ⅱ、Ⅲ、Ⅳ",
+        "僅Ⅰ、Ⅱ、Ⅳ、Ⅴ",
+        "僅Ⅰ、Ⅲ、Ⅳ、Ⅴ",
+        "僅Ⅱ、Ⅲ、Ⅳ、Ⅴ"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q3-futures-law-09",
+      "sessionId": "futures-110Q3",
+      "year": 110,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 9,
+      "stem": "有關複委託期貨經紀商申請兼營期貨顧問事業，其業務範圍及服務對象之規定，下列敘述何者 「錯誤」？",
+      "options": [
+        "其顧問服務對象包括期貨商",
+        "其顧問服務對象包括期貨信託事業",
+        "其業務範圍僅限於國外期貨交易",
+        "其業務範圍包括國內外期貨交易、期貨信託基金、期貨相關現貨商品"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q3-futures-law-30",
+      "sessionId": "futures-110Q3",
+      "year": 110,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 30,
+      "stem": "有關期貨顧問事業相關紀錄之保存年限，下列敘述何者「錯誤」？",
+      "options": [
+        "交易分析報告之副本、紀錄，應自提供之日起保存 5 年",
+        "與委任人訂定之契約，除應自委任關係消滅之日起，保存 5 年。但有爭議者應保存至該爭議消除為止",
+        "相關業務之會計憑證至少保存 5 年",
+        "宣傳資料、廣告物及相關紀錄應保存 5 年"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q1-futures-law-16",
+      "sessionId": "futures-111Q1",
+      "year": 111,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 16,
+      "stem": "期貨顧問事業接受委任，可提供研究分析意見或推介建議之範圍為？ Ⅰ.期貨契約 Ⅱ.政府公債 Ⅲ.期貨信託基金 Ⅳ.上市股票 Ⅴ.槓桿交易契約 Ⅵ.期貨相關現貨商品",
+      "options": [
+        "Ⅰ、Ⅱ、Ⅲ",
+        "Ⅰ、Ⅲ、Ⅴ",
+        "Ⅰ、Ⅲ、Ⅵ",
+        "Ⅰ、Ⅴ、Ⅵ"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q1-futures-law-17",
+      "sessionId": "futures-111Q1",
+      "year": 111,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 17,
+      "stem": "有關期貨顧問事業資料保存期限之規定，下列何者正確？",
+      "options": [
+        "交易分析報告之副本、紀錄，應自提供之日起保存 5 年",
+        "委任契約應自簽約日起保存 5 年",
+        "宣傳資料、廣告物及相關紀錄應保存 1 年",
+        "年度財務報告應保存 2 年"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q2-futures-law-18",
+      "sessionId": "futures-111Q2",
+      "year": 111,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 18,
+      "stem": "期貨顧問事業提供顧問服務及從事宣傳廣告時，應作成交易分析報告與紀錄，下列敘述何項錯誤？",
+      "options": [
+        "應載明分析基礎及根據，分析意見或建議及相關資訊",
+        "於提供予委任人之前得提供或傳遞予關係企業所屬之期貨經紀商、期貨經理事業、證券經紀商及證券投資顧問事業辦理期貨顧問部門",
+        "交易分析報告之副本、紀錄，應自提供之日起保存 2 年，不得以電子媒體形式為之",
+        "期貨顧問事業之宣傳資料、廣告物及相關紀錄應保存 2 年"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-law-16",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 16,
+      "stem": "期貨顧問事業為招攬業務，於大眾傳播媒體製作之廣告，不得有下列哪些情形？Ⅰ.宣稱期貨交易適合所有人士 Ⅱ.提供過去績效 Ⅲ.隱匿重要事實，有致人誤信之虞 Ⅳ.強調獲利，未同時說明相對之風險 Ⅴ.揭示對公司本身有利及不利之事項 Ⅵ.為保證獲利或負擔損失之表示",
+      "options": [
+        "Ⅰ、Ⅱ、Ⅲ、Ⅳ",
+        "Ⅰ、Ⅱ、Ⅳ、Ⅴ",
+        "Ⅰ、Ⅲ、Ⅳ、Ⅵ",
+        "Ⅱ、Ⅲ、Ⅴ、Ⅵ"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-law-17",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 17,
+      "stem": "期貨顧問事業對委任人以外之不特定人透過電視從事顧問服務時，不得有下列哪些情形？Ⅰ.涉及個別期貨交易契約未來交易價位之研判 Ⅱ.從事期貨交易分析之同時，有招攬客戶之廣告行為 Ⅲ. 對市場之行情研判或分析，有合理研判依據 Ⅳ.涉有意圖影響市場行情之行為 Ⅴ.非以公司名義從事期貨交易分析 Ⅵ.依法令所為之查詢，提供業務上所獲悉之秘密",
+      "options": [
+        "Ⅰ、Ⅱ、Ⅲ、Ⅳ",
+        "Ⅰ、Ⅱ、Ⅳ、Ⅴ",
+        "Ⅰ、Ⅲ、Ⅳ、Ⅵ",
+        "Ⅱ、Ⅲ、Ⅴ、Ⅵ"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q2-futures-law-16",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 16,
+      "stem": "依據期貨顧問事業管理規則之規定，下列敘述何者錯誤？",
+      "options": [
+        "期貨顧問事業得經營接受委任，對期貨交易、期貨信託基金、期貨相關現貨商品、或其他經主管機關公告或核准項目之交易或投資有關事項提供研究分析意見或推介建議",
+        "期貨經紀商、期貨經理事業及證券經紀商兼營期貨顧問事業，提供期貨信託基金以外有價證券之投資顧問服務，應先取得兼營證券投資顧問業務之營業執照",
+        "期貨顧問事業經營期貨交易及期貨信託基金顧問業務，不以主管機關依期貨交易法第 5 條公告期貨商受託從事之期貨交易及核准募集之期貨信託基金為限",
+        "期貨顧問事業管理規則所稱負責人，指依公司法第 8 條或其他法律之規定應負責之人"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q1-futures-law-16",
+      "sessionId": "futures-113Q1",
+      "year": 113,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 16,
+      "stem": "期貨顧問事業得辦理下列何種標的之顧問業務？",
+      "options": [
+        "國內、外期貨交易所上市之期貨契約",
+        "經主管機關核准募集之期貨信託基金",
+        "國內槓桿交易契約",
+        "期貨信託基金以外之有價證券"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q1-futures-law-17",
+      "sessionId": "futures-113Q1",
+      "year": 113,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 17,
+      "stem": "有關期貨顧問事業與委任人簽訂契約之規定，下列敘述何者正確？",
+      "options": [
+        "期貨顧問事業應與委任人簽訂受託契約",
+        "該契約範本由主管機關訂定",
+        "該契約應自簽約之日起，保存五年，但有爭議者，應保存至該爭議消除為止",
+        "契約中應約定簽約後可要求解約之事由及期限"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q3-futures-law-13",
+      "sessionId": "futures-113Q3",
+      "year": 113,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 13,
+      "stem": "期貨顧問事業之宣傳資料及廣告物及相關紀錄依法應保存多久？",
+      "options": [
+        "一年",
+        "二年",
+        "三年",
+        "五年"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-law-14",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 14,
+      "stem": "有關兼營期貨顧問事業之內部控制制度，應載明下列哪些事項？ Ⅰ.業務員之行為及兼任規範 Ⅱ.部門間之權責劃分 Ⅲ.業務紛爭處理程序 Ⅳ.洗錢防制 Ⅴ.利益衝突防範",
+      "options": [
+        "Ⅰ、Ⅱ、Ⅲ、Ⅳ",
+        "Ⅰ、Ⅱ、Ⅲ、Ⅴ",
+        "Ⅰ、Ⅱ、Ⅳ、Ⅴ",
+        "Ⅰ、Ⅱ、Ⅲ、Ⅳ、Ⅴ"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-law-18",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 18,
+      "stem": "期貨顧問事業得辦理下列何種標的之顧問業務？",
+      "options": [
+        "所有國内、外期貨交易所上市之期貨契約",
+        "經主管機關核准募集之期貨信託基金",
+        "國内槓桿交易契約",
+        "期貨信託基金以外之有價證券"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-law-19",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 19,
+      "stem": "有關期貨顧問事業相關紀錄之保存年限，下列敘述何者錯誤？",
+      "options": [
+        "與委任人訂定之契約，應自委任關係消滅之日起，保存五年",
+        "與委任人訂定之契約，除應自委任關係消滅之日起，保存五年外，有爭議者應保存至該爭議消除為止",
+        "交易分析報告之副本、紀錄，應自提供之日起保存二年",
+        "宣傳資料、廣告物及相關紀錄應保存二年"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q1-futures-law-16",
+      "sessionId": "futures-115Q1",
+      "year": 115,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 16,
+      "stem": "期貨顧問事業對委任人以外之不特定人透過網際網路從事顧問服務時，不得有下列哪些情形？ Ⅰ. 涉及個別期貨交易契約未來交易價位之研判；Ⅱ.從事期貨交易分析之同時，有招攬客戶之廣告行為； Ⅲ.依法令所為之查詢，提供業務上所獲悉之秘密；Ⅳ.意圖影響市場行情；Ⅴ.以內部研究單位名義從事期貨交易分析",
+      "options": [
+        "Ⅰ、Ⅱ、Ⅲ、Ⅳ",
+        "Ⅰ、Ⅱ、Ⅳ、Ⅴ",
+        "Ⅰ、Ⅲ、Ⅳ、V",
+        "Ⅱ、Ⅲ、Ⅳ、Ⅴ"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q2-futures-law-19",
+      "sessionId": "futures-115Q2",
+      "year": 115,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 19,
+      "stem": "有關期貨顧問事業資料保存年限之規定，下列敘述何者錯誤？",
+      "options": [
+        "宣傳資料、廣告物及相關紀錄應保存二年",
+        "交易分析報告之紀錄應自提供之日起，保存五年",
+        "委任契約應自委任關係消滅之日起，保存五年",
+        "於營業處所備置所有有關業務之憑證、單據、帳薄、表冊、紀錄、契約及相關證明文件，其保存期限為五年。但有爭議者，應保存至爭議消除為止"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

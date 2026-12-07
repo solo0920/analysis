@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-risk-06"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,512 @@ window.CHAPTER_DATA["futures-risk-06"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-106Q4-futures-risk-12",
+      "sessionId": "futures-106Q4",
+      "year": 106,
+      "session": 4,
+      "subject": "futures-risk",
+      "number": 12,
+      "stem": "Credit Risk+模型把損失分成預期損失、非預期損失及極端損失等三個分類，以下敘述何者為正確？",
+      "options": [
+        "預期損失上限至累計 95%信賴水準的損失金額即為非預期損失",
+        "對於投資組合的預期損失可以採取計提經濟資本來因應",
+        "對於投資組合的非預期損失部分可以採取適當的定價策略來因應",
+        "面對極端損失可利用情境分析來估計其可能發生的損失金額"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-06",
+      "sourceIds": [
+        "futures-risk-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-risk-08",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 8,
+      "stem": "有關風險值衡量方法，下列何者不屬於全額評價法？",
+      "options": [
+        "拔靴法",
+        "指數平均法",
+        "蒙地卡羅模擬法",
+        "歷史模擬法"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-06",
+      "sourceIds": [
+        "futures-risk-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-risk-09",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 9,
+      "stem": "在下列哪一種全額評價法中，不需要知道母體分配？",
+      "options": [
+        "拔靴法",
+        "時間序列調整法",
+        "蒙地卡羅模擬法",
+        "歷史模擬法"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-06",
+      "sourceIds": [
+        "futures-risk-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-risk-11",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 11,
+      "stem": "下列哪一種風險值衡量方法，在強調權數會隨著時間不同而異，據觀察時點越近權數越大，據觀察時點越遠則權數越小?",
+      "options": [
+        "歷史移動平均法",
+        "時間序列調整法",
+        "蒙地卡羅模擬法",
+        "指數移動平均法"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-06",
+      "sourceIds": [
+        "futures-risk-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-risk-17",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 17,
+      "stem": "下列哪一種風險值估算方法完全不需考慮對報酬率的損益分配的假設？",
+      "options": [
+        "變異數/共變異數法",
+        "歷史模擬法",
+        "蒙地卡羅模擬法",
+        "以上皆非"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-06",
+      "sourceIds": [
+        "futures-risk-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-risk-33",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 33,
+      "stem": "下列何者不是歷史模擬法的缺點？",
+      "options": [
+        "極端事件無法捕捉",
+        "需要較長的歷史價格資料",
+        "歷史資料可能無法模擬未來情況",
+        "需要做統計分配的假定"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-06",
+      "sourceIds": [
+        "futures-risk-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q1-futures-risk-20",
+      "sessionId": "futures-113Q1",
+      "year": 113,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 20,
+      "stem": "在變異數-共變異數法估計的風險值中，如果所估計的 1 日風險值是 100 萬，則相同信賴機率水準下的 4 日風險值是：",
+      "options": [
+        "200 萬",
+        "300 萬",
+        "400 萬",
+        "800 萬"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-06",
+      "sourceIds": [
+        "futures-risk-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q3-futures-risk-30",
+      "sessionId": "futures-113Q3",
+      "year": 113,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 30,
+      "stem": "下列何種風險之評價方法，不包含在全額評價方法之中？",
+      "options": [
+        "歷史模擬法",
+        "拔靴法",
+        "蒙地卡羅模擬法",
+        "歷史移動平均法"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-06",
+      "sourceIds": [
+        "futures-risk-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-risk-07",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 7,
+      "stem": "勝利公司以變異數共變異數(Delta-Normal)法, 95%信賴水準估算公司投資組合的風險值 10,000 元，新上任的風控長認為採用 99%信賴水準來估算更合理，以 99%信賴水準估算公司投資組合的風險值應該為？（註： N −1 (0.05) = -1.645, N −1 (0.01)= -2.33）",
+      "options": [
+        "7,597 元",
+        "14,164 元",
+        "13,163 元",
+        "9,596 元"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-06",
+      "sourceIds": [
+        "futures-risk-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-risk-09",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 9,
+      "stem": "下列何項不是以歷史模擬法估算風險值的優點？",
+      "options": [
+        "簡單容易計算",
+        "計算精確",
+        "考慮投資組合的風險分散",
+        "選項(A)(B)(C)皆非"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-06",
+      "sourceIds": [
+        "futures-risk-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-risk-16",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 16,
+      "stem": "下列哪一項不是運用變異數共變異數(Delta-Normal)法來估算債券風險值時需要的資訊？",
+      "options": [
+        "債券價格",
+        "利率變動的標準差",
+        "債券修正存續期間",
+        "債券的到期期間"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-06",
+      "sourceIds": [
+        "futures-risk-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-risk-21",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 21,
+      "stem": "下列何者不是風險值衡量的方法？",
+      "options": [
+        "歷史模擬法",
+        "蒙地卡羅模擬法",
+        "情境分析法",
+        "變異數共變異數法"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-06",
+      "sourceIds": [
+        "futures-risk-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-risk-22",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 22,
+      "stem": "勝利公司財務長要估算公司擁有的平安公司債券投資風險值，平安公司債的修正存續期間為 3.5 年，歷史日報酬標準差為 1.2%，面值為 1,000 萬元，市場報價為 985 萬元，殖利率為 5.2%，票面利率為 5.0%，勝利公司採用 95%信賴區間，變異數共變異數法來估算債券的 1 天風險值為？ （註： N −1 (0.05) = -1.645）",
+      "options": [
+        "690,900 元",
+        "680,537 元",
+        "978,600 元",
+        "963,921 元"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-06",
+      "sourceIds": [
+        "futures-risk-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-risk-27",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 27,
+      "stem": "下列對變異數共變異數法估算風險值的敘述何者不正確？",
+      "options": [
+        "可以估算線性及非線性損益的金融商品",
+        "假設金融商品報酬服從常態分配",
+        "估算報酬波動性可採用標準差、EWMA 或 GARCH",
+        "選項(A)(B)(C)皆非"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-06",
+      "sourceIds": [
+        "futures-risk-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-risk-33",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 33,
+      "stem": "要解決風險值衡量時樣本不足問題時，可採用何種方法來改善？",
+      "options": [
+        "歷史模擬法",
+        "拔靴複製法",
+        "變異數共變異數法",
+        "蒙地卡羅模擬法"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-06",
+      "sourceIds": [
+        "futures-risk-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-risk-23",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 23,
+      "stem": "若台積電現貨價格年波動率為 25%，台積電期貨價格年波動率為 20%，兩者年報酬共變異數為 6%，請問最佳的期貨避險比率(Minimum Variance Hedge Ratio, MVHR)為何？",
+      "options": [
+        "0.96",
+        "1",
+        "1.2",
+        "1.5"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-06",
+      "sourceIds": [
+        "futures-risk-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-risk-29",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 29,
+      "stem": "下列哪一項不是運用變異數共變異數法(Delta-Normal VaR)來估算股票部位風險值時所需要的資訊？",
+      "options": [
+        "股票部位市值",
+        "股票報酬的標準差",
+        "股票與市場報酬的貝他值",
+        "股票報酬之間的相關係數"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-06",
+      "sourceIds": [
+        "futures-risk-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q1-futures-risk-33",
+      "sessionId": "futures-115Q1",
+      "year": 115,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 33,
+      "stem": "下列何種風險之評價方法，包含在部份評價方法之中？",
+      "options": [
+        "歷史模擬法",
+        "歷史移動平均法",
+        "蒙地卡羅模擬法",
+        "拔靴法"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-06",
+      "sourceIds": [
+        "futures-risk-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-06",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

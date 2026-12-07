@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-derivatives-13"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,1436 @@ window.CHAPTER_DATA["futures-derivatives-13"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-105Q1-futures-derivatives-14",
+      "sessionId": "futures-105Q1",
+      "year": 105,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 14,
+      "stem": "假設即期匯率為1.2，三個月期的本國及外國無風險利率分別為4%和8%(皆為連續複利 (continuous compounding))，則三個月期的遠期匯率(forward exchange rate)為何？",
+      "options": [
+        "1.176",
+        "1.188",
+        "1.212",
+        "1.248"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q2-futures-derivatives-12",
+      "sessionId": "futures-105Q2",
+      "year": 105,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 12,
+      "stem": "當投資者擁有外匯長部位時，可利用以下哪一種選擇權交易方式增加其外匯收益？",
+      "options": [
+        "買入 call options",
+        "賣出 call options",
+        "賣出 put options",
+        "買入 put options"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q4-futures-derivatives-17",
+      "sessionId": "futures-105Q4",
+      "year": 105,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 17,
+      "stem": "下列哪一個為 TAIFEX 所推出的第一個外匯期貨合約？",
+      "options": [
+        "USD/CHN 外匯期貨合約",
+        "USD/NTD 外匯期貨合約",
+        "USD/JPY 外匯期貨合約",
+        "USD/EUR 外匯期貨合約"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q4-futures-derivatives-18",
+      "sessionId": "futures-105Q4",
+      "year": 105,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 18,
+      "stem": "一張雙元貨幣債券(Dual Currency Bond)可以拆解成：",
+      "options": [
+        "一張債券＋一個外匯選擇權合約",
+        "一張債券＋一個外匯交換合約",
+        "一張債券＋一個外匯遠期合約",
+        "一張債券＋一個利率交換合約"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q4-futures-derivatives-32",
+      "sessionId": "futures-105Q4",
+      "year": 105,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 32,
+      "stem": "持有成本理論最不能有效評價下列哪一種期貨合約？",
+      "options": [
+        "活牛期貨",
+        "外匯期貨",
+        "股票指數期貨",
+        "以上皆是"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q1-futures-derivatives-16",
+      "sessionId": "futures-106Q1",
+      "year": 106,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 16,
+      "stem": "下列何者非 TAIFEX 目前已推出的外匯期貨合約？",
+      "options": [
+        "美元兌人民幣期貨合約",
+        "美元兌日圓期貨合約",
+        "歐元兌美元期貨合約",
+        "美元兌澳幣期貨合約"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q1-futures-derivatives-22",
+      "sessionId": "futures-106Q1",
+      "year": 106,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 22,
+      "stem": "某投資人預測人民幣(RMB)對美元(USD)未來將升值，擬透過美元兌人民幣匯率選擇權進行，但他希望預測失誤時損失風險有限，下列何種策略適合他？",
+      "options": [
+        "買進 Call Options",
+        "賣出 Call Options",
+        "買入 Put Options",
+        "賣出 Put Options"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q2-futures-derivatives-03",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 3,
+      "stem": "假設在 2017 年 4 月 1 日，美國紅蘋果公司在帳簿上登錄了一筆應付帳款，金額為€250,000， 到期日為同年 6 月 1 日。該公司在 4 月 1 日買進 2 口 6 月份到期的歐元期貨合約來規避匯率風險（每口歐元期貨契約為 €125,000）。假設在 4 月 1 日，即期匯率與 6 月份到期的歐元期貨合約的價格分別為 US$1.05/€ 及 US$1.10/€；而在 6 月 1 日，即期匯率與 6 月份到期的歐元期貨合約的價格分別為 US$1.07/€ 及 US$1.15/€。請問紅蘋果公司該筆應付帳款的美元淨成本是多少？",
+      "options": [
+        "US$267,500",
+        "US$255,000",
+        "US$275,000",
+        "US$280,000"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q2-futures-derivatives-22",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 22,
+      "stem": "根據下列的市場訊息： 即期匯率：A$1= US$0.7493 90 天期美元(年化)利率：2.0% 90 天期澳幣(年化)利率：4.4% 請問 90 天期遠期匯率(US$/A$)（單利計算）最接近下列何者？",
+      "options": [
+        "0.7313",
+        "0.7448",
+        "0.7538",
+        "0.7673"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q2-futures-derivatives-23",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 23,
+      "stem": "國際金融理論中不偏(Unbiased)遠期匯率條件的「不偏」指的是：",
+      "options": [
+        "目前 1 年期遠期匯率等於 1 年後的即期匯率",
+        "目前 1 年期遠期匯率等於 1 年後即期匯率的數學期望值",
+        "目前 1 年期遠期匯率與 1 年後即期匯率的差異為零",
+        "目前 1 年期遠期匯率等於 1 年期的遠期利率"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q2-futures-derivatives-29",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 29,
+      "stem": "其他條件不變情況下，若歐元兌美元匯率的波動性變大，則以該外幣為標的之買權(Call Option) 的價格就會____，而以該外幣為標的之賣權(Put Option)的價格就會____。",
+      "options": [
+        "上升；下跌",
+        "下跌；上升",
+        "上升；上升",
+        "下跌；下跌"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q2-futures-derivatives-34",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 34,
+      "stem": "市場報價如下： 即期匯率：30NT$/US$ 新臺幣 1 年期利率：5.0% 美元 1 年期利率：3.0% 根據上述資料，如果 1 年期遠期美元匯率為 31NT$/US$，若你有一筆新臺幣資金，為了增加你的報酬率，你應該選擇下列何種策略？",
+      "options": [
+        "將全部資金轉換成美元存款，1 年後再轉回新臺幣",
+        "將 2/3 資金轉換成美元存款，1 年後再轉回新臺幣；另 1/3 資金保留為新臺幣",
+        "將 1/3 資金轉換成美元存款，1 年後再轉回新臺幣；另 2/3 資金保留為新臺幣",
+        "全部保留為新臺幣存款"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q4-futures-derivatives-16",
+      "sessionId": "futures-106Q4",
+      "year": 106,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 16,
+      "stem": "下列那一個為 TAIFEX 所推出的第一個外匯期貨合約？",
+      "options": [
+        "USD/CHN 外匯期貨合約",
+        "USD/NTD 外匯期貨合約",
+        "USD/JPY 外匯期貨合約",
+        "USD/ EUR 外匯期貨合約"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q4-futures-derivatives-18",
+      "sessionId": "futures-106Q4",
+      "year": 106,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 18,
+      "stem": "一張雙元貨幣債券(Dual Currency Bond)可以拆解成：",
+      "options": [
+        "一張債券 + 一個外匯選擇權合約",
+        "一張債券 + 一個外匯交換合約",
+        "一張債券 + 一個外匯遠期合約",
+        "一張債券 + 一個利率交換合約"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q1-futures-derivatives-29",
+      "sessionId": "futures-107Q1",
+      "year": 107,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 29,
+      "stem": "換匯換利契約(Cross Currency Swap Contracts)可視為：",
+      "options": [
+        "利率交換之投資組合",
+        "遠期利率協定之投資組合",
+        "遠期外匯契約之投資組合",
+        "外匯期貨之投資組合"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q2-futures-derivatives-03",
+      "sessionId": "futures-107Q2",
+      "year": 107,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 3,
+      "stem": "關於無本金交割遠期外匯 (NDF) 契約的敘述，下列何者正確?",
+      "options": [
+        "NDF 本質上是在比較「訂約日約定的遠期匯率」與「到期日的即期匯率」之差額",
+        "NDF 是一種全額交割的商品",
+        "只要是法人都可以承做 NDF 業務",
+        "NDF 可以展期，也可以提前平倉"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q2-futures-derivatives-06",
+      "sessionId": "futures-107Q2",
+      "year": 107,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 6,
+      "stem": "如某公司過去 100 天持有外匯的兌換損益報酬率最差的十天分別為： -1.50%、-1.80%、-1.90%、 -2.80%、-2.95%、-3.82%、-3.93%、-4.75%、-5.99%及-7.00%，請問在 99% 信賴水準下使用歷史模擬法來估算其 VaR 值時，其臨界報酬率約為多少?",
+      "options": [
+        "-1.50%",
+        "-3.82%",
+        "-7.00%",
+        "-3.64%。"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q2-futures-derivatives-07",
+      "sessionId": "futures-107Q2",
+      "year": 107,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 7,
+      "stem": "下列何者會產生匯率損失? 甲.持有強勢幣別資產；乙.持有強勢幣別負債；丙.持有弱勢幣別負債；丁.持有弱勢幣別資產； 戊.持有等量彼此負相關幣別之資產；己.美元升值時持有美元賣超部位。",
+      "options": [
+        "甲、乙、丙、丁、戊、己",
+        "乙、丁、己",
+        "甲、丙、戊",
+        "戊、己"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q2-futures-derivatives-14",
+      "sessionId": "futures-107Q2",
+      "year": 107,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 14,
+      "stem": "若目前美元兌日圓的即期匯率報價為 104.00(US$1=￥104.00)，日圓三個月定存利率為 2%，美元三個月定存利率為 5%，則三個月後到期的日圓期貨合理報價(￥1=US$?)為何?",
+      "options": [
+        "102.00",
+        "103.23",
+        "0.009687",
+        "0.009804"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q3-futures-derivatives-12",
+      "sessionId": "futures-107Q3",
+      "year": 107,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 12,
+      "stem": "美國某公司到瑞士發行公司債，價值 1,000 萬瑞士法郎，所募資金將兌換成美元，此公司如何使用 CME 之外匯期貨，以規避匯率的風險？",
+      "options": [
+        "賣瑞士法郎期貨",
+        "買瑞士法郎期貨",
+        "賣美元期貨",
+        "買美元期貨"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q3-futures-derivatives-13",
+      "sessionId": "futures-107Q3",
+      "year": 107,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 13,
+      "stem": "若 12 月時之英鎊即期匯率為＄1.5800/￡，美元和英鎊之 3 個月即期年化利率分別為 4%及 8%， 6 個月即期年化利率分別為 4.5%及 8.5%，則合理之 3 個月期貨價格應為：",
+      "options": [
+        "1.5164",
+        "1.5248",
+        "1.5484",
+        "1.5645"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q4-futures-derivatives-15",
+      "sessionId": "futures-107Q4",
+      "year": 107,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 15,
+      "stem": "某美國公司為出口至大陸之廠商，假設該公司預期人民幣可能貶值，為規避人民幣匯率風險， 下列敘述何者正確？",
+      "options": [
+        "買進美元兌人民幣匯率之買權",
+        "買進美元兌人民幣匯率之賣權",
+        "賣出美元兌人民幣匯率之買權",
+        "賣出美元兌人民幣匯率之賣權"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-21",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 21,
+      "stem": "銀行間報價 USD : NTD 即期匯率 30.8230-80，兩個月遠期匯率點為 20-50，若採直接匯率報價法，兩個月遠期匯率應為：",
+      "options": [
+        "30.8250-30.8230",
+        "30.8250-30.8330",
+        "30.8220-30.8250",
+        "30.8210-30.8230"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-34",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 34,
+      "stem": "當投資人預測新臺幣（NT$）對美元（US$）短期未來將貶值，擬透過美元之外匯選擇權交易獲利， 但又不希望承擔太多可能的損失風險時，可選擇哪種交易方式？",
+      "options": [
+        "買入 call options",
+        "賣出 call options",
+        "買入 put options",
+        "賣出 put options"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-35",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 35,
+      "stem": "當投資者擁有歐元外匯長部位時，可利用以下哪一種歐元選擇權交易方式，於可承受的風險下增加其外匯收益？",
+      "options": [
+        "買入 call options",
+        "賣出 call options",
+        "買入 put options",
+        "賣出 put options"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q1-futures-derivatives-17",
+      "sessionId": "futures-109Q1",
+      "year": 109,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 17,
+      "stem": "已知日圓兌美元(JPY/USD)的匯率波動為 8%，日圓兌歐元(JPY/EUR)的匯率波動為 10%，歐元兌美元(EUR/USD)的匯率波動為 6%。在給定匯率波動率的情況下，日圓兌換歐元(JPY/EUR)和歐元兌換美元(EUR/USD)之間的隱含相關性為多少？",
+      "options": [
+        "60%",
+        "30%",
+        "-30%",
+        "-60%"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q1-futures-derivatives-25",
+      "sessionId": "futures-109Q1",
+      "year": 109,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 25,
+      "stem": "均值回歸過程 (mean-reverting process) 最經常用來作為哪類資產的模型？",
+      "options": [
+        "股價",
+        "利率",
+        "原物料",
+        "匯率"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q2-futures-derivatives-05",
+      "sessionId": "futures-109Q2",
+      "year": 109,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 5,
+      "stem": "下列衍生性商品中，何者不是以「差額交割」方式進行清算？",
+      "options": [
+        "換匯換率",
+        "股價指數期貨",
+        "遠期利率協定",
+        "無本金交割遠期外匯"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q2-futures-derivatives-24",
+      "sessionId": "futures-109Q2",
+      "year": 109,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 24,
+      "stem": "在臺灣期貨交易所可交易的匯率期貨，不包括以下哪一種匯率？",
+      "options": [
+        "歐元兌美元",
+        "美元兌新台幣",
+        "美元兌日圓",
+        "澳幣兌美元"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q3-futures-derivatives-02",
+      "sessionId": "futures-109Q3",
+      "year": 109,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 2,
+      "stem": "在遠期利率協定中用來與協定利率比較憑以計算 FRA 損益之利率，為下列何種利率？",
+      "options": [
+        "倫敦銀行間拆款利率(LIBOR)",
+        "設算利率(Applied Setting Rate)",
+        "遠期匯率(Forward Exchange Rate)",
+        "即期利率(Spot Interest Rate)"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q3-futures-derivatives-14",
+      "sessionId": "futures-109Q3",
+      "year": 109,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 14,
+      "stem": "若目前日圓兌美元的即期匯率報價為 105，日圓三個月定存利率為 2%，美元三個月定存利率為 5%， 則三個月後到期的日圓期貨合理報價最接近下列何項？",
+      "options": [
+        "0.009595",
+        "105.7836",
+        "104.2222",
+        "0.009453"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q3-futures-derivatives-23",
+      "sessionId": "futures-109Q3",
+      "year": 109,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 23,
+      "stem": "已知美元兌人民幣匯率(RMB/USD)波動率(標準差)6%，人民幣兌日幣匯率(JPY/RMB) 波動率 8%， 美元兌日幣匯率(JPY/USD) 波動率 10%。請問美元兌人民幣匯率(RMB/USD)與人民幣兌日幣匯率 (JPY/RMB)的相關係數應為多少？",
+      "options": [
+        "0.00",
+        "0.23",
+        "0.48",
+        "1.00"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q4-futures-derivatives-05",
+      "sessionId": "futures-109Q4",
+      "year": 109,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 5,
+      "stem": "目前臺灣期貨交易所之外匯期貨包含英鎊兌美元期貨(XBF，契約規模:20,000 英鎊)與美元兌人民幣期貨(RHF，契約規模: 100,000 美元)。若預期三個月後人民幣相對於英鎊將會升值，該如何運用此兩種商品，從事交易策略獲得較高的獲利？",
+      "options": [
+        "賣出 XBF，賣出 RHF",
+        "買進 XBF，買進 RHF",
+        "賣出 XBF，買進 RHF",
+        "買進 XBF，賣出 RHF"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q1-futures-derivatives-22",
+      "sessionId": "futures-110Q1",
+      "year": 110,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 22,
+      "stem": "已知日圓兌美元(JPY/USD)的匯率波動為 8%，日圓兌歐元(JPY/EUR)的匯率波動為 10%，歐元兌美元(EUR/USD)的匯率波動為 6%。在給定匯率波動率的情況下，日圓兌換歐元(JPY/EUR)和歐元兌換美元(EUR/USD)之間的隱含相關性為多少？",
+      "options": [
+        "60%",
+        "30%",
+        "-30%",
+        "-60%"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q3-futures-derivatives-33",
+      "sessionId": "futures-110Q3",
+      "year": 110,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 33,
+      "stem": "假設美金兌臺幣即期匯率為 30 NT/$，美金與臺幣一年期連續複利率分別為 3% 與 1% (e1%=1.0101、e2%=1.0202、e3%=1.0305)，請問，美金兌臺幣一年期遠期匯率最接近下列何項？",
+      "options": [
+        "29.41 NT/$",
+        "30.30 NT/$",
+        "30.61 NT/$",
+        "30.92 NT/$"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q2-futures-derivatives-16",
+      "sessionId": "futures-111Q2",
+      "year": 111,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 16,
+      "stem": "下列何者是以「差額交割」方式進行清算？ 甲.換匯換率合約乙.股價指數期貨丙.遠期利率協定丁.無本金交割遠期外匯",
+      "options": [
+        "乙丙丁",
+        "甲乙丙",
+        "甲乙丁",
+        "甲乙丙丁"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q2-futures-derivatives-22",
+      "sessionId": "futures-111Q2",
+      "year": 111,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 22,
+      "stem": "在台灣期貨交易所可交易的匯率期貨，不包括以下哪一種匯率？",
+      "options": [
+        "加幣兌美元",
+        "歐元兌美元",
+        "澳幣兌美元",
+        "美元兌日圓"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-derivatives-12",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 12,
+      "stem": "假設目前歐元的即期匯率(USD/EC)為 1.00，尚有 60 天到期的歐元期貨市場價格為 1.01，歐元無風險資產年報酬率(rEC)為 3%，請問投資歐元市場的隱含年報酬率(一年以 360 天估計)，最接近下列何者？",
+      "options": [
+        "3%",
+        "6%",
+        "9%",
+        "10%"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-derivatives-26",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 26,
+      "stem": "若目前日圓兌美元的即期匯率報價為 US$1=JPY135.50，日圓三個月定存年利率為 1%，美元三個月定存年利率為 5%，則三個月後到期的日圓期貨(間接報價法)合理報價最接近下列何項？",
+      "options": [
+        "0.007380",
+        "0.007454",
+        "0.007307",
+        "0.007271"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q2-futures-derivatives-33",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 33,
+      "stem": "美元兌人民幣匯率為 6.78 (RMB/USD)，在美元 6 個月期利率為 3%，人民幣 6 個月期利率 3.5% 時，美元兌人民幣的 6 個月遠期匯率為？",
+      "options": [
+        "6.7967",
+        "6.7472",
+        "6.8129",
+        "6.7633"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q3-futures-derivatives-14",
+      "sessionId": "futures-112Q3",
+      "year": 112,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 14,
+      "stem": "假設 RUS 是美國的年度無風險利率，RJ 是日本的無風險利率，F 是 1 年期匯率($/yen)期貨合約的價格(以美元/日元報價)，E 是美元/日元匯率的現貨價格。以下哪一項敘述是正確的？",
+      "options": [
+        "若 RUS > RJ，則 E < F",
+        "若 RUS < RJ，則 E < F",
+        "若 RUS > RJ，則 E > F",
+        "若 RUS < RJ，則 F = E"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q3-futures-derivatives-30",
+      "sessionId": "futures-112Q3",
+      "year": 112,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 30,
+      "stem": "均值回歸過程 (mean-reverting process) 最經常用來作為哪類資產的模型？",
+      "options": [
+        "股價",
+        "原物料",
+        "利率",
+        "匯率"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q2-futures-derivatives-17",
+      "sessionId": "futures-113Q2",
+      "year": 113,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 17,
+      "stem": "一個投資者正考慮在國外市場投資，它的變異數為 0.018。匯率的變異數為 0.013，且該外幣的匯率與報酬的相關性為 0.15。請以本國貨幣計算此投資者報酬的變異數為何？",
+      "options": [
+        "0.031",
+        "0.033",
+        "0.036",
+        "0.331"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q3-futures-derivatives-23",
+      "sessionId": "futures-113Q3",
+      "year": 113,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 23,
+      "stem": "瑞士法郎兌美元的匯率是 1.1363 美元／瑞士法郎，美國和瑞士的無風險利率 (連續複利)分別是 5%與 2%。6 個月的遠期匯率是________美元／瑞士法郎。(請選出最佳選項) (e 0.015 = 1.0151)",
+      "options": [
+        "1.1194",
+        "1.1535",
+        "大於 1.16",
+        "小於 1.10"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-derivatives-01",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 1,
+      "stem": "下列哪些商品是屬於衍生性商品？ a. 股票；b. 遠期外匯；c. 股票選擇權；d. 黃金；e. 債券期貨；f. 換匯換利；g. 美元；h. NDO；i. NDF",
+      "options": [
+        "a.b.c.d.e.f.h.i.",
+        "b.c.e.f.h.i",
+        "b.c.d.f.h.i.",
+        "b.c.d.e.f.g.i."
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-derivatives-02",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 2,
+      "stem": "對衍生性商品的敘述，下列何者正確？",
+      "options": [
+        "在現貨市場上的股票、利率、外匯、商品等，均屬於衍生性商品",
+        "以原始商品為基礎，加以組合或包裝而衍生出來的產品，都叫做衍生性商品",
+        "衍生性商品本身不能再衍生出其他的衍生性商品",
+        "傳統金融商品可分為期貨合約、選擇權合約、遠期合約及交換合約四大類"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-derivatives-03",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 3,
+      "stem": "對外匯期貨特徵的敘述，下列何者正確？",
+      "options": [
+        "每一期貨交易契約的標的、基本交易數量、交割月份、日期及最後交易日期、報價方式、 價格變動幅度等，均由非標準化規定",
+        "期貨交易所會規定客戶可不須先繳存規定金額，就可以下單買賣期貨",
+        "期貨都是經過期貨公司自己清算的",
+        "期貨絕大部分都是現金交割"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-derivatives-06",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 6,
+      "stem": "關於無本金交割遠期外匯 (NDF) 的敘述，下列何者正確？",
+      "options": [
+        "NDF 本質上是在比較「訂約日約定的遠期匯率」與「到期日的即期匯率」之差額",
+        "NDF 是一種全額交割的商品",
+        "只要是法人都可以承做 NDF 業務",
+        "NDF 可以展期，也可以提前平倉"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-derivatives-07",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 7,
+      "stem": "關於幣別交換與換匯，下列敘述何者有誤？",
+      "options": [
+        "幣別交換大多為三至十年之長期債務交換",
+        "換匯大多為一年內甚或一個月內之短期交換",
+        "幣別交換是屬資本市場衍生的金融商品，次級市場交易相當發達",
+        "換匯是外匯交易的一種，屬外匯市場交易，市場相當活躍"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-derivatives-31",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 31,
+      "stem": "下列哪一關於利率交換與貨幣交換之比較的選項正確？",
+      "options": [
+        "到期時，兩者皆有交換本金",
+        "到期時，利率交換無交換本金，而貨幣交換之交易對手所交換之本金為名目外幣本金乘以交換當天的即期匯率",
+        "設定期到期時，利率交換之交易為交換本金乘以浮動與固定利率差異所計算之期間利息， 而貨幣交換則雙方交換名目外幣本金",
+        "利率交換有較多的交易對手信用風險，係由於貨幣，利率與清算風險的擴大效果所造成"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q2-futures-derivatives-24",
+      "sessionId": "futures-115Q2",
+      "year": 115,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 24,
+      "stem": "臺灣期貨交易所為強化市場價格穩定，針對部分商品實施「三階段漲跌幅機制」及「動態價格穩定措施」。關於兩項制度，下列何者正確？",
+      "options": [
+        "三階段漲跌幅機制適用於臺股期貨，觸及第一階段時市場停止交易 5 分鐘",
+        "動態價格穩定措施僅適用於期貨商品，不適用於任何選擇權商品",
+        "三階段漲跌幅機制原已適用於部分國外股價指數、匯率及商品類期貨／選擇權，並自 2026 年 7 月 6 日起擴大適用至國外成分證券 ETF 期貨及選擇權",
+        "動態價格穩定措施於所有期貨及選擇權商品均採相同價格區間及相同參數計算"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

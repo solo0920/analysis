@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-law-12"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,372 @@ window.CHAPTER_DATA["futures-law-12"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-105Q1-futures-law-22",
+      "sessionId": "futures-105Q1",
+      "year": 105,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 22,
+      "stem": "期貨信託事業從事廣告、公開說明會及其他營業促銷活動時，為保護客戶及避免惡性競爭，期貨信託事業及其委任之基金銷售機構從事基金之廣告、公開說明會及其他促銷活動應遵守同業公會之自律規範，下列有關從事廣告、公開說明會及其他營業促銷活動之敘述何者錯誤？",
+      "options": [
+        "不得藉主管機關對期貨信託基金募集之核准，作為證實申請事項或保證受益憑證價值之宣傳",
+        "不得有使人誤信能保證本金之安全或保證獲利者",
+        "得為期貨信託基金績效之預測",
+        "不得對於過去之業績作誇大之宣傳或對同業為攻訐之廣告"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-12",
+      "sourceIds": [
+        "futures-law-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q2-futures-law-25",
+      "sessionId": "futures-105Q2",
+      "year": 105,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 25,
+      "stem": "下列有關期貨信託基金銷售之敘述，何者有誤？",
+      "options": [
+        "期貨信託事業應於申購人申購期貨信託基金後，立即提供風險預告書，並指派專人向申購人告知期貨信託基金之性質及可能之風險",
+        "期貨信託事業銷售期貨信託基金之宣傳資料、廣告物及相關紀錄應保存二年",
+        "對符合一定資格條件之人募集期貨信託基金，募集銷售期間，不得為一般性廣告或公開勸誘之行為",
+        "對不特定人為廣告、公開說明會及其他營業促銷活動時，不得為期貨信託基金績效之預測"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-12",
+      "sourceIds": [
+        "futures-law-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q3-futures-law-20",
+      "sessionId": "futures-105Q3",
+      "year": 105,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 20,
+      "stem": "期貨經理事業分支機構可辦理之業務項目為：Ⅰ.推廣及招攬、Ⅱ.研究及分析、Ⅲ.交易決定 Ⅳ.交易執行",
+      "options": [
+        "僅Ⅰ",
+        "僅Ⅰ、Ⅱ",
+        "僅Ⅰ、Ⅱ、Ⅲ",
+        "Ⅰ、Ⅱ、Ⅲ、Ⅳ"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-12",
+      "sourceIds": [
+        "futures-law-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q1-futures-law-28",
+      "sessionId": "futures-106Q1",
+      "year": 106,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 28,
+      "stem": "關於證券商經營期貨交易輔助業務之規定，下列何者正確？Ⅰ.申請為期貨交易輔助人，以經營證券經紀業務者為限；Ⅱ.期貨交易輔助業務係屬期貨商經營項目之一；Ⅲ.期貨交易輔助人進行期貨交易招攬業務時，得不以委任期貨商名義為之；Ⅳ.證券商兼營期貨經紀業務者，不得申請經營期貨交易輔助業務",
+      "options": [
+        "僅Ⅲ、Ⅳ",
+        "僅Ⅱ、Ⅲ",
+        "僅Ⅰ、Ⅳ",
+        "僅Ⅰ、Ⅲ"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-12",
+      "sourceIds": [
+        "futures-law-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q1-futures-law-29",
+      "sessionId": "futures-106Q1",
+      "year": 106,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 29,
+      "stem": "以下有關期貨交易輔助人與委任期貨商間執行期貨交易之敘述，何者正確？",
+      "options": [
+        "期貨交易輔助人係以委任期貨商之名義，而非自己名義，向交易人招攬期貨業務",
+        "若期貨交易輔助人於向委任期貨商轉單時發生錯誤，期貨交易人僅可向期貨交易輔助人請求損害賠償",
+        "若期貨交易輔助人代委任期貨商追繳保證金而仍有不足，委任期貨商得請求期貨交易輔助人補足",
+        "期貨交易人與期貨交易輔助人間直接係依委任契約規範權利義務"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-12",
+      "sourceIds": [
+        "futures-law-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q2-futures-law-30",
+      "sessionId": "futures-107Q2",
+      "year": 107,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 30,
+      "stem": "以下有關期貨交易輔助人與委任期貨商間執行期貨交易之敘述，何者正確？",
+      "options": [
+        "期貨交易輔助人係以委任期貨商之名義，而非自己名義，向交易人招攬期貨業務",
+        "若期貨交易輔助人於向委任期貨商轉單時發生錯誤，期貨交易人僅可向期貨交易輔助人請求損害賠償",
+        "若期貨交易輔助人代委任期貨商追繳保證金而仍有不足，委任期貨商得請求期貨交易輔助人補足",
+        "期貨交易人與期貨交易輔助人間直接係依委任契約規範權利義務"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-12",
+      "sourceIds": [
+        "futures-law-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q1-futures-law-16",
+      "sessionId": "futures-109Q1",
+      "year": 109,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 16,
+      "stem": "下列何者非為期貨顧問事業之業務員類別？",
+      "options": [
+        "對期貨交易提供研究分析意見或推介建議者",
+        "為期貨顧問事業從事推廣、招攬、講習或出版業務者",
+        "內部稽核",
+        "法令遵循"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-12",
+      "sourceIds": [
+        "futures-law-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q2-futures-law-25",
+      "sessionId": "futures-110Q2",
+      "year": 110,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 25,
+      "stem": "期貨信託事業對不特定人為廣告、公開說明會及其他營業促銷活動時，下列行為何者為法令所允許？",
+      "options": [
+        "以主管機關對期貨信託基金募集之核准，作為證實申請事項或保證受益憑證價值之宣傳",
+        "對於過去之業績作誇大之宣傳或對同業為攻訐之廣告",
+        "對於投資組合標的做基本分析",
+        "對未經主管機關核准募集之期貨信託基金，預為宣傳廣告或其他促銷活動"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-12",
+      "sourceIds": [
+        "futures-law-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-law-25",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 25,
+      "stem": "下列何者非期貨顧問事業業務員之業務範圍？",
+      "options": [
+        "提供期貨顧問事業洗錢防制法令遵循意見",
+        "提供原油期貨契約之研究分析意見或推介建議",
+        "內部稽核",
+        "對已為主管機關核准之期貨信託基金，為宣傳廣告或其他促銷活動"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-12",
+      "sourceIds": [
+        "futures-law-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q2-futures-law-33",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 33,
+      "stem": "依據中華民國期貨業商業同業公會「會員暨期貨信託基金銷售機構從事廣告業務招攬及營業促銷活動管理辦法」第 5 條規定，本公會會員及期貨信託基金之銷售機構從事業務廣告活動，應共同遵守事項，不包括下列何者？",
+      "options": [
+        "得引用各種推薦書、感謝函、擷取報章雜誌之報導、過去績效或其他易使人認為確可獲利之類似文字或表示",
+        "使用圖表、公式、電腦軟體或其他期貨技術分析工具為宣傳時，應顯著說明其功能限制",
+        "為業績及績效宣傳時，不得僅揭示對會員本身有利者，或對業績及操作績效作誇大不實之宣傳，或對所提供服務之內容或方法無任何證據時表示較其他業者為優，以業績及績效宣傳時， 亦不得僅使用對其有利之資料",
+        "舉辦現場講習會、座談會、說明會、現場展示會或其他公開活動，所散發、張貼之宣傳品中， 有關受邀發言對象皆須註明其服務單位及經歷；並督促受邀發言對象就其所發表之言論及看法內容，不得違反期貨相關法令及本公會規範"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-12",
+      "sourceIds": [
+        "futures-law-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-law-21",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 21,
+      "stem": "取得期貨交易分析人員資格者，得擔任期貨經理事業哪些業務員？ Ⅰ.研究分析 Ⅱ.交易決定 Ⅲ.內部稽核 Ⅳ.主辦會計 Ⅴ.推廣招攬",
+      "options": [
+        "Ⅰ、Ⅱ、Ⅲ、Ⅳ",
+        "Ⅰ、Ⅱ、Ⅲ、Ⅴ",
+        "Ⅰ、Ⅱ、Ⅳ、Ⅴ",
+        "Ⅰ、Ⅱ、Ⅲ、Ⅳ、Ⅴ"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-12",
+      "sourceIds": [
+        "futures-law-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-law-21",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 21,
+      "stem": "有關期貨經理事業得辦理之業務項目，以下敘述何者錯誤？",
+      "options": [
+        "分支機構得辦理研究分析作業",
+        "分支機構僅限辦理所得經營業務之推廣及招攬",
+        "研究分析作業僅限於總公司辦理",
+        "交易決定作業僅限於總公司辦理"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-12",
+      "sourceIds": [
+        "futures-law-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q2-futures-law-26",
+      "sessionId": "futures-115Q2",
+      "year": 115,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 26,
+      "stem": "下列有關期貨信託基金銷售之敘述何者有誤？",
+      "options": [
+        "期貨信託事業銷售期貨信託基金之宣傳資料、廣告物及相關紀錄應保存二年",
+        "期貨信託事業應於申購人申購期貨信託基金後，立即提供風險預告書，並指派專人向申購人告知期貨信託基金之性質及可能之風險",
+        "對符合一定資格條件之人募集期貨信託基金，募集銷售期間，不得為一般性廣告或公開勸誘之行為",
+        "對不特定人為廣告、公開說明會及其他營業促銷活動時，不得為期貨信託基金績效之預測"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-12",
+      "sourceIds": [
+        "futures-law-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-12",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

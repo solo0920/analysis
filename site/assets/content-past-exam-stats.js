@@ -1777,215 +1777,1278 @@ window.PAST_EXAM_STATS = {
           "115Q2": 1
         }
       },
+      "futures-law-03": {
+        "count": 163,
+        "sessions": {
+          "futures-105Q1": 7,
+          "futures-105Q2": 2,
+          "futures-105Q3": 3,
+          "futures-105Q4": 5,
+          "futures-106Q1": 6,
+          "futures-106Q2": 6,
+          "futures-106Q4": 7,
+          "futures-107Q1": 10,
+          "futures-107Q2": 6,
+          "futures-107Q3": 5,
+          "futures-107Q4": 6,
+          "futures-108Q1": 4,
+          "futures-109Q1": 6,
+          "futures-109Q2": 3,
+          "futures-109Q3": 6,
+          "futures-109Q4": 9,
+          "futures-110Q1": 6,
+          "futures-110Q2": 5,
+          "futures-110Q3": 2,
+          "futures-111Q1": 3,
+          "futures-111Q2": 3,
+          "futures-111Q3": 6,
+          "futures-112Q1": 4,
+          "futures-112Q2": 3,
+          "futures-112Q3": 4,
+          "futures-113Q1": 8,
+          "futures-113Q2": 3,
+          "futures-113Q3": 4,
+          "futures-114Q1": 1,
+          "futures-114Q2": 9,
+          "futures-114Q3": 4,
+          "futures-115Q1": 4,
+          "futures-115Q2": 3
+        }
+      },
+      "futures-law-01": {
+        "count": 474,
+        "sessions": {
+          "futures-105Q1": 13,
+          "futures-105Q2": 17,
+          "futures-105Q3": 12,
+          "futures-105Q4": 18,
+          "futures-106Q1": 14,
+          "futures-106Q2": 17,
+          "futures-106Q4": 15,
+          "futures-107Q1": 4,
+          "futures-107Q2": 13,
+          "futures-107Q3": 19,
+          "futures-107Q4": 13,
+          "futures-108Q1": 16,
+          "futures-109Q1": 17,
+          "futures-109Q2": 7,
+          "futures-109Q3": 16,
+          "futures-109Q4": 13,
+          "futures-110Q1": 14,
+          "futures-110Q2": 17,
+          "futures-110Q3": 18,
+          "futures-111Q1": 14,
+          "futures-111Q2": 21,
+          "futures-111Q3": 14,
+          "futures-112Q1": 19,
+          "futures-112Q2": 9,
+          "futures-112Q3": 17,
+          "futures-113Q1": 15,
+          "futures-113Q2": 7,
+          "futures-113Q3": 11,
+          "futures-114Q1": 17,
+          "futures-114Q2": 11,
+          "futures-114Q3": 14,
+          "futures-115Q1": 17,
+          "futures-115Q2": 15
+        }
+      },
+      "futures-law-14": {
+        "count": 65,
+        "sessions": {
+          "futures-105Q1": 1,
+          "futures-105Q2": 3,
+          "futures-105Q3": 1,
+          "futures-105Q4": 2,
+          "futures-106Q1": 2,
+          "futures-106Q4": 1,
+          "futures-107Q1": 1,
+          "futures-107Q2": 2,
+          "futures-107Q3": 1,
+          "futures-107Q4": 1,
+          "futures-108Q1": 2,
+          "futures-109Q2": 5,
+          "futures-109Q3": 2,
+          "futures-109Q4": 3,
+          "futures-110Q1": 3,
+          "futures-110Q2": 2,
+          "futures-110Q3": 1,
+          "futures-111Q1": 3,
+          "futures-111Q2": 2,
+          "futures-111Q3": 1,
+          "futures-112Q1": 2,
+          "futures-112Q2": 3,
+          "futures-112Q3": 3,
+          "futures-113Q1": 1,
+          "futures-113Q2": 2,
+          "futures-113Q3": 4,
+          "futures-114Q1": 4,
+          "futures-114Q3": 3,
+          "futures-115Q1": 1,
+          "futures-115Q2": 3
+        }
+      },
+      "futures-law-08": {
+        "count": 69,
+        "sessions": {
+          "futures-105Q1": 3,
+          "futures-105Q2": 2,
+          "futures-105Q3": 4,
+          "futures-105Q4": 1,
+          "futures-106Q1": 2,
+          "futures-106Q2": 3,
+          "futures-106Q4": 4,
+          "futures-107Q1": 3,
+          "futures-107Q2": 3,
+          "futures-107Q3": 2,
+          "futures-107Q4": 3,
+          "futures-108Q1": 3,
+          "futures-109Q1": 2,
+          "futures-109Q2": 1,
+          "futures-109Q3": 2,
+          "futures-109Q4": 1,
+          "futures-110Q1": 2,
+          "futures-110Q2": 1,
+          "futures-110Q3": 4,
+          "futures-111Q1": 1,
+          "futures-111Q2": 1,
+          "futures-111Q3": 2,
+          "futures-112Q1": 2,
+          "futures-112Q2": 2,
+          "futures-112Q3": 1,
+          "futures-113Q1": 1,
+          "futures-113Q2": 5,
+          "futures-113Q3": 1,
+          "futures-114Q1": 2,
+          "futures-114Q2": 2,
+          "futures-115Q1": 2,
+          "futures-115Q2": 1
+        }
+      },
+      "futures-law-04": {
+        "count": 76,
+        "sessions": {
+          "futures-105Q1": 1,
+          "futures-105Q2": 3,
+          "futures-105Q3": 2,
+          "futures-105Q4": 2,
+          "futures-106Q1": 3,
+          "futures-106Q4": 3,
+          "futures-107Q1": 2,
+          "futures-107Q2": 3,
+          "futures-107Q4": 1,
+          "futures-108Q1": 5,
+          "futures-109Q1": 1,
+          "futures-109Q2": 4,
+          "futures-109Q3": 1,
+          "futures-109Q4": 5,
+          "futures-110Q1": 1,
+          "futures-110Q3": 2,
+          "futures-111Q1": 1,
+          "futures-111Q2": 1,
+          "futures-111Q3": 4,
+          "futures-112Q1": 1,
+          "futures-112Q2": 6,
+          "futures-112Q3": 1,
+          "futures-113Q2": 3,
+          "futures-113Q3": 5,
+          "futures-114Q1": 3,
+          "futures-114Q2": 4,
+          "futures-114Q3": 4,
+          "futures-115Q2": 4
+        }
+      },
+      "futures-law-06": {
+        "count": 38,
+        "sessions": {
+          "futures-105Q1": 3,
+          "futures-105Q2": 1,
+          "futures-105Q3": 2,
+          "futures-106Q2": 3,
+          "futures-106Q4": 3,
+          "futures-107Q1": 2,
+          "futures-107Q2": 2,
+          "futures-108Q1": 1,
+          "futures-109Q2": 2,
+          "futures-109Q3": 1,
+          "futures-109Q4": 1,
+          "futures-110Q1": 1,
+          "futures-110Q3": 2,
+          "futures-111Q1": 2,
+          "futures-111Q2": 1,
+          "futures-112Q1": 2,
+          "futures-112Q2": 1,
+          "futures-113Q1": 2,
+          "futures-113Q3": 1,
+          "futures-114Q1": 1,
+          "futures-114Q2": 2,
+          "futures-115Q1": 1,
+          "futures-115Q2": 1
+        }
+      },
+      "futures-law-02": {
+        "count": 3,
+        "sessions": {
+          "futures-105Q1": 1,
+          "futures-107Q1": 1,
+          "futures-107Q4": 1
+        }
+      },
+      "futures-law-07": {
+        "count": 33,
+        "sessions": {
+          "futures-105Q1": 1,
+          "futures-105Q3": 3,
+          "futures-106Q1": 1,
+          "futures-107Q3": 1,
+          "futures-109Q1": 2,
+          "futures-109Q2": 1,
+          "futures-109Q3": 1,
+          "futures-109Q4": 1,
+          "futures-110Q1": 1,
+          "futures-111Q1": 3,
+          "futures-111Q3": 1,
+          "futures-112Q1": 1,
+          "futures-112Q2": 2,
+          "futures-113Q1": 1,
+          "futures-113Q2": 2,
+          "futures-113Q3": 3,
+          "futures-114Q1": 1,
+          "futures-114Q3": 3,
+          "futures-115Q1": 4
+        }
+      },
+      "futures-law-17": {
+        "count": 95,
+        "sessions": {
+          "futures-105Q1": 1,
+          "futures-105Q2": 2,
+          "futures-105Q3": 3,
+          "futures-105Q4": 4,
+          "futures-106Q1": 3,
+          "futures-106Q2": 3,
+          "futures-106Q4": 1,
+          "futures-107Q1": 3,
+          "futures-107Q2": 3,
+          "futures-107Q3": 5,
+          "futures-107Q4": 4,
+          "futures-108Q1": 3,
+          "futures-109Q1": 3,
+          "futures-109Q2": 6,
+          "futures-109Q3": 2,
+          "futures-110Q1": 1,
+          "futures-110Q2": 4,
+          "futures-110Q3": 4,
+          "futures-111Q1": 4,
+          "futures-111Q2": 4,
+          "futures-111Q3": 3,
+          "futures-112Q1": 2,
+          "futures-112Q2": 3,
+          "futures-112Q3": 3,
+          "futures-113Q2": 6,
+          "futures-113Q3": 4,
+          "futures-114Q2": 2,
+          "futures-114Q3": 4,
+          "futures-115Q1": 1,
+          "futures-115Q2": 4
+        }
+      },
+      "futures-law-20": {
+        "count": 1,
+        "sessions": {
+          "futures-105Q1": 1
+        }
+      },
+      "futures-law-12": {
+        "count": 13,
+        "sessions": {
+          "futures-105Q1": 1,
+          "futures-105Q2": 1,
+          "futures-105Q3": 1,
+          "futures-106Q1": 2,
+          "futures-107Q2": 1,
+          "futures-109Q1": 1,
+          "futures-110Q2": 1,
+          "futures-111Q3": 1,
+          "futures-112Q2": 1,
+          "futures-114Q1": 1,
+          "futures-114Q2": 1,
+          "futures-115Q2": 1
+        }
+      },
+      "futures-law-05": {
+        "count": 41,
+        "sessions": {
+          "futures-105Q1": 1,
+          "futures-105Q2": 2,
+          "futures-105Q3": 2,
+          "futures-105Q4": 2,
+          "futures-106Q1": 1,
+          "futures-106Q2": 1,
+          "futures-107Q3": 1,
+          "futures-107Q4": 2,
+          "futures-108Q1": 1,
+          "futures-109Q1": 1,
+          "futures-109Q3": 1,
+          "futures-109Q4": 1,
+          "futures-110Q1": 2,
+          "futures-110Q2": 4,
+          "futures-110Q3": 2,
+          "futures-111Q1": 2,
+          "futures-111Q2": 1,
+          "futures-112Q2": 1,
+          "futures-112Q3": 3,
+          "futures-113Q1": 2,
+          "futures-113Q2": 1,
+          "futures-114Q1": 3,
+          "futures-114Q3": 1,
+          "futures-115Q1": 2,
+          "futures-115Q2": 1
+        }
+      },
+      "futures-law-15": {
+        "count": 20,
+        "sessions": {
+          "futures-105Q1": 1,
+          "futures-105Q3": 1,
+          "futures-105Q4": 1,
+          "futures-106Q2": 1,
+          "futures-107Q1": 2,
+          "futures-109Q1": 1,
+          "futures-109Q2": 2,
+          "futures-109Q3": 2,
+          "futures-110Q1": 1,
+          "futures-112Q1": 2,
+          "futures-112Q3": 1,
+          "futures-113Q1": 1,
+          "futures-113Q2": 2,
+          "futures-114Q1": 1,
+          "futures-115Q2": 1
+        }
+      },
+      "futures-risk-09": {
+        "count": 128,
+        "sessions": {
+          "futures-105Q1": 3,
+          "futures-105Q3": 2,
+          "futures-105Q4": 6,
+          "futures-106Q1": 3,
+          "futures-106Q2": 2,
+          "futures-106Q4": 2,
+          "futures-107Q1": 2,
+          "futures-107Q2": 1,
+          "futures-107Q3": 5,
+          "futures-107Q4": 9,
+          "futures-108Q1": 2,
+          "futures-109Q1": 2,
+          "futures-109Q2": 6,
+          "futures-109Q3": 2,
+          "futures-109Q4": 1,
+          "futures-110Q1": 5,
+          "futures-110Q2": 6,
+          "futures-110Q3": 2,
+          "futures-111Q1": 4,
+          "futures-111Q2": 7,
+          "futures-111Q3": 6,
+          "futures-112Q1": 1,
+          "futures-112Q2": 2,
+          "futures-112Q3": 2,
+          "futures-113Q1": 14,
+          "futures-113Q2": 2,
+          "futures-113Q3": 6,
+          "futures-114Q1": 4,
+          "futures-114Q2": 2,
+          "futures-114Q3": 2,
+          "futures-115Q1": 9,
+          "futures-115Q2": 6
+        }
+      },
+      "futures-risk-11": {
+        "count": 181,
+        "sessions": {
+          "futures-105Q1": 8,
+          "futures-105Q2": 2,
+          "futures-105Q3": 4,
+          "futures-105Q4": 3,
+          "futures-106Q1": 1,
+          "futures-106Q2": 5,
+          "futures-106Q4": 6,
+          "futures-107Q1": 6,
+          "futures-107Q2": 3,
+          "futures-107Q3": 1,
+          "futures-107Q4": 8,
+          "futures-108Q1": 6,
+          "futures-109Q1": 6,
+          "futures-109Q2": 11,
+          "futures-109Q3": 6,
+          "futures-109Q4": 2,
+          "futures-110Q1": 12,
+          "futures-110Q2": 7,
+          "futures-110Q3": 6,
+          "futures-111Q1": 9,
+          "futures-111Q2": 10,
+          "futures-111Q3": 5,
+          "futures-112Q1": 3,
+          "futures-112Q2": 7,
+          "futures-112Q3": 1,
+          "futures-113Q1": 2,
+          "futures-113Q2": 7,
+          "futures-113Q3": 8,
+          "futures-114Q1": 2,
+          "futures-114Q2": 7,
+          "futures-114Q3": 4,
+          "futures-115Q1": 8,
+          "futures-115Q2": 5
+        }
+      },
+      "futures-risk-10": {
+        "count": 146,
+        "sessions": {
+          "futures-105Q1": 9,
+          "futures-105Q2": 3,
+          "futures-105Q3": 6,
+          "futures-105Q4": 4,
+          "futures-106Q1": 3,
+          "futures-106Q2": 4,
+          "futures-106Q4": 4,
+          "futures-107Q1": 4,
+          "futures-107Q2": 4,
+          "futures-107Q3": 5,
+          "futures-107Q4": 7,
+          "futures-108Q1": 3,
+          "futures-109Q1": 3,
+          "futures-109Q2": 10,
+          "futures-109Q3": 3,
+          "futures-109Q4": 7,
+          "futures-110Q1": 6,
+          "futures-110Q2": 1,
+          "futures-110Q3": 3,
+          "futures-111Q1": 7,
+          "futures-111Q2": 2,
+          "futures-111Q3": 3,
+          "futures-112Q1": 1,
+          "futures-112Q2": 4,
+          "futures-112Q3": 6,
+          "futures-113Q1": 4,
+          "futures-113Q2": 4,
+          "futures-113Q3": 3,
+          "futures-114Q1": 3,
+          "futures-114Q2": 6,
+          "futures-114Q3": 4,
+          "futures-115Q1": 4,
+          "futures-115Q2": 6
+        }
+      },
+      "futures-risk-02": {
+        "count": 114,
+        "sessions": {
+          "futures-105Q1": 2,
+          "futures-105Q2": 4,
+          "futures-105Q3": 6,
+          "futures-105Q4": 6,
+          "futures-106Q1": 9,
+          "futures-106Q2": 3,
+          "futures-106Q4": 2,
+          "futures-107Q1": 3,
+          "futures-107Q2": 6,
+          "futures-107Q3": 3,
+          "futures-107Q4": 1,
+          "futures-108Q1": 4,
+          "futures-109Q1": 4,
+          "futures-109Q3": 4,
+          "futures-109Q4": 4,
+          "futures-110Q2": 2,
+          "futures-110Q3": 4,
+          "futures-111Q1": 1,
+          "futures-111Q2": 3,
+          "futures-111Q3": 4,
+          "futures-112Q1": 5,
+          "futures-112Q2": 6,
+          "futures-112Q3": 3,
+          "futures-113Q1": 3,
+          "futures-113Q2": 4,
+          "futures-113Q3": 2,
+          "futures-114Q1": 4,
+          "futures-114Q2": 1,
+          "futures-114Q3": 4,
+          "futures-115Q1": 2,
+          "futures-115Q2": 5
+        }
+      },
+      "futures-risk-01": {
+        "count": 179,
+        "sessions": {
+          "futures-105Q1": 2,
+          "futures-105Q2": 16,
+          "futures-105Q3": 3,
+          "futures-105Q4": 6,
+          "futures-106Q1": 12,
+          "futures-106Q2": 7,
+          "futures-106Q4": 6,
+          "futures-107Q1": 7,
+          "futures-107Q2": 16,
+          "futures-107Q3": 8,
+          "futures-107Q4": 1,
+          "futures-108Q1": 7,
+          "futures-109Q1": 8,
+          "futures-109Q3": 8,
+          "futures-109Q4": 11,
+          "futures-110Q2": 9,
+          "futures-110Q3": 8,
+          "futures-111Q2": 4,
+          "futures-111Q3": 3,
+          "futures-112Q1": 4,
+          "futures-112Q2": 2,
+          "futures-112Q3": 4,
+          "futures-113Q1": 5,
+          "futures-113Q2": 4,
+          "futures-113Q3": 5,
+          "futures-114Q1": 2,
+          "futures-114Q3": 8,
+          "futures-115Q1": 3
+        }
+      },
+      "futures-risk-12": {
+        "count": 131,
+        "sessions": {
+          "futures-105Q1": 7,
+          "futures-105Q2": 3,
+          "futures-105Q3": 7,
+          "futures-105Q4": 3,
+          "futures-106Q1": 2,
+          "futures-106Q2": 2,
+          "futures-106Q4": 3,
+          "futures-107Q1": 2,
+          "futures-107Q2": 1,
+          "futures-107Q3": 2,
+          "futures-107Q4": 5,
+          "futures-108Q1": 2,
+          "futures-109Q1": 2,
+          "futures-109Q2": 5,
+          "futures-109Q3": 2,
+          "futures-109Q4": 5,
+          "futures-110Q1": 8,
+          "futures-110Q2": 3,
+          "futures-110Q3": 2,
+          "futures-111Q1": 11,
+          "futures-111Q2": 4,
+          "futures-111Q3": 2,
+          "futures-112Q1": 7,
+          "futures-112Q2": 10,
+          "futures-112Q3": 5,
+          "futures-113Q1": 1,
+          "futures-113Q2": 3,
+          "futures-113Q3": 4,
+          "futures-114Q1": 2,
+          "futures-114Q2": 5,
+          "futures-114Q3": 4,
+          "futures-115Q1": 4,
+          "futures-115Q2": 3
+        }
+      },
+      "futures-risk-07": {
+        "count": 170,
+        "sessions": {
+          "futures-105Q1": 4,
+          "futures-105Q2": 6,
+          "futures-105Q3": 6,
+          "futures-105Q4": 6,
+          "futures-106Q1": 4,
+          "futures-106Q2": 7,
+          "futures-106Q4": 9,
+          "futures-107Q1": 7,
+          "futures-107Q2": 2,
+          "futures-107Q3": 8,
+          "futures-107Q4": 4,
+          "futures-108Q1": 7,
+          "futures-109Q1": 7,
+          "futures-109Q2": 3,
+          "futures-109Q3": 7,
+          "futures-109Q4": 4,
+          "futures-110Q1": 3,
+          "futures-110Q2": 5,
+          "futures-110Q3": 7,
+          "futures-111Q1": 2,
+          "futures-111Q2": 2,
+          "futures-111Q3": 1,
+          "futures-112Q1": 9,
+          "futures-112Q2": 2,
+          "futures-112Q3": 10,
+          "futures-113Q1": 4,
+          "futures-113Q2": 8,
+          "futures-113Q3": 3,
+          "futures-114Q1": 3,
+          "futures-114Q2": 8,
+          "futures-114Q3": 7,
+          "futures-115Q2": 5
+        }
+      },
+      "futures-derivatives-02": {
+        "count": 204,
+        "sessions": {
+          "futures-105Q1": 2,
+          "futures-105Q2": 4,
+          "futures-105Q3": 7,
+          "futures-105Q4": 3,
+          "futures-106Q1": 10,
+          "futures-106Q2": 5,
+          "futures-106Q4": 4,
+          "futures-107Q1": 5,
+          "futures-107Q2": 7,
+          "futures-107Q3": 6,
+          "futures-107Q4": 7,
+          "futures-108Q1": 8,
+          "futures-109Q1": 5,
+          "futures-109Q2": 4,
+          "futures-109Q3": 4,
+          "futures-109Q4": 7,
+          "futures-110Q1": 9,
+          "futures-110Q2": 5,
+          "futures-110Q3": 5,
+          "futures-111Q1": 7,
+          "futures-111Q2": 5,
+          "futures-111Q3": 8,
+          "futures-112Q1": 9,
+          "futures-112Q2": 9,
+          "futures-112Q3": 11,
+          "futures-113Q1": 7,
+          "futures-113Q2": 3,
+          "futures-113Q3": 2,
+          "futures-114Q1": 5,
+          "futures-114Q2": 13,
+          "futures-114Q3": 11,
+          "futures-115Q1": 5,
+          "futures-115Q2": 2
+        }
+      },
+      "futures-derivatives-10": {
+        "count": 49,
+        "sessions": {
+          "futures-105Q1": 2,
+          "futures-105Q4": 2,
+          "futures-106Q1": 4,
+          "futures-106Q2": 1,
+          "futures-106Q4": 2,
+          "futures-107Q1": 3,
+          "futures-107Q2": 3,
+          "futures-107Q4": 3,
+          "futures-109Q1": 2,
+          "futures-109Q3": 2,
+          "futures-109Q4": 1,
+          "futures-110Q1": 2,
+          "futures-111Q2": 3,
+          "futures-111Q3": 1,
+          "futures-112Q1": 2,
+          "futures-112Q2": 2,
+          "futures-112Q3": 1,
+          "futures-113Q1": 1,
+          "futures-113Q2": 1,
+          "futures-114Q1": 1,
+          "futures-114Q3": 5,
+          "futures-115Q1": 4,
+          "futures-115Q2": 1
+        }
+      },
+      "futures-derivatives-17": {
+        "count": 77,
+        "sessions": {
+          "futures-105Q1": 1,
+          "futures-105Q2": 1,
+          "futures-105Q4": 1,
+          "futures-106Q1": 1,
+          "futures-106Q2": 2,
+          "futures-106Q4": 1,
+          "futures-107Q1": 2,
+          "futures-107Q2": 2,
+          "futures-107Q3": 5,
+          "futures-107Q4": 4,
+          "futures-108Q1": 6,
+          "futures-109Q1": 3,
+          "futures-109Q2": 1,
+          "futures-109Q3": 3,
+          "futures-109Q4": 2,
+          "futures-110Q1": 1,
+          "futures-110Q2": 1,
+          "futures-110Q3": 1,
+          "futures-111Q1": 1,
+          "futures-111Q3": 2,
+          "futures-112Q1": 6,
+          "futures-112Q2": 3,
+          "futures-112Q3": 4,
+          "futures-113Q1": 2,
+          "futures-113Q2": 2,
+          "futures-113Q3": 4,
+          "futures-114Q1": 4,
+          "futures-114Q2": 1,
+          "futures-114Q3": 5,
+          "futures-115Q1": 4,
+          "futures-115Q2": 1
+        }
+      },
+      "futures-derivatives-01": {
+        "count": 129,
+        "sessions": {
+          "futures-105Q1": 7,
+          "futures-105Q2": 2,
+          "futures-105Q3": 7,
+          "futures-105Q4": 6,
+          "futures-106Q1": 2,
+          "futures-106Q2": 3,
+          "futures-106Q4": 6,
+          "futures-107Q1": 5,
+          "futures-107Q2": 2,
+          "futures-107Q3": 7,
+          "futures-107Q4": 4,
+          "futures-108Q1": 1,
+          "futures-109Q1": 7,
+          "futures-109Q2": 5,
+          "futures-109Q3": 1,
+          "futures-109Q4": 2,
+          "futures-110Q1": 9,
+          "futures-110Q2": 2,
+          "futures-110Q3": 2,
+          "futures-111Q1": 8,
+          "futures-111Q2": 4,
+          "futures-111Q3": 5,
+          "futures-112Q1": 3,
+          "futures-112Q2": 2,
+          "futures-112Q3": 6,
+          "futures-113Q1": 4,
+          "futures-113Q2": 5,
+          "futures-113Q3": 1,
+          "futures-114Q1": 1,
+          "futures-114Q3": 2,
+          "futures-115Q2": 8
+        }
+      },
+      "futures-derivatives-12": {
+        "count": 153,
+        "sessions": {
+          "futures-105Q1": 7,
+          "futures-105Q2": 8,
+          "futures-105Q3": 9,
+          "futures-105Q4": 4,
+          "futures-106Q1": 2,
+          "futures-106Q2": 6,
+          "futures-106Q4": 3,
+          "futures-107Q1": 7,
+          "futures-107Q2": 7,
+          "futures-107Q3": 4,
+          "futures-107Q4": 1,
+          "futures-108Q1": 4,
+          "futures-109Q1": 1,
+          "futures-109Q2": 4,
+          "futures-109Q3": 13,
+          "futures-109Q4": 6,
+          "futures-110Q1": 4,
+          "futures-110Q2": 3,
+          "futures-110Q3": 8,
+          "futures-111Q1": 2,
+          "futures-111Q2": 4,
+          "futures-111Q3": 2,
+          "futures-112Q1": 5,
+          "futures-112Q2": 3,
+          "futures-112Q3": 4,
+          "futures-113Q1": 1,
+          "futures-113Q2": 11,
+          "futures-113Q3": 4,
+          "futures-114Q1": 4,
+          "futures-114Q2": 3,
+          "futures-114Q3": 4,
+          "futures-115Q1": 3,
+          "futures-115Q2": 2
+        }
+      },
+      "futures-derivatives-03": {
+        "count": 20,
+        "sessions": {
+          "futures-105Q1": 2,
+          "futures-105Q3": 3,
+          "futures-106Q1": 1,
+          "futures-107Q3": 1,
+          "futures-107Q4": 2,
+          "futures-109Q4": 2,
+          "futures-110Q1": 1,
+          "futures-111Q1": 1,
+          "futures-111Q3": 1,
+          "futures-113Q1": 2,
+          "futures-114Q3": 1,
+          "futures-115Q1": 2,
+          "futures-115Q2": 1
+        }
+      },
+      "futures-derivatives-13": {
+        "count": 51,
+        "sessions": {
+          "futures-105Q1": 1,
+          "futures-105Q2": 1,
+          "futures-105Q4": 3,
+          "futures-106Q1": 2,
+          "futures-106Q2": 5,
+          "futures-106Q4": 2,
+          "futures-107Q1": 1,
+          "futures-107Q2": 4,
+          "futures-107Q3": 2,
+          "futures-107Q4": 1,
+          "futures-108Q1": 3,
+          "futures-109Q1": 2,
+          "futures-109Q2": 2,
+          "futures-109Q3": 3,
+          "futures-109Q4": 1,
+          "futures-110Q1": 1,
+          "futures-110Q3": 1,
+          "futures-111Q2": 2,
+          "futures-112Q1": 2,
+          "futures-112Q2": 1,
+          "futures-112Q3": 2,
+          "futures-113Q2": 1,
+          "futures-113Q3": 1,
+          "futures-114Q2": 6,
+          "futures-115Q2": 1
+        }
+      },
+      "futures-derivatives-11": {
+        "count": 80,
+        "sessions": {
+          "futures-105Q1": 2,
+          "futures-105Q2": 3,
+          "futures-105Q3": 3,
+          "futures-105Q4": 4,
+          "futures-106Q1": 1,
+          "futures-106Q2": 2,
+          "futures-106Q4": 6,
+          "futures-107Q1": 2,
+          "futures-107Q2": 2,
+          "futures-107Q3": 3,
+          "futures-107Q4": 2,
+          "futures-108Q1": 2,
+          "futures-109Q1": 7,
+          "futures-109Q2": 1,
+          "futures-109Q3": 3,
+          "futures-109Q4": 1,
+          "futures-110Q1": 4,
+          "futures-110Q2": 2,
+          "futures-111Q1": 4,
+          "futures-111Q2": 3,
+          "futures-111Q3": 2,
+          "futures-112Q2": 3,
+          "futures-112Q3": 1,
+          "futures-113Q1": 3,
+          "futures-113Q2": 2,
+          "futures-114Q1": 2,
+          "futures-114Q2": 3,
+          "futures-114Q3": 1,
+          "futures-115Q1": 4,
+          "futures-115Q2": 2
+        }
+      },
+      "futures-derivatives-07": {
+        "count": 123,
+        "sessions": {
+          "futures-105Q1": 3,
+          "futures-105Q2": 5,
+          "futures-105Q3": 5,
+          "futures-105Q4": 2,
+          "futures-106Q1": 3,
+          "futures-106Q2": 5,
+          "futures-106Q4": 1,
+          "futures-107Q1": 7,
+          "futures-107Q2": 2,
+          "futures-107Q3": 3,
+          "futures-107Q4": 3,
+          "futures-108Q1": 4,
+          "futures-109Q1": 4,
+          "futures-109Q2": 4,
+          "futures-109Q3": 2,
+          "futures-109Q4": 2,
+          "futures-110Q1": 3,
+          "futures-110Q2": 2,
+          "futures-110Q3": 8,
+          "futures-111Q1": 2,
+          "futures-111Q2": 4,
+          "futures-111Q3": 2,
+          "futures-112Q1": 3,
+          "futures-112Q2": 5,
+          "futures-112Q3": 1,
+          "futures-113Q1": 4,
+          "futures-113Q2": 5,
+          "futures-113Q3": 4,
+          "futures-114Q1": 8,
+          "futures-114Q2": 3,
+          "futures-114Q3": 1,
+          "futures-115Q1": 6,
+          "futures-115Q2": 7
+        }
+      },
+      "futures-derivatives-05": {
+        "count": 39,
+        "sessions": {
+          "futures-105Q1": 1,
+          "futures-105Q4": 3,
+          "futures-106Q1": 1,
+          "futures-106Q2": 1,
+          "futures-106Q4": 4,
+          "futures-107Q2": 1,
+          "futures-107Q3": 2,
+          "futures-107Q4": 1,
+          "futures-108Q1": 3,
+          "futures-109Q3": 1,
+          "futures-110Q2": 1,
+          "futures-110Q3": 3,
+          "futures-111Q1": 1,
+          "futures-111Q2": 1,
+          "futures-112Q1": 3,
+          "futures-112Q2": 1,
+          "futures-112Q3": 1,
+          "futures-113Q2": 3,
+          "futures-113Q3": 2,
+          "futures-114Q1": 2,
+          "futures-114Q3": 1,
+          "futures-115Q1": 1,
+          "futures-115Q2": 1
+        }
+      },
+      "futures-law-19": {
+        "count": 7,
+        "sessions": {
+          "futures-105Q2": 1,
+          "futures-107Q2": 1,
+          "futures-109Q1": 1,
+          "futures-111Q3": 1,
+          "futures-114Q2": 2,
+          "futures-115Q2": 1
+        }
+      },
+      "futures-law-18": {
+        "count": 15,
+        "sessions": {
+          "futures-105Q2": 1,
+          "futures-106Q1": 1,
+          "futures-106Q4": 1,
+          "futures-107Q1": 2,
+          "futures-109Q2": 1,
+          "futures-109Q3": 1,
+          "futures-110Q1": 1,
+          "futures-110Q2": 1,
+          "futures-111Q2": 1,
+          "futures-111Q3": 1,
+          "futures-112Q3": 1,
+          "futures-113Q1": 1,
+          "futures-113Q2": 1,
+          "futures-114Q2": 1
+        }
+      },
+      "futures-risk-05": {
+        "count": 32,
+        "sessions": {
+          "futures-105Q2": 1,
+          "futures-105Q3": 1,
+          "futures-105Q4": 1,
+          "futures-106Q1": 1,
+          "futures-106Q2": 1,
+          "futures-107Q1": 1,
+          "futures-107Q2": 1,
+          "futures-107Q3": 1,
+          "futures-108Q1": 1,
+          "futures-109Q1": 1,
+          "futures-109Q3": 1,
+          "futures-109Q4": 1,
+          "futures-110Q1": 1,
+          "futures-110Q2": 1,
+          "futures-110Q3": 1,
+          "futures-111Q1": 1,
+          "futures-111Q2": 1,
+          "futures-111Q3": 1,
+          "futures-112Q1": 2,
+          "futures-112Q3": 2,
+          "futures-113Q1": 1,
+          "futures-113Q2": 1,
+          "futures-113Q3": 2,
+          "futures-114Q1": 2,
+          "futures-114Q2": 2,
+          "futures-114Q3": 1,
+          "futures-115Q1": 1
+        }
+      },
+      "futures-derivatives-14": {
+        "count": 14,
+        "sessions": {
+          "futures-105Q2": 2,
+          "futures-107Q4": 1,
+          "futures-109Q1": 1,
+          "futures-109Q3": 2,
+          "futures-111Q1": 1,
+          "futures-111Q3": 1,
+          "futures-112Q2": 2,
+          "futures-112Q3": 2,
+          "futures-114Q2": 1,
+          "futures-115Q1": 1
+        }
+      },
+      "futures-derivatives-08": {
+        "count": 38,
+        "sessions": {
+          "futures-105Q2": 5,
+          "futures-105Q3": 1,
+          "futures-106Q1": 3,
+          "futures-106Q2": 1,
+          "futures-107Q1": 1,
+          "futures-107Q2": 1,
+          "futures-108Q1": 1,
+          "futures-109Q2": 1,
+          "futures-109Q3": 1,
+          "futures-109Q4": 1,
+          "futures-110Q2": 1,
+          "futures-110Q3": 5,
+          "futures-111Q1": 3,
+          "futures-111Q2": 1,
+          "futures-111Q3": 3,
+          "futures-112Q1": 1,
+          "futures-113Q1": 2,
+          "futures-113Q2": 2,
+          "futures-114Q2": 2,
+          "futures-114Q3": 1,
+          "futures-115Q2": 1
+        }
+      },
+      "futures-derivatives-16": {
+        "count": 32,
+        "sessions": {
+          "futures-105Q2": 2,
+          "futures-105Q4": 1,
+          "futures-106Q1": 2,
+          "futures-106Q2": 1,
+          "futures-106Q4": 2,
+          "futures-107Q4": 1,
+          "futures-109Q2": 1,
+          "futures-109Q4": 6,
+          "futures-110Q1": 1,
+          "futures-110Q2": 2,
+          "futures-111Q1": 2,
+          "futures-111Q2": 2,
+          "futures-111Q3": 2,
+          "futures-112Q1": 1,
+          "futures-113Q3": 3,
+          "futures-114Q1": 1,
+          "futures-115Q1": 1,
+          "futures-115Q2": 1
+        }
+      },
+      "futures-derivatives-09": {
+        "count": 79,
+        "sessions": {
+          "futures-105Q2": 2,
+          "futures-105Q4": 4,
+          "futures-106Q1": 2,
+          "futures-106Q2": 1,
+          "futures-106Q4": 2,
+          "futures-107Q1": 1,
+          "futures-107Q2": 3,
+          "futures-107Q4": 3,
+          "futures-108Q1": 2,
+          "futures-109Q1": 2,
+          "futures-109Q2": 10,
+          "futures-109Q4": 3,
+          "futures-110Q2": 4,
+          "futures-110Q3": 1,
+          "futures-111Q1": 1,
+          "futures-111Q2": 5,
+          "futures-111Q3": 5,
+          "futures-112Q2": 4,
+          "futures-112Q3": 1,
+          "futures-113Q1": 9,
+          "futures-113Q3": 1,
+          "futures-114Q1": 1,
+          "futures-114Q2": 2,
+          "futures-114Q3": 2,
+          "futures-115Q1": 3,
+          "futures-115Q2": 5
+        }
+      },
+      "futures-law-16": {
+        "count": 22,
+        "sessions": {
+          "futures-105Q3": 1,
+          "futures-107Q1": 1,
+          "futures-107Q2": 1,
+          "futures-107Q3": 1,
+          "futures-107Q4": 2,
+          "futures-109Q2": 2,
+          "futures-110Q1": 1,
+          "futures-112Q2": 1,
+          "futures-112Q3": 1,
+          "futures-113Q1": 2,
+          "futures-113Q2": 1,
+          "futures-113Q3": 1,
+          "futures-114Q1": 1,
+          "futures-114Q2": 1,
+          "futures-114Q3": 2,
+          "futures-115Q1": 3
+        }
+      },
+      "futures-derivatives-06": {
+        "count": 6,
+        "sessions": {
+          "futures-105Q4": 1,
+          "futures-106Q4": 1,
+          "futures-111Q1": 1,
+          "futures-111Q2": 1,
+          "futures-114Q2": 1,
+          "futures-114Q3": 1
+        }
+      },
+      "futures-derivatives-04": {
+        "count": 22,
+        "sessions": {
+          "futures-105Q4": 1,
+          "futures-106Q1": 1,
+          "futures-106Q2": 2,
+          "futures-106Q4": 1,
+          "futures-107Q1": 1,
+          "futures-107Q2": 1,
+          "futures-107Q3": 2,
+          "futures-107Q4": 2,
+          "futures-108Q1": 1,
+          "futures-109Q1": 1,
+          "futures-109Q2": 2,
+          "futures-109Q4": 1,
+          "futures-110Q2": 1,
+          "futures-110Q3": 1,
+          "futures-111Q3": 1,
+          "futures-115Q1": 1,
+          "futures-115Q2": 2
+        }
+      },
+      "futures-law-10": {
+        "count": 7,
+        "sessions": {
+          "futures-106Q2": 1,
+          "futures-109Q2": 1,
+          "futures-110Q1": 1,
+          "futures-111Q1": 1,
+          "futures-111Q3": 1,
+          "futures-113Q1": 1,
+          "futures-113Q3": 1
+        }
+      },
+      "futures-risk-13": {
+        "count": 14,
+        "sessions": {
+          "futures-106Q2": 2,
+          "futures-106Q4": 1,
+          "futures-107Q1": 1,
+          "futures-108Q1": 1,
+          "futures-109Q1": 1,
+          "futures-109Q3": 1,
+          "futures-110Q3": 1,
+          "futures-111Q2": 2,
+          "futures-112Q2": 1,
+          "futures-113Q2": 1,
+          "futures-114Q1": 1,
+          "futures-114Q3": 1
+        }
+      },
+      "futures-risk-08": {
+        "count": 17,
+        "sessions": {
+          "futures-106Q2": 1,
+          "futures-106Q4": 1,
+          "futures-107Q1": 1,
+          "futures-107Q3": 1,
+          "futures-108Q1": 1,
+          "futures-109Q1": 1,
+          "futures-109Q3": 1,
+          "futures-110Q2": 1,
+          "futures-110Q3": 1,
+          "futures-112Q1": 1,
+          "futures-112Q2": 1,
+          "futures-112Q3": 1,
+          "futures-113Q2": 1,
+          "futures-114Q1": 2,
+          "futures-114Q2": 2
+        }
+      },
+      "futures-risk-03": {
+        "count": 16,
+        "sessions": {
+          "futures-106Q2": 1,
+          "futures-107Q1": 1,
+          "futures-107Q2": 1,
+          "futures-107Q3": 1,
+          "futures-108Q1": 1,
+          "futures-111Q3": 6,
+          "futures-115Q1": 2,
+          "futures-115Q2": 3
+        }
+      },
+      "futures-risk-06": {
+        "count": 18,
+        "sessions": {
+          "futures-106Q4": 1,
+          "futures-111Q3": 3,
+          "futures-112Q1": 2,
+          "futures-113Q1": 1,
+          "futures-113Q3": 1,
+          "futures-114Q1": 7,
+          "futures-114Q2": 2,
+          "futures-115Q1": 1
+        }
+      },
+      "futures-law-13": {
+        "count": 9,
+        "sessions": {
+          "futures-107Q1": 2,
+          "futures-107Q4": 2,
+          "futures-109Q4": 1,
+          "futures-111Q1": 1,
+          "futures-112Q2": 1,
+          "futures-113Q2": 2
+        }
+      },
+      "futures-law-11": {
+        "count": 1,
+        "sessions": {
+          "futures-107Q1": 1
+        }
+      },
+      "futures-law-09": {
+        "count": 3,
+        "sessions": {
+          "futures-107Q1": 1,
+          "futures-112Q2": 2
+        }
+      },
+      "futures-derivatives-18": {
+        "count": 30,
+        "sessions": {
+          "futures-110Q2": 11,
+          "futures-113Q3": 13,
+          "futures-114Q1": 6
+        }
+      },
+      "futures-derivatives-15": {
+        "count": 2,
+        "sessions": {
+          "futures-111Q1": 1,
+          "futures-112Q3": 1
+        }
+      },
+      "futures-risk-04": {
+        "count": 9,
+        "sessions": {
+          "futures-111Q3": 1,
+          "futures-112Q3": 1,
+          "futures-113Q3": 1,
+          "futures-114Q1": 3,
+          "futures-115Q1": 1,
+          "futures-115Q2": 2
+        }
+      },
       "macro-02": {
         "count": 0,
         "sessions": {}
       },
       "law-21": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-law-01": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-law-02": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-law-03": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-law-04": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-law-05": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-law-06": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-law-07": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-law-08": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-law-09": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-law-10": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-law-11": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-law-12": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-law-13": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-law-14": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-law-15": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-law-16": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-law-17": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-law-18": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-law-19": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-law-20": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-risk-01": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-risk-02": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-risk-03": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-risk-04": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-risk-05": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-risk-06": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-risk-07": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-risk-08": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-risk-09": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-risk-10": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-risk-11": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-risk-12": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-risk-13": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-derivatives-01": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-derivatives-02": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-derivatives-03": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-derivatives-04": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-derivatives-05": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-derivatives-06": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-derivatives-07": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-derivatives-08": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-derivatives-09": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-derivatives-10": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-derivatives-11": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-derivatives-12": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-derivatives-13": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-derivatives-14": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-derivatives-15": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-derivatives-16": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-derivatives-17": {
-        "count": 0,
-        "sessions": {}
-      },
-      "futures-derivatives-18": {
         "count": 0,
         "sessions": {}
       }

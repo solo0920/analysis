@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-law-13"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,260 @@ window.CHAPTER_DATA["futures-law-13"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-107Q1-futures-law-16",
+      "sessionId": "futures-107Q1",
+      "year": 107,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 16,
+      "stem": "期貨顧問事業負責人及業務員有異動者，期貨顧問事業最遲應於異動後多久內，向同業公會申報，並辦理工作證之換發或繳回？",
+      "options": [
+        "十個營業日",
+        "七個營業日",
+        "五個營業日",
+        "不必辦理"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-13",
+      "sourceIds": [
+        "futures-law-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q1-futures-law-21",
+      "sessionId": "futures-107Q1",
+      "year": 107,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 21,
+      "stem": "中華民國期貨業商業同業公會會員如有違反會員自律公約之規定，利用非專職人員招攬客戶或給付不合理佣金之情事，經紀律委員會三分之二委員出席，出席委員過半數通過，提報期貨公會理事會決議， 得為之處分，下列何者敘述錯誤？",
+      "options": [
+        "警告或責令會員對其負責人或受僱人予以警告",
+        "處以新臺幣五萬元以上、三百萬元以下之違約金",
+        "暫停會員進行交易",
+        "責令會員對其負責人或受僱人暫停其執行業務一個月至六個月"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-13",
+      "sourceIds": [
+        "futures-law-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q4-futures-law-09",
+      "sessionId": "futures-107Q4",
+      "year": 107,
+      "session": 4,
+      "subject": "futures-law",
+      "number": 9,
+      "stem": "受任人（期貨經理事業）發現委任人除未出具交易或投資經驗及瞭解風險聲明書者外，對於下列何種委任人，「毋須」拒絕簽訂期貨交易全權委任契約？",
+      "options": [
+        "曾違反證券交易法判刑確定未滿 5 年者",
+        "中華民國期貨業商業同業公會之職員",
+        "受輔助宣告人未經輔助人同意者",
+        "使用票據經拒絕往來尚未期滿"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-13",
+      "sourceIds": [
+        "futures-law-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q4-futures-law-15",
+      "sessionId": "futures-107Q4",
+      "year": 107,
+      "session": 4,
+      "subject": "futures-law",
+      "number": 15,
+      "stem": "中華民國期貨業商業同業公會會員如不服該公會之處分，應於文到之次日起幾天內向該公會提出申覆？",
+      "options": [
+        "5 日",
+        "10 日",
+        "15 日",
+        "30 日"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-13",
+      "sourceIds": [
+        "futures-law-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q4-futures-law-34",
+      "sessionId": "futures-109Q4",
+      "year": 109,
+      "session": 4,
+      "subject": "futures-law",
+      "number": 34,
+      "stem": "關於全國期貨商業同業公會聯合會向會員收取費用之規定，下列何者不正確?",
+      "options": [
+        "為發揮自律功能",
+        "為配合期貨市場之發展",
+        "不得收取商業團體法所規定費用以外之費用",
+        "收取費用種類由聯合會擬定報請金管會核定"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-13",
+      "sourceIds": [
+        "futures-law-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q1-futures-law-34",
+      "sessionId": "futures-111Q1",
+      "year": 111,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 34,
+      "stem": "下列哪些行業之內部控制制度標準規範，非期貨公會所訂定？ Ⅰ.期貨商 Ⅱ.期貨交易輔助人 Ⅲ.期貨顧問事業 Ⅳ.期貨經理事業 Ⅴ.期貨信託事業 Ⅵ.槓桿交易商",
+      "options": [
+        "Ⅰ、Ⅱ、Ⅲ",
+        "Ⅰ、Ⅱ、Ⅵ",
+        "Ⅲ、Ⅳ、Ⅴ",
+        "Ⅳ、Ⅴ、Ⅵ"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-13",
+      "sourceIds": [
+        "futures-law-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q2-futures-law-34",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 34,
+      "stem": "依據中華民國期貨業商業同業公會「會員自律公約」第 3 條規定，下列敘述何者錯誤？",
+      "options": [
+        "應確實遵守洗錢防制法及相關規定",
+        "不得代理他人開立期貨交易帳戶或從事期貨交易。但法令另有規定者，不在此限",
+        "得為保證獲利或負擔損失之表示",
+        "不得利用非公司受僱人從事期貨相關業務"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-13",
+      "sourceIds": [
+        "futures-law-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q2-futures-law-34",
+      "sessionId": "futures-113Q2",
+      "year": 113,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 34,
+      "stem": "經營期貨經理業務廣告內容涉及現貨市場或期貨市場之交易研究分析意見或建議，期貨業商業同業公會得對會員之處置，下列何者錯誤？",
+      "options": [
+        "撤銷會員的營業許可證照",
+        "處以新臺幣五萬元以上、三百萬元以下之違約金",
+        "停止其應享有全部權益",
+        "責令會員對其負責人或受僱人予以警告"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-13",
+      "sourceIds": [
+        "futures-law-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q2-futures-law-35",
+      "sessionId": "futures-113Q2",
+      "year": 113,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 35,
+      "stem": "期貨公會會員從事業務廣告活動，應共同遵守事項，下列何者錯誤？",
+      "options": [
+        "要求所屬受雇人於離職時將刊登於電子郵件、電子看版、網際網路系統(包括但不限於網站聊天室或個人部落格)及其他電子通訊傳播設備之廣告宣傳資料予以刪除",
+        "強調獲利但未同時說明相對之風險",
+        "使用圖表、公式、電腦軟體或其他期貨技術分析工具為宣傳時，顯著說明其功能限制",
+        "舉辦現場講習會、座談會、說明會、現場展示會或其他公開活動，所散發、張貼之宣傳品中， 有關受邀發言對象註明其服務單位及經歷"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-13",
+      "sourceIds": [
+        "futures-law-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-13",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

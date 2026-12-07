@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-risk-13"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,400 @@ window.CHAPTER_DATA["futures-risk-13"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-106Q2-futures-risk-10",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 10,
+      "stem": "若投資組合包含兩種資產，而其相關係數為零，以下何項敘述為真？",
+      "options": [
+        "該投資組合的標準差為個別資產標準差之和",
+        "該投資組合的標準差大於個別資產標準差之和",
+        "該投資組合的標準差小於個別資產標準差之和",
+        "該投資組合不具風險分散效果"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-13",
+      "sourceIds": [
+        "futures-risk-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q2-futures-risk-23",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 23,
+      "stem": "就一個 delta-neutral 的投資組合而言，下列何者可作為 gamma 的代理指標？",
+      "options": [
+        "sigma",
+        "vega",
+        "rho",
+        "theta"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-13",
+      "sourceIds": [
+        "futures-risk-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q4-futures-risk-26",
+      "sessionId": "futures-106Q4",
+      "year": 106,
+      "session": 4,
+      "subject": "futures-risk",
+      "number": 26,
+      "stem": "承上題，該投資組合在六個月後，有進行避險的價值又為何？",
+      "options": [
+        "300,700,000",
+        "320,700,000",
+        "340,700,000",
+        "360,700,000"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-13",
+      "sourceIds": [
+        "futures-risk-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q1-futures-risk-18",
+      "sessionId": "futures-107Q1",
+      "year": 107,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 18,
+      "stem": "就一個 delta-neutral 的投資組合而言，下列何者可作為 gamma 的代理指標？",
+      "options": [
+        "theta",
+        "rho",
+        "vega",
+        "sigma"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-13",
+      "sourceIds": [
+        "futures-risk-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-08",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 8,
+      "stem": "就一個 delta-neutral 的投資組合而言，下列何者可作為 gamma 的代理指標？",
+      "options": [
+        "sigma",
+        "rho",
+        "vega",
+        "theta"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-13",
+      "sourceIds": [
+        "futures-risk-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q1-futures-risk-16",
+      "sessionId": "futures-109Q1",
+      "year": 109,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 16,
+      "stem": "就一個 delta-neutral 的投資組合而言，下列何者可作為 gamma 的代理指標？",
+      "options": [
+        "sigma",
+        "vega",
+        "theta",
+        "rho"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-13",
+      "sourceIds": [
+        "futures-risk-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q3-futures-risk-05",
+      "sessionId": "futures-109Q3",
+      "year": 109,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 5,
+      "stem": "就一個 delta-neutral 的投資組合而言，下列何者可作為 gamma 的代理指標？",
+      "options": [
+        "theta",
+        "vega",
+        "sigma",
+        "rho"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-13",
+      "sourceIds": [
+        "futures-risk-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q3-futures-risk-26",
+      "sessionId": "futures-110Q3",
+      "year": 110,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 26,
+      "stem": "就一個 delta-neutral 的投資組合而言，下列何者可作為 gamma 的代理指標？",
+      "options": [
+        "vega",
+        "sigma",
+        "rho",
+        "theta"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-13",
+      "sourceIds": [
+        "futures-risk-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q2-futures-risk-27",
+      "sessionId": "futures-111Q2",
+      "year": 111,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 27,
+      "stem": "假設投資組合 A 和 B 有相同的平均報酬，相同的報酬標準差，但投資組合 A 相較於投資組合 B 有較低的貝塔值(beta)。以夏普比例(Sharpe ratio)而言，投資組合 A 的表現：",
+      "options": [
+        "優於投資組合 B 的表現",
+        "相同於投資組合 B 的表現",
+        "劣於投資組合 B 的表現",
+        "資訊不足以判斷此問題"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-13",
+      "sourceIds": [
+        "futures-risk-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q2-futures-risk-28",
+      "sessionId": "futures-111Q2",
+      "year": 111,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 28,
+      "stem": "一個投資者正考慮在國外市場投資，它的變異數為 0.018。匯率的變異數為 0.013，且該外幣的匯率與報酬的相關係數為 0.15。請以本國貨幣計算此投資者報酬的變異數為何？",
+      "options": [
+        "0.031",
+        "0.033",
+        "0.036",
+        "0.331"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-13",
+      "sourceIds": [
+        "futures-risk-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q2-futures-risk-22",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 22,
+      "stem": "假設投資組合 A 和 B 有相同的平均報酬，相同的報酬標準差，但投資組合 A 相較於投資組合 B 有較低的貝塔值（beta）。以夏普比例（Sharpe ratio）而言，投資組合 A 的表現：",
+      "options": [
+        "優於投資組合 B 的表現",
+        "相同於投資組合 B 的表現",
+        "劣於投資組合 B 的表現",
+        "資訊不足以判斷此問題"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-13",
+      "sourceIds": [
+        "futures-risk-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q2-futures-risk-35",
+      "sessionId": "futures-113Q2",
+      "year": 113,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 35,
+      "stem": "就一個 delta-neutral 的投資組合而言，下列何者可作為 gamma 的代理指標？",
+      "options": [
+        "sigma",
+        "vega",
+        "theta",
+        "rho"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-13",
+      "sourceIds": [
+        "futures-risk-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-risk-08",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 8,
+      "stem": "勝利公司估算公司投資組合年報酬標準差為 15%，則 1 天的報酬標準差為？",
+      "options": [
+        "0.9449%",
+        "0.0411%",
+        "0.0595%",
+        "0.7850%"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-13",
+      "sourceIds": [
+        "futures-risk-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q3-futures-risk-10",
+      "sessionId": "futures-114Q3",
+      "year": 114,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 10,
+      "stem": "考量底下 2 個風險性資產之投資組合： 資產(Asset) 報酬率(Return) 波動度(風險)Volatility 甲 3% 5% 乙 13% 20% 假設這兩個資產是完全負相關(相關係數= -1)，各資產的投資比重應為何才能使其投資組合有最低的風險(波動度)？",
+      "options": [
+        "甲 (60%) 與乙 (40%)",
+        "甲 (70%) 與乙 (30%)",
+        "甲 (80%) 與乙 (20%)",
+        "以上皆非"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-13",
+      "sourceIds": [
+        "futures-risk-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-13",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

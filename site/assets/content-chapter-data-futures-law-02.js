@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-law-02"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,92 @@ window.CHAPTER_DATA["futures-law-02"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-105Q1-futures-law-14",
+      "sessionId": "futures-105Q1",
+      "year": 105,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 14,
+      "stem": "依期貨交易法第 73 條及第 74 條之規定，期貨商不得為期貨交易人進行炒單及非必要之交易，而所謂非必要之交易，由主管機關依法令規定考量認定之，依期貨交易法施行細則第 2 條之規定，下列何項因素不在考量之範圍？",
+      "options": [
+        "佣金占期貨交易人權益之比例",
+        "當日沖銷之比例",
+        "期貨交易人以往之交易記錄",
+        "期貨交易人帳戶之款項是否足以支付其期貨交易保證金或權利金"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-02",
+      "sourceIds": [
+        "futures-law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q1-futures-law-20",
+      "sessionId": "futures-107Q1",
+      "year": 107,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 20,
+      "stem": "受任人於從事全權委託期貨交易，下列何者錯誤？",
+      "options": [
+        "受任人接受委任人全權委託外幣保證金交易，限透過經中央銀行許可辦理外幣保證金交易之外匯指定銀行為之",
+        "受任人發現委任人年齡未滿二十歲者應拒絕簽訂期貨交易全權委任契約",
+        "境外華僑及外國人全權委託受任人從事期貨交易應以外幣為之",
+        "如係接受境外華僑及外國人全權委託期貨交易業務，資金之匯入、匯出，應向經濟部申請許可"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-02",
+      "sourceIds": [
+        "futures-law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q4-futures-law-05",
+      "sessionId": "futures-107Q4",
+      "year": 107,
+      "session": 4,
+      "subject": "futures-law",
+      "number": 5,
+      "stem": "下列依期貨交易法施行細則所規定之相關名詞解釋，何者有「誤」？",
+      "options": [
+        "「場外沖銷」，指期貨商接受期貨交易人委託後，未至期貨交易所從事期貨交易，而直接或間接私自承受或居間與其他期貨交易人為交易之行為",
+        "「交叉交易」，指期貨商或其他任何人，未依公開競價方式或期貨交易所規定鉅額交易方式， 而以直接或間接方式相互配合所為期貨交易之行為",
+        "「擅為交易相對人」，指期貨商未經期貨交易人事前書面同意，且未依期貨交易所規則之規定，而成為該期貨交易人賣出委託之買方或該期貨交易人買進委託之賣方",
+        "「槓桿交易商」，指經營槓桿保證金契約交易之事業"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-02",
+      "sourceIds": [
+        "futures-law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-02",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

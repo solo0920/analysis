@@ -607,6 +607,7 @@ function subjectPage(subject, slug) {
   const questions = Number((stats.practice.subjects || {})[slug]) || 0;
   const written = Number((stats.written.subjects || {})[slug]) || 0;
   const yearRange = isFutures ? "105–115" : "107–115";
+  const practiceHref = rootHref(2, "#/past-exams?year=all&" + (isFutures ? "exam=futures&" : "") + "subject=" + encodeURIComponent(slug));
   const tagline = cleanText(subject.tagline || subject.description || "");
   const description = cleanText(subject.description || subject.tagline || "");
   const canonical = BASE_URL + "/subjects/" + slug + "/";
@@ -628,9 +629,7 @@ function subjectPage(subject, slug) {
     const chapterStats = subjectStats({ chapters: [chapter] });
     const chapterPractice = Number(((stats.practice.chapters || {})[chapter.id] || {}).count) || 0;
     const chapterWritten = Number(((stats.written.chapters || {})[chapter.id] || {}).count) || 0;
-    const meta = isFutures
-      ? '<span>' + chapterStats.sections + " 節</span><span>" + chapterStats.terms + ' 個名詞</span><a href="' + chapterHref("../../chapters/", chapter.id) + '">閱讀章節 →</a>'
-      : '<span>' + chapterStats.sections + " 節</span><span>" + chapterStats.terms + ' 個名詞</span><span>選擇題 ' + formatNumber(chapterPractice) + " 題 · 頻率 " + percentText(chapterPractice, questions) + '</span><span>申論題 ' + formatNumber(chapterWritten) + " 題 · 頻率 " + percentText(chapterWritten, written) + '</span><a href="' + chapterHref("../../chapters/", chapter.id) + '">閱讀章節 →</a>';
+    const meta = '<span>' + chapterStats.sections + " 節</span><span>" + chapterStats.terms + ' 個名詞</span><span>選擇題 ' + formatNumber(chapterPractice) + " 題 · 頻率 " + percentText(chapterPractice, questions) + '</span><span>申論題 ' + formatNumber(chapterWritten) + " 題 · 頻率 " + percentText(chapterWritten, written) + '</span><a href="' + chapterHref("../../chapters/", chapter.id) + '">閱讀章節 →</a>';
     return [
       '<article class="landing-chapter">',
       '  <div class="landing-chapter-head"><span>' + escapeHtml(String(chapter.number || "").padStart(2, "0")) + "</span><h3>" + escapeHtml(cleanText(chapter.title)) + "</h3></div>",
@@ -666,7 +665,7 @@ function subjectPage(subject, slug) {
     "  </div>",
     '  <div class="landing-actions">',
     '    <a class="btn btn-primary" href="' + rootHref(2, "#/subject/" + slug) + '">進入互動版 →</a>',
-    '    <a class="btn" href="' + staticHref(2, "past-exams") + '">練考古題</a>',
+    '    <a class="btn" href="' + practiceHref + '">練本科考古題</a>',
     '    <a class="btn" href="' + staticHref(2, "exam-forecast") + '">看考前猜題</a>',
     "  </div>",
     "</section>",
@@ -725,7 +724,7 @@ function pastExamsPage() {
     ].join("");
   }).join("");
   const faqs = [
-    { question: "可以只看答案嗎？", answer: "可以。除了練習模式，也有瀏覽模式；證券題第一次看答案時載入逐選項解析，期貨題顯示官方答案對照。" },
+    { question: "可以只看答案嗎？", answer: "可以。除了練習模式，也有瀏覽模式；第一次看答案時載入逐選項參考解析，並保留官方答案對照。" },
     { question: "練習紀錄會上傳嗎？", answer: "不會。作答紀錄只存在瀏覽器的 localStorage，不會送到任何伺服器。" },
     { question: "有計算／申論題嗎？", answer: "有。另收錄 107–115 年 348 題計算／申論題，附完整參考解答與章節出處。" }
   ];
@@ -760,7 +759,7 @@ function pastExamsPage() {
     html: pageHtml({
       depth: 1,
       title: "考古題練習庫｜證券與期貨分析人員考試｜分析師備考站",
-      description: "證券四科 107–115 年與期貨三科 105–115 年，共 " + formatNumber(practice.total || 0) + " 題選擇題與 " + formatNumber(written.total || 0) + " 題計算／申論題；官方答案對照、考試／年度／科目篩選與完整參考解答。",
+      description: "證券四科 107–115 年與期貨三科 105–115 年，共 " + formatNumber(practice.total || 0) + " 題選擇題與 " + formatNumber(written.total || 0) + " 題計算／申論題；逐選項解析、官方答案對照、考試／年度／科目篩選與完整參考解答。",
       canonical: BASE_URL + "/past-exams/",
       label: "考古題練習庫",
       body: body,
@@ -946,6 +945,8 @@ function nobelPage() {
 
 function chapterPage(subject, slug, chapter, index) {
   const isFutures = String(subject.id).indexOf("futures-") === 0;
+  const yearRange = isFutures ? "105–115" : "107–115";
+  const chapterPracticeHref = rootHref(2, "#/past-exams?chapter=" + encodeURIComponent(chapter.id));
   const formulaTex = data.FORMULA_TEX || {};
   const sections = Array.isArray(chapter.sections) ? chapter.sections : [];
   const terms = [];
@@ -991,7 +992,7 @@ function chapterPage(subject, slug, chapter, index) {
     },
     {
       question: "這章有考古題嗎？",
-      answer: isFutures ? "期貨三科考古題以考試、年度與科目篩選練習；目前未建立逐章出處。" : "107–115 年考古題中，本章共有 " + formatNumber(practice) + " 題選擇題與 " + formatNumber(written) + " 題計算／申論題可練習。"
+      answer: yearRange + " 年考古題中，本章共有 " + formatNumber(practice) + " 題選擇題與 " + formatNumber(written) + " 題計算／申論題可練習。"
     },
     {
       question: "公式與名詞要到哪裡看？",
@@ -1072,8 +1073,8 @@ function chapterPage(subject, slug, chapter, index) {
     ].join("") : "",
     '<section class="landing-section">',
     "  <h2>考古題練習</h2>",
-    '  <p class="landing-note">' + (isFutures ? "期貨三科考古題以考試、年度與科目篩選練習；目前未建立逐章出處。" : "107–115 年考古題中，本章共有 " + formatNumber(practice) + " 題選擇題與 " + formatNumber(written) + " 題計算／申論題。可先作答再看解析，或回到章節頁複習。") + " </p>",
-    '  <div class="landing-actions"><a class="btn btn-primary" href="' + (isFutures ? rootHref(2, "#/past-exams?year=all&exam=futures&subject=" + encodeURIComponent(subject.id)) : staticHref(2, "past-exams")) + '">' + (isFutures ? "練本科考古題 →" : "練考古題 →") + '</a><a class="btn" href="' + rootHref(2, "#/chapter/" + chapter.id) + '">回互動版章節</a></div>',
+    '  <p class="landing-note">' + yearRange + " 年考古題中，本章共有 " + formatNumber(practice) + " 題選擇題與 " + formatNumber(written) + " 題計算／申論題。可先作答再看解析，或回到章節頁複習。 </p>",
+    '  <div class="landing-actions"><a class="btn btn-primary" href="' + chapterPracticeHref + '">練本章考古題 →</a><a class="btn" href="' + rootHref(2, "#/chapter/" + chapter.id) + '">回互動版章節</a></div>',
     "</section>",
     faqHtml(faqs),
     pager

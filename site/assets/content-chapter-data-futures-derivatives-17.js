@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-derivatives-17"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,2164 @@ window.CHAPTER_DATA["futures-derivatives-17"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-105Q1-futures-derivatives-03",
+      "sessionId": "futures-105Q1",
+      "year": 105,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 3,
+      "stem": "何謂期貨式選擇權(futures-style option)？",
+      "options": [
+        "標的資產為期貨的選擇權(an option on a futures)",
+        "標的資產為現貨但需每日結算的選擇權(An option on spot with daily settlement)",
+        "一個具有選擇權報酬特性的期貨合約(A futures on an option payoff)",
+        "以上皆非"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q2-futures-derivatives-03",
+      "sessionId": "futures-105Q2",
+      "year": 105,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 3,
+      "stem": "美國 KMV 公司為一專業的信用管理服務企業，該公司之「違約距離」（Distance to Default, DD） 指標，經證明為一種有效觀察違約現象的先行指標。若信用評估資料呈現：甲公司目前資產市值為 192.0 億元，每年預期資產淨增加 20%，資產年波動率（σ）為 11.5 億元，該企業未來一年的違約點估計為 184.4 億元，請問該企業未來一年的違約距離最接近何項？",
+      "options": [
+        "0.66",
+        "0.79",
+        "2.00",
+        "4.00"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q4-futures-derivatives-31",
+      "sessionId": "futures-105Q4",
+      "year": 105,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 31,
+      "stem": "在做實物交割時，最便宜交割債券是由債券期貨哪一方選定？",
+      "options": [
+        "買方選定",
+        "賣方選定",
+        "買賣雙方共同選定",
+        "結算所選定"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q1-futures-derivatives-31",
+      "sessionId": "futures-106Q1",
+      "year": 106,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 31,
+      "stem": "公債期貨到期實物交割時，最便宜交割債券是由誰選定？",
+      "options": [
+        "買方選定",
+        "賣方選定",
+        "買賣雙方共同選定",
+        "結算所選定"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q2-futures-derivatives-05",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 5,
+      "stem": "於風險中立機率(risk-neutral probability)情境下，使用 Merton Model 利用企業之股價估計企業違約機率(default probability)時，請問 Black-Scholes-Merton 公式，何者可表示為違約機率？ （）",
+      "options": [
+        "N(d1)",
+        "N(d2)",
+        "N(−d1)",
+        "N(−d2)"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q2-futures-derivatives-10",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 10,
+      "stem": "統二公司進行賣出臺灣指數期貨契約，當日賣出 19 口，成交價格為 9,950（每點 200 元），其原始保證金 83,000 元/口，而維持保證金 64,000 元/口，交易後無再增補任何保證金。請問當該期貨價格高於多少時，統二公司將面臨催繳保證金？",
+      "options": [
+        "9,855 點",
+        "9,945 點",
+        "9,955 點",
+        "10,045 點"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q4-futures-derivatives-26",
+      "sessionId": "futures-106Q4",
+      "year": 106,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 26,
+      "stem": "在做實物交割時，最便宜交割債券是由債券期貨那一方選定？",
+      "options": [
+        "買方選定",
+        "賣方選定",
+        "買賣雙方共同選定",
+        "結算所選定"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q1-futures-derivatives-14",
+      "sessionId": "futures-107Q1",
+      "year": 107,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 14,
+      "stem": "下列何種交易不需要繳交保證金？",
+      "options": [
+        "買進期貨契約",
+        "賣出期貨契約",
+        "買進 Call 期權",
+        "賣出 Put 期權"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q1-futures-derivatives-31",
+      "sessionId": "futures-107Q1",
+      "year": 107,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 31,
+      "stem": "以標的物在選擇權有效期間之平均價格作為最後結算價依據的選擇權稱為：",
+      "options": [
+        "二元選擇權(Binary Options)",
+        "亞式選擇權(Asian Options)",
+        "百慕達選擇權(Bermudan Options)",
+        "回顧式選擇權(Lookback Options)"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q2-futures-derivatives-11",
+      "sessionId": "futures-107Q2",
+      "year": 107,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 11,
+      "stem": "目前大盤指數為 10,592 點，三個月期之無風險年利率為 1.0%，且未來三個月期之臺股年現金股利率為 5.0%，則不考慮交易成本、交易稅與保證金，依持有成本理論，請問指數期貨之合理價格應為多少 (四捨五入計算至整數) ?",
+      "options": [
+        "10,168",
+        "10,619",
+        "10,724",
+        "10,486"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q2-futures-derivatives-13",
+      "sessionId": "futures-107Q2",
+      "year": 107,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 13,
+      "stem": "若小張希望透過操作 FRA 獲利，乃賣出 3X6 FRA(本金$1,000,000 元) 一口契約，約定的 FRA 利率為 3.54%，若在結算日時市場指標利率上漲至 4.00%，請問小張是預期市場指標利率上漲或下跌﹖ 小張損益約為何(四捨五入計算至小數點第二位) ?",
+      "options": [
+        "預期市場指標利率上漲，獲利$1,138.61 元",
+        "預期市場指標利率上漲，損失$1,150.00 元",
+        "預期市場指標利率下跌，獲利$1,150.00 元",
+        "預期市場指標利率下跌，損失$1,138.61 元"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q3-futures-derivatives-01",
+      "sessionId": "futures-107Q3",
+      "year": 107,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 1,
+      "stem": "某一公司有 2,000 萬元的投資組合，其 β 值為 1.2，欲以股價指數期貨避險，目前指數為 1,080 點，結算時每點為 250 元。若欲避險，則應買入／賣出多少口期貨契約？",
+      "options": [
+        "買入 88 口",
+        "賣出 88 口",
+        "買入 89 口",
+        "賣出 89 口"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q3-futures-derivatives-08",
+      "sessionId": "futures-107Q3",
+      "year": 107,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 8,
+      "stem": "張三公司進行賣出臺灣指數期貨契約，當日賣出 19 口，成交價格為 9,950（每點 200 元），其原始保證金 83,000 元/口，而維持保證金 64,000 元/口，交易後無再增補任何保證金。請問當該期貨價格高於多少時，該公司將面臨催繳保證金？",
+      "options": [
+        "9,855 點",
+        "9,945 點",
+        "9,955 點",
+        "10,045 點"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q3-futures-derivatives-10",
+      "sessionId": "futures-107Q3",
+      "year": 107,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 10,
+      "stem": "當抵押債券受到憑證（CDO）標的資產的違約相關性增加時，對保護買方而言，下列敘述何者正確？",
+      "options": [
+        "高順位分券及權益分券的價值皆增加",
+        "高順位分券及權益分券的價值皆減少",
+        "高順位分券價值減少，權益分券價值增加",
+        "高順位分券價值增加，權益分券價值減少"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q3-futures-derivatives-11",
+      "sessionId": "futures-107Q3",
+      "year": 107,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 11,
+      "stem": "以標的物資產在一段時間內之平均價格作為最後結算依據之選擇權為:",
+      "options": [
+        "American option",
+        "Bermudan option",
+        "Asian option",
+        "Digital option"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q3-futures-derivatives-22",
+      "sessionId": "futures-107Q3",
+      "year": 107,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 22,
+      "stem": "投資者與證券商簽訂一項權益交換契約，標的股票初期股價是 100 元，名目本金為 1,000 萬元， 每個月結算一次，結算股價為評價日標的股票收盤價，評價日次一營業日為重設日，浮動利率為 90 天期商業本票 CP 利率，利差(spread)為 0.5%。假設一個月後評價日的收盤股價為 105， 90 天期 CP 利率為 1.9%，則雙方在結算後，誰應支付誰多少元？",
+      "options": [
+        "證券商支付給投資者 24 萬元",
+        "投資者支付給證券商 24 萬元",
+        "證券商支付給投資者 48 萬元",
+        "投資者支付給證券商 48 萬元"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q4-futures-derivatives-04",
+      "sessionId": "futures-107Q4",
+      "year": 107,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 4,
+      "stem": "以標的物在選擇權有效期間之平均價格作為最後結算價依據的選擇權稱為：",
+      "options": [
+        "亞式選擇權(Asian Options)",
+        "二元選擇權(Binary Options)",
+        "百慕達選擇權(Bermudan Options)",
+        "回顧式選擇權(Lookback Options)"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q4-futures-derivatives-19",
+      "sessionId": "futures-107Q4",
+      "year": 107,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 19,
+      "stem": "某公司當日賣出 20 口臺股期貨契約，成交價格為 10,050 點（每點 200 元），該公司存入原始保證金共 1,660,000 元，若臺股期貨契約之維持保證金 64,000 元/口，交易後無再增補任何保證金。請問當臺股期貨契約價格多少時，該公司將面臨催繳保證金？",
+      "options": [
+        "高於 10,145 點",
+        "高於 10,095 點",
+        "低於 10,005 點",
+        "低於 9,955 點"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q4-futures-derivatives-29",
+      "sessionId": "futures-107Q4",
+      "year": 107,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 29,
+      "stem": "於風險中立機率(Risk-Neutral Probability)情境下，使用 Merton Model 利用企業之股價估計企業違約機率(Default Probability)時，請問 Black-Scholes-Merton 公式，何者可表示為違約機率？",
+      "options": [
+        "N(d1)",
+        "N(d2)",
+        "N(−d1)",
+        "N(−d2)"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q4-futures-derivatives-32",
+      "sessionId": "futures-107Q4",
+      "year": 107,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 32,
+      "stem": "某公司有 3,000 萬元的投資組合，其β值為 1.0，欲以股價指數期貨避險，目前指數為 1,080 點，結算時每點為 200 元。若欲完全規避市場風險，則應買入或賣出多少口期貨契約？",
+      "options": [
+        "買入 69 口",
+        "賣出 69 口",
+        "買入 139 口",
+        "賣出 139 口"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-02",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 2,
+      "stem": "請問信用違約交換(CDS)契約與無風險債券、公司債券部位間的關係，最為接近下列何種?",
+      "options": [
+        "信用違約交換(CDS)契約的買方部位=買進無風險公司債+賣出公司債部位",
+        "信用違約交換(CDS)契約的買方部位=買進無風險公司債+買進公司債部位",
+        "信用違約交換(CDS)契約的賣方部位=賣出無風險公司債+買進公司債部位",
+        "信用違約交換(CDS)契約的賣方部位=賣出無風險公司債+賣出公司債部位"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-04",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 4,
+      "stem": "假設所有資金支付均發生於相同時間，在無套利機會的情境下，請問標準型信用違約交換合約價差(CDS spread)，與同樣條件之二元式信用違約交換合約價差(CDS spread)、R 回收比率間，有何關係?",
+      "options": [
+        "標準型信用違約交換合約價差=R×(二元式信用違約交換合約價差)",
+        "標準型信用違約交換合約價差=(1-R)×(二元式信用違約交換合約價差)",
+        "R×標準型信用違約交換合約價差=(二元式信用違約交換合約價差)",
+        "標準型信用違約交換合約價差=R/2×(二元式信用違約交換合約價差)"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-11",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 11,
+      "stem": "考慮一 FRA 契約，名目本金為＄100M 美元，合約規定該公司在 3 年後可以 4.00%固定年利率收取利息，期間三個月。如果三年後，結算利率（settlement rate）的 LIBOR 為 4.50％，請問該公司在 3.25 年時的現金流量最接近多少？",
+      "options": [
+        "－＄125,000",
+        "－＄123,609",
+        "＋＄125,000",
+        "＋＄123,609"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-19",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 19,
+      "stem": "美商花花銀行擁有英鎊現貨部位，並持有所列店頭市場英鎊選擇權投資組合： 類型部位選擇權 Delta 選擇權 Gamma 選擇權 Vega A Call -1,000 +0.50 2.20 1.80 B Call -500 +0.80 0.60 0.20 C Call -500 +0.70 1.80 1.40 該銀行今天收盤結算前，希望能夠調整部位成為 Delta 中立，請問以下何種方式，最能達成?",
+      "options": [
+        "買進 A Call 2,250 單位",
+        "買進 B Call 1,550 單位",
+        "買進 C Call 1,750 單位",
+        "買進英鎊現貨 1,250 單位"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-26",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 26,
+      "stem": "某銀行持有一個以甲債券與乙債券各投資 50 萬元的投資組合，甲、乙兩張債券一年內的違約機率分別為 5%與 6%，兩張債券同時違約的機率為 0.30%，若兩張債券違約後損失率分別為 30%與 60%， 則此一債券投資組合的預期信用損失為何？",
+      "options": [
+        "$25,500",
+        "$25,665",
+        "$55,000",
+        "$165"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-derivatives-29",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 29,
+      "stem": "假設某母公司擁有一間子公司，當母公司發生信用違約時，該子公司也將連帶發生信用違約。而當子公司發生信用違約時，母公司不必然發生信用違約。假設未來一年內，母公司發生信用違約的機率為 5.0%，子公司發生信用違約機率為 8.0%。請問母、子公司一年內同時發生信用違約的機率為何？",
+      "options": [
+        "0.4%",
+        "3.0%",
+        "5.0%",
+        "13%"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q1-futures-derivatives-04",
+      "sessionId": "futures-109Q1",
+      "year": 109,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 4,
+      "stem": "相對於遠期合約，以下何者不是期貨合約的顯著特徵？",
+      "options": [
+        "合約每日結算(Mark to Market)",
+        "合約更具流動性，因為可以通過採取相反的部位來抵消合約",
+        "合約更為客製化，以適應買方的需求",
+        "合約之信用風險較小"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q1-futures-derivatives-06",
+      "sessionId": "futures-109Q1",
+      "year": 109,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 6,
+      "stem": "S＆P 500 指數目前為 1,500，投資人決定買進 20 口 S&P 500 期貨合約。每口合約規模為 250 個單位的指數，三個月後到期。原始保證金(initial margin)為名目價值的 10％，維持保證金 (maintenance margin)為原始保證金的 75％，該部位每日結算，一天後，S&P 500 指數跌至 1,450， 請問需要追加多少保證金？(e 0.05 / 365 = 1.000136996)",
+      "options": [
+        "100,000",
+        "150,000",
+        "200,000",
+        "250,000"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q1-futures-derivatives-34",
+      "sessionId": "futures-109Q1",
+      "year": 109,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 34,
+      "stem": "一家銀行已經預訂了一筆總額為 50,000 美元的貸款，其中 80％目前尚未償還。 假設第二年的貸款違約機率為 2％，違約損失（LGD）估計為 50％。LGD 的標準差為 40％。假定違約的提款額（即未提取貸款的一部分）為 60％。銀行的預期損失金額為何？",
+      "options": [
+        "$250",
+        "$350",
+        "$460",
+        "$560"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q2-futures-derivatives-28",
+      "sessionId": "futures-109Q2",
+      "year": 109,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 28,
+      "stem": "不考慮違約風險的情況下，利率交換可以看成：",
+      "options": [
+        "一個遠期外匯合約",
+        "一個遠期利率協定合約",
+        "多個遠期外匯合約",
+        "同時買進與賣出不同債券"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q3-futures-derivatives-04",
+      "sessionId": "futures-109Q3",
+      "year": 109,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 4,
+      "stem": "假設目前臺指期貨(每點 200 元)原始保證金為 105,000 元，維持保證金為 81,000 元，且不考慮其它交易成本。若王先生以 6,000 點賣出 1 口臺指期貨後，當天結算價格分別為 6,180 點，試問當天保證金淨額情況為何？追繳保證金情況？",
+      "options": [
+        "保證金餘額 69,000 元、追繳保證金 36,000 元",
+        "保證金餘額 69,000 元、追繳保證金 12,000 元",
+        "保證金餘額 141,000 元、不需追繳保證金",
+        "保證金餘額 141,000 元、可領回保證金 36,000 元"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q3-futures-derivatives-09",
+      "sessionId": "futures-109Q3",
+      "year": 109,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 9,
+      "stem": "若臺指期貨契約原始保證金 148,000 元，維持保證金 105,000。目前臺指期貨 12,500 點(每點 200 元)。 某投資人買 2 口契約，請問該投資人的期貨槓桿最接近多少？",
+      "options": [
+        "8.45",
+        "16.89",
+        "23.81",
+        "11.91"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q3-futures-derivatives-30",
+      "sessionId": "futures-109Q3",
+      "year": 109,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 30,
+      "stem": "假設第一投資公司與美林證券交易「波動率交換契約」，雙方約定起始日 2020/1/1~2020/12/31，標的物為臺灣加權股價指數的日波動率，契約內固定波動率值=30%，每年結算一次，名目本金 NT$1 億元(%)。第一投資公司收取固定波動率，付出實際波動率。假設 2020/1/1~2020/12/31 實際的日波動率為 28%，請問第一投資公司於契約結算日時，應收取(支付)多少錢？2020/12/31 當天市場年利率 2%。",
+      "options": [
+        "收取 NT$2 億元",
+        "支出 NT$2 億元",
+        "收取 NT$1.96 億元",
+        "支出 NT$1.96 億元"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q4-futures-derivatives-26",
+      "sessionId": "futures-109Q4",
+      "year": 109,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 26,
+      "stem": "假設目前臺股期貨(每點 200 元)原始保證金為 133,000 元，且不考慮其它交易成本。若某投資人看空未來臺股走勢，以 13,300 點賣出遠月份的 1 口臺股期貨。若要讓臺股期貨槓桿等於 1(亦即賣出遠月份的 1 口臺股期貨報酬率如同融券放空臺灣證券交易所發行量加權股價指數對應的現貨報酬率)，試問最合理情況下，當天保證金應該存入多少錢？",
+      "options": [
+        "存入保證金 133,000 元",
+        "存入保證金 266,000 元",
+        "存入保證金 1,330,000 元",
+        "存入保證金 2,660,000 元"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q4-futures-derivatives-30",
+      "sessionId": "futures-109Q4",
+      "year": 109,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 30,
+      "stem": "若到期日剩下 5 天的歐式股票買權(到期可履約 1000 股，採現金交割)，在到期日前標的資產無發放任何股利。目前該歐式股票買權價格為 1 元(每 1 股)，履約價格為 48 元(每 1 股)。假設相同標的資產、相同到期日(到期日亦剩下 5 天)的股票期貨 (每 1 口可在到期時履約 2000 股，採現金交割)，目前股票期貨價格為 50 元(每 1 股)。假設無風險年利率為 0%，在不考慮股票選擇權與股票期貨的保證金準備與相關交易成本下，請問最合理的套利方式為？",
+      "options": [
+        "買入該股票期貨一口、同時買入該歐式股票買權一口，並放到到期日結算",
+        "賣出該股票期貨一口、同時賣出該歐式股票買權兩口，並放到到期日結算",
+        "買入該股票期貨一口、同時賣出該歐式股票買權一口，並放到到期日結算",
+        "賣出該股票期貨一口、同時買入該歐式股票買權兩口，並放到到期日結算"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q1-futures-derivatives-32",
+      "sessionId": "futures-110Q1",
+      "year": 110,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 32,
+      "stem": "債券與債券 ETF 的相似之處在於？甲.受利率影響；乙.受違約風險影響",
+      "options": [
+        "僅甲",
+        "僅乙",
+        "甲與乙皆有",
+        "以上皆非"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q2-futures-derivatives-03",
+      "sessionId": "futures-110Q2",
+      "year": 110,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 3,
+      "stem": "期貨交易的信用風險要比遠期交易為低，下列何者不是降低期貨交易信用風險的主要原因？",
+      "options": [
+        "期貨交易須每日結算",
+        "期貨交易有結算機構",
+        "期貨交易使用標準化的契約",
+        "期貨交易有保證金的要求"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q3-futures-derivatives-31",
+      "sessionId": "futures-110Q3",
+      "year": 110,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 31,
+      "stem": "小瑛與證券商間承作一筆權益交換交易，名目本金為 100 萬元，每季證券商須根據台積電股票投資的季報酬率支付給小瑛，而小瑛則須支付固定利率 4%(年利率，每季 1.0%)給證券商。假設承作時，台積電股價為 575 元，三個月後台積電股價漲至 600 元(期間無配股利)，請問小瑛該季的結算損益情形如何？",
+      "options": [
+        "支付$33,478 元",
+        "收到$3,500 元",
+        "支付$31,700 元",
+        "收到$33,478 元"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q1-futures-derivatives-04",
+      "sessionId": "futures-111Q1",
+      "year": 111,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 4,
+      "stem": "投資人在 5 月小麥期貨合約中以 4.98 美元/蒲式耳的價格賣空。初始保證金為 2,500 美元，維持保證金為 1,800 美元。當日內，天氣的劇烈變化導致小麥期貨價格大幅波動，該合約當天報收於 5.15 美元。合約大小：每口合約 5,000 蒲式耳。投資人需要在帳戶中存入多少追加保證金 (variation margin)？",
+      "options": [
+        "不需要",
+        "550 美元",
+        "850 美元",
+        "1,150 美元"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-derivatives-14",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 14,
+      "stem": "針對可轉換公司債選擇權(CB option)，下列敘述何者正確?",
+      "options": [
+        "到期日均訂為可轉換公司債的到期日",
+        "CB option 的標的資產是可轉換公司債的對應股票",
+        "可轉換公司債的發行公司若違約，CB option 的買方最多虧損是權利金",
+        "在證券櫃檯買賣中心掛牌交易"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-derivatives-30",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 30,
+      "stem": "若臺指期貨契約原始保證金 148,000 元，維持保證金 105,000 元。目前臺指期貨 14,000 點 (每點 200 元)。某投資人買 2 口契約，並存入 280 萬元的保證金。依據投資人存入的保證金水準，請問投資人所使用的期貨槓桿最接近多少？",
+      "options": [
+        "13.33",
+        "1",
+        "2",
+        "26.66"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-derivatives-05",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 5,
+      "stem": "小明買進聯詠(股票代號:3034)股票之亞洲式賣權，到期期間 6 個月，履約價格 420 點，到期時以前 5 個營業日收盤價之算數平均數為結算價，權利金為 35 點。假設聯發科到期日前 5 個收盤價為：410 點、420 點、430 點、440 點及 435 點，請問到期時小明應行使契約嗎？其淨損益狀況為何?",
+      "options": [
+        "會履約，損失 7 點",
+        "會履約，損失 28 點",
+        "不會履約，獲利 35 點",
+        "不會履約，損失 35 點"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-derivatives-07",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 7,
+      "stem": "假設小明買進一口履約價格 65 點的利率買權之權利金為 3 點(每點之契約價值為 US$100 元)。請問：若最後結算價格為 67 點，是否應該履約？最後合理之淨損益為多少?",
+      "options": [
+        "應該履約，淨損益+US$200 元",
+        "應該履約，淨損益-US$100 元",
+        "應該履約，淨損益+US$500 元",
+        "不應履約，淨損益-US$300 元"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-derivatives-13",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 13,
+      "stem": "若目前美國長期公債面額 10 萬美元，票面利率為 8%，其轉換因子為 1.20，應計利息為 4,000 美元。若美國長期公債期貨的到期結算價為 95-8。請問交割時，買方應支付的發票價格為何(US$)？",
+      "options": [
+        "114,300",
+        "118,300",
+        "114,960",
+        "118,960"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-derivatives-21",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 21,
+      "stem": "目前大盤指數為 15,000 點，距今一個月(近月份)及二個月(遠月份)後交割之大台指期貨市價分別為 15,025 點及 15,040 點，市場利率平穩，年利率為 3.0%，且未來一個月及二個月期之現金股利率(年)分別為 1.0%及 2.0%。不考慮交易成本、交易稅與保證金，依持有成本理論，上述二個指數期貨(近月份、遠月份)如何執行價差交易?套利利差為多少點？",
+      "options": [
+        "買進近月份台指期、賣出遠月份台指期。套利空間 15 點",
+        "買進近月份台指期、賣出遠月份台指期。套利空間 25 點",
+        "賣出近月份台指期、買進遠月份台指期。套利空間 10 點",
+        "賣出近月份台指期、買進遠月份台指期。套利空間 12.5 點"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-derivatives-24",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 24,
+      "stem": "某資產管理者管理基金規模 NT$10 億元(持有股票部位達基金規模之 75%，其餘為現金)，若其股票投資之 β 係數為 1.10，後又賣出 100 口近月到期之大台指期貨(市價 15,000 點，每點 NT$200 元，原始保證金每口 NT$12 萬)。請問整體基金之 β 係數為多少？",
+      "options": [
+        "1.10",
+        "0.825",
+        "0.575",
+        "0.75"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-derivatives-25",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 25,
+      "stem": "若小明公司賣出 US$1,000,000 元之 3X6 FRA 契約，且約定的 FRA 利率為 3%，則小明公司是預期市場指標利率上漲或下跌﹖若在結算日時市場指標利率上漲至 4%，則小明公司損益為何﹖",
+      "options": [
+        "預期上漲，獲利 2,500.00 元",
+        "預期下跌，獲利 2,500.00 元",
+        "預期上漲，損失 2,450.98 元",
+        "預期下跌，損失 2,475.25 元"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q2-futures-derivatives-05",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 5,
+      "stem": "假設目前台指期貨的原始保證金為每口 184,000 元，維持保證金為 141,000 元，張先生今天買進兩口台指期貨，價格為 16668 點，交保證金 368,000 元，台股期貨價格在多少點以下，張先生才會被追繳保證金？",
+      "options": [
+        "16453",
+        "16238",
+        "16560",
+        "15808"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q2-futures-derivatives-20",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 20,
+      "stem": "期貨交易的特色是？",
+      "options": [
+        "在交易所集中交易",
+        "每一個合約都是標準化合約",
+        "買賣雙方都要交保證金",
+        "以上皆是"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q2-futures-derivatives-31",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 31,
+      "stem": "下列何項不是期貨交易的特色？",
+      "options": [
+        "集中市場交易",
+        "交易合約可以客製化",
+        "買賣雙方都要繳交保證金",
+        "大部分合約都會在到期前平倉"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q3-futures-derivatives-21",
+      "sessionId": "futures-112Q3",
+      "year": 112,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 21,
+      "stem": "最可以應用於評估違約機率的金融工具是：",
+      "options": [
+        "Interest rate swap",
+        "Total return swap",
+        "Foreign exchange rate swap",
+        "Credit default swap"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q3-futures-derivatives-25",
+      "sessionId": "futures-112Q3",
+      "year": 112,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 25,
+      "stem": "在債券期貨的實物交割做法上，最便宜交割債券是由債券期貨那一方選定？",
+      "options": [
+        "買方選定",
+        "賣方選定",
+        "買賣雙方共同選定",
+        "結算所選定"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q3-futures-derivatives-32",
+      "sessionId": "futures-112Q3",
+      "year": 112,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 32,
+      "stem": "相較於遠期合約(Forward)，以下何者不是期貨合約(Futures)的顯著特徵？",
+      "options": [
+        "合約每日結算(Mark to Market)",
+        "合約更具流動性，因為可以通過採取相反的部位來抵消合約",
+        "合約更為客製化，以適應買方的需求",
+        "合約之信用風險較小"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q3-futures-derivatives-35",
+      "sessionId": "futures-112Q3",
+      "year": 112,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 35,
+      "stem": "下列何者係結算風險的定義？",
+      "options": [
+        "指個股股價或股價指數的變動而使衍生性商品的部位發生損失的風險",
+        "指當投資人履行契約規定之交割義務後，因全球時差尚未收到交易對手所提供之報償或價值而承擔的風險",
+        "指當選擇權標的物的現貨價格波動程度為 1%時，其權利金變動的幅度",
+        "指投資人的部位無法找到交易對手，或者無法以合理的價格軋平部位"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q1-futures-derivatives-27",
+      "sessionId": "futures-113Q1",
+      "year": 113,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 27,
+      "stem": "針對可轉換公司債選擇權(CB Option)，下列敘述何者正確?",
+      "options": [
+        "到期日均訂為可轉換公司債的到期日",
+        "CB Option 的標的資產是可轉換公司債",
+        "可轉換公司債的發行公司若無違約，CB Option 的買方將可額外收到 CB 資產交換利率報酬",
+        "在證券櫃檯買賣中心掛牌交易"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q1-futures-derivatives-31",
+      "sessionId": "futures-113Q1",
+      "year": 113,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 31,
+      "stem": "假設目前台股期貨的原始保證金為每口 179,000 元，維持保證金為 137,000 元，某投資人今天買進一口台股期貨，價格為 20,000，下列敘述何者錯誤?",
+      "options": [
+        "存放保證金為 420 萬元，不論台股期貨價格為何，均不需要擔心被追繳保證金",
+        "存放保證金若低於原始保證金，就需要補繳至原始保證金",
+        "存放保證金若高於原始保證金，就不需要被追繳保證金",
+        "存放保證金若高於維持保證金，就不需要被追繳保證金"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q2-futures-derivatives-04",
+      "sessionId": "futures-113Q2",
+      "year": 113,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 4,
+      "stem": "在一口債券期貨合約的結算中，在所有符合交割資格的債券中，是什麼使得債券成為「最便宜可交割債券(Cheapest-to-Deliver)」？",
+      "options": [
+        "結算所為每一個期貨到期日定義「最便宜可交割債券」",
+        "一些風險狀況較高的債券之交割成本較低",
+        "當利率期限結構不平坦時，會有債券成為「最便宜可交割債券」",
+        "事實上，這種情況永遠不會發生。轉換因子使所有債券的交割成本相等。"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q2-futures-derivatives-23",
+      "sessionId": "futures-113Q2",
+      "year": 113,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 23,
+      "stem": "以下何者不正確？",
+      "options": [
+        "期貨合約標準化了品質、數量與交割日。初始保證金與維持保證金用以反映每日價格的變動；合約按每日市價計算",
+        "遠期合約較期貨提供更大的彈性，可按客戶需求客製化，包括可選擇合約大小，特定結算日。初始保證金確定後，在到期前不會有外加的現金轉換",
+        "若利率具有不確定性，期貨與遠期的價格會不同，其價格會與現貨與利率的共變異有關",
+        "若利率具有不確定性，則期貨與遠期的價格相同"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q3-futures-derivatives-14",
+      "sessionId": "futures-113Q3",
+      "year": 113,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 14,
+      "stem": "市場資料如下： 商品近月期貨價格原始保證金臺股期貨 23,775 338,000 電子期貨 1,310 407,000 金融期貨 2,100 118,000 台積電期貨 1,110 適用級距一下列有關期貨槓桿及保證金比例之敍述，何者錯誤？",
+      "options": [
+        "台積電期貨的原始保證金比例為 13.5%",
+        "臺股期貨的槓桿約為 14 倍",
+        "電子期貨的槓桿約為 6.44 倍",
+        "金融期貨的槓桿約為 17.80 倍"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q3-futures-derivatives-26",
+      "sessionId": "futures-113Q3",
+      "year": 113,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 26,
+      "stem": "以下何種操作對於降低債券投資組合信用風險的效果有限？",
+      "options": [
+        "提高公債的投資比重",
+        "買進信用違約交換",
+        "降低非投資等級債券的投資比例",
+        "透過利率交換(IRS)，將收益轉為浮動"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q3-futures-derivatives-30",
+      "sessionId": "futures-113Q3",
+      "year": 113,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 30,
+      "stem": "債券期貨最近的結算價格為 102.25。下列哪一檔債券為最便宜交割債券？",
+      "options": [
+        "債券 A: 債券報價 = 110；轉換因數 = 1.05",
+        "債券 B: 債券報價 = 160；轉換因數 = 1.55",
+        "債券 C: 債券報價 = 130；轉換因數 = 1.25",
+        "債券 D: 債券報價 = 150；轉換因數 = 1.45"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q3-futures-derivatives-32",
+      "sessionId": "futures-113Q3",
+      "year": 113,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 32,
+      "stem": "臺股期貨的原始保證金為每口 338,000 元，維持保證金為 259,000 元。一投資人的保證金帳戶共有餘額 338,000 元，無任何持倉。該投資人隨後買進一口臺股期貨，期貨價格為 23,775。下列敘述何者正確？",
+      "options": [
+        "當臺股跌破 23,400 點，投資人需補繳保證金",
+        "當臺股跌至 23,200 點時，投資人需補繳 36,000 元保證金",
+        "當臺股跌至 23,000 點時，投資人需補繳 155,000 元保證金",
+        "當臺股在 24,000 點時，投資人可從保證金帳戶提領出 124,000 元"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-derivatives-12",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 12,
+      "stem": "臺股期貨的原始保證金為每口 338,000 元，維持保證金為 259,000 元。一投資人的保證金帳戶共有餘額 338,000 元，無任何持倉。該投資人隨後買進一口臺股期貨，期貨價格為 23,775。下列敘述何者正確？",
+      "options": [
+        "當臺股跌破 23,400 點，投資人需補繳保證金",
+        "當臺股跌至 23,200 點時，投資人需補繳 36,000 元保證金",
+        "當臺股跌至 23,000 點時，投資人需補繳 155,000 元保證金",
+        "當臺股在 24,000 點時，投資人可從保證金帳戶提領出 124,000 元"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-derivatives-30",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 30,
+      "stem": "在一口債券期貨合約的結算中，在所有符合交割資格的債券中，是什麼使得債券成為「最便宜可交割債券(Cheapest-to-Deliver)」？",
+      "options": [
+        "結算所為每一個期貨到期日定義「最便宜可交割債券」",
+        "一些風險狀況較高的債券之交割成本較低",
+        "當利率期限結構不平坦時，會有債券成為「最便宜可交割債券」",
+        "事實上，這種情況永遠不會發生，轉換因子使所有債券的交割成本相等"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-derivatives-31",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 31,
+      "stem": "市場資料如下： 商品近月期貨價格原始保證金臺股期貨 23,775 338,000 電子期貨 1,310 407,000 金融期貨 2,100 118,000 台積電期貨 1,110 27,000 下列有關期貨槓桿之敘述，何者正確？",
+      "options": [
+        "台積電期貨的槓桿約為 7 倍",
+        "臺股期貨的槓桿約為 14 倍",
+        "電子期貨的槓桿約為 6.44 倍",
+        "金融期貨的槓桿約為 7.8 倍"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-derivatives-32",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 32,
+      "stem": "假設目前臺股期貨的原始保證金為每口 179,000 元，維持保證金為 137,000 元，某投資人今天買進一口臺股期貨，價格為 20,000，下列敘述何者錯誤？",
+      "options": [
+        "存放保證金為 420 萬元，不論臺股期貨價格為何，均不需要擔心被追繳保證金",
+        "存放保證金若低於原始保證金，就需要補繳至原始保證金",
+        "存放保證金若高於原始保證金，就不需要被追繳保證金",
+        "存放保證金若高於維持保證金，就不需要被追繳保證金"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-derivatives-12",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 12,
+      "stem": "一位投資人放空黃金期貨契約 USD 3,294.2，每口 100 盎司，期初保證金 USD 5,000，維持保證金 USD 4,400，第一天收盤時期貨價格掉至 USD 3,286.6，將會被追繳多少保證金？",
+      "options": [
+        "0",
+        "USD 760",
+        "USD 160",
+        "USD 600"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q3-futures-derivatives-29",
+      "sessionId": "futures-114Q3",
+      "year": 114,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 29,
+      "stem": "某投資人在 12 月 1 日開盤時以 25,000 點的價格買進（做多）12 月到期之台指期貨 1 口。若未來幾天 12 月台指期貨之收盤結算價如下： 12/1：25,160 12/2：24,740 12/3：24,700 12/4：24,680 12/5：24,720 假設 12 月 1 日開盤時該投資人的保證金帳戶餘額等於 1 口台指期貨的期初保證金，1 口台指期貨的期初保證金為 120,000 元，維持保證金為 70,000 元，台指期貨 1 點為 200 元。請回答 29-31 題： 在 12 月 3 日收盤後，該投資人的保證金帳戶餘額為何？",
+      "options": [
+        "0 元",
+        "60,000 元",
+        "68,000 元",
+        "120,000 元"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q3-futures-derivatives-30",
+      "sessionId": "futures-114Q3",
+      "year": 114,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 30,
+      "stem": "某投資人在 12 月 1 日開盤時以 25,000 點的價格買進（做多）12 月到期之台指期貨 1 口。若未來幾天 12 月台指期貨之收盤結算價如下： 12/1：25,160 12/2：24,740 12/3：24,700 12/4：24,680 12/5：24,720 假設 12 月 1 日開盤時該投資人的保證金帳戶餘額等於 1 口台指期貨的期初保證金，1 口台指期貨的期初保證金為 120,000 元，維持保證金為 70,000 元，台指期貨 1 點為 200 元。請回答 29-31 題： 該投資人在哪一天會被追繳保證金？",
+      "options": [
+        "12 月 2 日",
+        "12 月 3 日",
+        "12 月 4 日",
+        "12 月 5 日"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q3-futures-derivatives-31",
+      "sessionId": "futures-114Q3",
+      "year": 114,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 31,
+      "stem": "某投資人在 12 月 1 日開盤時以 25,000 點的價格買進（做多）12 月到期之台指期貨 1 口。若未來幾天 12 月台指期貨之收盤結算價如下： 12/1：25,160 12/2：24,740 12/3：24,700 12/4：24,680 12/5：24,720 假設 12 月 1 日開盤時該投資人的保證金帳戶餘額等於 1 口台指期貨的期初保證金，1 口台指期貨的期初保證金為 120,000 元，維持保證金為 70,000 元，台指期貨 1 點為 200 元。請回答 29-31 題： 該投資人被追繳保證金當日會被追繳多少金額？",
+      "options": [
+        "2,000 元",
+        "10,000 元",
+        "52,000 元",
+        "60,000 元"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q3-futures-derivatives-34",
+      "sessionId": "futures-114Q3",
+      "year": 114,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 34,
+      "stem": "若以接近價平的履約價 23,000 點之買權以及賣權執行跨式交易，當月到期之買權價格為 550 點，賣權價格為 525 點，每一點為 50 元。請回答 34-35 題： 假設選擇權到期時現貨指數的結算價格為 22,688，買進跨式交易的損益是多少？",
+      "options": [
+        "獲利 53,750 元",
+        "獲利 38,150 元",
+        "損失 53,750 元",
+        "損失 38,150 元"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q3-futures-derivatives-35",
+      "sessionId": "futures-114Q3",
+      "year": 114,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 35,
+      "stem": "若以接近價平的履約價 23,000 點之買權以及賣權執行跨式交易，當月到期之買權價格為 550 點，賣權價格為 525 點，每一點為 50 元。請回答 34-35 題： 假設選擇權到期時現貨指數的結算價格為 25,000，賣出跨式交易的損益是多少？",
+      "options": [
+        "獲利 53,750 元",
+        "獲利 46,250 元",
+        "損失 53,750 元",
+        "損失 46,250 元"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q1-futures-derivatives-01",
+      "sessionId": "futures-115Q1",
+      "year": 115,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 1,
+      "stem": "投資人剛買入一口價格為每盎司$4,500 的黃金期貨合約，合約規格為 1,000 盎司，初始保證金為每口合約$450,000，維持保證金為每口合約$300,000，在黃金期貨價格達多少時可以允許投資人從保證金帳戶提出$200,000？",
+      "options": [
+        "$4,300",
+        "$4,700",
+        "$4,900",
+        "$5,100"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q1-futures-derivatives-02",
+      "sessionId": "futures-115Q1",
+      "year": 115,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 2,
+      "stem": "下列哪一種期貨合約是採用現金結算？",
+      "options": [
+        "所有期貨合約",
+        "長期公債期貨合約",
+        "黃金期貨合約",
+        "股價指數期貨合約"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q1-futures-derivatives-13",
+      "sessionId": "futures-115Q1",
+      "year": 115,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 13,
+      "stem": "債券期貨最近的結算價格為 102.5，下列哪一個債券是最便宜的可交割債券？",
+      "options": [
+        "債券市場報價 110，債券轉換因子 1.02",
+        "債券市場報價 125，債券轉換因子 1.22",
+        "債券市場報價 130，債券轉換因子 1.23",
+        "債券市場報價 140，債券轉換因子 1.41"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q1-futures-derivatives-19",
+      "sessionId": "futures-115Q1",
+      "year": 115,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 19,
+      "stem": "下列哪一種情況下美式股票賣權提早履約的可能性會增加？",
+      "options": [
+        "預期現金股利增加",
+        "股價波動增加",
+        "更多人進場交易選擇賣權",
+        "提高選擇權交易保證金"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q2-futures-derivatives-01",
+      "sessionId": "futures-115Q2",
+      "year": 115,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 1,
+      "stem": "期貨市場中，限制交易對手違約風險的機制包括：",
+      "options": [
+        "保證金制度",
+        "每日結算制度(Mark-to-Market)",
+        "選項(A)(B)皆是",
+        "選項(A)(B)皆非"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

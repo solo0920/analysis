@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-risk-05"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,904 @@ window.CHAPTER_DATA["futures-risk-05"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-105Q2-futures-risk-30",
+      "sessionId": "futures-105Q2",
+      "year": 105,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 30,
+      "stem": "所謂的「應用計算程序來尋找發生重大損失的情境」是指：",
+      "options": [
+        "回溯測試（back test）",
+        "反向回溯測試（reverse back test）",
+        "壓力測試（stress test）",
+        "反向壓力測試（reverse stress test）"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q3-futures-risk-22",
+      "sessionId": "futures-105Q3",
+      "year": 105,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 22,
+      "stem": "下列關於壓力測試的敘述何者為真?",
+      "options": [
+        "在瞭解風險值模型於極端市況下的可信度",
+        "其中的情境分析可以評估投資部位在各種預設下的風險值",
+        "情境的設定需要主觀的判斷",
+        "以上皆是"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q4-futures-risk-21",
+      "sessionId": "futures-105Q4",
+      "year": 105,
+      "session": 4,
+      "subject": "futures-risk",
+      "number": 21,
+      "stem": "請問下列何項於交易風險控管機制中應逐日執行？",
+      "options": [
+        "風險值估算",
+        "壓力測試",
+        "情境分析",
+        "回溯測試"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q1-futures-risk-20",
+      "sessionId": "futures-106Q1",
+      "year": 106,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 20,
+      "stem": "從事壓力測試時一般比較不會花太多心力在：",
+      "options": [
+        "評估事件發生的嚴重性",
+        "可能重要事件與情境的選定",
+        "精算事件發生的機率",
+        "過去歷史上的重大事件"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q2-futures-risk-14",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 14,
+      "stem": "倘若某機構估算其 1 天 99%的風險值為 1 百萬。然而，過去 10 年間有 7%的樣本揭示一天的損失超過 1 百萬，因而，可判定其風險值的估算可能有誤。關於上述方式，係屬於何種檢視風險值估算的方法？",
+      "options": [
+        "模擬分析",
+        "情境分析",
+        "壓力測試",
+        "回溯測試"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q1-futures-risk-26",
+      "sessionId": "futures-107Q1",
+      "year": 107,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 26,
+      "stem": "倘若某機構估算其 1 天 95%的風險值為 100 萬。然而，過去 10 年間有 7%的樣本揭示一天的損失超過 100 萬，因而，可判定其風險值的估算可能有誤。關於上述方式，係屬於何種檢視風險值估算的方法？",
+      "options": [
+        "壓力測試",
+        "回溯測試",
+        "模擬分析",
+        "情境分析"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q2-futures-risk-18",
+      "sessionId": "futures-107Q2",
+      "year": 107,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 18,
+      "stem": "用以檢驗目前的 VaR 模型若應用在過去的資料是否合適的測試，叫做：",
+      "options": [
+        "回溯(顧)測試",
+        "酸性測試",
+        "歷史測試",
+        "壓力測試"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q3-futures-risk-18",
+      "sessionId": "futures-107Q3",
+      "year": 107,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 18,
+      "stem": "下列關於壓力測試的敘述何者為真?",
+      "options": [
+        "在瞭解風險值模型於極端市況下的可信度",
+        "其中的情境分析可以評估投資部位在各種預設下的風險值",
+        "情境的設定需要主觀的判斷",
+        "以上皆是"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-20",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 20,
+      "stem": "倘若某機構估算其 1 天 95%的風險值為 1 百萬。然而，過去 10 年間有 7%的樣本揭示一天的損失超過 1 百萬，因而，可判定其風險值的估算可能有誤。關於上述方式，係屬於何種檢視風險值估算的方法？",
+      "options": [
+        "模擬分析",
+        "情境分析",
+        "壓力測試",
+        "回溯測試"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q1-futures-risk-24",
+      "sessionId": "futures-109Q1",
+      "year": 109,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 24,
+      "stem": "倘若某機構估算其 1 天 95%的風險值為 1 百萬元。然而，過去 10 年間有 9%的樣本揭示一天的損失超過 1 百萬元，因而，可判定其風險值的估算可能有誤。關於上述方式，係屬於何種檢視風險值估算的方法？",
+      "options": [
+        "模擬分析",
+        "回溯測試",
+        "壓力測試",
+        "情境分析"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q3-futures-risk-18",
+      "sessionId": "futures-109Q3",
+      "year": 109,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 18,
+      "stem": "倘若某機構估算其 1 天 95%的風險值為 100 萬。然而，過去 10 年間有 9%的樣本揭示一天的損失超過 100 萬，因而，可判定其風險值的估算可能有誤。關於上述方式，係屬於何種檢視風險值估算的方法？",
+      "options": [
+        "模擬分析",
+        "情境分析",
+        "壓力測試",
+        "回溯測試"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q4-futures-risk-14",
+      "sessionId": "futures-109Q4",
+      "year": 109,
+      "session": 4,
+      "subject": "futures-risk",
+      "number": 14,
+      "stem": "利用模型或演算法來探討可能發生重大損失的情境，稱為：",
+      "options": [
+        "壓力測試",
+        "反向壓力測試",
+        "順向壓力測試",
+        "條件壓力測試"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q1-futures-risk-13",
+      "sessionId": "futures-110Q1",
+      "year": 110,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 13,
+      "stem": "下列關於壓力測試的敘述，何者有誤？",
+      "options": [
+        "壓力測試是一種情境分析，模擬市場發生重大變化對部位價值的影響",
+        "完整的風險管理機制，除了提供風險值外，還須提供壓力測試",
+        "壓力測試是以一個數字來衡量正常市場狀況下的最大損失金額",
+        "假設匯率變化升貶 10%，是一種匯率風險的壓力測試"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q2-futures-risk-33",
+      "sessionId": "futures-110Q2",
+      "year": 110,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 33,
+      "stem": "驗證風險值 VaR 的估計時，以下何項程序是必須的？",
+      "options": [
+        "壓力測試(Stress-testing)",
+        "情境分析(Scenario analysis)",
+        "回溯測試(Backtesting)",
+        "敏感度分析(Sensitive analysis)"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q3-futures-risk-34",
+      "sessionId": "futures-110Q3",
+      "year": 110,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 34,
+      "stem": "倘若某機構估算其 1 天 97.5%的風險值為 2 百萬。然而，過去 10 年間有 5%的樣本揭示一天的損失超過 2 百萬，因而，可判定其風險值的估算可能有誤。關於上述方式，係屬於何種檢視風險值估算的方法？",
+      "options": [
+        "壓力測試",
+        "回溯測試",
+        "迴歸分析",
+        "情境分析"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q1-futures-risk-35",
+      "sessionId": "futures-111Q1",
+      "year": 111,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 35,
+      "stem": "下列關於壓力測試的敘述，何者有誤？",
+      "options": [
+        "壓力測試是一種情境分析，模擬市場發生重大變化對部位價值的影響",
+        "完整的風險管理機制，除了提供風險值外，還須提供壓力測試",
+        "壓力測試是以一個數字來衡量正常市場狀況下的最大損失金額",
+        "假設匯率變化升貶 20%，是一種匯率風險的壓力測試"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q2-futures-risk-33",
+      "sessionId": "futures-111Q2",
+      "year": 111,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 33,
+      "stem": "驗證風險值 VaR 的估計時，以下程序是必須的？",
+      "options": [
+        "壓力測試 (stress-testing)",
+        "情境分析 (scenario analysis)",
+        "回溯測試 (backtesting)",
+        "敏感度分析 (sensitive analysis)"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-risk-27",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 27,
+      "stem": "報導指出金管會決定，2023 年 3、4 月間首度對銀行啟動「公版」氣候變遷壓力測試，國際上將氣候相關風險，分為「實體風險」及「轉型風險」兩種。下列何者為前述二類氣候風險都可能受到影響的風險？ I. 信用風險、 II. 市場風險、 III.流動性風險、 IV. 作業風險、V. 保險風險",
+      "options": [
+        "I、II、III",
+        "I、III、V",
+        "I、II、III、IV",
+        "I、II、III、IV、V"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-risk-20",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 20,
+      "stem": "風險值估算除了要有適當的模型外，還要經過壓力測試的主因是？",
+      "options": [
+        "表達出資產部位在 90%信賴水準下最大的可能損失",
+        "了解風險值估算模型在極端的情形下的可信度",
+        "主觀的判斷風險值模型在正常市場狀況下的最大可能損失",
+        "計算風險值模型計算失誤的次數"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-risk-21",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 21,
+      "stem": "下列各項關於壓力測試中的敏感度分析之敘述，何者正確？",
+      "options": [
+        "敏感度分析是在一個經濟情況的假設下看各風險因子對風險值共同的影響力",
+        "敏感度分析是各風險因子每次只變動一個因子對風險值的影響力",
+        "敏感度分析是使用歷史情境法",
+        "敏感度分析是使用虛擬情境法"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q3-futures-risk-05",
+      "sessionId": "futures-112Q3",
+      "year": 112,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 5,
+      "stem": "關於壓力測試之敘述，下列何者有誤？",
+      "options": [
+        "壓力測試需假設事件的發生機率，是一種統計的風險衡量方法",
+        "壓力測試是在探討異常事件衝擊時風險值的大小",
+        "敏感度分析是用來檢驗個別變數對 VaR 的影響大小程度",
+        "情境分析應該納入交易對手信用風險、流動性風險、經濟政策改變等情境"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q3-futures-risk-24",
+      "sessionId": "futures-112Q3",
+      "year": 112,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 24,
+      "stem": "金融機構在製作 VaR 管理報表的同時，需進行壓力測試之原因為？",
+      "options": [
+        "提供用貨幣表示之最大損失",
+        "綜整在目標區間以最小信賴水準所估得之期望損失",
+        "評估在 99%信賴水準下投資組合之行為",
+        "檢測出可能超出 VaR 估計值之損失"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q1-futures-risk-33",
+      "sessionId": "futures-113Q1",
+      "year": 113,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 33,
+      "stem": "何種方法係以比較估算的風險值與實際損益的穿透率，來評估 VaR 模型的正確性？",
+      "options": [
+        "情境分析",
+        "敏感度分析",
+        "回溯測試",
+        "壓力測試"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q2-futures-risk-03",
+      "sessionId": "futures-113Q2",
+      "year": 113,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 3,
+      "stem": "倘若某機構估算其 1 天 95%的風險值為 100 萬。然而，過去 10 年間有 9%的樣本揭示一天的損失超過 100 萬，因而，可判定其風險值的估算可能有誤。關於上述方式，係屬於何種檢視風險值估算的方法？",
+      "options": [
+        "壓力測試",
+        "情境分析",
+        "模擬分析",
+        "回溯測試"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q3-futures-risk-34",
+      "sessionId": "futures-113Q3",
+      "year": 113,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 34,
+      "stem": "參考歷史事件並另建立對於每個風險因子可能產生的極端事件，使壓力測試更具完整性。請問這是哪一種壓力測試方法？",
+      "options": [
+        "假設敏感度分析",
+        "假設情境分析",
+        "歷史敏感度分析",
+        "歷史情境分析"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q3-futures-risk-35",
+      "sessionId": "futures-113Q3",
+      "year": 113,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 35,
+      "stem": "作業風險衡量技術，基本上分為「由下而上(bottom-up)」和「由上而下(top-down)」兩大類， 請問下列何者不是「由上而下」的風險衡量模型？",
+      "options": [
+        "市場因素模型(market factor model)",
+        "股票因素模型(stock factor model)",
+        "資產負債管理(asset liability management)",
+        "壓力測試(stress test)"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-risk-18",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 18,
+      "stem": "下列何者不是壓力測試中對利率風險部分採用的測試模型？",
+      "options": [
+        "重訂價缺口模型",
+        "到期期限缺口模型",
+        "存續期間缺口模型",
+        "再投資風險模型"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-risk-32",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 32,
+      "stem": "壓力測試的實行方式不包含？",
+      "options": [
+        "敏感性分析",
+        "情境分析",
+        "單一因子分析",
+        "暴力分析"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-risk-12",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 12,
+      "stem": "何種方法最合適運用於比較估算的風險值與實際損益的穿透率，來評估 VaR 模型的正確性？",
+      "options": [
+        "壓力測試",
+        "敏感度分析",
+        "回歸檢定",
+        "回溯測試"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-risk-13",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 13,
+      "stem": "下列何者最合適運用於評估在極端市場變動或重大金融事件下，投資組合可能面臨之潛在風險？",
+      "options": [
+        "壓力測試",
+        "敏感度分析",
+        "回歸檢定",
+        "回溯測試"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q3-futures-risk-08",
+      "sessionId": "futures-114Q3",
+      "year": 114,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 8,
+      "stem": "驗證風險值 VaR 的估計時，以下何者程序是必須的?",
+      "options": [
+        "壓力測試 (stress-testing)",
+        "情境分析 (scenario analysis)",
+        "回溯測試 (back testing)",
+        "敏感度分析 (sensitive analysis)"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q1-futures-risk-35",
+      "sessionId": "futures-115Q1",
+      "year": 115,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 35,
+      "stem": "有關壓力測試方法，下列敘述何者錯誤？",
+      "options": [
+        "簡單敏感度測試是針對特定市場因子設計可能變化的情形，再加以分析損失程度",
+        "情境分析的事件來源有歷史情境及假設情境",
+        "假設股價指數波動增減達 40%，為假設情境分析的參考情境之一",
+        "極值理論是條件機率壓力測試法之一"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

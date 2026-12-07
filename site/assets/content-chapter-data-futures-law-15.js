@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-law-15"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,568 @@ window.CHAPTER_DATA["futures-law-15"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-105Q1-futures-law-34",
+      "sessionId": "futures-105Q1",
+      "year": 105,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 34,
+      "stem": "期貨信託事業之組織應為股份有限公司，其實收資本額不得少於新臺幣多少元，最低實收資本額，發起人應於發起時一次認足？",
+      "options": [
+        "一億",
+        "二億",
+        "三億",
+        "五億"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q3-futures-law-24",
+      "sessionId": "futures-105Q3",
+      "year": 105,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 24,
+      "stem": "有關期貨信託事業發起人及股東之規定，下列敘述何者錯誤？",
+      "options": [
+        "自公司設立之日起 1 年內，該事業之一般發起人不得擔任其他期貨信託事業之發起人",
+        "自主管機關核發許可證照之日起 3 年內，該事業之專業發起人不得擔任其他期貨信託事業之發起人",
+        "期貨信託事業持股 5%以上之股東，除主管機關另有規定外，不得擔任其他期貨信託事業之發起人",
+        "期貨信託事業全體專業發起人，其所認股份，合計不得少於第一次發行股份之 25%"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q4-futures-law-24",
+      "sessionId": "futures-105Q4",
+      "year": 105,
+      "session": 4,
+      "subject": "futures-law",
+      "number": 24,
+      "stem": "經營期貨信託事業之設立，發起人中應有符合法令規定資格條件之基金管理機構、銀行、保險公司、 證券商、期貨商或金融控股公司，且其所認股份，合計不得少於第一次發行股份之百分之多少？",
+      "options": [
+        "百分之十",
+        "百分之十五",
+        "百分之二十",
+        "百分之二十五"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q2-futures-law-21",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 21,
+      "stem": "期貨信託事業應有一名以上符合期貨信託事業設置標準所定資格條件之專業股東，除以發行新股分配員工紅利、發行新股保留由員工承購或符合一定條件者外，其合計持有股份不得少於已發行股份總數多少比例？",
+      "options": [
+        "百分之十",
+        "百分之十五",
+        "百分之二十",
+        "百分之二十五"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q1-futures-law-22",
+      "sessionId": "futures-107Q1",
+      "year": 107,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 22,
+      "stem": "期貨信託事業之股東，除符合期貨信託事業設置標準第十二條資格條件之專業股東外，每一股東與其關係人及股東利用他人名義持有股份合計，最多不得超過該公司已發行股份總數？",
+      "options": [
+        "百分之十",
+        "百分之十五",
+        "百分之二十",
+        "百分之二十五"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q1-futures-law-29",
+      "sessionId": "futures-107Q1",
+      "year": 107,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 29,
+      "stem": "期貨信託事業之發起人自公司設立之日起多久內，不得擔任其他期貨信託事業之發起人？",
+      "options": [
+        "三年",
+        "二年",
+        "一年",
+        "無時間限制"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q1-futures-law-22",
+      "sessionId": "futures-109Q1",
+      "year": 109,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 22,
+      "stem": "期貨信託事業發起人中應有符合資格條件之機構，下列何者不包括在內？",
+      "options": [
+        "成立滿三年，最近一年於全球銀行資產或淨值排名居前一千名內之銀行",
+        "成立滿三年，資金運用總額達新臺幣一千億元以上之保險公司",
+        "成立滿三年，淨值為新臺幣十億元之證券商",
+        "成立滿三年，以公開募集方式集資之期貨基金資產總值大於新臺幣六百五十億元之基金管理機構"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q2-futures-law-27",
+      "sessionId": "futures-109Q2",
+      "year": 109,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 27,
+      "stem": "有關期貨信託事業設置標準之規定，下列何者正確？",
+      "options": [
+        "期貨信託事業之股東，除符合期貨信託事業設置標準第 12 條資格條件者外，每一股東與其關係人及股東利用他人名義持有股份合計，不得超過該公司已發行股份總數百分之二十五",
+        "期貨信託事業至少應設置之部門只有研究分析及內部稽核部門",
+        "期貨信託事業之組織應為股份有限公司，其實收資本額不得少於新臺幣二億元",
+        "選項(A)、(B)、(C)皆是"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q2-futures-law-29",
+      "sessionId": "futures-109Q2",
+      "year": 109,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 29,
+      "stem": "依期貨信託事業設置標準第 12 條規定，經營期貨信託事業，發起人中應有符合規定資格條件之機構或公司，其所認股份，合計不得少於第一次發行股份之百分之二十，該機構或公司，下列何者不包括在內？",
+      "options": [
+        "投信投顧公會",
+        "銀行",
+        "證券商",
+        "金融控股公司"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q3-futures-law-20",
+      "sessionId": "futures-109Q3",
+      "year": 109,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 20,
+      "stem": "期貨信託事業之股東，除符合期貨信託事業設置標準第 12 條資格條件者外，每一股東與其關係人及股東利用他人名義持有股份合計，不得超過該公司已發行股份總數百分之幾？",
+      "options": [
+        "5%",
+        "10%",
+        "20%",
+        "25%"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q3-futures-law-31",
+      "sessionId": "futures-109Q3",
+      "year": 109,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 31,
+      "stem": "依期貨信託事業設置標準第 13 條第 2 項規定，下列有關期貨信託事業「自然人」非專業股東之「關係人」之敘述，何者正確？",
+      "options": [
+        "指該股東之配偶",
+        "指該股東之配偶及未成年子女",
+        "包括該股東之配偶、二親等以內之血親、四親等以內之姻親",
+        "包括該股東之配偶、二親等以內之血親及股東本人或配偶為負責人之企業"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q1-futures-law-23",
+      "sessionId": "futures-110Q1",
+      "year": 110,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 23,
+      "stem": "有關期貨信託事業股東之敘述，下列何者錯誤？",
+      "options": [
+        "期貨信託事業持股 5%以上之股東，除主管機關另有規定外，不得擔任其他期貨信託事業之發起人",
+        "除符合特定資格條件者外，期貨信託事業每一股東持有該公司之股份不得超過 5%",
+        "期貨信託事業持股 5%以上之股東持股變動，公司應函送同業公會彙報主管機關",
+        "期貨信託事業持股 5%以上之股東，除主管機關另有規定外，不得擔任其他期貨信託事業持股 5%以上之股東"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-law-22",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 22,
+      "stem": "期貨信託事業應至少設置下列哪些部門？Ⅰ.法令遵循 Ⅱ.研究分析 Ⅲ.財務會計 Ⅳ.內部稽核 Ⅴ. 洗錢防制 Ⅵ.風險管理",
+      "options": [
+        "Ⅰ、Ⅱ、Ⅲ",
+        "Ⅱ、Ⅲ、Ⅳ",
+        "Ⅲ、Ⅳ、Ⅴ",
+        "Ⅳ、Ⅴ、Ⅵ"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-law-23",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 23,
+      "stem": "有關期貨信託事業股東持有股份之敘述，下列何者錯誤？",
+      "options": [
+        "持有股份 5%以上之股東持股變動時，應於次月五日前向公司申報",
+        "持有股份 10%以上之股東，除主管機關另有規定外，不得持有其他期貨信託事業股份 10%以上",
+        "符合期貨信託事業設置標準第 12 條所定資格條件之股東，持有股份不得少於 20%",
+        "非屬期貨信託事業設置標準第 12 條所定資格條件之每一股東，持有股份不得高於 25%"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q3-futures-law-22",
+      "sessionId": "futures-112Q3",
+      "year": 112,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 22,
+      "stem": "證券投資信託事業申請兼營期貨信託事業者，除該事業原已設置各該部門外，原則上均應設置哪些部門？",
+      "options": [
+        "研究分析、財務會計及內部稽核部門",
+        "研究分析、財務會計、內部稽核及風險管理部門",
+        "研究分析、財務會計、內部稽核及行銷部門",
+        "研究分析及內部稽核部門"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q1-futures-law-23",
+      "sessionId": "futures-113Q1",
+      "year": 113,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 23,
+      "stem": "有關期貨信託事業持股百分之五以上之股東，除主管機關另有規定外，不得擔任其他期貨信託事業之發起人，其股份之計算，包括下列何者？ Ⅰ.本人 Ⅱ.配偶 Ⅲ.未成年子女 Ⅳ.二親等以內之親屬 Ⅴ.利用他人名義持有者",
+      "options": [
+        "Ⅰ、Ⅱ、Ⅲ、Ⅳ",
+        "Ⅰ、Ⅱ、Ⅲ、Ⅴ",
+        "Ⅰ、Ⅱ、Ⅳ、Ⅴ",
+        "Ⅰ、Ⅱ、Ⅲ、Ⅳ、Ⅴ"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q2-futures-law-25",
+      "sessionId": "futures-113Q2",
+      "year": 113,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 25,
+      "stem": "期貨信託事業若因訴訟造成公司營運重大困難，最遲應於該重大影響受益人權益之事項事實發生之日起多久內公告？",
+      "options": [
+        "二日",
+        "三日",
+        "五日",
+        "七日"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q2-futures-law-26",
+      "sessionId": "futures-113Q2",
+      "year": 113,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 26,
+      "stem": "期貨信託事業之股東，除符合期貨信託事業設置標準第十二條資格條件之專業股東者外，每一股東與其關係人及股東利用他人名義持有股份合計，不得超過該公司已發行股份總數多少？",
+      "options": [
+        "百分之十",
+        "百分之十五",
+        "百分之二十",
+        "百分之二十五"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-law-24",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 24,
+      "stem": "有關期貨信託事業申請辦理減資之規定，下列敘述何者錯誤？",
+      "options": [
+        "無虧損及累積虧損情形",
+        "最近 3 年未曾受撤銷營業許可之處分",
+        "減資退回股本後，資本額不得低於新臺幣 3 億元",
+        "減資後之淨值，不得少於新臺幣 3 億元"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q2-futures-law-22",
+      "sessionId": "futures-115Q2",
+      "year": 115,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 22,
+      "stem": "依期貨信託事業設置標準第十三條第二項規定，下列有關期貨信託事業非專業股東之「關係人」 之敘述，何者正確？",
+      "options": [
+        "非專業股東如為自然人時，其關係人僅指該股東之配偶",
+        "非專業股東如為自然人時，其關係人僅指該股東之配偶及未成年子女",
+        "非專業股東如為自然人時，其關係人包括該股東之配偶、二親等以內之血親及股東本人或配偶為負責人之企業",
+        "非專業股東如為法人時，其關係人僅指與該股東具有控制與從屬關係之公司"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

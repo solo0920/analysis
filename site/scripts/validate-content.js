@@ -106,7 +106,7 @@ const mermaidFiles = ["diagrams-mermaid.js", "diagrams-mermaid-static.js"];
 function loadContent() {
   const context = { window: {} };
   vm.createContext(context);
-  ["content-macro.js", "content-macro-2.js", "content-macro-3.js", "content-macro-special.js", "content-macro-evolution.js", "content-investment.js", "content-investment-formulas.js", "content-investment-technical.js", "content-accounting.js", "content-accounting-2.js", "content-law.js", "content-futures.js", "content-law-articles.js", "content-futures-law-articles.js", "content-chapter-supplements.js", "content-exam-gap-supplements.js", "content-law-deepdive.js", "content-law-deepdive-2.js", "content-law-quickread.js", "content-formula-tex.js", "content.js", "content-nobel.js", "content-macro-current.js", "content-exam-forecast.js", "content-exam-forecast-answers.js", "content-past-exam-stats.js", "content-past-exams-written.js", "content-written-layouts.js", "content-past-exams.js", "content-past-exam-search.js", "content-past-exams-explanations.js", "content-exam-solutions-115.js", "content-exam-solutions-114.js", "content-exam-solutions-113.js", "content-exam-solutions-112.js", "content-exam-solutions-111.js", "content-exam-solutions-110.js", "content-exam-solutions-109.js", "content-exam-solutions-108.js", "content-exam-solutions-107.js"].forEach(function (file) {
+  ["content-macro.js", "content-macro-2.js", "content-macro-3.js", "content-macro-special.js", "content-macro-evolution.js", "content-investment.js", "content-investment-formulas.js", "content-investment-technical.js", "content-accounting.js", "content-accounting-2.js", "content-law.js", "content-futures.js", "content-law-articles.js", "content-futures-law-articles.js", "content-chapter-supplements.js", "content-exam-gap-supplements.js", "content-law-deepdive.js", "content-law-deepdive-2.js", "content-law-quickread.js", "content-formula-tex.js", "content.js", "content-nobel.js", "content-macro-current.js", "content-exam-forecast.js", "content-exam-forecast-answers.js", "content-past-exam-stats.js", "content-past-exams-written.js", "content-written-layouts.js", "content-past-exams.js", "content-past-exam-search.js", "content-past-exams-explanations.js", "content-futures-explanations.js", "content-exam-solutions-115.js", "content-exam-solutions-114.js", "content-exam-solutions-113.js", "content-exam-solutions-112.js", "content-exam-solutions-111.js", "content-exam-solutions-110.js", "content-exam-solutions-109.js", "content-exam-solutions-108.js", "content-exam-solutions-107.js"].forEach(function (file) {
     const fullPath = path.join(siteDir, "assets", file);
     vm.runInContext(fs.readFileSync(fullPath, "utf8"), context, { filename: file });
   });
@@ -1554,6 +1554,26 @@ pastExamQuestions.forEach(function (question) {
         check(Boolean(articleSet) && articleSet.has(normalizeLawArticleNo(ref.articleNo)), "考古題題目條號出處不存在：" + question.id + " / " + ref.chapterId + " 第" + ref.articleNo + "條");
       }
     });
+  } else {
+    const sourceIds = Array.isArray(question.sourceIds) && question.sourceIds.length
+      ? Array.from(new Set(question.sourceIds))
+      : (question.sourceId ? [question.sourceId] : []);
+    check(sourceIds.length > 0 && typeof question.sourceId === "string" && sourceIds.indexOf(question.sourceId) !== -1, "期貨考古題缺少章節出處：" + question.id);
+    sourceIds.forEach(function (sourceId) {
+      const sourceInfo = pastExamChapterMap[sourceId];
+      check(Boolean(sourceInfo) && sourceInfo.subjectId === question.subject, "期貨考古題章節出處科目不符：" + question.id + " / " + sourceId);
+      if (sourceInfo) {
+        pastExamChapterTotals[sourceId] = (pastExamChapterTotals[sourceId] || 0) + 1;
+      }
+    });
+    const sourceRefs = Array.isArray(question.sourceRefs) ? question.sourceRefs : [];
+    check(sourceRefs.length === sourceIds.length, "期貨考古題章節節次出處數量錯誤：" + question.id);
+    sourceRefs.forEach(function (ref) {
+      const refInfo = pastExamChapterMap[ref.chapterId];
+      check(Boolean(refInfo) && refInfo.subjectId === question.subject, "期貨考古題章節出處科目不符：" + question.id + " / " + ref.chapterId);
+      check(sourceIds.indexOf(ref.chapterId) !== -1, "期貨考古題章節與節次出處不一致：" + question.id + " / " + ref.chapterId);
+      check(Boolean(refInfo) && Number.isInteger(ref.sectionIndex) && ref.sectionIndex >= 1 && ref.sectionIndex <= refInfo.chapter.sections.length, "期貨考古題節次出處錯誤：" + question.id + " / " + ref.chapterId + "#" + ref.sectionIndex);
+    });
   }
   check(Number.isInteger(question.number) && question.number >= 1, "考古題題號錯誤：" + question.id);
   if (session) {
@@ -1592,15 +1612,11 @@ check(pastExamOptionContextIssues.length === 0, "考古題選項不應包含共�
 
 const pastExamExplanations = loaded.pastExamExplanations || {};
 const pastExamExplanationIds = Object.keys(pastExamExplanations);
-const pastExamSecurityQuestions = pastExamQuestions.filter(function (question) {
-  const session = pastExamSessionMap[question.sessionId];
-  return !session || session.examType !== "futures";
-});
-check(pastExamExplanationIds.length === pastExamSecurityQuestions.length, "選擇題逐選項解析應涵蓋證券四科 3,710 題（目前 " + pastExamExplanationIds.length + " 題）");
+check(pastExamExplanationIds.length === pastExamQuestions.length, "選擇題逐選項解析應涵蓋全部 7,168 題（目前 " + pastExamExplanationIds.length + " 題）");
 pastExamExplanationIds.forEach(function (id) {
   check(pastExamQuestionIds.has(id), "選擇題逐選項解析指向不存在的題目：" + id);
 });
-pastExamSecurityQuestions.forEach(function (question) {
+pastExamQuestions.forEach(function (question) {
   const explanation = pastExamExplanations[question.id];
   check(Boolean(explanation) && typeof explanation === "object", "選擇題缺少逐選項解析：" + question.id);
   if (!explanation) {
@@ -1643,6 +1659,9 @@ Object.keys(pastExamExpectedYearTotals).forEach(function (year) {
 });
 Object.keys(pastExamExpectedChapterTotals).forEach(function (chapterId) {
   check((pastExamChapterTotals[chapterId] || 0) === pastExamExpectedChapterTotals[chapterId], "考古題章節出處題數錯誤：" + chapterId + "（" + (pastExamChapterTotals[chapterId] || 0) + "）");
+});
+allChapters.filter(function (chapter) { return chapter.id.indexOf("futures-") === 0; }).forEach(function (chapter) {
+  check((pastExamChapterTotals[chapter.id] || 0) > 0, "期貨章節沒有相關考古題：" + chapter.id);
 });
 
 [

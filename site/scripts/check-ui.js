@@ -309,6 +309,7 @@ async function checkFuturesPastExam(send, events, args) {
       mobile: viewport.mobile
     });
     events.length = 0;
+    await evaluate(send, `localStorage.removeItem("analyst-past-exam-progress-v1")`);
     const questionId = "futures-105Q1-futures-law-01";
     await send("Page.navigate", { url: urlFor(args.base, "/#/past-exams?question=" + questionId) });
     const ready = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector(".past-exam-card")) && document.querySelectorAll("[data-practice-option]").length === 4`, 15000);
@@ -329,24 +330,29 @@ async function checkFuturesPastExam(send, events, args) {
     if (!initial.yearActive) problems.push("105 year filter not active");
     if (!initial.subjectActive) problems.push("futures law subject not active");
     if (!initial.stem || initial.stem.indexOf("期貨交易法") === -1) problems.push("futures stem missing");
-    if (initial.loadExplanations) problems.push("futures explanation loader visible");
     if (initial.overflow > 1) problems.push("overflow " + initial.overflow);
     if (initial.katexErrors) problems.push("katex errors " + initial.katexErrors);
 
     if (await evaluate(send, `Boolean(document.querySelector("[data-practice-submit]"))`)) {
       await evaluate(send, `document.querySelector("[data-practice-option='C']").click()`);
       await evaluate(send, `document.querySelector("[data-practice-submit]").click()`);
+    } else if (await evaluate(send, `Boolean(document.querySelector("[data-practice-load-explanations]"))`)) {
+      await evaluate(send, `document.querySelector("[data-practice-load-explanations]").click()`);
     }
-    const analysisReady = await waitFor(send, `Boolean(document.querySelector(".past-exam-analysis-head"))`, 5000);
+    const explanationsReady = await waitFor(send, `Boolean((window.PAST_EXAM_EXPLANATIONS || {})[${JSON.stringify(questionId)}])`, 25000);
+    if (!explanationsReady) problems.push("futures explanations not loaded");
+    const analysisReady = await waitFor(send, `Boolean(document.querySelector(".past-exam-analysis-head")) && document.querySelectorAll(".past-exam-analysis-list li").length === 4`, 10000);
     const analysis = await evaluate(send, `(() => ({
       head: document.querySelector(".past-exam-analysis-head") ? document.querySelector(".past-exam-analysis-head").textContent.replace(/\\s+/g, " ").trim() : "",
       notice: Boolean(document.querySelector(".past-exam-analysis-notice")),
+      options: Array.from(document.querySelectorAll(".past-exam-analysis-list li p")).map((node) => node.textContent.trim()),
       feedback: document.querySelector(".past-exam-feedback") ? document.querySelector(".past-exam-feedback").textContent.replace(/\\s+/g, " ").trim() : "",
       katexErrors: document.querySelectorAll(".katex-error").length
     }))()`);
     if (!analysisReady) problems.push("analysis missing");
-    if (analysis.head.indexOf("官方答案對照") === -1) problems.push("analysis head " + analysis.head);
+    if (analysis.head.indexOf("本站參考解析") === -1) problems.push("analysis head " + analysis.head);
     if (analysis.notice) problems.push("futures analysis notice visible");
+    if (analysis.options.length !== 4 || analysis.options.some((text) => text.length < 12)) problems.push("futures option analyses incomplete");
     if (analysis.feedback.indexOf("答對了") === -1) problems.push("feedback " + analysis.feedback);
     if (analysis.katexErrors) problems.push("analysis katex errors " + analysis.katexErrors);
 
@@ -356,6 +362,68 @@ async function checkFuturesPastExam(send, events, args) {
 
     if (problems.length) failures += 1;
     console.log((problems.length ? "FAIL" : "ok  ") + " futures past exam " + viewport.width + "px " + viewport.theme +
+      (problems.length ? " — " + problems.join("; ") : ""));
+  }
+  return failures;
+}
+
+async function checkFuturesChapterScope(send, events, args) {
+  let failures = 0;
+  for (const viewport of [
+    { width: 1280, height: 1000, mobile: false, theme: "light" },
+    { width: 390, height: 900, mobile: true, theme: "dark" }
+  ]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: viewport.width,
+      height: viewport.height,
+      deviceScaleFactor: 1,
+      mobile: viewport.mobile
+    });
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/chapter/futures-law-03") });
+    const chapterReady = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector("#chapter-exam-sources .chapter-exam-total"))`, 20000);
+    await evaluate(send, `document.documentElement.setAttribute("data-theme", ${JSON.stringify(viewport.theme)})`);
+    const chapter = await evaluate(send, `(() => ({
+      totals: Array.from(document.querySelectorAll("#chapter-exam-sources .chapter-exam-total")).map((node) => ({ href: node.getAttribute("href"), text: node.textContent.trim() })),
+      note: document.querySelector("#chapter-exam-sources .chapter-exam-note") ? document.querySelector("#chapter-exam-sources .chapter-exam-note").textContent.trim() : "",
+      related: document.querySelectorAll("#section-1 [data-law-open], #section-1 .law-article-questions").length,
+      overflow: document.documentElement.scrollWidth - window.innerWidth
+    }))()`);
+    const problems = [];
+    if (!chapterReady) problems.push("futures chapter totals missing");
+    if (!chapter.totals[0] || chapter.totals[0].href !== "#/past-exams?chapter=futures-law-03") problems.push("futures chapter href " + JSON.stringify(chapter.totals[0] && chapter.totals[0].href));
+    if (!chapter.totals[0] || chapter.totals[0].text.indexOf("163") === -1) problems.push("futures chapter count " + JSON.stringify(chapter.totals[0] && chapter.totals[0].text));
+    if (chapter.note.indexOf("105–115") === -1) problems.push("futures chapter year range " + chapter.note);
+    if (!chapter.related) problems.push("futures chapter related questions missing");
+    if (chapter.overflow > 1) problems.push("chapter overflow " + chapter.overflow);
+
+    if (chapter.totals[0]) {
+      await evaluate(send, `document.querySelector("#chapter-exam-sources .chapter-exam-total").click()`);
+      const scopeReady = await waitFor(send, `location.hash === "#/past-exams?chapter=futures-law-03" && Boolean(document.querySelector("#past-exam-chapter-scope")) && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 163`, 25000);
+      const scope = await evaluate(send, `(() => ({
+        text: document.querySelector("#past-exam-chapter-scope") ? document.querySelector("#past-exam-chapter-scope").textContent.replace(/\\s+/g, " ").trim() : "",
+        count: document.querySelectorAll("#past-exam-search-results [data-past-open]").length
+      }))()`);
+      if (!scopeReady) problems.push("futures chapter scope not ready");
+      if (scope.text.indexOf("163 題選擇題") === -1 || scope.text.indexOf("105–115 年") === -1) problems.push("futures chapter scope text " + scope.text);
+      if (scope.count !== 163) problems.push("futures chapter scope count " + scope.count);
+    }
+
+    await send("Page.navigate", { url: urlFor(args.base, "/#/subject/futures-risk") });
+    const subjectReady = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector("#subject-exam-sources .chapter-exam-total"))`, 20000);
+    const subject = await evaluate(send, `(() => ({
+      total: document.querySelector("#subject-exam-sources .chapter-exam-total"),
+      href: document.querySelector("#subject-exam-sources .chapter-exam-total") ? document.querySelector("#subject-exam-sources .chapter-exam-total").getAttribute("href") : "",
+      text: document.querySelector("#subject-exam-sources") ? document.querySelector("#subject-exam-sources").textContent.replace(/\\s+/g, " ").trim() : "",
+      overflow: document.documentElement.scrollWidth - window.innerWidth
+    }))()`);
+    if (!subjectReady) problems.push("futures subject exam block missing");
+    if (subject.href !== "#/past-exams?year=all&exam=futures&subject=futures-risk") problems.push("futures subject href " + subject.href);
+    if (subject.text.indexOf("1155") === -1 || subject.text.indexOf("第11章 權益商品風險計算") === -1) problems.push("futures subject exam text incomplete");
+    if (subject.overflow > 1) problems.push("subject overflow " + subject.overflow);
+
+    if (problems.length) failures += 1;
+    console.log((problems.length ? "FAIL" : "ok  ") + " futures chapter scope " + viewport.width + "px " + viewport.theme +
       (problems.length ? " — " + problems.join("; ") : ""));
   }
   return failures;
@@ -400,7 +468,7 @@ async function checkFuturesReview(send, events, args) {
       tabCount: tab ? tab.querySelector(".review-subject-tab-count") ? tab.querySelector(".review-subject-tab-count").textContent.trim() : "" : "",
       text: detail ? detail.textContent.replace(/\\s+/g, " ").trim() : "",
       options: detail ? detail.querySelectorAll("[data-review-option]").length : 0,
-      official: detail ? detail.textContent.indexOf("官方答案對照") !== -1 : false,
+      analysis: detail ? detail.querySelectorAll(".review-analysis > ul > li").length : 0,
       hint: detail ? detail.textContent.indexOf("完整選項解析請回原題庫頁面查看") !== -1 : false,
       overflow: document.documentElement.scrollWidth - window.innerWidth,
       katexErrors: document.querySelectorAll(".katex-error").length
@@ -412,7 +480,7 @@ async function checkFuturesReview(send, events, args) {
   if (!state.tab) problems.push("futures law tab missing");
   if (state.options !== 4) problems.push("review options " + state.options);
   if (state.text.indexOf("國內、外期貨交易契約") === -1) problems.push("review stem missing");
-  if (!state.official) problems.push("official answer panel missing");
+  if (state.analysis !== 4) problems.push("review option analyses " + state.analysis);
   if (state.hint) problems.push("explanations hint shown");
   if (state.overflow > 1) problems.push("overflow " + state.overflow);
   if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
@@ -3008,6 +3076,7 @@ async function main() {
       failed += await checkDDMCorrection(send, events, args);
     } else if (args.only.indexOf("chapter") !== -1) {
       failed += await checkChapterExamScope(send, events, args);
+      failed += await checkFuturesChapterScope(send, events, args);
       failed += await checkAnswersReset(send, events, args);
       failed += await checkQuestionScopeEditor(send, events, args);
     }

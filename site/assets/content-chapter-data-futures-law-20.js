@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-law-20"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,36 @@ window.CHAPTER_DATA["futures-law-20"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-105Q1-futures-law-21",
+      "sessionId": "futures-105Q1",
+      "year": 105,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 21,
+      "stem": "期貨信託事業之股東，除符合專業股東資格條件者外，每一股東與其關係人及股東利用他人名義持有股份合計，不得超過該公司已發行股份總數百分之多少？所稱關係人， 於股東為自然人者，指其配偶、二親等以內之血親及股東本人或配偶為負責人之企業。 股東為法人者，指具有公司法第六章之一所定關係企業關係之法人。",
+      "options": [
+        "百分之十",
+        "百分之十五",
+        "百分之二十",
+        "百分之二十五"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-20",
+      "sourceIds": [
+        "futures-law-20"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-20",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

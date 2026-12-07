@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-law-10"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,204 @@ window.CHAPTER_DATA["futures-law-10"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-106Q2-futures-law-22",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 22,
+      "stem": "期貨交易之功能甚多，期貨交易契約通常訂定有履約的期限，期限屆至若未結算沖銷，即應履行現貨之交付，因此到結算期時，期貨之價格與現貨之價格會漸趨於一致，即使有價差之存在，也可能因套利者(Arbitrage)之介入，會使現貨市場與期貨市場的價格日趨統一， 此一功能為下列何者？",
+      "options": [
+        "投機(Speculate)",
+        "吸收游資活絡交易功能",
+        "避險功能(Hedging)",
+        "價格發現之功能(Price Discovery)"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-10",
+      "sourceIds": [
+        "futures-law-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-10",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q2-futures-law-10",
+      "sessionId": "futures-109Q2",
+      "year": 109,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 10,
+      "stem": "期貨商應按月編製對帳單一式二份，最遲應於次月幾日前填製，一份送交期貨交易人，一份由期貨商保存？",
+      "options": [
+        "三日",
+        "五日",
+        "七日",
+        "十日"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-10",
+      "sourceIds": [
+        "futures-law-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-10",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q1-futures-law-08",
+      "sessionId": "futures-110Q1",
+      "year": 110,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 8,
+      "stem": "有關交割結算基金之運用範圍不包括下列何者？",
+      "options": [
+        "銀行存款",
+        "購買國庫券",
+        "購買政府債券",
+        "購買商業票據"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-10",
+      "sourceIds": [
+        "futures-law-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-10",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q1-futures-law-20",
+      "sessionId": "futures-111Q1",
+      "year": 111,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 20,
+      "stem": "擔任全權委託期貨交易業務之保管機構，接受委任人委託辦理之事項包括下列何者？ Ⅰ.結算交割 Ⅱ.保證金與權利金之繳交 Ⅲ.款券保管 Ⅳ.研究分析 Ⅴ.帳務處理 Ⅵ.交易或投資之執行",
+      "options": [
+        "Ⅰ、Ⅱ、Ⅲ、Ⅳ",
+        "Ⅰ、Ⅱ、Ⅲ、Ⅴ",
+        "Ⅱ、Ⅲ、Ⅳ、Ⅴ",
+        "Ⅱ、Ⅳ、Ⅴ、Ⅵ"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-10",
+      "sourceIds": [
+        "futures-law-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-10",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-law-28",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 28,
+      "stem": "期貨經理事業接受委任人全權委託期貨交易，委任人應指定保管機構，關於保管機構之敘述下列何者有誤？",
+      "options": [
+        "保管機構與期貨經理事業間有特定利害關係者，例如保管機構投資於期貨經理事業已發行股份總數百分之十以上股份，應告知委任人",
+        "委任人應與保管機構簽訂委任契約，委託保管機構辦理期貨交易或期貨相關現貨商品投資之開戶、保證金與權利金之繳交、款券保管、結算交割、帳務處理及其他有關事項",
+        "銀行為保管機構時，應由受委託之期貨經理事業將委託資產交由該銀行保管，並委託其辦理期貨交易或期貨相關現貨商品投資之開戶、保證金與權利金之繳交、款券保管、結算交割、帳務處理及其他有關事項",
+        "保管機構執行其保管業務，應先審核期貨交易全權委任契約約定之範圍及限制事項"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-10",
+      "sourceIds": [
+        "futures-law-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-10",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q1-futures-law-19",
+      "sessionId": "futures-113Q1",
+      "year": 113,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 19,
+      "stem": "有關擔任全權委託期貨交易業務之保管機構，得辦理之事項包括下列哪些項目？ Ⅰ.開戶 Ⅱ.保證金與權利金之繳交 Ⅲ.款券保管 Ⅳ.結算交割 Ⅴ.帳務處理 Ⅵ.風險控管",
+      "options": [
+        "Ⅰ、Ⅱ、Ⅲ、Ⅳ、Ⅴ",
+        "Ⅰ、Ⅲ、Ⅳ、Ⅴ、Ⅵ",
+        "Ⅱ、Ⅲ、Ⅳ、Ⅴ、Ⅵ",
+        "Ⅰ、Ⅱ、Ⅲ、Ⅳ、Ⅴ、Ⅵ"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-10",
+      "sourceIds": [
+        "futures-law-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-10",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q3-futures-law-15",
+      "sessionId": "futures-113Q3",
+      "year": 113,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 15,
+      "stem": "期貨商依規定應保存對帳單幾年，其資料得以媒體保存？",
+      "options": [
+        "一年",
+        "二年",
+        "五年",
+        "十年"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-10",
+      "sourceIds": [
+        "futures-law-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-10",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

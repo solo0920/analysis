@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-risk-03"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,456 @@ window.CHAPTER_DATA["futures-risk-03"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-106Q2-futures-risk-33",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 33,
+      "stem": "企業在避險開始及避險期間中，若可預期之避險工具之公允價值或現金流量之變動，抵銷被避險項目之公允價值或現金流量之變動，唯在以下何區間視為高度避險有效性，適用財務會計準則第 34 號會計公報之避險會計？",
+      "options": [
+        "實際抵銷結果介於 80%與 110%間",
+        "實際抵銷結果介於 95%與 110%間",
+        "實際抵銷結果介於 80%與 125%間",
+        "實際抵銷結果介於 95%與 125%間"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-03",
+      "sourceIds": [
+        "futures-risk-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q1-futures-risk-15",
+      "sessionId": "futures-107Q1",
+      "year": 107,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 15,
+      "stem": "企業在避險開始及避險期間中，若可預期之避險工具之公平價值或現金流量之變動，抵銷被避險項目之公平價值或現金流量之變動，在以下何區間視為高度避險有效性，適用財務會計準則第 34 號會計公報之避險會計？",
+      "options": [
+        "實際抵銷結果介於 80%與 125%間",
+        "實際抵銷結果介於 90%與 100%間",
+        "實際抵銷結果超過 100%",
+        "實際抵銷結果超過 125%"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-03",
+      "sourceIds": [
+        "futures-risk-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q2-futures-risk-23",
+      "sessionId": "futures-107Q2",
+      "year": 107,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 23,
+      "stem": "在會計規範下，以下何者不應做為避險工具?",
+      "options": [
+        "賣出一買權",
+        "買進一買權",
+        "買進一賣權",
+        "買進兩賣權"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-03",
+      "sourceIds": [
+        "futures-risk-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q3-futures-risk-19",
+      "sessionId": "futures-107Q3",
+      "year": 107,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 19,
+      "stem": "企業在避險開始及避險期間中，若可預期之避險工具之公平價值或現金流量之變動，抵銷被避險項目之公平價值或現金流量之變動，在以下何區間視為高度避險有效性，適用財務會計準則第 34 號會計公報之避險會計？",
+      "options": [
+        "實際抵銷結果介於 80%與 110%間",
+        "實際抵銷結果介於 95%與 110%間",
+        "實際抵銷結果介於 80%與 125%間",
+        "實際抵銷結果介於 95%與 125%間"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-03",
+      "sourceIds": [
+        "futures-risk-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-35",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 35,
+      "stem": "企業在避險開始及避險期間中，若可預期之避險工具之公平價值或現金流量之變動，抵銷被避險項目之公平價值或現金流量之變動，在以下何區間視為高度避險有效性，適用財務會計準則第 34 號會計公報之避險會計？",
+      "options": [
+        "實際抵銷結果超過 100%",
+        "實際抵銷結果超過 125%",
+        "實際抵銷結果介於 90%與 100%間",
+        "實際抵銷結果介於 80%與 125%間"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-03",
+      "sourceIds": [
+        "futures-risk-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-risk-06",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 6,
+      "stem": "下列何者是自然避險法的主要操作方式？ I. 固定比例持有互為報價之主要貨幣、II. 一籃子避險、 III. 多重貨幣管理、IV. 在合約中訂定外匯條款約定分攤匯率風險、V. 使用避險工具",
+      "options": [
+        "I、II、III",
+        "I、III、V",
+        "I、II、III、V",
+        "II、IV"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-03",
+      "sourceIds": [
+        "futures-risk-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-risk-07",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 7,
+      "stem": "企業用來作為外匯避險的工具中，下列何者不是較有效的外匯避險工具？",
+      "options": [
+        "換匯",
+        "幣別轉換",
+        "目標可贖回遠期外匯",
+        "無本金交割遠期外匯"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-03",
+      "sourceIds": [
+        "futures-risk-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-risk-14",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 14,
+      "stem": "根據國際財務報導準則第 9 號(IFRS 9)公報，下列何者屬於經營模式變動之例？",
+      "options": [
+        "金融資產之特定市場暫時消失",
+        "與特定金融資產有關之意圖變動",
+        "為短期內出售而持有一商業放款組合",
+        "於企業具不同經營模式之部門間移轉金融資產"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-03",
+      "sourceIds": [
+        "futures-risk-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-risk-15",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 15,
+      "stem": "根據國際財務報導準則第 9 號(IFRS 9)公報，下列何者不屬於金融資產之分類？",
+      "options": [
+        "後續按攤銷後成本衡量",
+        "透過損益按公允價值衡量",
+        "透過其他綜合損益按公允價值衡量",
+        "透過現金流量按金融資產合約權利衡量"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-03",
+      "sourceIds": [
+        "futures-risk-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-risk-16",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 16,
+      "stem": "根據國際財務報導準則第 9 號(IFRS 9)公報，下列何種方式可以衡量金融工具之預期信用損失？I. 貨幣時間價值、II.機率加權結果、III. 合理且可佐證之資訊、IV. 擔保品",
+      "options": [
+        "I、II、III",
+        "I、III、IV",
+        "I、II、IV",
+        "I、II、III、IV"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-03",
+      "sourceIds": [
+        "futures-risk-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-risk-17",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 17,
+      "stem": "根據國際財務報導準則第 9 號(IFRS 9)公報，下列何者不是金融資產已信用減損之證據或可觀察資料？",
+      "options": [
+        "延滯或逾期事項",
+        "無原始淨投資金額",
+        "債權人給予借款人原本不會考量之讓步",
+        "由於財務困難而使該金融資產之活絡市場消失"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-03",
+      "sourceIds": [
+        "futures-risk-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q1-futures-risk-10",
+      "sessionId": "futures-115Q1",
+      "year": 115,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 10,
+      "stem": "依據國際財務報導準則 （IFRSs） 第 9 號公報 「 金融工具： 認列與衡量 (IFRS 9 Financial Instruments: Recognition and Measurement)」的規範，有關判斷金融資產分類的基礎，下列何者正確？甲.企業管理金融資產之經營模式、乙.會計配比不當、丙.金融資產之合約不可撤銷特性、丁. 金融資產之合約現金流量特性",
+      "options": [
+        "甲和丙",
+        "乙和丙",
+        "甲和丁",
+        "乙和丁"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-03",
+      "sourceIds": [
+        "futures-risk-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q1-futures-risk-11",
+      "sessionId": "futures-115Q1",
+      "year": 115,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 11,
+      "stem": "依據國際財務報導準則 （IFRSs） 第 9 號公報 「 金融工具： 認列與衡量 (IFRS 9 Financial Instruments: Recognition and Measurement)」的規範，下列何者不是「被避險項目」？",
+      "options": [
+        "已認列之資產",
+        "已認列之確定承諾",
+        "預期交易",
+        "國外營運機構淨投資"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-03",
+      "sourceIds": [
+        "futures-risk-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q2-futures-risk-08",
+      "sessionId": "futures-115Q2",
+      "year": 115,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 8,
+      "stem": "依據 IFRS 9 的規定，下列關於避險會計之敘述，何者正確？",
+      "options": [
+        "採用避險會計後，可免認列衍生性商品損益",
+        "避險工具與被避險項目應具有經濟關聯",
+        "採用避險會計後，可消除財務報表波動",
+        "避險會計僅適用於遠期匯率避險"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-03",
+      "sourceIds": [
+        "futures-risk-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q2-futures-risk-09",
+      "sessionId": "futures-115Q2",
+      "year": 115,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 9,
+      "stem": "依據 IFRS 9 的規定，下列何者最可能成為避險會計中的被避險項目？",
+      "options": [
+        "預期未來美元銷貨收入",
+        "衍生性商品之公允價值",
+        "公司普通股股本",
+        "保留盈餘"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-03",
+      "sourceIds": [
+        "futures-risk-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q2-futures-risk-10",
+      "sessionId": "futures-115Q2",
+      "year": 115,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 10,
+      "stem": "依據 IFRS 9 的規定，現金流量避險中，有效避險部分之損益應如何認列？",
+      "options": [
+        "當期損益",
+        "保留盈餘",
+        "資本公積",
+        "其他綜合損益"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-03",
+      "sourceIds": [
+        "futures-risk-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-03",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

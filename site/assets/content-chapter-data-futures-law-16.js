@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-law-16"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,624 @@ window.CHAPTER_DATA["futures-law-16"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-105Q3-futures-law-25",
+      "sessionId": "futures-105Q3",
+      "year": 105,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 25,
+      "stem": "有關期貨信託事業應編製並向主管機關申報之報告為：Ⅰ.期貨信託事業半年度財務報告、Ⅱ.期貨信託事業年度財務報告、Ⅲ.期貨信託基金年度財務報告、Ⅳ.期貨信託基金月報",
+      "options": [
+        "僅Ⅰ、Ⅱ、Ⅲ",
+        "僅Ⅰ、Ⅱ、Ⅳ",
+        "僅Ⅱ、Ⅲ、Ⅳ",
+        "Ⅰ、Ⅱ、Ⅲ、Ⅳ"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q1-futures-law-23",
+      "sessionId": "futures-107Q1",
+      "year": 107,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 23,
+      "stem": "有關期貨信託事業財務之規定，下列何者錯誤？",
+      "options": [
+        "期貨信託事業無須繳存營業保證金",
+        "期貨信託事業募集之期貨信託基金，應與其事業及基金保管機構之自有財產分別獨立",
+        "期貨信託事業除信託業兼營期貨信託事業符合一定條件者外，應將期貨信託基金交由基金保管機構保管，不得自行保管",
+        "應依規定編製財務報告，並於每會計年度終了後三個月內，公告並向主管機關申報年度財務報告"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q2-futures-law-25",
+      "sessionId": "futures-107Q2",
+      "year": 107,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 25,
+      "stem": "下列有關期貨信託事業之業務範圍包括下列何者？ 1.向不特定人或符合金管會所定資格條件之人募集期貨信託基金發行受益憑證；2.運用期貨信託基金從事交易或投資；3.辦理境外期貨基金之募集及銷售業務：4.其他經金管會核准之有關業務",
+      "options": [
+        "1、2、3",
+        "1、3、4",
+        "2、3、4",
+        "1、2、4"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q3-futures-law-23",
+      "sessionId": "futures-107Q3",
+      "year": 107,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 23,
+      "stem": "期貨信託事業應將重大影響受益人權益之事項，於事實發生之日起二日內公告並向主管機關申報，該重大影響受益人權益之事項，包括下列哪些情事？ Ⅰ.存款不足之退票；Ⅱ.向法院聲請重整；Ⅲ.總經理異動；Ⅳ.負責人持有股份變動； Ⅴ.經理之期貨信託基金移轉他期貨信託事業承受",
+      "options": [
+        "Ⅰ、Ⅱ、Ⅲ、Ⅳ",
+        "Ⅱ、Ⅲ、Ⅳ、Ⅴ",
+        "Ⅰ、Ⅱ、Ⅲ、Ⅴ",
+        "Ⅰ、Ⅱ、Ⅲ、Ⅳ、Ⅴ"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q4-futures-law-01",
+      "sessionId": "futures-107Q4",
+      "year": 107,
+      "session": 4,
+      "subject": "futures-law",
+      "number": 1,
+      "stem": "依期貨信託事業管理規則所認定之業務員，「不」包括為其從事何種業務者？",
+      "options": [
+        "有價證券受託買賣人員",
+        "期貨投資研究分析人員",
+        "內部稽核",
+        "主辦會計"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q4-futures-law-12",
+      "sessionId": "futures-107Q4",
+      "year": 107,
+      "session": 4,
+      "subject": "futures-law",
+      "number": 12,
+      "stem": "期貨信託事業之業務範圍「不」包括下列何者？",
+      "options": [
+        "向不特定人或符合金管會所定資格條件之人募集期貨信託基金發行受益憑證",
+        "辦理境外期貨基金之募集及銷售業務",
+        "運用期貨信託基金從事交易或投資",
+        "其他經金管會核准之有關業務"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q2-futures-law-19",
+      "sessionId": "futures-109Q2",
+      "year": 109,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 19,
+      "stem": "期貨信託事業應依規定編製財務報告，最遲應於每會計年度終了後多久內，公告並向主管機關申報經主管機關依證券交易法第三十七條第一項核准之會計師查核簽證、董事會通過及監察人承認之年度財務報告？",
+      "options": [
+        "四個月",
+        "三個月",
+        "二個月",
+        "一個月"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q2-futures-law-24",
+      "sessionId": "futures-109Q2",
+      "year": 109,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 24,
+      "stem": "期貨信託事業對不特定人募集期貨信託基金，經申請核准後，除主管機關另有規定外，申報日前五個營業日平均已發行單位數占原申請核准及申報生效發行單位數之比率達多少以上者，得辦理追加募集？",
+      "options": [
+        "百分之八十",
+        "百分之六十",
+        "百分之五十五",
+        "百分之五十"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q1-futures-law-24",
+      "sessionId": "futures-110Q1",
+      "year": 110,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 24,
+      "stem": "期貨信託事業申報追加募集期貨信託基金，因書件不完備遭主管機關停止其申報生效，自停止申報生效函送達日起屆滿幾個營業日，未依規定申請解除停止申報生效者，主管機關得退回其案件？",
+      "options": [
+        "5",
+        "10",
+        "12",
+        "30"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q2-futures-law-25",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 25,
+      "stem": "依據期貨信託事業管理規則之規定，下列敘述何者錯誤？",
+      "options": [
+        "期貨信託事業得經營下列業務：一、向不特定人或符合主管機關所定資格條件之人募集期貨信託基金發行受益憑證，並運用期貨信託基金從事交易或投資；二、其他經主管機關核准之有關業務",
+        "期貨信託事業應將重大影響受益人權益之事項，於事實發生之日起三日內公告，向主管機關申報並抄送同業公會",
+        "期貨信託事業之董事、監察人或持有已發行股份總數百分之五以上之股東，除主管機關另有規定外，不得擔任其他期貨信託事業之持有已發行股份總數百分之五以上之股東",
+        "與期貨信託事業之董事、監察人或持有已發行股份總數百分之五以上之股東，具有公司法第六章之一所定關係企業之關係者，除主管機關另有規定外，不得擔任其他期貨信託事業之董事、監察人或持有已發行股份總數百分之五以上之股東"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q3-futures-law-08",
+      "sessionId": "futures-112Q3",
+      "year": 112,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 8,
+      "stem": "依期貨交易法之規定，下列敘述何者錯誤？",
+      "options": [
+        "期貨業非加入同業公會，不得開業",
+        "期貨信託事業及基金保管機構就自有財產所負債務，其債權人得對於基金資產請求扣押或行使其他權利",
+        "期貨信託事業於募集期貨信託基金，非經主管機關核准或向主管機關申報生效後，不得為之",
+        "期貨結算機構於其結算會員不履行結算交割義務時，應先以違約期貨結算會員繳存之結算保證金支應；如有不足，再由違約期貨結算會員之交割結算基金、期貨結算機構之賠償準備金、其他期貨結算會員之交割結算基金及其依期貨結算機構所定比例分擔金額支應"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q1-futures-law-24",
+      "sessionId": "futures-113Q1",
+      "year": 113,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 24,
+      "stem": "期貨信託事業應將重大影響受益人權益之事項，向主管機關申報，該事項不包括下列何者？",
+      "options": [
+        "存款不足之退票",
+        "監察人異動",
+        "非因會計師事務所內部調整而變更公司之簽證會計師",
+        "經理之期貨信託基金移轉其他期貨信託事業承受"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q1-futures-law-25",
+      "sessionId": "futures-113Q1",
+      "year": 113,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 25,
+      "stem": "期貨信託事業募集下列哪些期貨信託基金，須經主管機關核准或向主管機關申報生效，以及中央銀行同意？ Ⅰ.國內募集投資於國內 Ⅱ.國內募集投資於國外 Ⅲ.國外募集投資於國內 Ⅳ.國外募集投資於國外",
+      "options": [
+        "Ⅰ、Ⅱ",
+        "Ⅱ、Ⅲ",
+        "Ⅲ、Ⅳ",
+        "Ⅰ、Ⅱ、Ⅲ、Ⅳ"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q2-futures-law-29",
+      "sessionId": "futures-113Q2",
+      "year": 113,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 29,
+      "stem": "期貨信託事業於募集期貨信託基金所採行的制度，下列何者最為完整正確？",
+      "options": [
+        "經向公會申報後轉送主管機關核准",
+        "經向期貨交易所申報後轉送主管機關申報生效",
+        "經主管機關核准或向主管機關申報生效",
+        "與證券交易法相同採向主管機關申報生效制"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q3-futures-law-17",
+      "sessionId": "futures-113Q3",
+      "year": 113,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 17,
+      "stem": "期貨信託事業應於每月幾日以前，向同業公會申報上月份經營期貨信託相關業務表冊？",
+      "options": [
+        "三日",
+        "五日",
+        "十日",
+        "十五日"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-law-25",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 25,
+      "stem": "有關期貨信託事業運用對不特定人所募集之期貨信託基金投資國內有價證券之種類，不包括下列何者？",
+      "options": [
+        "可轉讓之銀行定期存單或商業票據",
+        "經主管機關核准或申報生效承銷之有價證券",
+        "證券投資信託事業發行之基金受益憑證",
+        "經主管機關核准之國際金融組織債券"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-law-24",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 24,
+      "stem": "下列有關期貨信託事業之業務範圍包括下列何者？甲.向不特定人或符合金管會所定資格條件之人募集期貨信託基金發行受益憑證；乙.運用期貨信託基金從事交易或投資；丙.辦理境外期貨基金之募集及銷售業務；丁.其他經金管會核准之有關業務",
+      "options": [
+        "甲、乙、丙",
+        "甲、丙、丁",
+        "乙、丙、丁",
+        "甲、乙、丁"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q3-futures-law-24",
+      "sessionId": "futures-114Q3",
+      "year": 114,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 24,
+      "stem": "期貨信託事業應將重大影響受益人權益之事項，於事實發生之日起幾日內公告，向主管機關申報並抄送同業公會?",
+      "options": [
+        "七日",
+        "五日",
+        "三日",
+        "二日"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q3-futures-law-30",
+      "sessionId": "futures-114Q3",
+      "year": 114,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 30,
+      "stem": "期貨信託事業應於被投資外國期貨事業營業年度終了後多久內，申報該被投資事業之年度財務報告?",
+      "options": [
+        "一個月",
+        "三個月",
+        "六個月",
+        "九個月"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q1-futures-law-22",
+      "sessionId": "futures-115Q1",
+      "year": 115,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 22,
+      "stem": "期貨信託事業應將重大影響受益人權益之事項，於事實發生之日起 2 日內公告並向主管機關申報， 該重大影響受益人權益之事項，包括下列哪些情事？ Ⅰ.受主管機關行政處分；Ⅱ.因會計師事務所內部調整，變更公司之簽證會計師；Ⅲ.向不特定人募集之期貨信託基金恢復計算買回價格；Ⅳ.向不特定人募集之期貨信託基金合併；Ⅴ.向不特定人募集之期貨信託基金之契約終止",
+      "options": [
+        "Ⅰ、Ⅱ、Ⅲ、Ⅳ",
+        "Ⅱ、Ⅲ、Ⅳ、Ⅴ",
+        "Ⅲ、Ⅳ、Ⅴ",
+        "Ⅰ、Ⅱ、Ⅲ、Ⅳ、Ⅴ"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q1-futures-law-23",
+      "sessionId": "futures-115Q1",
+      "year": 115,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 23,
+      "stem": "有關期貨信託事業申報追加募集期貨信託基金之規定，下列敘述何者正確？",
+      "options": [
+        "應向主管機關申請核准後始得為之",
+        "應先取得基金保管機構審查意見書",
+        "於主管機關收到申請書即日起屆滿 12 個營業日生效",
+        "因書件不完備而自行補正，自主管機關收到補正書件即日起屆滿 7 個營業日生效"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q1-futures-law-24",
+      "sessionId": "futures-115Q1",
+      "year": 115,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 24,
+      "stem": "主管機關得撤銷或廢止期貨信託事業申請募集期貨信託基金之情形，不包括下列何者？",
+      "options": [
+        "兼營期貨信託事業未於核發許可證照後 1 個月內申請募集期貨信託基金",
+        "基金保管機構公告之財務報告內容有虛偽之情事",
+        "期貨信託事業發生對受益人權益有重大影響事項，未於事實發生之日起 2 日內公告或通知受益人",
+        "主管機關核准期貨信託基金之募集前，期貨信託事業發生財務重大變化對發行計畫有重大影響時，未於事實發生日起 2 日內向主管機關申報"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-law-19"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,204 @@ window.CHAPTER_DATA["futures-law-19"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-105Q2-futures-law-09",
+      "sessionId": "futures-105Q2",
+      "year": 105,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 9,
+      "stem": "經評估發現，客戶之信用狀況與財力不足以從事期貨交易時，期貨商得採取下列何種措施？ 1.拒絕其委託；2.接受其委託但限制其交易數量；3.接受其委託但提高保證金；4.要求其提出適當擔保後得接受其委託",
+      "options": [
+        "僅 1、3",
+        "僅 3、4",
+        "僅 1、4",
+        "僅 1、2"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-19",
+      "sourceIds": [
+        "futures-law-19"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-19",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q2-futures-law-10",
+      "sessionId": "futures-107Q2",
+      "year": 107,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 10,
+      "stem": "經評估發現客户之信用狀況與財力不足以從事期貨交易時，期貨商得採取下列何種措施？ 1.拒絕其委託；2.接受其委託但限制其交易數量；3.接受其委託但提高保證金；4.要求其提出適當擔保後得接受其委託",
+      "options": [
+        "1、3",
+        "3、4",
+        "1、4",
+        "1、2"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-19",
+      "sourceIds": [
+        "futures-law-19"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-19",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q1-futures-law-30",
+      "sessionId": "futures-109Q1",
+      "year": 109,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 30,
+      "stem": "槓桿交易商與非專業機構投資人從事槓桿保證金契約交易，該契約不得連結哪些標的？ Ⅰ.國內外私募之有價證券 Ⅱ.本國企業赴海外發行之有價證券 Ⅲ.國內證券投資信託事業於海外發行之受益憑證 Ⅳ.大陸地區證券市場有價證券",
+      "options": [
+        "Ⅰ、Ⅱ、Ⅲ",
+        "Ⅰ、Ⅱ、Ⅳ",
+        "Ⅰ、Ⅲ、Ⅳ",
+        "Ⅰ、Ⅱ、Ⅲ、Ⅳ"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-19",
+      "sourceIds": [
+        "futures-law-19"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-19",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-law-09",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 9,
+      "stem": "下列何者非為期貨交易商得拒絕客戶委託從事期貨交易之原因?",
+      "options": [
+        "期貨交易人未完成開戶手續者",
+        "期貨交易人目前僅 21 歲",
+        "客戶之信用狀況及財力有逾越其從事期貨交易能力",
+        "期貨交易人未依規定繳足期貨交易保證金"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-19",
+      "sourceIds": [
+        "futures-law-19"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-19",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-law-31",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 31,
+      "stem": "有關槓桿交易商經營槓桿保證金契約交易業務規則所指之高淨值投資法人，其最近一期經會計師査核之財務報告淨資產超過新台幣多少元？",
+      "options": [
+        "新台幣五十億元",
+        "新台幣一百億元",
+        "新台幣一百五十億元",
+        "新台幣二百億元"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-19",
+      "sourceIds": [
+        "futures-law-19"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-19",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-law-35",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 35,
+      "stem": "美國商品交易法關於期貨經紀商的規定，下列何者錯誤？",
+      "options": [
+        "辦理登記時，必須繳交財務報告",
+        "期貨經紀商的業務為接受客戶委託進行期貨交易，並收取期貨交易保證金",
+        "期貨經紀商必須向商品期貨交易委員會辦理登記後，始得營業",
+        "期貨經紀商接受客戶委託時得收取佣金，其費率之計算，由經紀商與客戶自行協議"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-19",
+      "sourceIds": [
+        "futures-law-19"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-19",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q2-futures-law-30",
+      "sessionId": "futures-115Q2",
+      "year": 115,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 30,
+      "stem": "有關槓桿交易商經營槓桿保證金契約交易業務規則所指之高淨值投資法人，其最近一期經會計師査核之財務報告淨資產超過新臺幣多少元？",
+      "options": [
+        "新臺幣五十億元",
+        "新臺幣一百億元",
+        "新臺幣一百五十億元",
+        "新臺幣二百億元"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-19",
+      "sourceIds": [
+        "futures-law-19"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-19",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

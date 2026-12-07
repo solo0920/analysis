@@ -24,12 +24,15 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -16143,6 +16146,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16161,6 +16174,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16179,6 +16202,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16197,6 +16230,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16215,6 +16258,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16233,6 +16286,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16251,6 +16314,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16269,6 +16342,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16287,6 +16370,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16305,6 +16398,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16323,6 +16426,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16341,6 +16454,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-04",
+      "sourceIds": [
+        "futures-law-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-04",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16359,6 +16482,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16377,6 +16510,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-05",
+      "sourceIds": [
+        "futures-law-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-05",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16395,6 +16538,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16413,6 +16566,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-12",
+      "sourceIds": [
+        "futures-law-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16431,6 +16594,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16449,6 +16622,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-07",
+      "sourceIds": [
+        "futures-law-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16467,6 +16650,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-08",
+      "sourceIds": [
+        "futures-law-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-08",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16485,6 +16678,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-08",
+      "sourceIds": [
+        "futures-law-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-08",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16503,6 +16706,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16521,6 +16734,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16539,6 +16762,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-17",
+      "sourceIds": [
+        "futures-law-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-17",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16557,6 +16790,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-17",
+      "sourceIds": [
+        "futures-law-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-17",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16575,6 +16818,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-17",
+      "sourceIds": [
+        "futures-law-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-17",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16593,6 +16846,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16611,6 +16874,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16629,6 +16902,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-07",
+      "sourceIds": [
+        "futures-law-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16647,6 +16930,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16665,6 +16958,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-19",
+      "sourceIds": [
+        "futures-law-19"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-19",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16683,6 +16986,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16701,6 +17014,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16719,6 +17042,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16737,6 +17070,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16755,6 +17098,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16773,6 +17126,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16791,6 +17154,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16809,6 +17182,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16827,6 +17210,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16845,6 +17238,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16863,6 +17266,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16881,6 +17294,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16899,6 +17322,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-09",
+      "sourceIds": [
+        "futures-risk-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16917,6 +17350,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16935,6 +17378,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-08",
+      "sourceIds": [
+        "futures-risk-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-08",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16953,6 +17406,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16971,6 +17434,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -16989,6 +17462,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17007,6 +17490,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17025,6 +17518,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-09",
+      "sourceIds": [
+        "futures-risk-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17043,6 +17546,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-13",
+      "sourceIds": [
+        "futures-risk-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-13",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17061,6 +17574,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17079,6 +17602,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-12",
+      "sourceIds": [
+        "futures-risk-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17097,6 +17630,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17115,6 +17658,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17133,6 +17686,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17151,6 +17714,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17169,6 +17742,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17187,6 +17770,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17205,6 +17798,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17223,6 +17826,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17241,6 +17854,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17259,6 +17882,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17277,6 +17910,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17295,6 +17938,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-12",
+      "sourceIds": [
+        "futures-risk-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17313,6 +17966,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17331,6 +17994,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17349,6 +18022,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17367,6 +18050,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17385,6 +18078,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17403,6 +18106,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-07",
+      "sourceIds": [
+        "futures-derivatives-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17421,6 +18134,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-11",
+      "sourceIds": [
+        "futures-derivatives-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17439,6 +18162,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17457,6 +18190,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17475,6 +18218,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-10",
+      "sourceIds": [
+        "futures-derivatives-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17493,6 +18246,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17511,6 +18274,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17529,6 +18302,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17547,6 +18330,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-10",
+      "sourceIds": [
+        "futures-derivatives-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17565,6 +18358,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-07",
+      "sourceIds": [
+        "futures-derivatives-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17583,6 +18386,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-07",
+      "sourceIds": [
+        "futures-derivatives-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17601,6 +18414,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-07",
+      "sourceIds": [
+        "futures-derivatives-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17619,6 +18442,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-09",
+      "sourceIds": [
+        "futures-derivatives-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17637,6 +18470,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-01",
+      "sourceIds": [
+        "futures-derivatives-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17655,6 +18498,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-01",
+      "sourceIds": [
+        "futures-derivatives-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17673,6 +18526,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-09",
+      "sourceIds": [
+        "futures-derivatives-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17691,6 +18554,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17709,6 +18582,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17727,6 +18610,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17745,6 +18638,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-11",
+      "sourceIds": [
+        "futures-derivatives-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17763,6 +18666,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17781,6 +18694,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17799,6 +18722,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-01",
+      "sourceIds": [
+        "futures-derivatives-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17817,6 +18750,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-01",
+      "sourceIds": [
+        "futures-derivatives-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17835,6 +18778,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17853,6 +18806,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-01",
+      "sourceIds": [
+        "futures-derivatives-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17871,6 +18834,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-11",
+      "sourceIds": [
+        "futures-derivatives-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17889,6 +18862,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-11",
+      "sourceIds": [
+        "futures-derivatives-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17907,6 +18890,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-14",
+      "sourceIds": [
+        "futures-derivatives-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-14",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17925,6 +18918,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-11",
+      "sourceIds": [
+        "futures-derivatives-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17943,6 +18946,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-11",
+      "sourceIds": [
+        "futures-derivatives-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17961,6 +18974,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-01",
+      "sourceIds": [
+        "futures-derivatives-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17979,6 +19002,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-11",
+      "sourceIds": [
+        "futures-derivatives-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -17997,6 +19030,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18015,6 +19058,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-01",
+      "sourceIds": [
+        "futures-derivatives-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18033,6 +19086,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18051,6 +19114,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18069,6 +19142,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18087,6 +19170,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18105,6 +19198,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-14",
+      "sourceIds": [
+        "futures-law-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-14",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18123,6 +19226,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-14",
+      "sourceIds": [
+        "futures-law-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-14",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18141,6 +19254,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-14",
+      "sourceIds": [
+        "futures-law-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-14",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18159,6 +19282,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-14",
+      "sourceIds": [
+        "futures-law-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-14",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18177,6 +19310,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18195,6 +19338,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-10",
+      "sourceIds": [
+        "futures-law-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18213,6 +19366,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18231,6 +19394,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-04",
+      "sourceIds": [
+        "futures-law-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-04",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18249,6 +19422,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-04",
+      "sourceIds": [
+        "futures-law-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-04",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18267,6 +19450,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-04",
+      "sourceIds": [
+        "futures-law-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-04",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18285,6 +19478,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-04",
+      "sourceIds": [
+        "futures-law-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-04",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18303,6 +19506,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18321,6 +19534,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18339,6 +19562,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-17",
+      "sourceIds": [
+        "futures-law-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-17",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18357,6 +19590,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18375,6 +19618,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-17",
+      "sourceIds": [
+        "futures-law-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-17",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18393,6 +19646,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-17",
+      "sourceIds": [
+        "futures-law-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-17",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18411,6 +19674,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18429,6 +19702,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-07",
+      "sourceIds": [
+        "futures-law-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18447,6 +19730,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18465,6 +19758,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-17",
+      "sourceIds": [
+        "futures-law-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-17",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18483,6 +19786,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-14",
+      "sourceIds": [
+        "futures-law-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-14",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18501,6 +19814,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18519,6 +19842,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-17",
+      "sourceIds": [
+        "futures-law-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-17",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18537,6 +19870,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18555,6 +19898,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-08",
+      "sourceIds": [
+        "futures-law-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-08",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18573,6 +19926,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18591,6 +19954,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-18",
+      "sourceIds": [
+        "futures-law-18"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-18",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18609,6 +19982,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18627,6 +20010,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18645,6 +20038,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-17",
+      "sourceIds": [
+        "futures-law-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-17",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18663,6 +20066,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18681,6 +20094,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-09",
+      "sourceIds": [
+        "futures-risk-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18699,6 +20122,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-09",
+      "sourceIds": [
+        "futures-risk-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18717,6 +20150,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-09",
+      "sourceIds": [
+        "futures-risk-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18735,6 +20178,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18753,6 +20206,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18771,6 +20234,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18789,6 +20262,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18807,6 +20290,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18825,6 +20318,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-09",
+      "sourceIds": [
+        "futures-risk-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18843,6 +20346,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18861,6 +20374,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18879,6 +20402,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-12",
+      "sourceIds": [
+        "futures-risk-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18897,6 +20430,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18915,6 +20458,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-12",
+      "sourceIds": [
+        "futures-risk-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18933,6 +20486,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18951,6 +20514,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18969,6 +20542,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -18987,6 +20570,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19005,6 +20598,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-09",
+      "sourceIds": [
+        "futures-risk-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19023,6 +20626,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19041,6 +20654,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19059,6 +20682,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19077,6 +20710,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19095,6 +20738,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19113,6 +20766,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19131,6 +20794,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19150,6 +20823,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       "answer": [
         "B",
         "D"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19168,6 +20851,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19186,6 +20879,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-12",
+      "sourceIds": [
+        "futures-risk-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19204,6 +20907,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-12",
+      "sourceIds": [
+        "futures-risk-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19222,6 +20935,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19240,6 +20963,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-09",
+      "sourceIds": [
+        "futures-risk-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19258,6 +20991,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19277,6 +21020,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       "answer": [
         "B",
         "D"
+      ],
+      "sourceId": "futures-risk-12",
+      "sourceIds": [
+        "futures-risk-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19295,6 +21048,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19313,6 +21076,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19331,6 +21104,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-09",
+      "sourceIds": [
+        "futures-derivatives-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19349,6 +21132,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-09",
+      "sourceIds": [
+        "futures-derivatives-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19367,6 +21160,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19385,6 +21188,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-01",
+      "sourceIds": [
+        "futures-derivatives-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19403,6 +21216,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19421,6 +21244,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19439,6 +21272,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19457,6 +21300,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-09",
+      "sourceIds": [
+        "futures-derivatives-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19475,6 +21328,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-09",
+      "sourceIds": [
+        "futures-derivatives-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19493,6 +21356,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-01",
+      "sourceIds": [
+        "futures-derivatives-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19511,6 +21384,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-01",
+      "sourceIds": [
+        "futures-derivatives-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19529,6 +21412,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-07",
+      "sourceIds": [
+        "futures-derivatives-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19547,6 +21440,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-07",
+      "sourceIds": [
+        "futures-derivatives-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19565,6 +21468,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-09",
+      "sourceIds": [
+        "futures-derivatives-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19583,6 +21496,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-09",
+      "sourceIds": [
+        "futures-derivatives-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19601,6 +21524,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19619,6 +21552,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-01",
+      "sourceIds": [
+        "futures-derivatives-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19637,6 +21580,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19655,6 +21608,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-09",
+      "sourceIds": [
+        "futures-derivatives-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19673,6 +21636,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19691,6 +21664,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-09",
+      "sourceIds": [
+        "futures-derivatives-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19709,6 +21692,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19727,6 +21720,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-11",
+      "sourceIds": [
+        "futures-derivatives-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19745,6 +21748,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-16",
+      "sourceIds": [
+        "futures-derivatives-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-16",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19763,6 +21776,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19781,6 +21804,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19799,6 +21832,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-01",
+      "sourceIds": [
+        "futures-derivatives-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19817,6 +21860,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-09",
+      "sourceIds": [
+        "futures-derivatives-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19835,6 +21888,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-09",
+      "sourceIds": [
+        "futures-derivatives-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19853,6 +21916,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-08",
+      "sourceIds": [
+        "futures-derivatives-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-08",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19871,6 +21944,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-07",
+      "sourceIds": [
+        "futures-derivatives-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19889,6 +21972,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19907,6 +22000,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-07",
+      "sourceIds": [
+        "futures-derivatives-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19925,6 +22028,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-14",
+      "sourceIds": [
+        "futures-law-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-14",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19943,6 +22056,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19961,6 +22084,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19979,6 +22112,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -19997,6 +22140,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20015,6 +22168,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20033,6 +22196,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20051,6 +22224,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-05",
+      "sourceIds": [
+        "futures-law-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-05",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20069,6 +22252,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20087,6 +22280,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20105,6 +22308,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20123,6 +22336,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20141,6 +22364,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20159,6 +22392,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20177,6 +22420,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-08",
+      "sourceIds": [
+        "futures-law-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-08",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20195,6 +22448,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-07",
+      "sourceIds": [
+        "futures-law-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20213,6 +22476,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20231,6 +22504,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20249,6 +22532,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20267,6 +22560,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20285,6 +22588,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-17",
+      "sourceIds": [
+        "futures-law-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-17",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20303,6 +22616,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-17",
+      "sourceIds": [
+        "futures-law-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-17",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20321,6 +22644,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20339,6 +22672,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20357,6 +22700,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20375,6 +22728,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20393,6 +22756,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20411,6 +22784,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-08",
+      "sourceIds": [
+        "futures-law-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-08",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20429,6 +22812,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-04",
+      "sourceIds": [
+        "futures-law-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-04",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20447,6 +22840,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20465,6 +22868,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20483,6 +22896,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20501,6 +22924,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-14",
+      "sourceIds": [
+        "futures-law-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-14",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20519,6 +22952,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20537,6 +22980,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-18",
+      "sourceIds": [
+        "futures-law-18"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-18",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20555,6 +23008,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20573,6 +23036,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20591,6 +23064,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20609,6 +23092,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20627,6 +23120,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-13",
+      "sourceIds": [
+        "futures-risk-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-13",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20645,6 +23148,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20663,6 +23176,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-12",
+      "sourceIds": [
+        "futures-risk-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20681,6 +23204,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20699,6 +23232,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20717,6 +23260,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20735,6 +23288,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20753,6 +23316,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20771,6 +23344,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20789,6 +23372,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-09",
+      "sourceIds": [
+        "futures-risk-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20807,6 +23400,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20825,6 +23428,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20843,6 +23456,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20861,6 +23484,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20879,6 +23512,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20897,6 +23540,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20915,6 +23568,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20933,6 +23596,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20951,6 +23624,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20969,6 +23652,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -20987,6 +23680,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21005,6 +23708,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21023,6 +23736,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-09",
+      "sourceIds": [
+        "futures-risk-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21041,6 +23764,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21059,6 +23792,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-08",
+      "sourceIds": [
+        "futures-risk-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-08",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21077,6 +23820,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21095,6 +23848,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21113,6 +23876,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21131,6 +23904,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21149,6 +23932,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21167,6 +23960,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-12",
+      "sourceIds": [
+        "futures-risk-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21185,6 +23988,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21203,6 +24016,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21221,6 +24044,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21239,6 +24072,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21257,6 +24100,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-10",
+      "sourceIds": [
+        "futures-derivatives-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21275,6 +24128,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-11",
+      "sourceIds": [
+        "futures-derivatives-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21293,6 +24156,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-11",
+      "sourceIds": [
+        "futures-derivatives-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21311,6 +24184,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-07",
+      "sourceIds": [
+        "futures-derivatives-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21329,6 +24212,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21347,6 +24240,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21365,6 +24268,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21383,6 +24296,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21401,6 +24324,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-14",
+      "sourceIds": [
+        "futures-derivatives-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-14",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21419,6 +24352,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21437,6 +24380,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-14",
+      "sourceIds": [
+        "futures-derivatives-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-14",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21455,6 +24408,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-05",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-05",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21473,6 +24436,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-08",
+      "sourceIds": [
+        "futures-derivatives-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-08",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21491,6 +24464,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21509,6 +24492,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-10",
+      "sourceIds": [
+        "futures-derivatives-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21527,6 +24520,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21545,6 +24548,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21563,6 +24576,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21581,6 +24604,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21599,6 +24632,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21617,6 +24660,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21635,6 +24688,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21653,6 +24716,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-11",
+      "sourceIds": [
+        "futures-derivatives-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21671,6 +24744,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-07",
+      "sourceIds": [
+        "futures-derivatives-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21689,6 +24772,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21707,6 +24800,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21725,6 +24828,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21743,6 +24856,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21761,6 +24884,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21779,6 +24912,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-01",
+      "sourceIds": [
+        "futures-derivatives-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21797,6 +24940,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21815,6 +24968,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21833,6 +24996,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21851,6 +25024,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21869,6 +25052,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21887,6 +25080,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21905,6 +25108,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21923,6 +25136,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21941,6 +25164,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21959,6 +25192,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21977,6 +25220,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -21995,6 +25248,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22013,6 +25276,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-14",
+      "sourceIds": [
+        "futures-law-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-14",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22031,6 +25304,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22049,6 +25332,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-05",
+      "sourceIds": [
+        "futures-law-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-05",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22067,6 +25360,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22085,6 +25388,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22103,6 +25416,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22121,6 +25444,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22139,6 +25472,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-14",
+      "sourceIds": [
+        "futures-law-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-14",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22157,6 +25500,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-14",
+      "sourceIds": [
+        "futures-law-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-14",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22175,6 +25528,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22193,6 +25556,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-04",
+      "sourceIds": [
+        "futures-law-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-04",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22211,6 +25584,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22229,6 +25612,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-04",
+      "sourceIds": [
+        "futures-law-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-04",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22247,6 +25640,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22265,6 +25668,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-07",
+      "sourceIds": [
+        "futures-law-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22283,6 +25696,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-06",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-06",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22301,6 +25724,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-law-04",
+      "sourceIds": [
+        "futures-law-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-04",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22319,6 +25752,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-law-04",
+      "sourceIds": [
+        "futures-law-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-04",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22337,6 +25780,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-08",
+      "sourceIds": [
+        "futures-law-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-08",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22355,6 +25808,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-04",
+      "sourceIds": [
+        "futures-law-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-04",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22373,6 +25836,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22391,6 +25864,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22409,6 +25892,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-law-13",
+      "sourceIds": [
+        "futures-law-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-13",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22427,6 +25920,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22445,6 +25948,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22463,6 +25976,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22481,6 +26004,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22499,6 +26032,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22517,6 +26060,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22535,6 +26088,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22553,6 +26116,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22571,6 +26144,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-12",
+      "sourceIds": [
+        "futures-risk-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22589,6 +26172,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22607,6 +26200,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-12",
+      "sourceIds": [
+        "futures-risk-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22625,6 +26228,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22643,6 +26256,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-12",
+      "sourceIds": [
+        "futures-risk-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22661,6 +26284,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22679,6 +26312,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22697,6 +26340,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-12",
+      "sourceIds": [
+        "futures-risk-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22715,6 +26368,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22733,6 +26396,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-09",
+      "sourceIds": [
+        "futures-risk-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22751,6 +26424,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22769,6 +26452,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22787,6 +26480,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22805,6 +26508,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22823,6 +26536,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22841,6 +26564,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22859,6 +26592,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22877,6 +26620,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-12",
+      "sourceIds": [
+        "futures-risk-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22895,6 +26648,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22913,6 +26676,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22931,6 +26704,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22949,6 +26732,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22967,6 +26760,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -22985,6 +26788,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23003,6 +26816,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23021,6 +26844,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23039,6 +26872,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23057,6 +26900,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23075,6 +26928,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23093,6 +26956,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-09",
+      "sourceIds": [
+        "futures-derivatives-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23111,6 +26984,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-10",
+      "sourceIds": [
+        "futures-derivatives-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-10",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23129,6 +27012,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23147,6 +27040,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-13",
+      "sourceIds": [
+        "futures-derivatives-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-13",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23165,6 +27068,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-01",
+      "sourceIds": [
+        "futures-derivatives-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23183,6 +27096,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23201,6 +27124,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23219,6 +27152,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23237,6 +27180,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-16",
+      "sourceIds": [
+        "futures-derivatives-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-16",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23255,6 +27208,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23273,6 +27236,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23291,6 +27264,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23309,6 +27292,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-04",
+      "sourceIds": [
+        "futures-derivatives-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-04",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23327,6 +27320,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23345,6 +27348,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-16",
+      "sourceIds": [
+        "futures-derivatives-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-16",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23363,6 +27376,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-16",
+      "sourceIds": [
+        "futures-derivatives-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-16",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23381,6 +27404,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-07",
+      "sourceIds": [
+        "futures-derivatives-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23399,6 +27432,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23417,6 +27460,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-09",
+      "sourceIds": [
+        "futures-derivatives-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23435,6 +27488,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-11",
+      "sourceIds": [
+        "futures-derivatives-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-11",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23453,6 +27516,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-16",
+      "sourceIds": [
+        "futures-derivatives-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-16",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23471,6 +27544,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-16",
+      "sourceIds": [
+        "futures-derivatives-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-16",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23489,6 +27572,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-08",
+      "sourceIds": [
+        "futures-derivatives-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-08",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23507,6 +27600,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-07",
+      "sourceIds": [
+        "futures-derivatives-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-07",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23525,6 +27628,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23543,6 +27656,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-01",
+      "sourceIds": [
+        "futures-derivatives-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-01",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23561,6 +27684,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-09",
+      "sourceIds": [
+        "futures-derivatives-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-09",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23579,6 +27712,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23597,6 +27740,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "D"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23615,6 +27768,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23633,6 +27796,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "A"
+      ],
+      "sourceId": "futures-derivatives-16",
+      "sourceIds": [
+        "futures-derivatives-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-16",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23651,6 +27824,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23669,6 +27852,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "C"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
       ]
     },
     {
@@ -23687,6 +27880,16 @@ window.PAST_EXAMS_YEAR_BUNDLES["109"] = {
       ],
       "answer": [
         "B"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
       ]
     }
   ]

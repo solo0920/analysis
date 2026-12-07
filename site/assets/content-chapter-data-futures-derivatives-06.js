@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-derivatives-06"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,176 @@ window.CHAPTER_DATA["futures-derivatives-06"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-105Q4-futures-derivatives-05",
+      "sessionId": "futures-105Q4",
+      "year": 105,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 5,
+      "stem": "一個複合選擇權(Compound Options)的標的資產為？",
+      "options": [
+        "股票",
+        "期貨",
+        "選擇權",
+        "利率交換合約"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-06",
+      "sourceIds": [
+        "futures-derivatives-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q4-futures-derivatives-32",
+      "sessionId": "futures-106Q4",
+      "year": 106,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 32,
+      "stem": "利率交換選擇權(Swaptions)的標的物為：",
+      "options": [
+        "股票",
+        "期貨",
+        "選擇權",
+        "利率交換合約"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-06",
+      "sourceIds": [
+        "futures-derivatives-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q1-futures-derivatives-29",
+      "sessionId": "futures-111Q1",
+      "year": 111,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 29,
+      "stem": "槓反型 ETF 是以操作哪種資產的投資組合為主？",
+      "options": [
+        "股票",
+        "債券",
+        "期貨",
+        "選擇權"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-06",
+      "sourceIds": [
+        "futures-derivatives-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q2-futures-derivatives-32",
+      "sessionId": "futures-111Q2",
+      "year": 111,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 32,
+      "stem": "若股價(S)的動態過程服從對數常態分配，可以表示為 S = 0.3dt + 0.5dZ，如果 G=lnS，根據 Ito’s Lemma 可推得 dG= adt +bdZ，請問係數 a 的值為何？",
+      "options": [
+        "0.300",
+        "0.175",
+        "0.075",
+        "0.050"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-06",
+      "sourceIds": [
+        "futures-derivatives-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-derivatives-24",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 24,
+      "stem": "假設有一無股利發放的股票(紅海公司)每股股價 100 元，你賣出其六個月期貨選擇權買權契約，標的 1,000 股，每股執行價 101 元，你想執行一動態 delta 避險策略，去規避所賣選擇權之風險，該選擇權 delta 值 0.50，你將採取策略一使你的部位 delta 中立。假如之後，股價降至每股 99，該選擇權 delta 值下降至 0.40，在當時你採取策略二行動，來平衡你 delta 避險的部位。請問策略一與策略二個是何種作為？",
+      "options": [
+        "策略一：買進 500 股之股票、策略二買進 100 股之股票",
+        "策略一：買進 500 股之股票、策略二賣出 100 股之股票",
+        "策略一：賣出 500 股之股票、策略二買進 100 股之股票",
+        "策略一：賣出 500 股之股票、策略二賣出 100 股之股票"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-06",
+      "sourceIds": [
+        "futures-derivatives-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q3-futures-derivatives-08",
+      "sessionId": "futures-114Q3",
+      "year": 114,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 8,
+      "stem": "若股價(S)的動態過程服從對數常態分配，可以表示為dS/S = 0.5dt + 0.8dZ，如果G = ln S，根據Itô’s Lemma 可推得dG = adt + bdZ，請問係數 a 的值為何?",
+      "options": [
+        "1.6",
+        "1.3",
+        "0.625",
+        "0.18"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-06",
+      "sourceIds": [
+        "futures-derivatives-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-06",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

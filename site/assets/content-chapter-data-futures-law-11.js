@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-law-11"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,36 @@ window.CHAPTER_DATA["futures-law-11"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-107Q1-futures-law-19",
+      "sessionId": "futures-107Q1",
+      "year": 107,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 19,
+      "stem": "依中華民國期貨業商業同業公會期貨經理事業內部人員從事期貨交易管理辦法規定，從業人員於在職期間應依公會所制定之制式表格，至遲應每月幾日前彙總申報前一月份本人及配偶帳戶內之期貨交易部位、上市、上櫃股票及具股權性質之衍生性商品之每一筆交易事項？",
+      "options": [
+        "十五日",
+        "十日",
+        "五日",
+        "三日"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-11",
+      "sourceIds": [
+        "futures-law-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-11",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

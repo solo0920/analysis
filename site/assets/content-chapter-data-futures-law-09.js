@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-law-09"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,92 @@ window.CHAPTER_DATA["futures-law-09"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-107Q1-futures-law-35",
+      "sessionId": "futures-107Q1",
+      "year": 107,
+      "session": 1,
+      "subject": "futures-law",
+      "number": 35,
+      "stem": "期貨商內部稽核辦理內部稽核工作不得有下列行為，下列何者錯誤？",
+      "options": [
+        "未經金管會同意，對執行職務無關之人員洩漏、交付或公開金融檢查報告全部或其中任一部分內容",
+        "辦理內部稽核工作，出具不實內部稽核報告",
+        "未配合金管會指示事項辦理查核工作或提供相關資料",
+        "配合金管會指示事項辦理查核工作或提供相關資料"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-09",
+      "sourceIds": [
+        "futures-law-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-09",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q2-futures-law-31",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 31,
+      "stem": "中華民國期貨業商業同業公會「期貨經理事業經營全權委託期貨交易業務操作辦法」規定，受任人發現委任人有下列各款情事之一者，應拒絕簽訂期貨交易全權委任契約，不包括下列何者？",
+      "options": [
+        "受破產之宣告未經復權者",
+        "違反期貨交易管理法令或證券交易管理法令，經司法機關有罪之刑事判決確定未滿五年",
+        "受輔助宣告人經輔助人同意者",
+        "期貨主管機關、期貨交易所、期貨結算機構及中華民國期貨業商業同業公會之職員及聘僱人員"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-09",
+      "sourceIds": [
+        "futures-law-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-09",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q2-futures-law-32",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-law",
+      "number": 32,
+      "stem": "甲、對交易或投資性質內容為不實陳述或強調獲利而未同時說明相對之風險；乙、內容涉及現貨市場或期貨市場之交易研究分析意見或建議；丙、隱匿重要事實，有誤導公眾之虞；丁、對所提供全權委託期貨交易業務服務之績效，以不實之資料或僅使用對其有利之資料作誇大之宣傳；戊、藉目的事業主管機關核准經營全權委託期貨交易業務，作為證實申請事項或保證全權委託交易資產價值之宣傳。依據中華民國期貨業商業同業公會「期貨經理事業經營全權委託期貨交易業務操作辦法」第 4 條規定，受任人從事全權委託期貨交易業務之推廣與招攬活動，不得有之情事，包括上述何者？",
+      "options": [
+        "甲乙丙丁",
+        "甲丙丁戊",
+        "乙丙丁戊",
+        "甲乙丙丁戊"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-09",
+      "sourceIds": [
+        "futures-law-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-09",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

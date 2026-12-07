@@ -4328,7 +4328,7 @@
       "    <p>" + renderInlineMath(chapter.summary) + "</p>",
       "  </div>",
       '  <div class="chapter-row-side">',
-      String(subject.id).indexOf("futures-") === 0 ? "" : renderChapterExamStats(chapter, subject),
+      renderChapterExamStats(chapter, subject),
       '    <span class="done-pill" data-done-pill="' + escapeHtml(chapter.id) + '"' + (done ? "" : " hidden") + ">✓ 已完成</span>",
       "  </div>",
       "</a>"
@@ -5096,7 +5096,11 @@
     const otherHref = written
       ? "#/past-exams?chapter=" + encodeURIComponent(chapter.id)
       : "#/past-exams/written?chapter=" + encodeURIComponent(chapter.id);
-    const allHref = written ? "#/past-exams/written" : "#/past-exams?year=all&subject=all";
+    const isFuturesChapter = chapter.id.indexOf("futures-") === 0;
+    const allHref = written
+      ? "#/past-exams/written"
+      : (isFuturesChapter ? "#/past-exams?year=all&exam=futures" : "#/past-exams?year=all&subject=all");
+    const yearRange = isFuturesChapter ? "105–115" : "107–115";
     const summaryId = written ? "written-filter-summary" : "past-exam-filter-summary";
     return [
       '<div class="past-exam-chapter-scope" id="' + (written ? "written-chapter-scope" : "past-exam-chapter-scope") + '">',
@@ -5104,7 +5108,7 @@
       '    <div class="past-exam-chapter-scope-copy">',
       '      <span class="past-exam-chapter-scope-eyebrow">本章考古題</span>',
       '      <strong>' + escapeHtml(chapterLabel(chapter) + " " + chapter.title) + '</strong>',
-      '      <span>' + count + ' 題' + (written ? "申論／計算題" : "選擇題") + ' · 107–115 年 · 跨章節題目會重複計入</span>',
+      '      <span>' + count + ' 題' + (written ? "申論／計算題" : "選擇題") + ' · ' + yearRange + ' 年 · 跨章節題目會重複計入</span>',
       "    </div>",
       '    <div class="past-exam-chapter-scope-actions">',
       '      <a class="past-exam-chapter-scope-link" href="' + escapeHtml(otherHref) + '" data-chapter-scope-other>' + (written ? "改看本章選擇題 →" : "改看本章申論題 →") + "</a>",
@@ -5169,7 +5173,7 @@
       subject: chapterId
         ? chapterSubject
         : (explicitSubject || (savedSubjectAvailable && !questionId ? saved.subject : "all")),
-      examType: chapterId ? "securities" : (explicitExamType || (saved && saved.examType ? saved.examType : "all")),
+      examType: chapterId ? (chapterId.indexOf("futures-") === 0 ? "futures" : "securities") : (explicitExamType || (saved && saved.examType ? saved.examType : "all")),
       topic: "",
       fuzzyQuery: pastFuzzyQuery,
       mode: "practice",
@@ -5752,16 +5756,14 @@
   }
 
   function renderChapterExamStats(chapter, subject) {
-    if (String(subject.id).indexOf("futures-") === 0) {
-      return "";
-    }
     const choiceStats = practiceChapterStatsFor(chapter.id);
     const writtenStats = writtenChapterStatsFor(chapter.id);
     const choiceTotal = practiceSubjectQuestionCount(subject.id);
     const writtenTotal = writtenSubjectQuestionCount(subject.id);
     const choiceRate = practicePercentText(choiceStats.count, choiceTotal);
     const writtenRate = practicePercentText(writtenStats.count, writtenTotal);
-    const title = "107–115 年：選擇題 " + choiceStats.count + " 題（" + choiceRate + "）、申論題 " + writtenStats.count + " 題（" + writtenRate + "）；跨章節題目會重複計入各章。";
+    const yearRange = String(subject.id).indexOf("futures-") === 0 ? "105–115" : "107–115";
+    const title = yearRange + " 年：選擇題 " + choiceStats.count + " 題（" + choiceRate + "）、申論題 " + writtenStats.count + " 題（" + writtenRate + "）；跨章節題目會重複計入各章。";
     return [
       '<div class="chapter-exam-stats" title="' + escapeHtml(title) + '">',
       '  <span class="chapter-exam-stat">選擇題 <strong class="exam-count">' + choiceStats.count + '</strong> 題 頻率 <strong class="exam-rate">' + choiceRate + "</strong></span>",
@@ -5770,21 +5772,50 @@
     ].join("");
   }
 
-  function renderChapterExamSourceBlock(chapter) {
-    if (String(chapter.subjectId).indexOf("futures-") === 0) {
-      return [
-        '<section class="chapter-exam-sources" id="chapter-exam-sources" aria-labelledby="chapter-exam-sources-heading">',
-        '  <div class="chapter-exam-sources-head">',
-        "    <div>",
-        '      <p class="eyebrow">考古題出處</p>',
-        '      <h2 id="chapter-exam-sources-heading">本科考古題</h2>',
-        "    </div>",
-        "  </div>",
-        '  <p class="chapter-exam-note">期貨三科的選擇題以考試、年度與科目篩選練習，目前未建立逐章出處；請由考古題練習庫切換到「期貨交易分析人員」後作答。</p>',
-        '  <a class="text-link" href="#/past-exams?year=all&amp;exam=futures&amp;subject=' + encodeURIComponent(chapter.subjectId) + '">前往本科考古題 →</a>',
-        "</section>"
-      ].join("");
+  function renderSubjectExamSourceBlock(subject) {
+    const choiceCount = practiceSubjectQuestionCount(subject.id);
+    const writtenCount = writtenSubjectQuestionCount(subject.id);
+    if (!choiceCount && !writtenCount) {
+      return "";
     }
+    const isFutures = String(subject.id).indexOf("futures-") === 0;
+    const yearRange = isFutures ? "105–115" : "107–115";
+    const choiceHref = isFutures
+      ? "#/past-exams?year=all&exam=futures&subject=" + encodeURIComponent(subject.id)
+      : "#/past-exams?year=all&subject=" + encodeURIComponent(subject.id);
+    const writtenHref = "#/past-exams/written?subject=" + encodeURIComponent(subject.id);
+    const topChapters = subject.chapters.map(function (chapter) {
+      return { chapter: chapter, count: practiceChapterStatsFor(chapter.id).count };
+    }).filter(function (entry) {
+      return entry.count > 0;
+    }).sort(function (a, b) {
+      return b.count - a.count;
+    }).slice(0, 6);
+    const chapterLinks = topChapters.map(function (entry) {
+      return '<a href="#/chapter/' + encodeURIComponent(entry.chapter.id) + '">' + escapeHtml(chapterLabel(entry.chapter) + " " + entry.chapter.title) + "</a> " + entry.count + " 題";
+    }).join("、");
+    return [
+      '<section class="chapter-exam-sources subject-exam-sources" id="subject-exam-sources" aria-labelledby="subject-exam-sources-heading">',
+      '  <div class="chapter-exam-sources-head">',
+      "    <div>",
+      '      <p class="eyebrow">考古題出處</p>',
+      '      <h2 id="subject-exam-sources-heading">本科考古題</h2>',
+      "    </div>",
+      '    <div class="chapter-exam-totals">',
+      '      <a class="chapter-exam-total" href="' + escapeHtml(choiceHref) + '" title="在考古題練習庫查看本科 ' + choiceCount + ' 題選擇題" aria-label="在考古題練習庫查看本科 ' + choiceCount + ' 題選擇題"><strong>' + choiceCount + '</strong><span>選擇題 · ' + yearRange + ' <span class="chapter-exam-total-arrow" aria-hidden="true">→</span></span></a>',
+      writtenCount
+        ? '      <a class="chapter-exam-total" href="' + escapeHtml(writtenHref) + '" title="在考古題練習庫查看本科 ' + writtenCount + ' 題申論／計算題" aria-label="在考古題練習庫查看本科 ' + writtenCount + ' 題申論／計算題"><strong>' + writtenCount + '</strong><span>申論題 · 107–115 <span class="chapter-exam-total-arrow" aria-hidden="true">→</span></span></a>'
+        : "",
+      "    </div>",
+      "  </div>",
+      '  <p class="chapter-exam-note">' + yearRange + ' 年選擇題依章節分布列出題數，點章節可查看該章題目與逐選項解析；跨章節題目會重複計入。</p>',
+      topChapters.length ? '  <p class="chapter-exam-note">章節分布：' + chapterLinks + "。</p>" : "",
+      '  <a class="text-link" href="' + escapeHtml(choiceHref) + '">前往本科考古題 →</a>',
+      "</section>"
+    ].join("");
+  }
+
+  function renderChapterExamSourceBlock(chapter) {
     const choiceStats = practiceChapterStatsFor(chapter.id);
     const writtenStats = writtenChapterStatsFor(chapter.id);
     const choiceRate = practicePercentText(choiceStats.count, practiceSubjectQuestionCount(chapter.subjectId));
@@ -5794,9 +5825,10 @@
     const writtenHref = "#/past-exams/written?chapter=" + chapterQuery;
     const lawData = chapter.subjectId === "law" ? getLawArticleData(chapter.id) : null;
     const lawOfficial = lawData && Array.isArray(lawData.official) ? lawData.official : [];
+    const yearRange = String(chapter.subjectId).indexOf("futures-") === 0 ? "105–115" : "107–115";
     const examNote = chapter.subjectId === "law"
-      ? "以 107–115 年選擇題與計算／申論題的章節出處統計；頻率分別以該科選擇題數與申論題數為分母；跨章節題目會重複計入各章。點選右側題數可直接在考古題練習庫查看本章題目；選擇題已依條號列在下方「" + (lawOfficial.length ? "法條與考古題" : "本章考古題") + "」，可直接展開題目與完整參考解答。"
-      : "以 107–115 年選擇題與計算／申論題的章節出處統計；頻率分別以該科選擇題數與申論題數為分母；跨章節題目會重複計入各章。點選右側題數可直接在考古題練習庫查看本章題目；選擇題已列於各節「相關考古題」，申論／計算題列於本章「本章申論／計算題」；題目預設收合，點選後展開，再點「完整參考解答」查看答案。";
+      ? "以 " + yearRange + " 年選擇題與計算／申論題的章節出處統計；頻率分別以該科選擇題數與申論題數為分母；跨章節題目會重複計入各章。點選右側題數可直接在考古題練習庫查看本章題目；選擇題已依條號列在下方「" + (lawOfficial.length ? "法條與考古題" : "本章考古題") + "」，可直接展開題目與完整參考解答。"
+      : "以 " + yearRange + " 年選擇題與計算／申論題的章節出處統計；頻率分別以該科選擇題數與申論題數為分母；跨章節題目會重複計入各章。點選右側題數可直接在考古題練習庫查看本章題目；選擇題已列於各節「相關考古題」，申論／計算題列於本章「本章申論／計算題」；題目預設收合，點選後展開，再點「完整參考解答」查看答案。";
     return [
       '<section class="chapter-exam-sources" id="chapter-exam-sources" aria-labelledby="chapter-exam-sources-heading">',
       '  <div class="chapter-exam-sources-head">',
@@ -7502,9 +7534,9 @@
       return "";
     }
     const explanation = pastExamExplanationFor(question);
-    const officialOnly = practiceExamTypeFor(question) === "futures";
+    const hasReferenceAnalysis = Boolean(explanation) || lawMode;
     const summary = pastExamAnalysisContent(explanation) || "本題官方答案為 " + question.answer.join("、") + "。";
-    const explanationNotice = explanation || lawMode || officialOnly
+    const explanationNotice = hasReferenceAnalysis
       ? ""
       : '<div class="past-exam-analysis-notice"><span>完整解析尚未載入；目前先顯示官方答案與基本說明。</span><button class="btn btn-small" type="button" data-practice-load-explanations>載入完整解析</button></div>';
     const items = question.options.map(function (text, index) {
@@ -7525,7 +7557,7 @@
     }).join("");
     return [
       '<section class="past-exam-analysis" aria-label="選項分析">',
-      '  <div class="past-exam-analysis-head"><h3>選項分析</h3><span>' + (officialOnly ? "官方答案對照" : "本站參考解析（非官方）") + "</span></div>",
+      '  <div class="past-exam-analysis-head"><h3>選項分析</h3><span>' + (hasReferenceAnalysis ? "本站參考解析（非官方）" : "官方答案對照") + "</span></div>",
       explanationNotice,
       '  <div class="past-exam-analysis-summary analysis-rich">' + renderPastExamAnalysisBody(summary) + "</div>",
       '  <ul class="past-exam-analysis-list">' + items + "</ul>",
@@ -8278,7 +8310,7 @@
           return "<tr><td>" + escapeHtml(row.name) + "</td><td>" + row.chapters + "</td><td>" + row.mcq + "</td><td>" + row.written + "</td><td>" + row.forecast + "</td></tr>";
         }).join(""),
         "</tbody></table></div>",
-        '    <p class="forecast-count-note">3,710 題選擇題均有逐選項解析；348 題計算／申論均有參考解答；73 個章節均有名詞、重點與考古題出處。四科考前猜題合計 ' + totalQuestions + ' 題組、' + totalParts + ' 個部分。</p>',
+        '    <p class="forecast-count-note">證券四科 3,710 題選擇題均有逐選項解析，全站 7,168 題選擇題均可查看解析；348 題計算／申論均有參考解答；125 個章節均有名詞、重點與考古題出處。四科考前猜題合計 ' + totalQuestions + ' 題組、' + totalParts + ' 個部分。</p>',
         "  </section>"
       ].join("") : "",
       visibleSubjects.map(function (subject) {
@@ -10030,7 +10062,7 @@
           practiceRefreshPanel();
         }
       };
-      if (question && !window.PAST_EXAM_EXPLANATIONS && practiceExamTypeFor(question) !== "futures") {
+      if (question && !window.PAST_EXAM_EXPLANATIONS) {
         submitButton.disabled = true;
         toast("解析載入中…");
         ensurePastExamExplanations().then(reveal).catch(function () {
@@ -10104,7 +10136,7 @@
       if (practiceState.browseRevealed.has(id)) {
         practiceState.browseRevealed.delete(id);
         practiceRefreshBrowseCard(id);
-      } else if (!window.PAST_EXAM_EXPLANATIONS && !(revealQuestion && practiceExamTypeFor(revealQuestion) === "futures")) {
+      } else if (!window.PAST_EXAM_EXPLANATIONS) {
         revealButton.disabled = true;
         toast("解析載入中…");
         ensurePastExamExplanations().then(reveal).catch(function () {
@@ -10290,7 +10322,7 @@
     },
     {
       question: "有考古題與完整解答嗎？",
-      answer: "有。收錄證券投資分析人員 107–115 年 29 次、3,710 題選擇題，以及期貨交易分析人員 105–115 年 33 次、3,458 題選擇題；合計 7,168 題，並含 348 題計算／申論題。選擇題提供官方答案對照，證券題另附逐選項解析。"
+      answer: "有。收錄證券投資分析人員 107–115 年 29 次、3,710 題選擇題，以及期貨交易分析人員 105–115 年 33 次、3,458 題選擇題；合計 7,168 題，並含 348 題計算／申論題。選擇題均提供官方答案對照與逐選項參考解析（本站整理，非官方）。"
     },
     {
       question: "公式與法規如何呈現？",
@@ -10726,6 +10758,7 @@
       "      </div>",
       "    </div>",
       "  </section>",
+      renderSubjectExamSourceBlock(subject),
       subject.id === "macro"
         ? '<div class="subject-cta-grid">' + renderModelAtlasCard(subject) + renderMacroEvolutionCta() + renderNobelCta() + renderMacroSpecialCta() + "</div>"
         : "",
@@ -11380,7 +11413,7 @@
     const kicker = hasOfficial ? "依法條排序" : (isFuturesLaw ? "官方查詢" : "考古題");
     const note = hasOfficial
       ? (isFuturesLaw
-        ? "以下依官方條號排序；期貨選擇題目前未建立逐條對應，完整題庫請由考古題練習庫練習。條文由全國法規資料庫 Parquet 匯入（資料更新 2026-11-13，含「（刪除）」條文列），以官方網站最新公告為準。"
+        ? "以下依官方條號排序；期貨選擇題已建立章節出處，但未逐題對應條號，題目列於本章「相關考古題」。條文由全國法規資料庫 Parquet 匯入（資料更新 2026-11-13，含「（刪除）」條文列），以官方網站最新公告為準。"
         : "以下依官方條號排序；題目預設收合，點選題目展開，再點「完整參考解答」查看答案與解析。題目或解答明確引用本章條號者列於該條之後；其餘 " + articleData.other.length + " 題集中在本章其他考古題。條文由全國法規資料庫 Open API 匯入（資料更新 2026-10-08，含「（刪除）」條文列），以官方網站最新公告為準。")
       : (isFuturesLaw
         ? "本章屬於公會自律規範或概括法規，沒有全國法規資料庫逐條全文；以下提供官方查詢連結與重點摘要，實際內容以主管機關與期貨公會最新公告為準。"
@@ -11750,7 +11783,7 @@
       return "107–115 年 348 題計算／申論題，附完整參考解答、章節出處與題意檢核。";
     }
     if (parts[0] === "past-exams") {
-      return "105–115 年 62 次、7,168 題選擇題（證券四科與期貨三科），官方答案對照與考試／年度／科目篩選。";
+      return "105–115 年 62 次、7,168 題選擇題（證券四科與期貨三科），逐選項解析、官方答案對照與考試／年度／科目篩選。";
     }
     if (parts[0] === "macro-current") {
       return "15 個近二年總經時事、20 則美國重大經濟新聞摘要、KaTeX 公式與考試框架。";

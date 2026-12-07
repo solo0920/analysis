@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-risk-08"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,484 @@ window.CHAPTER_DATA["futures-risk-08"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-106Q2-futures-risk-17",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 17,
+      "stem": "下列何種風險值的計算方法不需假設模型的分配型態？",
+      "options": [
+        "歷史模擬法",
+        "蒙地卡羅法",
+        "Delta-Normal 法",
+        "Delta-Gamma 法"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-08",
+      "sourceIds": [
+        "futures-risk-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q4-futures-risk-29",
+      "sessionId": "futures-106Q4",
+      "year": 106,
+      "session": 4,
+      "subject": "futures-risk",
+      "number": 29,
+      "stem": "下列何者非市場風險值之局部評等法？ I.變異數－共變異數法；II.對角模型法；III.蒙地卡羅模擬法；IV.回溯測試法",
+      "options": [
+        "I. & II.",
+        "II. & III.",
+        "III. & IV.",
+        "I. II. & III."
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-08",
+      "sourceIds": [
+        "futures-risk-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q1-futures-risk-28",
+      "sessionId": "futures-107Q1",
+      "year": 107,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 28,
+      "stem": "下列何種風險值的計算方法不需假設模型的分配型態？",
+      "options": [
+        "Delta-Gamma 法",
+        "Delta-Normal 法",
+        "歷史模擬法",
+        "蒙地卡羅法"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-08",
+      "sourceIds": [
+        "futures-risk-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q3-futures-risk-08",
+      "sessionId": "futures-107Q3",
+      "year": 107,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 8,
+      "stem": "下列何種風險值的計算方法不需假設模型的分配型態？",
+      "options": [
+        "Delta-Gamma 法",
+        "Delta-Normal 法",
+        "歷史模擬法",
+        "蒙地卡羅法"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-08",
+      "sourceIds": [
+        "futures-risk-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-18",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 18,
+      "stem": "下列何種風險值的計算方法不需假設模型的分配型態？",
+      "options": [
+        "Delta-Gamma 法",
+        "Delta-Normal 法",
+        "歷史模擬法",
+        "蒙地卡羅法"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-08",
+      "sourceIds": [
+        "futures-risk-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q1-futures-risk-10",
+      "sessionId": "futures-109Q1",
+      "year": 109,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 10,
+      "stem": "下列何種風險值的計算方法不需假設模型的分配型態？",
+      "options": [
+        "Delta-Gamma 法",
+        "Delta-Normal 法",
+        "歷史模擬法",
+        "蒙地卡羅法"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-08",
+      "sourceIds": [
+        "futures-risk-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q3-futures-risk-29",
+      "sessionId": "futures-109Q3",
+      "year": 109,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 29,
+      "stem": "下列何種風險值的計算方法不需假設模型的分配型態？",
+      "options": [
+        "歷史模擬法",
+        "蒙地卡羅法",
+        "Delta-Gamma 法",
+        "Variance-Covariance 法"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-08",
+      "sourceIds": [
+        "futures-risk-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q2-futures-risk-05",
+      "sessionId": "futures-110Q2",
+      "year": 110,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 5,
+      "stem": "一個在大銀行工作的公債風險管理師(Treasury risk manager)主要在負責流動性風險的管理， 請問下列何者最適合用於資金流動性風險管理？",
+      "options": [
+        "建立一個風險值(VaR)模型",
+        "購買信用違約交換",
+        "實施資產負債管理",
+        "計算違約損失率"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-08",
+      "sourceIds": [
+        "futures-risk-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q3-futures-risk-20",
+      "sessionId": "futures-110Q3",
+      "year": 110,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 20,
+      "stem": "下列何種風險值的計算方法不需假設模型的分配型態？",
+      "options": [
+        "Delta-Gamma 法",
+        "Variance-Covariance 法",
+        "歷史模擬法",
+        "蒙地卡羅法"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-08",
+      "sourceIds": [
+        "futures-risk-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-risk-19",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 19,
+      "stem": "在採用回溯測試來檢驗風險值計算模型的準確性，以穿透次數是否顯著異於誤差水準時，採用何種統計分配做基準？",
+      "options": [
+        "二項分配",
+        "指數分配",
+        "常態分配",
+        "卡方分配"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-08",
+      "sourceIds": [
+        "futures-risk-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q2-futures-risk-14",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 14,
+      "stem": "一個在大銀行工作的公債風險管理師(treasury risk manager)主要在負責流動性風險的管理，請問下列何者最適合用於資金流動性風險管理？",
+      "options": [
+        "建立一個風險值(VaR)模型",
+        "購買信用違約交換",
+        "實施資產負債管理",
+        "計算違約損失率"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-08",
+      "sourceIds": [
+        "futures-risk-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q3-futures-risk-13",
+      "sessionId": "futures-112Q3",
+      "year": 112,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 13,
+      "stem": "採用歷史模擬法計算風險值是假設？",
+      "options": [
+        "可以用映射方法來簡化風險值的計算",
+        "可以用主成分分析法來簡化風險值的計算",
+        "標的變數未來的變動是依某特定模型來做模擬",
+        "標的變數未來的變動與過去的變動有相同的分配"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-08",
+      "sourceIds": [
+        "futures-risk-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q2-futures-risk-29",
+      "sessionId": "futures-113Q2",
+      "year": 113,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 29,
+      "stem": "下列何種風險值的計算方法不需假設模型的分配型態？",
+      "options": [
+        "Delta-Gamma 法",
+        "Delta-Normal 法",
+        "歷史模擬法",
+        "蒙地卡羅法"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-08",
+      "sourceIds": [
+        "futures-risk-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-risk-05",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 5,
+      "stem": "勝利公司股票投資組合以蒙地卡羅模型估算 95%信賴水準下 1 天的風險值(VaR)為 250,000 元， 則 10 天的風險值應為？",
+      "options": [
+        "2,500,000 元",
+        "790,569.4 元",
+        "250,000 元",
+        "25,000 元"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-08",
+      "sourceIds": [
+        "futures-risk-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-risk-10",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 10,
+      "stem": "下列哪一項對採用蒙地卡羅模擬法估算風險值的敘述是不正確的？",
+      "options": [
+        "假設未來事件會重演",
+        "可適用在線性及非線性部位",
+        "可能會面臨模型風險",
+        "要更精確計算會將模擬更多次數及路徑"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-08",
+      "sourceIds": [
+        "futures-risk-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-risk-08",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 8,
+      "stem": "下列敘述何者錯誤？",
+      "options": [
+        "歷史模擬法(Historical Simulation VaR)無需分布假設，但受限於資料品質與歷史事件偏誤",
+        "Delta-Normal VaR 假設資產報酬服從常態分配",
+        "蒙地卡羅模擬法可以假設資產報酬分布符合常態過程或是 GARCH 過程，並可用 Copula 捕抓相關結構",
+        "KMV 模型是將信用風險視為債券信用評等轉移所造成的市值變動風險，並透過評等轉移機率與市值變動來衡量整體投資組合的潛在損失"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-08",
+      "sourceIds": [
+        "futures-risk-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-risk-24",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 24,
+      "stem": "若風險模型原本假設報酬服從 GARCH-Normal 模型，後改用 GARCH-t 模型(自由度較低的 t 分配)，則其風險值(VaR)將如何變動？",
+      "options": [
+        "上升",
+        "下降",
+        "不變",
+        "無法判斷"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-08",
+      "sourceIds": [
+        "futures-risk-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-08",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

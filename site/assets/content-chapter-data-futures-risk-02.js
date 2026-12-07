@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-risk-02"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,3201 @@ window.CHAPTER_DATA["futures-risk-02"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-105Q1-futures-risk-05",
+      "sessionId": "futures-105Q1",
+      "year": 105,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 5,
+      "stem": "財務模型常使用常態分配 (Normal Distribution)描述股價報酬率，請問下列何者是常態分配最大的模型風險來源？",
+      "options": [
+        "高估股價大漲機率",
+        "低估股價大漲機率",
+        "高估股價大跌機率",
+        "低估股價大跌機率"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q1-futures-risk-08",
+      "sessionId": "futures-105Q1",
+      "year": 105,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 8,
+      "stem": "依據穆迪 (Moody’s)信用評等機構的信用評等，何種信用等級的公司債，會被認定為投資級 (investment grade)？",
+      "options": [
+        "Aa",
+        "A",
+        "Baa",
+        "以上皆是"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q2-futures-risk-10",
+      "sessionId": "futures-105Q2",
+      "year": 105,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 10,
+      "stem": "臺灣金融機構實務上常用以參考的本地企業信用指標是：",
+      "options": [
+        "TCRI",
+        "WIND",
+        "中債資信",
+        "大公"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q2-futures-risk-11",
+      "sessionId": "futures-105Q2",
+      "year": 105,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 11,
+      "stem": "國內實務常用以評估個人信用風險指標是：",
+      "options": [
+        "J10",
+        "J21",
+        "J20",
+        "PMI"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q2-futures-risk-24",
+      "sessionId": "futures-105Q2",
+      "year": 105,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 24,
+      "stem": "在巴塞爾協定規範中 NSFR 主要用以衡量：",
+      "options": [
+        "作業風險",
+        "流動性風險",
+        "信用風險",
+        "市場風險"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q2-futures-risk-25",
+      "sessionId": "futures-105Q2",
+      "year": 105,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 25,
+      "stem": "巴塞爾協定規範中，通常並未嘗試衡量：",
+      "options": [
+        "策略風險",
+        "市場風險",
+        "流動性風險",
+        "詐欺風險"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q3-futures-risk-09",
+      "sessionId": "futures-105Q3",
+      "year": 105,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 9,
+      "stem": "下列何項信用風險的衡量模型係建立在信用風險與企業資本結構的關係上？",
+      "options": [
+        "KMV 法",
+        "CreditPortfolio View 法",
+        "CreditRis+ 法",
+        "CreditMetrics 法"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q3-futures-risk-12",
+      "sessionId": "futures-105Q3",
+      "year": 105,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 12,
+      "stem": "在 KMV 信用模型架構下，若一公司資產為 400 萬，負債為 150 萬，資產標準差為 50 萬，則其違約標準差距離為：",
+      "options": [
+        "1 個標準差",
+        "3 個標準差",
+        "5 個標準差",
+        "條件不足，無法計算"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q3-futures-risk-14",
+      "sessionId": "futures-105Q3",
+      "year": 105,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 14,
+      "stem": "假設一個信用評等 BBB 級之 3 年期公司債，價值 20 萬，違約回復率為 50%，預期信用風險損失為 8,000 元，試問其隱含違約率為何?",
+      "options": [
+        "10%",
+        "8%",
+        "6%",
+        "4%"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q3-futures-risk-17",
+      "sessionId": "futures-105Q3",
+      "year": 105,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 17,
+      "stem": "假設某 5 年到期的公司債信用價差(Credit Spread)為 250 bps，若其回收率為 35%，請估計此公司債每年的平均違約機率？",
+      "options": [
+        "2.65%",
+        "12.00%",
+        "3.57%",
+        "3.85%"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q3-futures-risk-29",
+      "sessionId": "futures-105Q3",
+      "year": 105,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 29,
+      "stem": "BaselⅡ的資本適足率公式未明確規範何項風險？",
+      "options": [
+        "流動性風險",
+        "市場風險",
+        "信用風險",
+        "作業風險"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q3-futures-risk-30",
+      "sessionId": "futures-105Q3",
+      "year": 105,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 30,
+      "stem": "有關巴塞爾 III 之流動性風險衡量方式敘述何者錯誤？",
+      "options": [
+        "訂定了兩個流動性最低標準，分別為流動性覆蓋比率(Liquidity Coverage Ratio; LCR)及淨穩定資金比率(Net Stable Funding Ratio; NSFR)",
+        "淨穩定資金之時間長度設定為一年",
+        "訂定淨穩定資金比率以強化銀行較長期之復原能力",
+        "流動性覆蓋比率係強化銀行短期流動性之復原能力，確保銀行有足夠的優質流動性資產以應付持續 90 個曆日的重大壓力情境"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q4-futures-risk-06",
+      "sessionId": "futures-105Q4",
+      "year": 105,
+      "session": 4,
+      "subject": "futures-risk",
+      "number": 6,
+      "stem": "BaselⅡ的資本適足率公式未明確規範何項風險？",
+      "options": [
+        "流動性風險",
+        "市場風險",
+        "信用風險",
+        "作業風險"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q4-futures-risk-12",
+      "sessionId": "futures-105Q4",
+      "year": 105,
+      "session": 4,
+      "subject": "futures-risk",
+      "number": 12,
+      "stem": "在正斜率的利率期間結構中，利率交換的雙方:",
+      "options": [
+        "收取固定利率的一方，面臨較低的市場風險",
+        "收取浮動利率的一方，比對手有較高信用風險",
+        "付固定利率的一方，面臨價格風險較高",
+        "付浮動利率的一方，較不容易發生違約"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q4-futures-risk-14",
+      "sessionId": "futures-105Q4",
+      "year": 105,
+      "session": 4,
+      "subject": "futures-risk",
+      "number": 14,
+      "stem": "以下信用風險模型中，何者非計算期望損失之參考依據？",
+      "options": [
+        "違約損失率",
+        "當期曝險額",
+        "潛在曝險額",
+        "以上皆非"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q4-futures-risk-17",
+      "sessionId": "futures-105Q4",
+      "year": 105,
+      "session": 4,
+      "subject": "futures-risk",
+      "number": 17,
+      "stem": "下列何項信用風險的衡量模型係建立在信用風險與企業資本結構的關係上？",
+      "options": [
+        "KMV 法",
+        "CreditMetrics 法",
+        "Credit Risk+法",
+        "CreditPortfolio View 法"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q4-futures-risk-18",
+      "sessionId": "futures-105Q4",
+      "year": 105,
+      "session": 4,
+      "subject": "futures-risk",
+      "number": 18,
+      "stem": "在 KMV 信用模型架構之下，若一公司資產為 300 萬，負債為 220 萬，資產標準差為 40 萬， 則其違約標準差距離為：",
+      "options": [
+        "1 個標準差",
+        "2 個標準差",
+        "3 個標準差",
+        "條件不足，無法計算"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q4-futures-risk-30",
+      "sessionId": "futures-105Q4",
+      "year": 105,
+      "session": 4,
+      "subject": "futures-risk",
+      "number": 30,
+      "stem": "對於各類風險的描述，以下何者為非？",
+      "options": [
+        "財務風險主要可以分成市場風險、信用風險與營運風險三大類",
+        "市場風險指的是因金融市場價格波動造成損失的風險",
+        "信用風險指的是因交易對手無法履行合約義務造成損失的風險",
+        "營運風險指的是因競爭者不當的競爭手段造成損失的風險"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q1-futures-risk-02",
+      "sessionId": "futures-106Q1",
+      "year": 106,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 2,
+      "stem": "一般而言作業風險包括了：",
+      "options": [
+        "市場風險",
+        "電腦系統風險",
+        "聲譽風險",
+        "策略風險"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q1-futures-risk-03",
+      "sessionId": "futures-106Q1",
+      "year": 106,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 3,
+      "stem": "若將某金融工具報酬加以拆分不同成份，其中與市場投資組合無關的部份是：",
+      "options": [
+        "系統風險",
+        "非系統風險",
+        "流動性風險",
+        "模型風險"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q1-futures-risk-05",
+      "sessionId": "futures-106Q1",
+      "year": 106,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 5,
+      "stem": "根據流動性偏好理論，長期利率通常會比預期未來的短期利率來得：",
+      "options": [
+        "高",
+        "低",
+        "一樣",
+        "不一定"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q1-futures-risk-16",
+      "sessionId": "futures-106Q1",
+      "year": 106,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 16,
+      "stem": "以下何者是台灣金融機構常應用的本地企業信用風險指標？",
+      "options": [
+        "TCRI",
+        "PI",
+        "BFI",
+        "QDI"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q1-futures-risk-24",
+      "sessionId": "futures-106Q1",
+      "year": 106,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 24,
+      "stem": "近年來對信用評等發展的趨勢是希望逐漸走向：",
+      "options": [
+        "投資人付費",
+        "發行人付費",
+        "第三者付費",
+        "信評兜售"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q1-futures-risk-25",
+      "sessionId": "futures-106Q1",
+      "year": 106,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 25,
+      "stem": "應用所謂 Merton’s Model 或 KMV 模式來評估企業信用風險的最大優點是：",
+      "options": [
+        "便宜",
+        "時效性",
+        "可靠性",
+        "準確"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q1-futures-risk-27",
+      "sessionId": "futures-106Q1",
+      "year": 106,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 27,
+      "stem": "理論上若為了規避持有某金融工具的市場流動性風險(擔心日後無法以目前市場價格出售)，可以：",
+      "options": [
+        "買一個以此工具為標的之買權",
+        "買一個以此工具為標的之賣權",
+        "賣一個以此工具為標的之賣權",
+        "賣一個 Butterfly"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q1-futures-risk-33",
+      "sessionId": "futures-106Q1",
+      "year": 106,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 33,
+      "stem": "所謂的 Kelly Criterion 主要是可應用在風險管理中的：",
+      "options": [
+        "停損",
+        "資金控管",
+        "信用風險評估",
+        "作業風險評估"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q1-futures-risk-35",
+      "sessionId": "futures-106Q1",
+      "year": 106,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 35,
+      "stem": "Altman’s Z-Score 主要是用於評估：",
+      "options": [
+        "信用風險",
+        "市場風險",
+        "作業風險",
+        "洗錢風險"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q2-futures-risk-19",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 19,
+      "stem": "假設一個信評 BB 級之 5 年期公司債，價值 3 百萬元。違約回復率為 80%，預期信用風險損失為 6 萬元，試問其隱含違約率為多少？",
+      "options": [
+        "2%",
+        "4%",
+        "5%",
+        "10%"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q2-futures-risk-21",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 21,
+      "stem": "下列何項信用風險的衡量模型係建立在信用風險與企業資本結構的關係上？",
+      "options": [
+        "CreditPortfolio View 法",
+        "CreditRisk+法",
+        "KMV 法",
+        "CreditMetrics 法"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q2-futures-risk-34",
+      "sessionId": "futures-106Q2",
+      "year": 106,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 34,
+      "stem": "在 KMV 信用模型架構之下，若一公司資產為 500 萬元，負債為 250 萬元，資產標準差為 50 萬元，則其違約標準差距離為：",
+      "options": [
+        "1 個標準差",
+        "3 個標準差",
+        "5 個標準差",
+        "條件不足，無法計算"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q4-futures-risk-10",
+      "sessionId": "futures-106Q4",
+      "year": 106,
+      "session": 4,
+      "subject": "futures-risk",
+      "number": 10,
+      "stem": "有關巴塞爾 III 之流動性風險衡量方式之敘述，以下何者為正確？",
+      "options": [
+        "訂定了三個流動性最低標準，分別為流動性覆蓋比率、淨穩定資金比率及速動比率",
+        "淨穩定資金之時間長度設定為 30 個曆日",
+        "訂定淨穩定資金比率以強化銀行較長期之復原能力",
+        "流動性覆蓋比率係強化銀行長期流動性之復原能力，確保銀行有足夠的優質流動性資產以應付持續一年的重大壓力情境"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q4-futures-risk-21",
+      "sessionId": "futures-106Q4",
+      "year": 106,
+      "session": 4,
+      "subject": "futures-risk",
+      "number": 21,
+      "stem": "假設一個信用評等 BBB 級之 3 年期公司債，價值 10 萬，違約回復率為 40%，預期信用風險損失為 5,000 元，試問其隱含違約率為何？",
+      "options": [
+        "10.00%",
+        "8.33%",
+        "6.24%",
+        "4.15%"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q1-futures-risk-10",
+      "sessionId": "futures-107Q1",
+      "year": 107,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 10,
+      "stem": "在 KMV 信用模型架構之下，若一公司資產為 300 萬，負債為 210 萬，資產標準差為 30 萬，則其違約標準差距離為：",
+      "options": [
+        "1 個標準差",
+        "2 個標準差",
+        "3 個標準差",
+        "條件不足，無法計算"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q1-futures-risk-11",
+      "sessionId": "futures-107Q1",
+      "year": 107,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 11,
+      "stem": "假設一個信評 BB 級之五年期公司債，價值 50 萬。違約回復率為 75%，預期信用風險損失為 1 萬， 試問其隱含違約率為多少？",
+      "options": [
+        "2%",
+        "4%",
+        "6%",
+        "8%"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q1-futures-risk-12",
+      "sessionId": "futures-107Q1",
+      "year": 107,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 12,
+      "stem": "下列何項信用風險的衡量模型係建立在信用風險與企業資本結構的關係上？",
+      "options": [
+        "KMV 法",
+        "CreditMetrics 法",
+        "Credit Risk+法",
+        "CreditPortfolio View 法"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q2-futures-risk-03",
+      "sessionId": "futures-107Q2",
+      "year": 107,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 3,
+      "stem": "系統風險，通常是指：",
+      "options": [
+        "可分散的風險",
+        "不可分散的風險",
+        "可規避的風險",
+        "不可規避的風險"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q2-futures-risk-20",
+      "sessionId": "futures-107Q2",
+      "year": 107,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 20,
+      "stem": "巴塞爾協定的第一支柱考慮的風險包括了：",
+      "options": [
+        "信用風險",
+        "流動性風險",
+        "聲譽風險",
+        "策略風險"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q2-futures-risk-21",
+      "sessionId": "futures-107Q2",
+      "year": 107,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 21,
+      "stem": "以下何者對 LGD(Loss given default)的描述錯誤：",
+      "options": [
+        "信用風險的風險因子",
+        "是一個絕對金額",
+        "通常比 PD 難以估算",
+        "在標準法下金融機構內部不需評估"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q2-futures-risk-24",
+      "sessionId": "futures-107Q2",
+      "year": 107,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 24,
+      "stem": "以下何種操作最可能規避持有某標的金融商品的市場流動性風險?",
+      "options": [
+        "買進買權",
+        "買進賣權",
+        "賣出買權",
+        "賣出賣權"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q2-futures-risk-27",
+      "sessionId": "futures-107Q2",
+      "year": 107,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 27,
+      "stem": "Liquidity Coverage Ratio 是用以評估什麼期間的流動性?",
+      "options": [
+        "一週",
+        "一個月",
+        "三個月",
+        "半年"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q2-futures-risk-28",
+      "sessionId": "futures-107Q2",
+      "year": 107,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 28,
+      "stem": "Net Stable Funds Ratio 是用以評估什麼期間的流動性：",
+      "options": [
+        "一個月",
+        "三個月",
+        "一年",
+        "三年"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q3-futures-risk-06",
+      "sessionId": "futures-107Q3",
+      "year": 107,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 6,
+      "stem": "下列何項信用風險的衡量模型係建立在信用風險與企業資本結構的關係上？",
+      "options": [
+        "KMV 法",
+        "Credit Metrics 法",
+        "Credit Risk+法",
+        "Credit Portfolio View 法"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q3-futures-risk-23",
+      "sessionId": "futures-107Q3",
+      "year": 107,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 23,
+      "stem": "以下對 LGD(Loss Given Default)的描述何者錯誤?",
+      "options": [
+        "是一個比率",
+        "相當於(1-回收率)",
+        "是信用風險的風險因子",
+        "通常等於 PD"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q3-futures-risk-32",
+      "sessionId": "futures-107Q3",
+      "year": 107,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 32,
+      "stem": "假設一個信用評等 BBB 級之 3 年期公司債，價值 10 萬，違約回復率為 30%，預期信用風險損失為 6,000 元，試問其隱含違約率為何?",
+      "options": [
+        "10.23%",
+        "8.57%",
+        "6.98%",
+        "4.67%"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q4-futures-risk-14",
+      "sessionId": "futures-107Q4",
+      "year": 107,
+      "session": 4,
+      "subject": "futures-risk",
+      "number": 14,
+      "stem": "依據穆迪 (Moody’s) 信用評等機構的信用評等，何種信用等級的公司債，會被認定為投資級 (Investment Grade)？",
+      "options": [
+        "Aa",
+        "A",
+        "Baa",
+        "以上皆是"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-25",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 25,
+      "stem": "若普通型的信用違約交換(Credit Default Swap)的價差(Spread)為 124 個基準點，違約回復率為 30%，則二元型信用違約交換價差(Binary CDS Spread)應為幾個基準點?",
+      "options": [
+        "37",
+        "135",
+        "177",
+        "204"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-30",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 30,
+      "stem": "在 KMV 信用模型架構之下，若一公司資產為 300 萬，負債為 240 萬，資產標準差為 30 萬，則其違約標準差距離為：",
+      "options": [
+        "1 個標準差",
+        "2 個標準差",
+        "3 個標準差",
+        "條件不足，無法計算"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-31",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 31,
+      "stem": "假設一個信評 BB 級之五年期公司債，價值 600 萬。違約回復率為 75%，預期信用風險損失為 30,000， 試問其隱含違約率為多少？",
+      "options": [
+        "2%",
+        "4%",
+        "6%",
+        "8%"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-108Q1-futures-risk-32",
+      "sessionId": "futures-108Q1",
+      "year": 108,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 32,
+      "stem": "下列何項信用風險的衡量模型係建立在信用風險與企業資本結構的關係上？",
+      "options": [
+        "CreditMetrics 法",
+        "CreditRisk+法",
+        "CreditPortfolio View 法",
+        "KMV 法"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q1-futures-risk-11",
+      "sessionId": "futures-109Q1",
+      "year": 109,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 11,
+      "stem": "在 KMV 信用模型架構之下，若一公司資產為 300 萬元，負債為 250 萬元，資產標準差為 50 萬元，則其違約標準差距離為：",
+      "options": [
+        "1 個標準差",
+        "2 個標準差",
+        "3 個標準差",
+        "條件不足，無法計算"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q1-futures-risk-13",
+      "sessionId": "futures-109Q1",
+      "year": 109,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 13,
+      "stem": "下列何項信用風險的衡量模型係建立在信用風險與企業資本結構的關係上？",
+      "options": [
+        "KMV 法",
+        "CreditMetrics 法",
+        "CreditRisk+法",
+        "CreditPortfolio View 法"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q1-futures-risk-14",
+      "sessionId": "futures-109Q1",
+      "year": 109,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 14,
+      "stem": "假設一個信評 BB 級之五年期公司債，價值 50 萬元。違約回復率為 75%，預期信用風險損失為 10,000 元，試問其隱含違約率為多少？",
+      "options": [
+        "2%",
+        "4%",
+        "6%",
+        "8%"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q1-futures-risk-29",
+      "sessionId": "futures-109Q1",
+      "year": 109,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 29,
+      "stem": "若普通型的信用違約交換(Credit Default Swap, CDS)的價差(Spread)為 120 個基準點，違約回復率為 20%，則二元型信用違約交換價差(Binary CDS Spread)應為幾個基準點？",
+      "options": [
+        "24",
+        "96",
+        "150",
+        "600"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q3-futures-risk-04",
+      "sessionId": "futures-109Q3",
+      "year": 109,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 4,
+      "stem": "若普通型的信用違約交換(Credit Default Swap, CDS)的價差(Spread)為 124 個基準點，違約回復率為 30%，則二元型信用違約交換價差(Binary CDS Spread)應為幾個基準點？",
+      "options": [
+        "37",
+        "135",
+        "177",
+        "204"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q3-futures-risk-10",
+      "sessionId": "futures-109Q3",
+      "year": 109,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 10,
+      "stem": "在 KMV 信用模型架構之下，若一公司資產為 300 萬，負債為 210 萬，資產標準差為 30 萬，則其違約標準差距離為：",
+      "options": [
+        "1 個標準差",
+        "2 個標準差",
+        "3 個標準差",
+        "條件不足，無法計算"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q3-futures-risk-12",
+      "sessionId": "futures-109Q3",
+      "year": 109,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 12,
+      "stem": "下列何項信用風險的衡量模型係建立在信用風險與企業資本結構的關係上？",
+      "options": [
+        "CreditMetrics 法",
+        "CreditRisk+法",
+        "CreditPortfolio View 法",
+        "KMV 法"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q3-futures-risk-13",
+      "sessionId": "futures-109Q3",
+      "year": 109,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 13,
+      "stem": "假設一個信評 BB 級之五年期公司債，價值 600 萬。違約回復率為 80%，預期信用風險損失為 15,000， 試問其隱含違約率為多少？",
+      "options": [
+        "1.25%",
+        "2%",
+        "4%",
+        "5%"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q4-futures-risk-26",
+      "sessionId": "futures-109Q4",
+      "year": 109,
+      "session": 4,
+      "subject": "futures-risk",
+      "number": 26,
+      "stem": "以下何者可用於評估信用風險的指標?",
+      "options": [
+        "X-score",
+        "Y-score",
+        "Z-score",
+        "以上皆是"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q4-futures-risk-27",
+      "sessionId": "futures-109Q4",
+      "year": 109,
+      "session": 4,
+      "subject": "futures-risk",
+      "number": 27,
+      "stem": "巴賽爾協定定義了短期(一個月)流動性風險(Liquidity Risk)指標為：",
+      "options": [
+        "Liquidity Coverage Ratio",
+        "Net Stable Funding Ratio",
+        "Leverage Ratio",
+        "Duration Ratio"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q4-futures-risk-28",
+      "sessionId": "futures-109Q4",
+      "year": 109,
+      "session": 4,
+      "subject": "futures-risk",
+      "number": 28,
+      "stem": "流動性風險一般包括 Liquidity Trading Risk 和以下何者?",
+      "options": [
+        "Liquidity Funding Risk",
+        "Liquidity Solvency Risk",
+        "Liquidity Credit Risk",
+        "Liquidity Market Risk"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q4-futures-risk-31",
+      "sessionId": "futures-109Q4",
+      "year": 109,
+      "session": 4,
+      "subject": "futures-risk",
+      "number": 31,
+      "stem": "去識別化的應用，主要目的在於：",
+      "options": [
+        "降低個資外洩風險",
+        "降低市場風險",
+        "降低資訊傳送成本",
+        "降低流動性風險"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q2-futures-risk-29",
+      "sessionId": "futures-110Q2",
+      "year": 110,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 29,
+      "stem": "一個複雜金融工具依據模型的理論價值，和其市場交易價格之間出現顯著差異的風險，稱爲：",
+      "options": [
+        "流動性風險",
+        "動態風險",
+        "模型風險",
+        "按市價計價風險"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q2-futures-risk-35",
+      "sessionId": "futures-110Q2",
+      "year": 110,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 35,
+      "stem": "「以人為本的可信任 AI」是為了回應 AI 預測可能造成某些特定風險的誤判風險，具體作法包括：",
+      "options": [
+        "謹慎開發或使用 AI 這類強大的工具以避免偏誤",
+        "將風險就使用場合、可能造成的損害，以及損害發生的機率等做分級",
+        "聚焦高度風險的監理，例如信用風險等，以避免過度監管",
+        "以上皆是"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q3-futures-risk-09",
+      "sessionId": "futures-110Q3",
+      "year": 110,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 9,
+      "stem": "若普通型的信用違約交換(Credit Default Swap, CDS)的價差(Spread)為 128 個基準點，違約回復率為 20%，則二元型信用違約交換價差(Binary CDS Spread)應為幾個基準點？",
+      "options": [
+        "102",
+        "160",
+        "204",
+        "288"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q3-futures-risk-21",
+      "sessionId": "futures-110Q3",
+      "year": 110,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 21,
+      "stem": "在 KMV 信用模型架構之下，若一公司資產為 250 萬，負債為 200 萬，資產標準差為 50 萬，則其違約標準差距離為：",
+      "options": [
+        "1 個標準差",
+        "2 個標準差",
+        "3 個標準差",
+        "條件不足，無法計算"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q3-futures-risk-23",
+      "sessionId": "futures-110Q3",
+      "year": 110,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 23,
+      "stem": "下列何項信用風險的衡量模型係建立在信用風險與企業資本結構的關係上？",
+      "options": [
+        "KMV 法",
+        "CreditMeasurement 法",
+        "CreditMetrics 法",
+        "CreditRisk+法"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q3-futures-risk-24",
+      "sessionId": "futures-110Q3",
+      "year": 110,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 24,
+      "stem": "假設一個信評 BB 級之五年期公司債，價值 400 萬。違約回復率為 75%，預期信用風險損失為 20,000，試問其隱含違約率為多少？",
+      "options": [
+        "1.25%",
+        "2%",
+        "4%",
+        "5%"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q1-futures-risk-03",
+      "sessionId": "futures-111Q1",
+      "year": 111,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 3,
+      "stem": "財務模型常使用常態分配 (Normal Distribution) 描述股價報酬率，請問下列何者是常態分配最大的模型風險來源？",
+      "options": [
+        "高估股價大漲機率",
+        "低估股價大漲機率",
+        "高估股價大跌機率",
+        "低估股價大跌機率"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q2-futures-risk-12",
+      "sessionId": "futures-111Q2",
+      "year": 111,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 12,
+      "stem": "根據即時報價資訊進行定價模型校準(pricing model calibration)後，模型的理論價格仍和其市場交易價格之間出現顯著差異，此風險多肇因於：",
+      "options": [
+        "流動性風險",
+        "動態風險",
+        "模型風險",
+        "按市價計價風險"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q2-futures-risk-13",
+      "sessionId": "futures-111Q2",
+      "year": 111,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 13,
+      "stem": "由 Covid-19 所產生的金融風險不包括以下哪項？",
+      "options": [
+        "市場風險",
+        "波動率風險",
+        "流動性風險",
+        "道德風險"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q2-futures-risk-25",
+      "sessionId": "futures-111Q2",
+      "year": 111,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 25,
+      "stem": "哪種傳統的投資政策最適合低風險趨避、低流動性需求，以及長期的投資者？",
+      "options": [
+        "平衡的政策(Balanced policy)",
+        "純增長政策(Pure Growth policy)",
+        "純收入政策(Pure Income policy)",
+        "總報酬政策(Total return policy)"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-risk-12",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 12,
+      "stem": "關於信用評分卡之預測能力，下列何種驗證模型比較不能夠有效評估？",
+      "options": [
+        "吉尼(Gino)係數",
+        "K-S (Kolmogrov-Smirnov)值",
+        "ROC 曲線上的面積（AUC)",
+        "母體穩定度指標商品（PSI）"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-risk-18",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 18,
+      "stem": "信用衍生性金融商品中，單一名字信用違約交換商品(Single Name Credit Default Swap)，下列何者為影響其定價的因子？ I. 回收率、II. 流動性、III. 信用價差、IV. 融資成本、V. 交易對手風險",
+      "options": [
+        "I、II、III",
+        "I、II、IV、V",
+        "II、III、IV",
+        "II、III、IV、V"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-risk-20",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 20,
+      "stem": "有關總報酬交換(Total Return Swap，TRS)商品之敍述，下列何者為 TRS 交易的風險？ I. 投資風險、II. 流動性風險、III. 利率風險、IV. 信評風險、V. 交易對手風險",
+      "options": [
+        "I、II、III",
+        "II、IV、V",
+        "I、II、III、V",
+        "II、III、IV、V"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-risk-28",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 28,
+      "stem": "根據 2003 年 ISDA 對於信用衍生性商品的定義，將信用事件分為六大項，下列何者為 2022 年 6 月俄羅斯發生的信用事件？ I、破產(Bankruptcy) II、未能付款(Failure to Pay) III、債務加速到期(Obligation Acceleration) IV、債務違約(Obligation Default) V、拒付/延期償付(Repudiation/Moratorium) VI、債務重整(Restructuring)",
+      "options": [
+        "II",
+        "III",
+        "IV",
+        "V"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-risk-02",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 2,
+      "stem": "投資組合可以分散風險，下列那一種風險是投資組合無法分散的風險？",
+      "options": [
+        "公司特有風險",
+        "非系統風險",
+        "總體經濟風險",
+        "可分散風險"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-risk-26",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 26,
+      "stem": "BASEL II 要求銀行利用內部評等法估計信用風險權重之前，銀行必須自行估計？",
+      "options": [
+        "違約機率",
+        "違約損失率",
+        "違約暴險額",
+        "以上皆是"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-risk-29",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 29,
+      "stem": "霸菱銀行事件主要是除了市場風險以外何項風險管理不當導致的結果？",
+      "options": [
+        "信用風險",
+        "操作風險",
+        "槓桿風險",
+        "外匯風險"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-risk-31",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 31,
+      "stem": "下列哪一事件不屬於信用風險事件？",
+      "options": [
+        "LTCM 事件",
+        "AIG 次級房貸事件",
+        "大和銀行事件",
+        "以上皆非"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q1-futures-risk-32",
+      "sessionId": "futures-112Q1",
+      "year": 112,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 32,
+      "stem": "下列哪一種測試方法是在檢驗金融機構市場風險模型的準確性？",
+      "options": [
+        "模擬分析法",
+        "情境分析法",
+        "回溯測試法",
+        "槓桿操作法"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q2-futures-risk-11",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 11,
+      "stem": "信用利率與何者成反比？",
+      "options": [
+        "信用等級",
+        "年期",
+        "違約機率",
+        "選項(A)(B)(C)皆非"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q2-futures-risk-12",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 12,
+      "stem": "在衡量信用損失期望值時，應該考慮什麼因素？",
+      "options": [
+        "信用曝險金額",
+        "信用曝險的回收率",
+        "違約機率",
+        "選項(A)(B)(C)皆是"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q2-futures-risk-13",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 13,
+      "stem": "一個風險性資產的市場交易價格，與買賣價差(bid-ask spread)相關的風險是：",
+      "options": [
+        "流動性風險",
+        "動態風險",
+        "模型風險",
+        "按市價計價風險"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q2-futures-risk-15",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 15,
+      "stem": "下列何者不屬於作業風險的範圍？",
+      "options": [
+        "資安風險",
+        "銀行行員舞弊風險",
+        "法律風險",
+        "流動性風險"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q2-futures-risk-17",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 17,
+      "stem": "交易對手風險與以下何種風險密切相關？",
+      "options": [
+        "投資組合風險",
+        "信用風險",
+        "稅務風險",
+        "交易風險"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q2-futures-risk-35",
+      "sessionId": "futures-112Q2",
+      "year": 112,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 35,
+      "stem": "「以人為本的可信任 AI」是為了回應 AI 預測可能造成某些特定的風險的誤判風險，具體作法包括：",
+      "options": [
+        "謹慎開發或使用 AI 這類強大的工具以避免偏誤",
+        "將風險就使用場合、可能造成的損害，以及損害發生的機率等做分級",
+        "聚焦高度風險的監理，例如信用風險等，以避免過度監管",
+        "以上皆是"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q3-futures-risk-01",
+      "sessionId": "futures-112Q3",
+      "year": 112,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 1,
+      "stem": "若比較市場風險與信用風險的主要差異，下列敘述何者有誤？",
+      "options": [
+        "信用風險的風險調整期間相對較長",
+        "公司債的價格變動有一部分歸咎於市場風險",
+        "市場風險比較不會引起法律糾紛，而信用風險的法律議題很重要",
+        "市場風險報酬分配為左偏分配，而信用風險報酬分配近似常態分配"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q3-futures-risk-03",
+      "sessionId": "futures-112Q3",
+      "year": 112,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 3,
+      "stem": "假設一個信評 BB 級之五年期公司債，價值 100 萬元。違約回復率為 50%，預期信用風險損失為 20,000 元，試問其隱含違約率為多少？",
+      "options": [
+        "2%",
+        "4%",
+        "6%",
+        "8%"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q3-futures-risk-07",
+      "sessionId": "futures-112Q3",
+      "year": 112,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 7,
+      "stem": "下列關於流動性風險（Liquidity risk）何者為真？甲.包括資產流動性風險（Asset liquidity risk）； 乙.包括籌資流動性風險（Funding liquidity risk）；丙.籌資流動性風險可藉由分散化的方式來管理；丁.高度流動性的資產可由緊密性（Tightness）、深度（Depth）及彈性（Resiliency）等特性來描述",
+      "options": [
+        "甲、乙、丙、丁",
+        "甲、乙、丙",
+        "甲、乙、丁",
+        "甲、乙"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q1-futures-risk-11",
+      "sessionId": "futures-113Q1",
+      "year": 113,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 11,
+      "stem": "下列哪個選項屬於市場風險？",
+      "options": [
+        "與未能正確記錄交易相關的風險",
+        "自營商市場率輸給其他競爭自營商的風險",
+        "與利率和匯率等因素變動相關的風險",
+        "政府宣佈非法交易的風險"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q1-futures-risk-24",
+      "sessionId": "futures-113Q1",
+      "year": 113,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 24,
+      "stem": "哪一種風險來源相較之下最難被認定？",
+      "options": [
+        "市場風險",
+        "利率風險",
+        "信用風險",
+        "作業風險"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q1-futures-risk-28",
+      "sessionId": "futures-113Q1",
+      "year": 113,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 28,
+      "stem": "模型風險是指，在風險管理過程中：",
+      "options": [
+        "使用不當的模型所招致的損失",
+        "對正確的模型執行不當所發生的損失",
+        "情境改變而使原本有效的模型失去精準",
+        "選項(A)(B)(C)皆是"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q2-futures-risk-13",
+      "sessionId": "futures-113Q2",
+      "year": 113,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 13,
+      "stem": "若普通型的信用違約交換(Credit Default Swap, CDS)的價差(Spread)為 120 個基準點，違約回復率為 20%，則二元型信用違約交換價差(Binary CDS Spread)應為幾個基準點？",
+      "options": [
+        "24",
+        "96",
+        "150",
+        "600"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q2-futures-risk-30",
+      "sessionId": "futures-113Q2",
+      "year": 113,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 30,
+      "stem": "在 KMV 信用模型架構之下，若一公司資產為 300 萬，負債為 250 萬，資產標準差為 50 萬， 則其違約標準差距離為：",
+      "options": [
+        "1 個標準差",
+        "2 個標準差",
+        "3 個標準差",
+        "條件不足，無法計算"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q2-futures-risk-32",
+      "sessionId": "futures-113Q2",
+      "year": 113,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 32,
+      "stem": "下列何項信用風險的衡量模型係建立在信用風險與企業資本結構的關係上？",
+      "options": [
+        "KMV 法",
+        "CreditMetrics 法",
+        "CreditRisk+法",
+        "CreditPortfolio View 法"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q2-futures-risk-33",
+      "sessionId": "futures-113Q2",
+      "year": 113,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 33,
+      "stem": "假設一個信評 BB 級之五年期公司債，價值 50 萬。違約回復率為 75%，預期信用風險損失為 10,000，試問其隱含違約率為多少？",
+      "options": [
+        "2%",
+        "4%",
+        "6%",
+        "8%"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q3-futures-risk-27",
+      "sessionId": "futures-113Q3",
+      "year": 113,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 27,
+      "stem": "從信用模型發展過程來看，下列何者假設利率為常數？",
+      "options": [
+        "傑洛模型(Jarrow model)",
+        "縮減式模型(reduced model)",
+        "莫頓模型(Morton model)",
+        "結構式模型(Structural models)"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q3-futures-risk-28",
+      "sessionId": "futures-113Q3",
+      "year": 113,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 28,
+      "stem": "在信評機構 S&P 標準普爾公司信用評等分級中，下列何者被歸類為投機等級？",
+      "options": [
+        "A-",
+        "BBB+",
+        "BBB-",
+        "BB+"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-risk-11",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 11,
+      "stem": "下列對公司債信用評等的敘述何者是正確的？",
+      "options": [
+        "信用評等越高的公司債，信用風險越高",
+        "投資等級的公司債一般流動性比非投資等級的公司債高",
+        "非投資等級的公司債風險較投資等級的公司債高",
+        "信用風險越高的公司債價格比信用風險低的公司債要高"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-risk-12",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 12,
+      "stem": "下列何項目是屬於信用風險分析中的主權風險？",
+      "options": [
+        "社會結構與歷史",
+        "公共與民間政策",
+        "經濟預測",
+        "選項(A)(B)(C)皆是"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-risk-28",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 28,
+      "stem": "下列哪一項是屬於管理市場風險的方式？",
+      "options": [
+        "交易限制",
+        "停損限制",
+        "缺口限制",
+        "選項(A)(B)(C)皆是"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-risk-35",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 35,
+      "stem": "下列哪一項不是傳統的信用風險管理方法？",
+      "options": [
+        "授信審核",
+        "放款避免集中特定產業",
+        "證券化",
+        "分散授信地區多角化"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q2-futures-risk-14",
+      "sessionId": "futures-114Q2",
+      "year": 114,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 14,
+      "stem": "下列何者選項最適合用以管理模型風險？",
+      "options": [
+        "對風險模型進行模型驗證(Model Validation)與回溯測試",
+        "每月重新設定投資組合資產配置",
+        "運用模型讓其在訓練資料(Training Data)上的預測誤差越小越好",
+        "在模型失效時，以技術指標進行修正操作"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q3-futures-risk-09",
+      "sessionId": "futures-114Q3",
+      "year": 114,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 9,
+      "stem": "下列何者不是使用歷史模擬法估算市場風險曝險值的優點?",
+      "options": [
+        "不需假設變數為常態分配",
+        "不需使用變異/共變異矩陣",
+        "容易計算",
+        "假設未來的情況會與過去的歷史狀況相同"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q3-futures-risk-15",
+      "sessionId": "futures-114Q3",
+      "year": 114,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 15,
+      "stem": "自我融資投資組合的價格改變，主要是由於哪種風險？",
+      "options": [
+        "市場風險",
+        "波動率風險",
+        "流動性風險",
+        "交易對手風險"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q3-futures-risk-22",
+      "sessionId": "futures-114Q3",
+      "year": 114,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 22,
+      "stem": "造成 2008 年金融海嘯的風險包括：",
+      "options": [
+        "模型風險",
+        "流動性風險",
+        "體系(systemic) 風險",
+        "以上皆是"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q3-futures-risk-29",
+      "sessionId": "futures-114Q3",
+      "year": 114,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 29,
+      "stem": "期交所實施動態價格穩定機制，以防範哪些風險？",
+      "options": [
+        "作業風險如錯誤下單、胖手指",
+        "盤中委託簿流動性瞬間失衡",
+        "盤中價格異常波動",
+        "以上皆是"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q1-futures-risk-03",
+      "sessionId": "futures-115Q1",
+      "year": 115,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 3,
+      "stem": "投資人於進行 ADR(American Depositary Receipts)等海外存託憑證時，下列何者不是應注意的投資風險？",
+      "options": [
+        "流動性風險",
+        "折溢價風險",
+        "匯兌風險",
+        "稅務風險"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q1-futures-risk-19",
+      "sessionId": "futures-115Q1",
+      "year": 115,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 19,
+      "stem": "在影響結構型商品價格因素中，下列何者是間接影響因子？",
+      "options": [
+        "產品天期",
+        "標的相關性",
+        "標的波動率",
+        "發行機構信用風險"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q2-futures-risk-01",
+      "sessionId": "futures-115Q2",
+      "year": 115,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 1,
+      "stem": "某出口商持有 100 萬美元應收帳款。若新臺幣兌美元於一週內升值 8%，導致該筆應收帳款折算為新臺幣後金額減少。上述情況主要屬於何種風險？",
+      "options": [
+        "市場風險",
+        "信用風險",
+        "基差風險",
+        "流動性風險"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q2-futures-risk-02",
+      "sessionId": "futures-115Q2",
+      "year": 115,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 2,
+      "stem": "某銀行採用 AI 模型評估企業授信，因訓練資料存在偏誤，導致模型長期低估特定產業的違約機率，進而增加放款損失。上述案例的根本原因最主要反映何種風險？",
+      "options": [
+        "信用風險",
+        "模型風險",
+        "利率風險",
+        "營運風險"
+      ],
+      "answer": [
+        "B",
+        "D"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q2-futures-risk-03",
+      "sessionId": "futures-115Q2",
+      "year": 115,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 3,
+      "stem": "某銀行導入生成式 AI 協助客服回答問題，但因缺乏人工覆核機制，AI 持續向客戶提供錯誤的金融商品建議，導致大量客訴及主管機關要求改善。上述案例最主要屬於何種風險？",
+      "options": [
+        "系統風險",
+        "模型風險",
+        "營運風險",
+        "基差風險"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q2-futures-risk-04",
+      "sessionId": "futures-115Q2",
+      "year": 115,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 4,
+      "stem": "某金融機構因內部作業疏失，未依規定辦理 KYC 與商品適合度審查，遭金管會裁罰並命令限期改善。上述案例最主要反映何種風險？",
+      "options": [
+        "市場風險",
+        "信用風險",
+        "營運風險",
+        "基差風險"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q2-futures-risk-14",
+      "sessionId": "futures-115Q2",
+      "year": 115,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 14,
+      "stem": "某銀行建立信用風險評估模型，研究人員持續增加解釋變數並反覆調整模型參數，使模型在歷史資料上的預測能力極佳，但在新資料上的預測能力明顯下降。上述情況最可能反映何種問題？",
+      "options": [
+        "過度配適(Overfitting)",
+        "資料錯誤(Data Error)",
+        "前視偏誤(Look-ahead Bias)",
+        "倖存者偏誤(Survivorship Bias)"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

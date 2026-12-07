@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-risk-04"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,260 @@ window.CHAPTER_DATA["futures-risk-04"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-111Q3-futures-risk-29",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 29,
+      "stem": "根據金融監督管理委員會研訂 「 銀行自有資本與風險性資產計算方法說明及表格 」 發佈版資料， 有關回顧測試之要求，在過去 250 天的回顧測試中，若投資組合真實損失超過風險值的次數落在紅區，則其乘數因子應為多少？",
+      "options": [
+        "0.40",
+        "0.65",
+        "0.85",
+        "1.00"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-04",
+      "sourceIds": [
+        "futures-risk-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q3-futures-risk-23",
+      "sessionId": "futures-112Q3",
+      "year": 112,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 23,
+      "stem": "何種方法比較估算 VaR 值與實際損益的穿透率，來評估 VaR 模型的正確性：",
+      "options": [
+        "情境分析",
+        "敏感度分析",
+        "回顧測試",
+        "壓力測試"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-04",
+      "sourceIds": [
+        "futures-risk-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q3-futures-risk-32",
+      "sessionId": "futures-113Q3",
+      "year": 113,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 32,
+      "stem": "在過去 250 天的回顧測試中，若投資組合真實損失超過風險值的次數為 10 個時，屬於什麼燈號區段？",
+      "options": [
+        "綠燈",
+        "黃燈",
+        "紅燈",
+        "紅黃燈"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-04",
+      "sourceIds": [
+        "futures-risk-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-risk-14",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 14,
+      "stem": "下列風險值估算模型的回顧測試的敘述哪一項是正確的？",
+      "options": [
+        "檢視過去用這個方法評估風險值的準確度有多高",
+        "回顧測試比較一段期間估計風險值與實際值之差異",
+        "回顧測試是確認模型估計結果是否符合最初信賴水準的設定",
+        "選項(A)(B)(C)皆是"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-04",
+      "sourceIds": [
+        "futures-risk-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-risk-15",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 15,
+      "stem": "下列對巴賽爾協定對回顧測試的規範哪一項是正確的？",
+      "options": [
+        "回顧測試的穿透次數越多，表示模型越穩定",
+        "回顧測試穿透次數越多乘數(K)也越高，需要提列的資本準備也相對提高",
+        "回顧測試中可容許的穿透次數和信用水準有關，信賴水準越高，可容許穿透次數也越多",
+        "選項(A)(B)(C)皆是"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-04",
+      "sourceIds": [
+        "futures-risk-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q1-futures-risk-31",
+      "sessionId": "futures-114Q1",
+      "year": 114,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 31,
+      "stem": "風險值估算在做回顧測試時，穿透次數超過金管會規定上限是屬於？",
+      "options": [
+        "市場風險",
+        "模型風險",
+        "系統風險",
+        "營運風險"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-04",
+      "sourceIds": [
+        "futures-risk-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q1-futures-risk-34",
+      "sessionId": "futures-115Q1",
+      "year": 115,
+      "session": 1,
+      "subject": "futures-risk",
+      "number": 34,
+      "stem": "在過去 250 天的回顧測試中，若投資組合真實損失超過風險值的次數為 3 個時，需增加乘數因子 （Multiplication Factor）為多少？",
+      "options": [
+        "0",
+        "0.4",
+        "0.65",
+        "1"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-04",
+      "sourceIds": [
+        "futures-risk-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q2-futures-risk-15",
+      "sessionId": "futures-115Q2",
+      "year": 115,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 15,
+      "stem": "關於回顧測試與壓力測試，下列敘述何者最正確？",
+      "options": [
+        "前者主要利用極端市場情境評估投資組合損失；後者則比較 VaR 與實際損益",
+        "前者主要檢驗風險模型預測能力；後者則評估極端市場情境下之潛在損失",
+        "兩者皆以歷史平均損失作為主要分析依據，透過各種隨機模型進行模擬",
+        "兩者皆以歷史平均損失加上主觀判斷作為主要分析依據"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-04",
+      "sourceIds": [
+        "futures-risk-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q2-futures-risk-33",
+      "sessionId": "futures-115Q2",
+      "year": 115,
+      "session": 2,
+      "subject": "futures-risk",
+      "number": 33,
+      "stem": "某銀行以 99%信賴水準建立一日 VaR 模型。最近一年(250 個交易日)共有 12 天實際損失超過 VaR。根據回顧測試的觀念，下列何者最可能正確？",
+      "options": [
+        "VaR 模型高估市場風險，保證金可能過高",
+        "VaR 模型低估市場風險，應重新檢討模型假設",
+        "VaR 模型符合預期，12 次穿透屬正常現象",
+        "無法根據穿透次數判斷模型是否適當"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-04",
+      "sourceIds": [
+        "futures-risk-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-04",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-derivatives-03"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,568 @@ window.CHAPTER_DATA["futures-derivatives-03"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-105Q1-futures-derivatives-09",
+      "sessionId": "futures-105Q1",
+      "year": 105,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 9,
+      "stem": "下列何者無法由一個二項樹(a single binomial tree)計算得出？",
+      "options": [
+        "delta",
+        "gamma",
+        "theta",
+        "vega"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q1-futures-derivatives-19",
+      "sessionId": "futures-105Q1",
+      "year": 105,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 19,
+      "stem": "利用兩個Cox, Ross, and Rubinstein(1979)的二項樹(binomial tree)模型分別來評價相同到期日但標的資產不同的選擇權，假設兩個二項樹的期數(number of time steps)相同，第一個標的資產的波動度為25%且股利率為2%，第二個標的資產的波動度為25%且不發放股利，則下列敘述何者正確？",
+      "options": [
+        "兩個二項樹的參數 p(上漲機率)和 u(上漲幅度)都相同",
+        "兩個二項樹的參數 p 和 u 都不同",
+        "兩個二項樹的參數 p 相同但 u 不同",
+        "兩個二項樹的參數 p 不同但 u 相同"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q3-futures-derivatives-05",
+      "sessionId": "futures-105Q3",
+      "year": 105,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 5,
+      "stem": "對一個價內的二項式選擇權而言，當評估期間的二元樹之階段數(steps)增加對價格可能影響應該為：",
+      "options": [
+        "下降",
+        "上升",
+        "不變",
+        "無法決定"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q3-futures-derivatives-11",
+      "sessionId": "futures-105Q3",
+      "year": 105,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 11,
+      "stem": "一個會重新連結三期利率二元樹，在三期結束後會有四種可能的利率水準。若利率樹無法重新連結，則一個三期的利率二元樹在結束時會有幾種可能的利率水準？",
+      "options": [
+        "6",
+        "8",
+        "10",
+        "無數多個"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-105Q3-futures-derivatives-19",
+      "sessionId": "futures-105Q3",
+      "year": 105,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 19,
+      "stem": "就選擇權的評價而言，當股價遵循一個幾何布朗運動時，也就表示股價服從下列哪種機率分配?",
+      "options": [
+        "Binomial",
+        "Latin hypercube",
+        "Lognormal",
+        "Normal"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-106Q1-futures-derivatives-03",
+      "sessionId": "futures-106Q1",
+      "year": 106,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 3,
+      "stem": "請問如何運用二項樹(Binomial Tree)方法評價美式選擇權？",
+      "options": [
+        "針對每一節點之價值，皆以提前履約(Early Exercise)之價值進行計算",
+        "針對每一節點，檢查是否為價內且提前履約(Early Exercise)為最佳方式",
+        "於第一節點中累加選擇權提前履約(Early Exercise)的總價格影響",
+        "增加二項樹結構中的時間步階數目"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q3-futures-derivatives-29",
+      "sessionId": "futures-107Q3",
+      "year": 107,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 29,
+      "stem": "股價目前為$50，而股價每月可能上漲 10%或下跌 5%，目前的每月利率為 1%。計算一個兩個月後到期、執行價格為$50 的歐式買權的權利金價格是多少? (use the two-stage binomial method)",
+      "options": [
+        "$5.10",
+        "$2.71",
+        "$4.78",
+        "$3.62"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q4-futures-derivatives-06",
+      "sessionId": "futures-107Q4",
+      "year": 107,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 6,
+      "stem": "利用兩個 Cox, Ross, and Rubinstein(1979)的二項樹(Binomial Tree)模型分別來評價相同到期日但標的資產不同的選擇權，假設兩個二項樹的期數(Number of Time Steps)相同，第一個標的資產的波動度為 20%且股利率為 2%，第二個標的資產的波動度為 20%且不發放股利，則下列敘述何者正確？",
+      "options": [
+        "兩個二項樹的參數 p (上漲機率)相同但 u (上漲幅度)不同",
+        "兩個二項樹的參數 p 不同但 u 相同",
+        "兩個二項樹的參數 p 和 u 都相同",
+        "兩個二項樹的參數 p 和 u 都不同"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-107Q4-futures-derivatives-07",
+      "sessionId": "futures-107Q4",
+      "year": 107,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 7,
+      "stem": "就選擇權的評價而言，當股價遵循一個幾何布朗運動時，也就表示股價服從下列哪種機率分配？",
+      "options": [
+        "Binomial Normal",
+        "Normal",
+        "Lognormal",
+        "Latin Hypercube"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q4-futures-derivatives-01",
+      "sessionId": "futures-109Q4",
+      "year": 109,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 1,
+      "stem": "就選擇權的評價而言，當股價過程服從幾何布朗運動時，也就表示股價的報酬率服從下列哪種機率分配？",
+      "options": [
+        "Normal Distribution",
+        "Lognormal Distribution",
+        "Binomial Normal Distribution",
+        "Generalized Error Distribution"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-109Q4-futures-derivatives-15",
+      "sessionId": "futures-109Q4",
+      "year": 109,
+      "session": 4,
+      "subject": "futures-derivatives",
+      "number": 15,
+      "stem": "於 Cox-Ross-Rubinstein 之二元樹模型中，向下移動的比率(the proportional down-movement)， d，其定義公式應為下列何項？(假設σ為標的資產報酬率波動度，∆t 為時間變化量)",
+      "options": [
+        "d = e−σ√∆t",
+        "d = e−σ∆t",
+        "d = eσ√∆t",
+        "d = eσ∆t"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-110Q1-futures-derivatives-20",
+      "sessionId": "futures-110Q1",
+      "year": 110,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 20,
+      "stem": "為了使股價的多期二項式模型 (multiple binomial model) 具有重合樹 (recombining tree)，下列哪個條件是必要的？",
+      "options": [
+        "一個時期股價的上昇與下行運動的機率應該等於另一個時期股價的上昇與下行運動的機率",
+        "一個時期股價的上昇與下行運動應該等於另一個時期股價的上昇與下行運動",
+        "上昇與下行運動應該彼此相反",
+        "每個時期的期權的上昇運動應等於下行運動"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q1-futures-derivatives-18",
+      "sessionId": "futures-111Q1",
+      "year": 111,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 18,
+      "stem": "以下哪種金融計算的演算法適合高維度資產的情形？",
+      "options": [
+        "數值偏微分方程",
+        "蒙地卡羅模擬",
+        "傅立葉轉換",
+        "二元樹"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-111Q3-futures-derivatives-25",
+      "sessionId": "futures-111Q3",
+      "year": 111,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 25,
+      "stem": "於 Cox-Ross-Rubinstein 之 CRR 二元樹模型中，向上移動的比率(the proportional up- movement)u，其定義公式應為下列何項？(假設σ為價格波動度，∆t 為時間變化量)",
+      "options": [
+        "u = e σ√∆t",
+        "u = e −σ∆t",
+        "u = e −σ√∆t",
+        "u = e σ∆t"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q1-futures-derivatives-14",
+      "sessionId": "futures-113Q1",
+      "year": 113,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 14,
+      "stem": "以下哪種金融計算的演算法最適合評價同時考量甲股票、乙股票與利率等變化的情形？",
+      "options": [
+        "四元樹",
+        "蒙地卡羅模擬",
+        "傅立葉轉換",
+        "二元樹"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-113Q1-futures-derivatives-26",
+      "sessionId": "futures-113Q1",
+      "year": 113,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 26,
+      "stem": "於 Cox-Ross-Rubinstein 之二元樹模型中，向下移動比率(the proportional down-movement)， d，其定義公式應為下列何項？(假設 r 為無風險利率，σ為價格波動度，∆t 為時間變化量)",
+      "options": [
+        "d = e −σ√Δt",
+        "d = e r√Δt",
+        "d = e σΔt",
+        "d = e σ√Δt"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-114Q3-futures-derivatives-15",
+      "sessionId": "futures-114Q3",
+      "year": 114,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 15,
+      "stem": "就選擇權的評價而言，當股價遵循一個幾何布朗運動時，也就表示股價服從下列哪種機率分配?",
+      "options": [
+        "Normal",
+        "Lognormal",
+        "Binomial",
+        "Poisson"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q1-futures-derivatives-26",
+      "sessionId": "futures-115Q1",
+      "year": 115,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 26,
+      "stem": "乙公司股票市價為$95，預期在 6 個月後發放每股 2 元的現金股利及每股 3 元的股票股利，乙公司股票 6 個月後的市價可能上漲 10%或下跌 10%，以一階段二項式(binomial)公式計算乙公司 6 個月後到期履約價$98 的選擇買權價格？(無風險利率為 5%)",
+      "options": [
+        "$2.65",
+        "$1.98",
+        "$3.88",
+        "$4.25"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q1-futures-derivatives-27",
+      "sessionId": "futures-115Q1",
+      "year": 115,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 27,
+      "stem": "在運用二項式(binomial)公式計算選擇權價格時，股票的預期報酬率為？",
+      "options": [
+        "零",
+        "股票市場要求報酬率",
+        "無風險利率",
+        "公司的債券殖利率"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q2-futures-derivatives-25",
+      "sessionId": "futures-115Q2",
+      "year": 115,
+      "session": 2,
+      "subject": "futures-derivatives",
+      "number": 25,
+      "stem": "量子計算的金融應用越來越多，它的計算原理與以下哪種金融計算的演算法最為相近？",
+      "options": [
+        "數值偏微分方程",
+        "蒙地卡羅模擬",
+        "二元樹",
+        "選項(A)(B)(C)皆可"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {

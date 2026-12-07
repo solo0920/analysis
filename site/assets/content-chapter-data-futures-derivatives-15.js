@@ -25,12 +25,15 @@ window.CHAPTER_DATA["futures-derivatives-15"] = {
     "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
     "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
-    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨題目目前未提供逐選項解析，複習頁以官方答案與題目原文為主。",
+    "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
       "law",
       "investment",
       "accounting",
-      "macro"
+      "macro",
+      "futures-law",
+      "futures-risk",
+      "futures-derivatives"
     ]
   },
   "subjects": [
@@ -1223,7 +1226,64 @@ window.CHAPTER_DATA["futures-derivatives-15"] = {
       "sourceName": "證基會官方試題與解答"
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-111Q1-futures-derivatives-10",
+      "sessionId": "futures-111Q1",
+      "year": 111,
+      "session": 1,
+      "subject": "futures-derivatives",
+      "number": 10,
+      "stem": "一個複雜金融工具依據模型的理論價值，和其市場交易價格之間出現顯著差異的風險，稱爲：",
+      "options": [
+        "流動性風險",
+        "動態風險",
+        "模型風險",
+        "按市價計價風險"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-15",
+      "sourceIds": [
+        "futures-derivatives-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-112Q3-futures-derivatives-28",
+      "sessionId": "futures-112Q3",
+      "year": 112,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 28,
+      "stem": "一個複雜金融工具依據模型的理論價值，和其市場交易價格之間出現顯著差異的風險，稱爲：",
+      "options": [
+        "作業風險",
+        "流動性風險",
+        "按市價計價風險",
+        "模型風險"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-15",
+      "sourceIds": [
+        "futures-derivatives-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-15",
+          "sectionIndex": 1
+        }
+      ]
+    }
+  ]
 },
   written: {
   "meta": {
