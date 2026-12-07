@@ -413,6 +413,7 @@ function footerHtml(depth, subjectBase) {
     '      <a href="' + staticHref(depth, "chapters") + '">章節索引</a>',
     '      <a href="' + staticHref(depth, "past-exams") + '">考古題</a>',
     '      <a href="' + staticHref(depth, "exam-forecast") + '">考前猜題</a>',
+    '      <a href="' + rootHref(depth, "#/sources") + '">資料來源</a>',
     "    </nav>",
     '    <p class="landing-footer-copy">© 2026 分析師備考站 · 靜態網站，無追蹤、無廣告。內容僅供考試複習，不代表官方認證。</p>',
     "  </div>",
