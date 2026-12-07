@@ -2340,7 +2340,7 @@ forecastAnswerIds.forEach(function (id) {
   check(allForecastIds.has(id), "考前猜題解答指向不存在的部分：" + id);
 });
 const forecastFormulas = forecast.formulas || {};
-const expectedFormulaCounts = { macro: 12, investment: 21, accounting: 5, law: 0 };
+const expectedFormulaCounts = { macro: 12, investment: 22, accounting: 5, law: 0 };
 let forecastFormulaCount = 0;
 forecastSubjectIds.forEach(function (group) {
   const list = Array.isArray(forecastFormulas[group]) ? forecastFormulas[group] : [];
@@ -2352,7 +2352,7 @@ forecastSubjectIds.forEach(function (group) {
     checkRenderedMath("\\(" + formula.latex + "\\)", "考前猜題公式 " + formula.name);
   });
 });
-check(forecastFormulaCount === 38, "考前猜題整合公式應有 38 條（目前 " + forecastFormulaCount + " 條）");
+check(forecastFormulaCount === 39, "考前猜題整合公式應有 39 條（目前 " + forecastFormulaCount + " 條）");
 const forecastFormulaByName = new Map();
 forecastSubjectIds.forEach(function (group) {
   (Array.isArray(forecastFormulas[group]) ? forecastFormulas[group] : []).forEach(function (formula) {

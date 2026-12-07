@@ -10489,7 +10489,7 @@
       '        <div>',
       '          <p class="eyebrow">考前猜題</p>',
       '          <strong>用考前猜題抓命題方向</strong>',
-      "          <span>2026 年 12 月四科 " + forecastSeries + " 題組／" + forecastParts + " 個部分；附完整參考解答、38 條整合公式與 2 組敏感度分析，可依科目、程度、題型與主題篩選。</span>",
+      "          <span>2026 年 12 月四科 " + forecastSeries + " 題組／" + forecastParts + " 個部分；附完整參考解答、39 條整合公式與 2 組敏感度分析，可依科目、程度、題型與主題篩選。</span>",
       '          <span class="subject-written-cta-note">4 科 · ' + forecastSeries + " 題組 · " + forecastParts + " 個部分</span>",
       "        </div>",
       '        <span class="subject-written-cta-arrow">查看考前猜題 →</span>',
@@ -11858,7 +11858,7 @@
       return "15 個近二年總經時事、20 則美國重大經濟新聞摘要、KaTeX 公式與考試框架。";
     }
     if (parts[0] === "exam-forecast") {
-      return "2026 年 12 月四科 97 題組／118 個部分考前猜題，含完整解答、38 條整合公式與敏感度分析。";
+      return "2026 年 12 月四科 97 題組／118 個部分考前猜題，含完整解答、39 條整合公式與敏感度分析。";
     }
     if (parts[0] === "review") {
       return "複習題：從考古題、計算／申論題與考前猜題加入的個人題目清單，儲存在瀏覽器 IndexedDB，可快速查看題目與參考解答。";

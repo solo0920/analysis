@@ -6,7 +6,7 @@ window.EXAM_FORECAST = {
   "schemaVersion": 3,
   "meta": {
     "title": "2026 年 12 月考前猜題",
-    "subtitle": "總體經濟學 × 投資學 × 會計學 × 證券法規：97 題組（118 個基礎／進階部分）、38 條整合公式、6 組跨章節整合、2 組敏感度分析",
+    "subtitle": "總體經濟學 × 投資學 × 會計學 × 證券法規：97 題組（118 個基礎／進階部分）、39 條整合公式、6 組跨章節整合、2 組敏感度分析",
     "updated": "2026-10-23",
     "examPeriod": "2026 年 12 月",
     "note": "這是以理論覆蓋率、時事關聯與跨章節命題價值整理的模擬猜題，不是官方題目，也不代表實際命中率。考試範圍、題型與配分請以主辦單位公告為準；時事數字會變動，考前請更新官方資料。",
@@ -16,7 +16,7 @@ window.EXAM_FORECAST = {
       "accounting": 15,
       "law": 15,
       "integrated": 6,
-      "formulas": 38,
+      "formulas": 39,
       "indicators": 8,
       "series": 97,
       "parts": 118
@@ -3947,6 +3947,11 @@ window.EXAM_FORECAST = {
         "name": "股利折現模型",
         "latex": "P_0=\\frac{D_1}{k-g}",
         "note": "g 必須小於 k；g 接近 k 時估值極端。"
+      },
+      {
+        "name": "股利成長率與合理本益比",
+        "latex": "g=b\\times\\mathrm{ROE},\\qquad \\text{合理 P/E}=\\frac{D_1/E_1}{r-g}=\\frac{b}{r-g}",
+        "note": "b 為盈餘保留率，ROE 為股東權益報酬率；r 為必要報酬率（DDM 的 k），且 g<r。"
       },
       {
         "name": "Black-Scholes 買權",

@@ -784,14 +784,14 @@ function forecastPage() {
   }).join("");
   const faqs = [
     { question: "考前猜題是官方題目嗎？", answer: "不是。這是依理論覆蓋率、時事關聯與跨章節命題價值整理的模擬猜題，不代表實際命中率。" },
-    { question: "有完整解答嗎？", answer: "有。118 個部分都有完整參考解答，另含 38 條整合公式、6 組跨章節整合與 2 組敏感度分析。" },
+    { question: "有完整解答嗎？", answer: "有。118 個部分都有完整參考解答，另含 39 條整合公式、6 組跨章節整合與 2 組敏感度分析。" },
     { question: "可以依科目篩選嗎？", answer: "可以。互動版提供全部／總體／投資／會計／法規分頁，以及關鍵字、程度、題型與主題篩選。" }
   ];
   const body = [
     '<section class="landing-hero">',
     '  <p class="eyebrow">考前總複習 · 2026 年 12 月</p>',
     "  <h1>考前猜題</h1>",
-    '  <p class="lede">總體經濟學 × 投資學 × 會計學 × 證券法規：97 題組／118 個部分、38 條整合公式、6 組跨章節整合與 2 組敏感度分析。</p>',
+    '  <p class="lede">總體經濟學 × 投資學 × 會計學 × 證券法規：97 題組／118 個部分、39 條整合公式、6 組跨章節整合與 2 組敏感度分析。</p>',
     '  <div class="landing-stats">',
     "    <div><strong>97</strong><span>題組</span></div>",
     "    <div><strong>118</strong><span>部分</span></div>",
@@ -822,7 +822,7 @@ function forecastPage() {
     html: pageHtml({
       depth: 1,
       title: "2026 年 12 月考前猜題｜證券投資分析人員考試｜分析師備考站",
-      description: "2026 年 12 月四科 97 題組／118 個部分考前猜題，含完整解答、38 條整合公式、6 組跨章節整合與 2 組敏感度分析。",
+      description: "2026 年 12 月四科 97 題組／118 個部分考前猜題，含完整解答、39 條整合公式、6 組跨章節整合與 2 組敏感度分析。",
       canonical: BASE_URL + "/exam-forecast/",
       label: "考前猜題",
       body: body,
