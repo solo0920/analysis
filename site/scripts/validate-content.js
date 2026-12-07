@@ -106,7 +106,7 @@ const mermaidFiles = ["diagrams-mermaid.js", "diagrams-mermaid-static.js"];
 function loadContent() {
   const context = { window: {} };
   vm.createContext(context);
-  ["content-macro.js", "content-macro-2.js", "content-macro-3.js", "content-macro-special.js", "content-macro-evolution.js", "content-investment.js", "content-investment-formulas.js", "content-investment-technical.js", "content-accounting.js", "content-accounting-2.js", "content-law.js", "content-futures.js", "content-law-articles.js", "content-futures-law-articles.js", "content-chapter-supplements.js", "content-exam-gap-supplements.js", "content-law-deepdive.js", "content-law-deepdive-2.js", "content-law-quickread.js", "content-formula-tex.js", "content-macro-formulas.js", "content.js", "content-nobel.js", "content-macro-current.js", "content-exam-forecast.js", "content-exam-forecast-answers.js", "content-past-exam-stats.js", "content-past-exams-written.js", "content-written-layouts.js", "content-futures-written-layouts.js", "content-past-exams.js", "content-past-exam-search.js", "content-past-exams-explanations.js", "content-futures-explanations.js", "content-exam-solutions-115.js", "content-exam-solutions-114.js", "content-exam-solutions-113.js", "content-exam-solutions-112.js", "content-exam-solutions-111.js", "content-exam-solutions-110.js", "content-exam-solutions-109.js", "content-exam-solutions-108.js", "content-exam-solutions-107.js"].forEach(function (file) {
+  ["content-macro.js", "content-macro-2.js", "content-macro-3.js", "content-macro-special.js", "content-macro-evolution.js", "content-investment.js", "content-investment-formulas.js", "content-investment-technical.js", "content-investment-chapter-formulas.js", "content-accounting.js", "content-accounting-2.js", "content-law.js", "content-futures.js", "content-law-articles.js", "content-futures-law-articles.js", "content-chapter-supplements.js", "content-exam-gap-supplements.js", "content-law-deepdive.js", "content-law-deepdive-2.js", "content-law-quickread.js", "content-formula-tex.js", "content-macro-formulas.js", "content.js", "content-nobel.js", "content-macro-current.js", "content-exam-forecast.js", "content-exam-forecast-answers.js", "content-past-exam-stats.js", "content-past-exams-written.js", "content-written-layouts.js", "content-futures-written-layouts.js", "content-past-exams.js", "content-past-exam-search.js", "content-past-exams-explanations.js", "content-futures-explanations.js", "content-exam-solutions-115.js", "content-exam-solutions-114.js", "content-exam-solutions-113.js", "content-exam-solutions-112.js", "content-exam-solutions-111.js", "content-exam-solutions-110.js", "content-exam-solutions-109.js", "content-exam-solutions-108.js", "content-exam-solutions-107.js"].forEach(function (file) {
     const fullPath = path.join(siteDir, "assets", file);
     vm.runInContext(fs.readFileSync(fullPath, "utf8"), context, { filename: file });
   });
@@ -131,6 +131,7 @@ function loadContent() {
     optionPriorities: context.window.INVESTMENT_OPTION_PRIORITIES || [],
     formulaLibrary: context.window.INVESTMENT_FORMULA_LIBRARY || { meta: {}, categories: [] },
     technicalIndicators: context.window.INVESTMENT_TECHNICAL_INDICATORS || { meta: {}, categories: [] },
+    investmentChapterFormulaLibrary: context.window.INVESTMENT_CHAPTER_FORMULA_LIBRARY || { meta: {}, chapters: [] },
     lawArticles: context.window.LAW_ARTICLES || {},
     futuresLawArticles: context.window.FUTURES_LAW_ARTICLES || {},
     formulaTex: context.window.FORMULA_TEX || {},
@@ -293,6 +294,7 @@ const lawArticles = loaded.lawArticles;
 const futuresLawArticles = loaded.futuresLawArticles || {};
 const formulaTex = loaded.formulaTex;
 const macroFormulaLibrary = loaded.macroFormulaLibrary || { meta: {}, chapters: [] };
+const investmentChapterFormulaLibrary = loaded.investmentChapterFormulaLibrary || { meta: {}, chapters: [] };
 const pastExams = loaded.pastExams;
 const pastWritten = loaded.pastWritten || { meta: {}, questions: [] };
 const writtenLayouts = loaded.writtenLayouts || {};
@@ -837,6 +839,75 @@ macroFormulaChapters.forEach(function (group, groupIndex) {
 check(macroFormulaEntryCount === 45, "總體經濟學公式專區應有 45 條公式（目前 " + macroFormulaEntryCount + " 條）");
 check(macroFormulaChapters.length === macro.chapters.length, "總體經濟學公式專區應涵蓋全部章節");
 check(!katex || macroFormulaCompiled === macroFormulaEntryCount, "總體經濟學公式應全部可編譯（目前 " + macroFormulaCompiled + "/" + macroFormulaEntryCount + "）");
+
+const investmentFormulaChapters = investmentChapterFormulaLibrary && Array.isArray(investmentChapterFormulaLibrary.chapters)
+  ? investmentChapterFormulaLibrary.chapters
+  : [];
+const investmentFormulaChapterMap = {};
+investment.chapters.forEach(function (chapter) {
+  investmentFormulaChapterMap[chapter.id] = chapter;
+});
+const investmentFormulaChapterIds = new Set();
+const investmentFormulaIds = new Set();
+const investmentFormulaKeys = new Set();
+let investmentFormulaEntryCount = 0;
+let investmentFormulaCompiled = 0;
+check(investmentFormulaChapters.length === 16, "投資學公式專區應涵蓋 16 章（目前 " + investmentFormulaChapters.length + " 章）");
+investmentFormulaChapters.forEach(function (group, groupIndex) {
+  check(Boolean(group && typeof group === "object"), "投資學公式專區章節格式錯誤");
+  if (!group || typeof group !== "object") {
+    return;
+  }
+  const chapter = investmentFormulaChapterMap[group.id];
+  check(Boolean(chapter), "投資學公式專區指向不存在的章節：" + group.id);
+  check(!investmentFormulaChapterIds.has(group.id), "投資學公式專區章節重複：" + group.id);
+  investmentFormulaChapterIds.add(group.id);
+  if (chapter) {
+    check(group.title === chapter.title, "投資學公式專區章名不符：" + group.id);
+    check(groupIndex === investment.chapters.indexOf(chapter), "投資學公式專區章節順序不符：" + group.id);
+  }
+  const entries = Array.isArray(group.entries) ? group.entries : [];
+  check(entries.length > 0, "投資學公式專區章節沒有公式：" + group.id);
+  entries.forEach(function (entry) {
+    investmentFormulaEntryCount += 1;
+    check(Boolean(entry && typeof entry === "object"), "投資學公式格式錯誤：" + group.id);
+    if (!entry || typeof entry !== "object") {
+      return;
+    }
+    ["id", "name", "latex", "note", "sectionTitle"].forEach(function (field) {
+      check(typeof entry[field] === "string" && entry[field].trim().length > 0, "投資學公式缺少 " + field + "：" + (entry.name || entry.id || group.id));
+    });
+    check(!investmentFormulaIds.has(entry.id), "投資學公式 id 重複：" + entry.id);
+    investmentFormulaIds.add(entry.id);
+    const section = chapter && chapter.sections.find(function (item) {
+      return item.title === entry.sectionTitle;
+    });
+    check(Boolean(section), "投資學公式指向不存在的節次：" + (entry.name || entry.id) + "（" + entry.sectionTitle + "）");
+    const formulaKey = String(entry.latex || "")
+      .replace(/\\left|\\right/g, "")
+      .replace(/\\dfrac/g, "\\frac")
+      .replace(/\s+/g, "")
+      .trim();
+    check(!investmentFormulaKeys.has(formulaKey), "投資學公式重複：" + (entry.name || entry.id));
+    investmentFormulaKeys.add(formulaKey);
+    check(!/\$/.test(entry.latex || ""), "投資學公式 LaTeX 不應含美元符號：" + (entry.name || entry.id));
+    check(!unicodeMathPattern.test(entry.latex || ""), "投資學公式不應含 Unicode 上下標：" + (entry.name || entry.id));
+    check(!rawMathOperatorPattern.test(entry.latex || ""), "投資學公式應使用 \\operatorname{Cov}／\\operatorname{Var}：" + (entry.name || entry.id));
+    check(!rawVariableDigitPattern.test(entry.latex || ""), "投資學公式的變數數字下標應使用 _：" + (entry.name || entry.id));
+    check(!overEscapedOperatorPattern.test(entry.latex || "") && !repeatedEscapeOperatorPattern.test(entry.latex || ""), "投資學公式含重複跳脫的反斜線：" + (entry.name || entry.id));
+    if (katex && typeof entry.latex === "string") {
+      try {
+        katex.renderToString(entry.latex, { displayMode: true, throwOnError: true, strict: "ignore", trust: false });
+        investmentFormulaCompiled += 1;
+      } catch (error) {
+        check(false, "投資學公式無法編譯：" + (entry.name || entry.id) + "（" + error.message + "）");
+      }
+    }
+  });
+});
+check(investmentFormulaEntryCount === 91, "投資學公式專區應有 91 條公式（目前 " + investmentFormulaEntryCount + " 條）");
+check(investmentFormulaChapters.length === investment.chapters.length, "投資學公式專區應涵蓋全部章節");
+check(!katex || investmentFormulaCompiled === investmentFormulaEntryCount, "投資學公式應全部可編譯（目前 " + investmentFormulaCompiled + "/" + investmentFormulaEntryCount + "）");
 
 const portfolioFormulaKey = "investment-04::學習重點 1：分散投資與投資組合報酬";
 const portfolioFormulaEntry = formulaTex[portfolioFormulaKey];
@@ -2582,6 +2653,7 @@ console.log("KaTeX 公式：" + formulaSections.length + " 個學習單元（" +
 console.log("KaTeX 編譯：" + formulaTexCompiled + "/" + formulaTexKeys.length + " 筆公式、" + inlineMathCount + " 個行內公式、" + displayMathCount + " 個區塊公式");
 console.log("投資學公式庫：" + formulaLibraryStats.entries + " 條（" + formulaLibraryStats.categories + " 類）；技術分析指標：" + technicalIndicatorStats.entries + " 條（" + technicalIndicatorStats.categories + " 類）");
 console.log("總體經濟學公式專區：" + macroFormulaEntryCount + " 條（" + macroFormulaChapters.length + " 章）");
+console.log("投資學公式專區：" + investmentFormulaEntryCount + " 條（" + investmentFormulaChapters.length + " 章）");
 console.log("考古題：" + pastExamSessions.length + " 次、 " + pastExamQuestions.length + " 題（證券 107–115 年、期貨 105–115 年）");
 console.log("選擇題逐選項解析：" + pastExamExplanationIds.length + " 題");
 console.log("計算／申論題：" + writtenQuestions.length + " 題（證券 107–115 年、期貨 105–115 年）");

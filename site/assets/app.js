@@ -4569,7 +4569,7 @@
     return library && Array.isArray(library.chapters) ? library : { meta: {}, chapters: [] };
   }
 
-  function macroFormulaKey(tex) {
+  function chapterFormulaKey(tex) {
     return String(tex || "")
       .replace(/\\left|\\right/g, "")
       .replace(/\\dfrac/g, "\\frac")
@@ -4577,7 +4577,7 @@
       .trim();
   }
 
-  function macroFormulaGroups(library) {
+  function chapterFormulaGroups(library) {
     const chapters = (library && Array.isArray(library.chapters) ? library.chapters : []).slice().sort(function (a, b) {
       return (a.order || 0) - (b.order || 0);
     });
@@ -4586,7 +4586,7 @@
       const chapter = getChapter(group.id);
       const entries = [];
       (Array.isArray(group.entries) ? group.entries : []).forEach(function (entry) {
-        const key = macroFormulaKey(entry && entry.latex);
+        const key = chapterFormulaKey(entry && entry.latex);
         if (!key || seen.has(key)) {
           return;
         }
@@ -4599,13 +4599,13 @@
     });
   }
 
-  function macroFormulaCount(library) {
-    return macroFormulaGroups(library).reduce(function (sum, item) {
+  function chapterFormulaCount(library) {
+    return chapterFormulaGroups(library).reduce(function (sum, item) {
       return sum + item.entries.length;
     }, 0);
   }
 
-  function macroFormulaSectionHref(chapterId, sectionTitle) {
+  function chapterFormulaSectionHref(chapterId, sectionTitle) {
     const chapter = getChapter(chapterId);
     if (!chapter) {
       return "#/chapter/" + chapterId;
@@ -4616,11 +4616,17 @@
     return "#/chapter/" + chapterId + (index >= 0 ? "?section=" + (index + 1) : "");
   }
 
-  function renderMacroFormulaLibrary(library) {
-    return macroFormulaGroups(library).map(function (item) {
+  function investmentChapterFormulaLibrary() {
+    const library = window.INVESTMENT_CHAPTER_FORMULA_LIBRARY;
+    return library && Array.isArray(library.chapters) ? library : { meta: {}, chapters: [] };
+  }
+
+  function renderChapterFormulaLibrary(library, options) {
+    const idPrefix = options && options.idPrefix ? options.idPrefix : "chapter-formula-";
+    return chapterFormulaGroups(library).map(function (item) {
       const chapter = item.chapter;
       return [
-        '<section class="formula-library-group" id="macro-formula-chapter-' + escapeHtml(chapter.id) + '">',
+        '<section class="formula-library-group" id="' + escapeHtml(idPrefix + chapter.id) + '">',
         '  <div class="formula-library-head">',
         "    <div>",
         '      <h3><a class="text-link" href="#/chapter/' + escapeHtml(chapter.id) + '">' + escapeHtml(chapterLabel(chapter) + " " + chapter.title) + "</a></h3>",
@@ -4637,7 +4643,7 @@
             '<th scope="row"><span class="formula-name">' + escapeHtml(entry.name) + "</span></th>",
             '<td class="ratio-formula" data-label="公式"><span class="ratio-math">' + renderKatex(entry.latex, false) + "</span></td>",
             '<td data-label="說明">' + renderInlineMath(entry.note) + "</td>",
-            '<td data-label="出處"><a class="text-link" href="' + escapeHtml(macroFormulaSectionHref(chapter.id, entry.sectionTitle)) + '">' + escapeHtml(entry.sectionTitle) + "</a></td>",
+            '<td data-label="出處"><a class="text-link" href="' + escapeHtml(chapterFormulaSectionHref(chapter.id, entry.sectionTitle)) + '">' + escapeHtml(entry.sectionTitle) + "</a></td>",
             "</tr>"
           ].join("");
         }).join("") + "</tbody>",
@@ -4648,36 +4654,73 @@
     }).join("");
   }
 
-  function renderMacroFormulasPage() {
-    const subject = getSubject("macro");
-    const library = macroFormulaLibrary();
-    const groups = macroFormulaGroups(library);
-    const total = macroFormulaCount(library);
+  function renderChapterFormulaPage(config) {
+    const subject = getSubject(config.subjectId);
+    const library = config.library;
+    const groups = chapterFormulaGroups(library);
+    const total = chapterFormulaCount(library);
     const toc = groups.map(function (item) {
       const chapter = item.chapter;
-      return '<a class="macro-formula-toc-link" href="#/macro/formulas" data-target="macro-formula-chapter-' + escapeHtml(chapter.id) + '"><span>' + padNumber(chapter.number) + "</span>" + escapeHtml(chapter.title) + "<small>" + item.entries.length + " 條</small></a>";
+      return '<a class="macro-formula-toc-link" href="' + escapeHtml(config.tocHref) + '" data-target="' + escapeHtml(config.idPrefix + chapter.id) + '"><span>' + padNumber(chapter.number) + "</span>" + escapeHtml(chapter.title) + "<small>" + item.entries.length + " 條</small></a>";
     }).join("");
     return [
-      '<div class="page subject-macro macro-formula-page">',
+      '<div class="page ' + config.pageClass + '">',
       subject ? renderSubjectQuickNav(subject, null, false, true) : "",
-      renderPageHead("總體經濟學 · 公式專區", "總體經濟學公式專區", "依第 1–14 章順序整理各章使用的公式，共 " + total + " 條；重複公式只保留第一次出現，每條都可連回所屬章節與節次。"),
+      renderPageHead(config.eyebrow, config.title, config.description(total)),
       groups.length ? '<nav class="macro-formula-toc" aria-label="公式章節索引">' + toc + "</nav>" : "",
-      '<section class="formula-library-block macro-formula-library" id="macro-formulas">',
+      '<section class="formula-library-block macro-formula-library" id="' + escapeHtml(config.sectionId) + '">',
       "  <div class=\"section-heading\">",
       "    <div>",
-      '      <p class="eyebrow">依章節排序</p>',
-      "      <h2>第 1–14 章公式</h2>",
-      "      <p>公式以 KaTeX 排版；同一公式若在不同章節重複出現，只保留第一次出現的章節。",
+      '      <p class="eyebrow">' + escapeHtml(config.sectionEyebrow) + "</p>",
+      "      <h2>" + escapeHtml(config.sectionTitle) + "</h2>",
+      "      <p>" + escapeHtml(config.sectionNote) + "</p>",
       "    </div>",
       "  </div>",
-      groups.length ? renderMacroFormulaLibrary(library) : '<p class="empty-state">目前沒有公式資料。</p>',
+      groups.length ? renderChapterFormulaLibrary(library, { idPrefix: config.idPrefix }) : '<p class="empty-state">目前沒有公式資料。</p>',
       "</section>",
-      '  <div class="chapter-actions">',
-      '    <a class="btn" href="#/subject/macro">← 回總體經濟學</a>',
-      '    <a class="btn" href="#/macro/special">特殊情形圖解 →</a>',
-      "  </div>",
+      '  <div class="chapter-actions">' + config.actions + "</div>",
       "</div>"
     ].join("");
+  }
+
+  function renderMacroFormulasPage() {
+    return renderChapterFormulaPage({
+      subjectId: "macro",
+      pageClass: "subject-macro macro-formula-page",
+      library: macroFormulaLibrary(),
+      idPrefix: "macro-formula-chapter-",
+      sectionId: "macro-formulas",
+      eyebrow: "總體經濟學 · 公式專區",
+      title: "總體經濟學公式專區",
+      description: function (total) {
+        return "依第 1–14 章順序整理各章使用的公式，共 " + total + " 條；重複公式只保留第一次出現，每條都可連回所屬章節與節次。";
+      },
+      sectionEyebrow: "依章節排序",
+      sectionTitle: "第 1–14 章公式",
+      sectionNote: "公式以 KaTeX 排版；同一公式若在不同章節重複出現，只保留第一次出現的章節。",
+      actions: '<a class="btn" href="#/subject/macro">← 回總體經濟學</a><a class="btn" href="#/macro/special">特殊情形圖解 →</a>',
+      tocHref: "#/macro/formulas"
+    });
+  }
+
+  function renderInvestmentChapterFormulasPage() {
+    return renderChapterFormulaPage({
+      subjectId: "investment",
+      pageClass: "subject-investment investment-formula-page",
+      library: investmentChapterFormulaLibrary(),
+      idPrefix: "investment-formula-chapter-",
+      sectionId: "investment-chapter-formulas",
+      eyebrow: "投資學 · 公式專區",
+      title: "投資學公式專區",
+      description: function (total) {
+        return "依投資學章節順序整理各章使用的公式，共 " + total + " 條；重複公式只保留第一次出現，每條都可連回所屬章節與節次。";
+      },
+      sectionEyebrow: "依章節排序",
+      sectionTitle: "各章公式",
+      sectionNote: "公式以 KaTeX 排版；同一公式若在不同章節重複出現，只保留第一次出現的章節。完整比率與技術指標另見投資學公式總表。",
+      actions: '<a class="btn" href="#/subject/investment">← 回投資學</a><a class="btn" href="#/investment/formulas">依主題公式總表 →</a>',
+      tocHref: "#/investment/chapter-formulas"
+    });
   }
 
   function renderFormulaVariableSymbol(symbol) {
@@ -4781,6 +4824,7 @@
       "</section>",
       optionCount ? renderOptionPrioritySection() : "",
       '  <div class="chapter-actions">',
+      '    <a class="btn" href="#/investment/chapter-formulas">各章公式專區 →</a>',
       '    <a class="btn" href="#/investment/technical">技術分析 50 指標 →</a>',
       '    <a class="btn" href="#/subject/investment">← 回投資學</a>',
       "  </div>",
@@ -10717,8 +10761,14 @@
     const specialLink = subject.id === "macro"
       ? '<a class="subject-quick-nav-num' + (specialActive ? " is-active" : "") + '" href="#/macro/special" data-tooltip="第 15 章 總體經濟特殊情形圖解（補充）" aria-label="第 15 章 總體經濟特殊情形圖解（補充）"' + (specialActive ? ' aria-current="page"' : "") + ">15</a>"
       : "";
-    const formulaLink = subject.id === "macro"
-      ? '<a class="subject-quick-nav-formula' + (formulaActive ? " is-active" : "") + '" href="#/macro/formulas" data-tooltip="總體經濟學公式專區" aria-label="總體經濟學公式專區"' + (formulaActive ? ' aria-current="page"' : "") + ">公式專區</a>"
+    const formulaHref = subject.id === "macro"
+      ? "#/macro/formulas"
+      : subject.id === "investment"
+        ? "#/investment/chapter-formulas"
+        : "";
+    const formulaLabel = subject.name + "公式專區";
+    const formulaLink = formulaHref
+      ? '<a class="subject-quick-nav-formula' + (formulaActive ? " is-active" : "") + '" href="' + formulaHref + '" data-tooltip="' + escapeHtml(formulaLabel) + '" aria-label="' + escapeHtml(formulaLabel) + '"' + (formulaActive ? ' aria-current="page"' : "") + ">公式專區</a>"
       : "";
     return [
       '<nav class="subject-quick-nav" aria-label="快速切換章節">',
@@ -11829,7 +11879,7 @@
     const active = {
       home: route.parts.length === 0,
       macro: (route.parts[0] === "models" && route.parts[1] === "macro") || route.parts[0] === "nobel" || (route.parts[0] === "macro" && (route.parts[1] === "evolution" || route.parts[1] === "special" || route.parts[1] === "formulas")),
-      investment: route.parts[0] === "investment" && route.parts[1] === "formulas",
+      investment: route.parts[0] === "investment" && (route.parts[1] === "formulas" || route.parts[1] === "chapter-formulas"),
       accounting: false,
       law: false,
       "past-exams": route.parts[0] === "past-exams",
@@ -11947,11 +11997,14 @@
       return "總體經濟學學派演進圖：6 階段、10 節點、23 個模型連結與 15 個諾貝爾里程碑。";
     }
     if (parts[0] === "macro" && parts[1] === "formulas") {
-      return "總體經濟學公式專區：依第 1–14 章順序整理 " + macroFormulaCount(macroFormulaLibrary()) + " 條公式，重複公式只保留第一次出現，並可連回所屬章節。";
+      return "總體經濟學公式專區：依第 1–14 章順序整理 " + chapterFormulaCount(macroFormulaLibrary()) + " 條公式，重複公式只保留第一次出現，並可連回所屬章節。";
     }
     if (parts[0] === "subject" && getSubject(parts[1])) {
       const subject = getSubject(parts[1]);
       return subject.name + "：" + subject.chapters.length + " 章、" + subjectSections(subject) + " 個學習單元；名詞、考試重點、公式與考古題。";
+    }
+    if (parts[0] === "investment" && parts[1] === "chapter-formulas") {
+      return "投資學公式專區：依投資學章節順序整理 " + chapterFormulaCount(investmentChapterFormulaLibrary()) + " 條公式，重複公式只保留第一次出現，並可連回所屬章節。";
     }
     if (parts[0] === "investment" && parts[1] === "formulas") {
       return "投資學公式總表：32 條比例分析、66 條核心公式、7 項選擇權評價與 30 條 KaTeX 公式。";
@@ -12256,6 +12309,9 @@
       const subject = getSubject(route.parts[1]);
       html = renderSubject(subject);
       title = subject.name + "｜" + examBrand;
+    } else if (route.parts[0] === "investment" && route.parts[1] === "chapter-formulas") {
+      html = renderInvestmentChapterFormulasPage();
+      title = "投資學公式專區｜" + examBrand;
     } else if (route.parts[0] === "investment" && route.parts[1] === "formulas") {
       html = renderInvestmentFormulasPage();
       title = "投資學公式總表｜" + examBrand;
@@ -13142,7 +13198,8 @@
         '<a class="search-result" href="#/subject/macro"><span class="result-type">科目</span><span><strong>總體經濟學</strong><small>國民所得、貨幣、政策、成長與開放經濟</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/macro/evolution"><span class="result-type">圖解</span><span><strong>總體經濟學學派演進圖</strong><small>古典、凱因斯、貨幣、新古典、新凱因斯與現代研究前沿</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/macro/special"><span class="result-type">圖解</span><span><strong>總體經濟特殊情形圖解</strong><small>' + (Array.isArray(window.MACRO_SPECIAL_CASES) ? window.MACRO_SPECIAL_CASES.length : 21) + ' 張特殊情形圖、' + (Array.isArray(window.MACRO_SPECIAL_GROUPS) ? window.MACRO_SPECIAL_GROUPS.length : 15) + ' 個模型組別與對照總表</small></span><span class="result-arrow">→</span></a>',
-        '<a class="search-result" href="#/macro/formulas"><span class="result-type">公式</span><span><strong>總體經濟學公式專區</strong><small>依第 1–14 章順序整理 ' + macroFormulaCount(macroFormulaLibrary()) + ' 條公式，重複公式只保留第一次出現</small></span><span class="result-arrow">→</span></a>',
+        '<a class="search-result" href="#/macro/formulas"><span class="result-type">公式</span><span><strong>總體經濟學公式專區</strong><small>依第 1–14 章順序整理 ' + chapterFormulaCount(macroFormulaLibrary()) + ' 條公式，重複公式只保留第一次出現</small></span><span class="result-arrow">→</span></a>',
+        '<a class="search-result" href="#/investment/chapter-formulas"><span class="result-type">公式</span><span><strong>投資學公式專區</strong><small>依投資學章節順序整理 ' + chapterFormulaCount(investmentChapterFormulaLibrary()) + ' 條公式，重複公式只保留第一次出現</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/subject/investment"><span class="result-type">科目</span><span><strong>投資學</strong><small>金融體系、利率與各類金融工具</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/subject/accounting"><span class="result-type">科目</span><span><strong>會計學</strong><small>現金與存貨、金融資產、報表分析與資本預算</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/past-exams"><span class="result-type">題庫</span><span><strong>考古題練習庫</strong><small>105–115 年證券與期貨選擇題；進入後可用題幹關鍵字搜尋</small></span><span class="result-arrow">→</span></a>',

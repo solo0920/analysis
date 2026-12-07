@@ -1216,13 +1216,15 @@ window.INVESTMENT_SUBJECT = {
               formula: "\\begin{gathered}\\boxed{R_A=\\alpha_A+\\beta_AF+\\epsilon_A}\\\\[8pt]\\boxed{R_B=\\alpha_B+\\beta_BF+\\epsilon_B}\\\\[8pt]\\boxed{\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\operatorname{Cov}(F,F)}\\\\[8pt]\\boxed{\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\sigma_F^2}\\end{gathered}"
             },
             {
-              title: "九、變異數、相關係數與市場因子",
+              title: "九、單因子模型的共變異數與相關係數",
               body: [
                 "對照單一資產的變異數：\\(\\sigma_A^2=\\beta_A^2\\sigma_F^2+\\sigma_{\\epsilon_A}^2\\)。變異數多了個別風險 \\(\\sigma_{\\epsilon_A}^2\\)，但共變異數沒有，因為殘差彼此不相關。",
                 "相關係數為 \\(\\rho_{AB}=\\dfrac{\\beta_A\\beta_B\\sigma_F^2}{\\sigma_A\\sigma_B}\\)。若 F 就是市場報酬 \\(F=R_M\\)，則 \\(\\sigma_F^2=\\sigma_M^2\\)，\\(\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\sigma_M^2\\)。",
+                "一般寫法：\\(\\rho_{ij}=\\dfrac{\\beta_i\\beta_j\\sigma_M^2}{\\sigma_i\\sigma_j}\\)，分子是 \\(\\operatorname{Cov}(R_i,R_j)=\\beta_i\\beta_j\\sigma_M^2\\)，分母是兩資產總標準差的乘積。這個式子成立的關鍵是 \\(\\operatorname{Cov}(\\epsilon_i,\\epsilon_j)=0\\)：兩資產只透過共同的市場因子連動，個別殘差不會互相影響。",
                 "β 的定義與迴歸斜率一致：\\(\\beta_A=\\dfrac{\\operatorname{Cov}(R_A,R_M)}{\\sigma_M^2}\\)。若使用超額報酬 \\(R_M-R_f\\)，因 \\(R_f\\) 為常數，變異數仍為 \\(\\sigma_M^2\\)。",
-                "參數節省：N 個資產的共變異數矩陣只需估計 N 個 β、N 個殘差變異數與 1 個 \\(\\sigma_F^2\\)，共 \\(2N+1\\) 個參數，而非 \\(N(N+1)/2\\) 個。",
-                "提醒：共變異數公式用的是變異數 \\(\\sigma_M^2\\)，不是標準差 \\(\\sigma_M\\)；兩者符號容易混淆。"
+                "參數節省：N 個資產的共變異數矩陣只需估計 N 個 β、N 個殘差變異數與 1 個 \\(\\sigma_F^2\\)，共 \\(2N+1\\) 個參數，而非 \\(N(N+1)/2\\) 個。若只要相關係數，分子所需的 \\(\\sigma_M^2\\) 只有一個，不必逐對估計 \\(N(N-1)/2\\) 個共變異數。",
+                "數值例：令 \\(\\beta_A=1.2\\)、\\(\\beta_B=0.8\\)、\\(\\sigma_M^2=0.04\\)、\\(\\sigma_A=0.25\\)、\\(\\sigma_B=0.20\\)。則 \\(\\operatorname{Cov}(R_A,R_B)=1.2\\times0.8\\times0.04=0.0384\\)，\\(\\rho_{AB}=0.0384/(0.25\\times0.20)=0.768\\)。兩資產高度正相關，主要來自共同市場因子；個別殘差風險只影響各自的總標準差，不影響分子。",
+                "考試提醒：分子是市場變異數 \\(\\sigma_M^2\\)，不是市場標準差 \\(\\sigma_M\\)；分母是兩資產的總標準差 \\(\\sigma_A\\sigma_B\\)，不是 \\(\\beta_A\\beta_B\\)。若題目給相關係數反推共變異數，先乘 \\(\\sigma_A\\sigma_B\\)；若給 Beta 與市場變異數，先算 \\(\\beta_A\\beta_B\\sigma_M^2\\)。"
               ],
               formula: "\\begin{gathered}\\boxed{\\sigma_A^2=\\beta_A^2\\sigma_F^2+\\sigma_{\\epsilon_A}^2}\\\\[8pt]\\boxed{\\rho_{AB}=\\dfrac{\\beta_A\\beta_B\\sigma_F^2}{\\sigma_A\\sigma_B}}\\\\[8pt]\\boxed{\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\sigma_M^2,\\quad \\sigma_F^2=\\sigma_M^2}\\\\[8pt]\\boxed{\\beta_A=\\dfrac{\\operatorname{Cov}(R_A,R_M)}{\\sigma_M^2}}\\end{gathered}"
             }
@@ -1275,6 +1277,10 @@ window.INVESTMENT_SUBJECT = {
             [
               "共變異數矩陣（Covariance Matrix）",
               "蒐集各資產兩兩共變異數的矩陣；單因子模型下只需估計 2N+1 個參數。"
+            ],
+            [
+              "單因子模型相關係數",
+              "在 \\(\\operatorname{Cov}(\\epsilon_i,\\epsilon_j)=0\\) 下，\\(\\rho_{ij}=\\dfrac{\\beta_i\\beta_j\\sigma_M^2}{\\sigma_i\\sigma_j}\\)；分子只用市場變異數。"
             ]
           ],
           points: [
@@ -1288,9 +1294,10 @@ window.INVESTMENT_SUBJECT = {
             "等權重時 \\(\\sigma_{\\epsilon p}^2=\\overline{\\sigma_\\epsilon^2}/n\\)，\\(n\\to\\infty\\) 時趨近 0。",
             "共變異數只保留共同因子項：\\(\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\sigma_F^2\\)。",
             "變異數包含殘差變異數，共變異數不含，因為 \\(\\operatorname{Cov}(\\epsilon_A,\\epsilon_B)=0\\)。",
+            "單因子模型相關係數：\\(\\rho_{ij}=\\dfrac{\\beta_i\\beta_j\\sigma_M^2}{\\sigma_i\\sigma_j}\\)；分子是市場變異數，分母是兩資產總標準差。",
             "\\(F=R_M\\) 時 \\(\\sigma_F^2=\\sigma_M^2\\)；共變異數矩陣參數由 \\(N(N+1)/2\\) 降為 \\(2N+1\\)。"
           ],
-          memory: "共變異數只看共同因子：Beta 乘積乘因子變異數；變異數才加上殘差變異數。F 為市場報酬時，因子變異數就是市場變異數。",
+          memory: "共變異數只看共同因子：Beta 乘積乘因子變異數；相關係數再除以兩資產總標準差；變異數才加上殘差變異數。",
           formula: "\\sigma_i^2=\\beta_i^2\\sigma_M^2+\\sigma_{\\epsilon i}^2"
         },
         {

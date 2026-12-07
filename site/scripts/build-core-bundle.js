@@ -9,7 +9,7 @@ const { spawnSync } = require("child_process");
 const assetsDir = path.resolve(__dirname, "../assets");
 const files = [
   "content-macro.js", "content-macro-2.js", "content-macro-3.js", "content-macro-special.js",
-  "content-investment.js", "content-investment-formulas.js", "content-investment-technical.js",
+  "content-investment.js", "content-investment-formulas.js", "content-investment-technical.js", "content-investment-chapter-formulas.js",
   "content-accounting.js", "content-accounting-2.js", "content-law.js",
   "content-futures.js",
   "content-chapter-supplements.js", "content-exam-gap-supplements.js", "content-law-deepdive.js", "content-law-deepdive-2.js",
