@@ -8011,7 +8011,7 @@
         return [
           '<div class="forecast-question-formula">',
           '  <span class="forecast-question-formula-name">' + escapeHtml(formula.name || "公式") + "</span>",
-          '  <div class="forecast-formula-math">' + renderInlineMath("\\(" + (formula.latex || "") + "\\)") + "</div>",
+          '  <div class="forecast-formula-math">' + renderInlineMath("\\(\\displaystyle " + (formula.latex || "") + "\\)") + "</div>",
           formula.note ? "  <p>" + renderExplicitMathText(formula.note) + "</p>" : "",
           "</div>"
         ].join("");
@@ -8132,7 +8132,7 @@
         return [
           "<div>",
           "  <dt>" + escapeHtml(formula.name) + "</dt>",
-          '  <dd><span class="forecast-formula-math">' + renderInlineMath("\\(" + formula.latex + "\\)") + "</span>",
+          '  <dd><span class="forecast-formula-math">' + renderInlineMath("\\(\\displaystyle " + formula.latex + "\\)") + "</span>",
           "  <small>" + renderInlineMath(formula.note || "") + "</small></dd>",
           "</div>"
         ].join("");

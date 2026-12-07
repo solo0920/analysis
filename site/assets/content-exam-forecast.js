@@ -3950,8 +3950,8 @@ window.EXAM_FORECAST = {
       },
       {
         "name": "股利成長率與合理本益比",
-        "latex": "g=b\\times\\mathrm{ROE},\\qquad \\text{合理 P/E}=\\frac{D_1/E_1}{r-g}=\\frac{b}{r-g}",
-        "note": "b 為盈餘保留率，ROE 為股東權益報酬率；r 為必要報酬率（DDM 的 k），且 g<r。"
+        "latex": "b+d=1,\\qquad g=b\\times\\mathrm{ROE},\\qquad \\text{合理 P/E}=\\frac{D_1/E_1}{r-g}=\\frac{b}{r-g}",
+        "note": "b 為盈餘保留率、d 為股利支付率（b+d=1）；ROE 為股東權益報酬率；r 為必要報酬率（DDM 的 k），且 g<r。"
       },
       {
         "name": "Black-Scholes 買權",

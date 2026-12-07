@@ -9205,7 +9205,7 @@ body.scope-editor-open {
 .forecast-question-formula p {
   margin: 4px 0 0;
   color: var(--muted);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -9354,13 +9354,21 @@ body.scope-editor-open {
   display: block;
   max-width: 100%;
   overflow-x: auto;
-  /* 上下標造成的 2–4px 垂直溢出不該長出捲軸，否則捲軸溝會壓縮寬度，
-     讓公式看起來多出橫向溢出。clip margin 保留字形的上下緣。 */
+  /* 上下標與 displaystyle 分數造成的垂直溢出不該長出捲軸，否則捲軸溝
+     會壓縮寬度，讓公式看起來多出橫向溢出。clip margin 保留字形上下緣。 */
   overflow-y: clip;
-  overflow-clip-margin: 6px;
+  overflow-clip-margin: 14px;
   color: var(--ink-soft);
-  font-size: 0.9rem;
+  /* 公式主體與下方說明文字同級；分數用 displaystyle 呈現，
+     讓分子／分母維持主文字大小，只有上下標依 KaTeX 比例縮小。 */
+  font-size: 0.75rem;
+  line-height: 1.5;
   scrollbar-width: none;
+}
+
+/* 抵銷 .inline-math .katex 的 1.06em，讓公式主體與說明文字同級。 */
+.forecast-formula-math .katex {
+  font-size: 1em;
 }
 
 .forecast-formula-math::-webkit-scrollbar {
