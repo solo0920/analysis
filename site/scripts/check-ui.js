@@ -96,6 +96,7 @@ const ROUTES = [
   { name: "investment-chapter-formulas", path: "/#/investment/chapter-formulas", selector: "#investment-chapter-formulas", expect: 1 },
   { name: "investment-09-binomial-hedging", path: "/#/chapter/investment-09?section=4", selector: "#section-4", expect: 1 },
   { name: "investment-07-callable", path: "/#/chapter/investment-07?section=3", selector: "#section-3 .model-diagram", expect: 2 },
+  { name: "question-groups", path: "/#/question-groups?subject=investment", selector: ".qg-page", expect: 1 },
   { name: "past-exams", path: "/#/past-exams", selector: ".past-exam-hero", expect: null },
   { name: "past-search", path: "/#/past-exams?year=all", selector: "#past-exam-search-input", expect: 1 },
   { name: "past-exam", path: "/#/past-exams?question=108Q2-macro-11", selector: "[data-practice-option]", expect: 4 },
@@ -3329,6 +3330,180 @@ async function checkFormulaDerivationReferences(send, events, args) {
   return failures;
 }
 
+async function checkQuestionGroups(send, events, args) {
+  let failures = 0;
+  const subjects = ["macro", "investment", "accounting", "law", "futures-law", "futures-risk", "futures-derivatives"];
+  for (const viewport of [
+    { width: 1280, height: 1000, mobile: false, theme: "light" },
+    { width: 390, height: 900, mobile: true, theme: "dark" }
+  ]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: viewport.width,
+      height: viewport.height,
+      deviceScaleFactor: 1,
+      mobile: viewport.mobile
+    });
+    await evaluate(send, `try { localStorage.removeItem("analyst-question-group-overrides-v1"); } catch (error) {}`);
+    const problems = [];
+    for (const subject of subjects) {
+      events.length = 0;
+      await send("Page.navigate", { url: urlFor(args.base, "/#/question-groups?subject=" + subject) });
+      const ready = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector(".qg-page"))`);
+      await evaluate(send, `document.documentElement.setAttribute("data-theme", ${JSON.stringify(viewport.theme)})`);
+      await sleep(150);
+      const state = await evaluate(send, `(() => {
+        const page = document.querySelector(".qg-page");
+        return {
+          subject: page ? page.getAttribute("data-qg-subject") : "",
+          assigned: page ? Number(page.getAttribute("data-qg-assigned")) : -1,
+          total: page ? Number(page.getAttribute("data-qg-total")) : -2,
+          tabs: document.querySelectorAll(".qg-subject-tab").length,
+          chapters: document.querySelectorAll(".qg-chapter").length,
+          groups: document.querySelectorAll(".qg-group").length,
+          katexErrors: document.querySelectorAll(".katex-error").length,
+          overflow: document.documentElement.scrollWidth - window.innerWidth
+        };
+      })()`);
+      if (!ready) problems.push(subject + " page did not load");
+      if (state.subject !== subject) problems.push(subject + " active subject " + state.subject);
+      if (state.assigned !== state.total) problems.push(subject + " assigned " + state.assigned + " != " + state.total);
+      if (state.tabs !== 7) problems.push(subject + " tabs " + state.tabs);
+      if (state.chapters < 10) problems.push(subject + " chapters " + state.chapters);
+      if (state.groups < 10) problems.push(subject + " groups " + state.groups);
+      if (state.katexErrors) problems.push(subject + " katex errors " + state.katexErrors);
+      if (state.overflow > 1) problems.push(subject + " overflow " + state.overflow);
+      const errors = events
+        .filter((event) => event.method === "Runtime.exceptionThrown")
+        .map((event) => event.params.exceptionDetails.text)
+        .concat(events.filter((event) => event.method === "Log.entryAdded" && event.params.entry.level === "error").map((event) => event.params.entry.text || ""));
+      if (errors.length) problems.push(subject + " console errors: " + errors.join(" | "));
+    }
+
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/question-groups?subject=investment&chapter=investment-07") });
+    const chapterReady = await waitFor(send, `Boolean(document.querySelector('.qg-chapter[data-qg-chapter="investment-07"][open]'))`);
+    await evaluate(send, `document.documentElement.setAttribute("data-theme", ${JSON.stringify(viewport.theme)})`);
+    await sleep(200);
+    const opened = await evaluate(send, `(() => {
+      const group = Array.from(document.querySelectorAll(".qg-group")).find((item) => item.getAttribute("data-qg-group-label") === "存續期間、凸性與免疫");
+      if (!group) return false;
+      group.open = true;
+      group.dispatchEvent(new Event("toggle", { bubbles: true }));
+      return true;
+    })()`);
+    await sleep(250);
+    const groupState = await evaluate(send, `(() => {
+      const group = Array.from(document.querySelectorAll(".qg-group")).find((item) => item.getAttribute("data-qg-group-label") === "存續期間、凸性與免疫");
+      return {
+        questions: group ? group.querySelectorAll(".qg-question").length : 0,
+        choice: group ? group.querySelectorAll(".qg-question-choice").length : 0,
+        written: group ? group.querySelectorAll(".qg-question-written").length : 0,
+        overflow: document.documentElement.scrollWidth - window.innerWidth
+      };
+    })()`);
+    if (!chapterReady) problems.push("investment-07 chapter not open");
+    if (!opened) problems.push("duration group missing");
+    if (groupState.questions < 50) problems.push("duration questions " + groupState.questions);
+    if (groupState.choice < 40) problems.push("duration choice " + groupState.choice);
+    if (groupState.written < 5) problems.push("duration written " + groupState.written);
+    if (groupState.overflow > 1) problems.push("group overflow " + groupState.overflow);
+
+    const questionOpened = await evaluate(send, `(() => {
+      const group = Array.from(document.querySelectorAll(".qg-group")).find((item) => item.getAttribute("data-qg-group-label") === "存續期間、凸性與免疫");
+      const question = group ? group.querySelector(".qg-question") : null;
+      if (!question) return false;
+      question.open = true;
+      question.dispatchEvent(new Event("toggle", { bubbles: true }));
+      return true;
+    })()`);
+    await sleep(350);
+    const questionState = await evaluate(send, `(() => {
+      const question = document.querySelector(".qg-question[open]");
+      return {
+        label: question ? question.querySelector(".qg-question-label").textContent : "",
+        body: Boolean(question && question.querySelector(".qg-question-body").textContent.trim()),
+        formulas: question ? question.querySelectorAll(".qg-formula").length : 0,
+        derivations: question ? question.querySelectorAll(".formula-derivation-trigger").length : 0,
+        classify: Boolean(question && question.querySelector(".qg-classify")),
+        chapterSelects: question ? question.querySelectorAll("[data-qg-classify-chapter]").length : 0,
+        groupSelects: question ? question.querySelectorAll("[data-qg-classify-group]").length : 0,
+        applyButtons: question ? question.querySelectorAll("[data-qg-classify-apply]").length : 0,
+        katexErrors: question ? question.querySelectorAll(".katex-error").length : 0,
+        overflow: document.documentElement.scrollWidth - window.innerWidth
+      };
+    })()`);
+    if (!questionOpened) problems.push("question did not open");
+    if (!questionState.body) problems.push("question body empty");
+    if (questionState.formulas < 1) problems.push("question formulas " + questionState.formulas);
+    if (questionState.derivations < 1) problems.push("question derivations " + questionState.derivations);
+    if (!questionState.classify || questionState.chapterSelects !== 1 || questionState.groupSelects !== 1 || questionState.applyButtons !== 1) problems.push("classify controls missing");
+    if (questionState.katexErrors) problems.push("question katex errors " + questionState.katexErrors);
+    if (questionState.overflow > 1) problems.push("question overflow " + questionState.overflow);
+
+    const formulaClicked = await evaluate(send, `(() => {
+      const button = document.querySelector(".qg-question[open] .formula-derivation-trigger");
+      if (!button) return false;
+      button.click();
+      return true;
+    })()`);
+    const modalReady = formulaClicked && await waitFor(send, `Boolean(document.querySelector(".formula-derivation-modal") && !document.querySelector(".formula-derivation-modal").hidden)`);
+    const modalState = await evaluate(send, `(() => {
+      const modal = document.querySelector(".formula-derivation-modal");
+      return {
+        title: (document.querySelector("#formula-derivation-title") || {}).textContent || "",
+        steps: modal ? modal.querySelectorAll(".formula-derivation-steps > .formula-derivation-step").length : 0,
+        katexErrors: modal ? modal.querySelectorAll(".katex-error").length : 0
+      };
+    })()`);
+    if (!modalReady) problems.push("formula derivation modal did not open");
+    if (modalState.steps < 2) problems.push("formula derivation steps " + modalState.steps);
+    if (modalState.katexErrors) problems.push("formula modal katex errors " + modalState.katexErrors);
+    await evaluate(send, `document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }))`);
+    await sleep(150);
+
+    if (viewport.width === 1280) {
+      const applyTest = await evaluate(send, `(() => {
+        const panel = document.querySelector(".qg-question[open] .qg-classify");
+        if (!panel) return false;
+        panel.open = true;
+        const chapter = panel.querySelector("[data-qg-classify-chapter]");
+        const group = panel.querySelector("[data-qg-classify-group]");
+        if (!chapter || !group) return false;
+        chapter.value = "investment-08";
+        chapter.dispatchEvent(new Event("change", { bubbles: true }));
+        const option = Array.from(group.options).find((item) => item.value === "高登成長模型");
+        if (!option) return false;
+        group.value = "高登成長模型";
+        group.dispatchEvent(new Event("change", { bubbles: true }));
+        panel.querySelector("[data-qg-classify-apply]").click();
+        return true;
+      })()`);
+      const applyReady = applyTest && await waitFor(send, `location.hash.indexOf("chapter=investment-08") !== -1 && Boolean(document.querySelector('.qg-question[open]'))`);
+      const applyState = await evaluate(send, `(() => {
+        const question = document.querySelector(".qg-question[open]");
+        return {
+          hash: location.hash,
+          group: question ? question.closest(".qg-group")?.getAttribute("data-qg-group-label") : "",
+          label: question ? question.querySelector(".qg-question-label").textContent : ""
+        };
+      })()`);
+      if (!applyReady) problems.push("manual classification did not re-open question");
+      if (applyState.group !== "高登成長模型") problems.push("manual group " + applyState.group);
+      await evaluate(send, `try { localStorage.removeItem("analyst-question-group-overrides-v1"); } catch (error) {}`);
+    }
+
+    const errors = events
+      .filter((event) => event.method === "Runtime.exceptionThrown")
+      .map((event) => event.params.exceptionDetails.text)
+      .concat(events.filter((event) => event.method === "Log.entryAdded" && event.params.entry.level === "error").map((event) => event.params.entry.text || ""));
+    if (errors.length) problems.push("console errors: " + errors.join(" | "));
+    if (problems.length) failures += 1;
+    console.log((problems.length ? "FAIL" : "ok  ") + " question groups " + viewport.width + "px " + viewport.theme +
+      (problems.length ? " — " + problems.join("; ") : ""));
+  }
+  return failures;
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const connection = await connect(args.cdp);
@@ -3576,6 +3751,9 @@ async function main() {
     })) {
       failed += await checkFormulaDerivations(send, events, args);
     }
+    if (args.only.indexOf("question-groups") !== -1) {
+      failed += await checkQuestionGroups(send, events, args);
+    }
     ws.close();
     if (failed) {
       console.error("UI checks failed: " + failed);
@@ -3641,6 +3819,7 @@ async function main() {
   }
 
   failed += await checkFormulaDerivations(send, events, args);
+  failed += await checkQuestionGroups(send, events, args);
 
   // Search overlay smoke check at desktop light.
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false });

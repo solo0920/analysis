@@ -135,6 +135,8 @@
       // The review page can fuzzy-search every past question, not only saved
       // items, so it needs the full choice and written question bundles.
       list.push("pastAll", "pastWritten");
+    } else if (top === "question-groups") {
+      list.push("pastAll", "pastWritten", "explanations");
     }
     return list;
   }

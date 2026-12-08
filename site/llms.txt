@@ -14,6 +14,7 @@
 - [期貨、選擇權與其他衍生性商品](https://analysis.ragdemo.win/#/subject/futures-derivatives)：18 章，含持有成本、Black-Scholes、二元樹、避險套利與主要商品。
 - [考古題練習庫](https://analysis.ragdemo.win/#/past-exams)：證券四科 107–115 年 3,710 題與期貨三科 105–115 年 3,458 題選擇題，合計 62 個場次、7,168 題；證券題逐選項解析，期貨題官方答案對照。
 - [計算／申論題](https://analysis.ragdemo.win/#/past-exams/written)：348 題，附完整參考解答。
+- [題組解析](https://analysis.ragdemo.win/#/question-groups)：7 科 7,813 題考古題依科目、章節與出題概念分組；選擇題與計算題分開列出，可展開題目、解答、公式與推導，並手動調整題組。
 - [考前猜題](https://analysis.ragdemo.win/#/exam-forecast)：2026 年 12 月四科 97 題組／118 個部分，含 38 條整合公式與敏感度分析。
 - [近二年總經時事](https://analysis.ragdemo.win/#/macro-current)：15 個國際金融與臺灣政策主題、20 則美國重大經濟新聞摘要與 KaTeX 公式。
 - [資料來源](https://analysis.ragdemo.win/#/sources)：官方連結、版本與查核紀錄。

@@ -9241,6 +9241,935 @@
     ].join("");
   }
 
+  const QUESTION_GROUP_OVERRIDES_KEY = "analyst-question-group-overrides-v1";
+  const QUESTION_GROUP_THEORY_PATTERN = /(誰|何人|代表人物|提出者|諾貝爾|經濟學家|學者|學派|由誰|哪位|理論[^。；]{0,24}(提出|主張|代表))/;
+  const QUESTION_GROUP_CHAPTER_RULES = {
+    "investment-07": [
+      { label: "債券價格定理", test: /馬凱爾|Malkiel|債券價格定理/i },
+      { label: "利率期限結構", test: /期限結構|收益率曲線|殖利率曲線|遠期利率|即期利率|預期理論|流動性偏好|市場區隔|期限溢酬|駕馭殖利率|riding/i },
+      { label: "存續期間、凸性與免疫", test: /存續期間|存續期|duration|凸性|convexity|修正存續|馬考列|Macaulay|利率風險|免疫|immunization|BPV|價格敏感度/i },
+      { label: "債券信用風險與信用評等", test: /信用評等|信用風險|違約|違約損失|信用價差|債券評等|風險溢酬/i },
+      { label: "債券種類與市場", test: /分割債券|債券指數|債券市場|可轉換|結構型債券|零息|浮動利率|票面利率|溢價|折價|平價/ },
+      { label: "利率水準與費雪效果", test: /費雪|Fisher|名目利率|實質利率|預期通膨|利率水準/ },
+      { label: "債券價格與收益率", test: /債券價格|價格|殖利率|收益率|YTM|到期殖利率|當期收益率|current yield|票息|現值|折現|再投資/ }
+    ],
+    "investment-08": [
+      { label: "高登成長模型", test: /高登|Gordon|股利成長|固定成長|成長率[^。；]{0,12}股利|股利[^。；]{0,12}成長率|保留盈餘|ROE|成長機會|PVGO/ },
+      { label: "股票評價", test: /本益比|P\/E|股價|評價|DDM|股利折現|現值|自由現金流|FCFE|FCFF|企業價值|EV|帳面價值|清算價值/ },
+      { label: "股票報酬與風險", test: /報酬率|股利收益率|資本利得|標準差|風險|β|Beta|波動/ },
+      { label: "股票種類與市場", test: /普通股|特別股|優先股|成長股|價值股|存託憑證|ADR|GDR|TDR|股票種類|上市|上櫃/ },
+      { label: "交易制度與實務", test: /交易|交割|融資|融券|信用交易|漲停|跌停|零股|盤後|當沖|借券|委託|手續費|證交稅/ }
+    ],
+    "investment-09": [
+      { label: "二項式定價與避險", test: /二項式|二元樹|binomial|風險中立|複製投資組合|避險比率|Delta[^。；]{0,12}避險/i },
+      { label: "Black–Scholes 與 Greeks", test: /Black|Scholes|B-S|Greeks|Delta|Gamma|Vega|Theta|Rho|d1|d2/i },
+      { label: "選擇權策略", test: /價差|跨式|勒式|蝶式|掩護|保護性|組合策略|straddle|strangle|butterfly|spread/i },
+      { label: "到期價值與損益", test: /到期|損益|payoff|履約|內在價值|時間價值|權利金/ },
+      { label: "選擇權基本概念", test: /買權|賣權|選擇權|call|put|歐式|美式|標的/i }
+    ],
+    "investment-10": [
+      { label: "基差與避險", test: /基差|basis|避險|hedge|契約數|避險比率|交叉避險/i },
+      { label: "期貨理論價格", test: /期貨價格|遠期價格|持有成本|定價|無套利|cost of carry|理論價格|逆價差|正價差/i },
+      { label: "契約規格與結算", test: /契約規格|保證金|結算|交割|到期日|乘數|每日結算/ },
+      { label: "遠期與期貨基本概念", test: /遠期|期貨|forward|futures|多頭|空頭/i }
+    ],
+    "investment-11": [
+      { label: "交換契約", test: /交換|swap|利率交換|貨幣交換|換匯/i },
+      { label: "權證與可轉換公司債", test: /權證|認購|認售|可轉換|轉換公司債|轉換價值|轉換溢價|轉換比率/ },
+      { label: "結構型商品", test: /結構型|連動債|保本|參與率|股權連結/ },
+      { label: "衍生性商品風險管理", test: /風險管理|避險|Delta|Gamma|Vega|敏感度/i },
+      { label: "國內衍生性商品實務", test: /國內|現行|交易實務|商品|期貨信託|槓桿/ }
+    ],
+    "investment-14": [
+      { label: "杜邦分析", test: /杜邦|DuPont|ROE|權益乘數/i },
+      { label: "財務比率", test: /比率|流動|速動|負債|周轉|毛利率|淨利率|ROA|ROE|EPS|本益比|殖利率/i },
+      { label: "財務報表分析", test: /財務報表|資產負債表|損益表|現金流量|盈餘品質/ }
+    ],
+    "investment-15": [
+      { label: "技術指標", test: /KD|RSI|MACD|均線|移動平均|布林|指標|技術/i },
+      { label: "型態與支撐壓力", test: /型態|頭肩|三角|旗形|支撐|壓力|趨勢線|缺口/ },
+      { label: "風險控制", test: /停損|停利|風險控制|部位|資金管理/ }
+    ],
+    "investment-16": [
+      { label: "資產配置", test: /資產配置|投資組合|配置|風險預算/ },
+      { label: "主動與被動策略", test: /主動|被動|指數化|ETF|選股|擇時/i },
+      { label: "客戶風險與稅負", test: /客戶|風險態度|稅|投資人|適合度/ }
+    ],
+    "investment-17": [
+      { label: "夏普比率", test: /夏普|Sharpe/i },
+      { label: "崔納比率", test: /崔納|Treynor/i },
+      { label: "Jensen Alpha", test: /Jensen|詹森|Alpha|α/i },
+      { label: "資訊比率與追蹤誤差", test: /資訊比率|Information Ratio|追蹤誤差|IR/i },
+      { label: "M² 測度", test: /M²|M2|Modigliani|M-squared|M平方/i },
+      { label: "績效衡量", test: /績效|報酬率|風險調整/ }
+    ]
+  };
+
+  let questionGroupOverrides = null;
+  let questionGroupState = null;
+
+  function questionGroupLoadOverrides() {
+    if (questionGroupOverrides) {
+      return questionGroupOverrides;
+    }
+    let parsed = {};
+    try {
+      const raw = window.localStorage.getItem(QUESTION_GROUP_OVERRIDES_KEY);
+      parsed = raw ? JSON.parse(raw) : {};
+    } catch (error) {
+      parsed = {};
+    }
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      parsed = {};
+    }
+    questionGroupOverrides = parsed;
+    return questionGroupOverrides;
+  }
+
+  function questionGroupSaveOverrides(next) {
+    questionGroupOverrides = next && typeof next === "object" ? next : {};
+    try {
+      window.localStorage.setItem(QUESTION_GROUP_OVERRIDES_KEY, JSON.stringify(questionGroupOverrides));
+    } catch (error) {
+      /* localStorage 可能被停用；目前頁面仍會使用記憶體中的設定。 */
+    }
+  }
+
+  function questionGroupOverrideFor(questionId) {
+    const overrides = questionGroupLoadOverrides();
+    const value = overrides[questionId];
+    return value && typeof value === "object" ? value : null;
+  }
+
+  function questionGroupSetOverride(questionId, chapterId, groupLabel) {
+    const overrides = Object.assign({}, questionGroupLoadOverrides());
+    overrides[questionId] = { chapterId: chapterId, groupLabel: groupLabel };
+    questionGroupSaveOverrides(overrides);
+  }
+
+  function questionGroupClearOverride(questionId) {
+    const overrides = Object.assign({}, questionGroupLoadOverrides());
+    delete overrides[questionId];
+    questionGroupSaveOverrides(overrides);
+  }
+
+  function questionGroupCleanSectionTitle(title) {
+    return String(title || "")
+      .replace(/^學習重點\s*\d+\s*[：:]\s*/, "")
+      .replace(/^第\s*\d+\s*節\s*[：:]?\s*/, "")
+      .replace(/（考試精簡版）/g, "")
+      .trim() || "本章綜合";
+  }
+
+  function questionGroupPrimaryFor(question, subject) {
+    const subjectId = subject.id;
+    const refs = Array.isArray(question.sourceRefs) ? question.sourceRefs : [];
+    for (let index = 0; index < refs.length; index += 1) {
+      const ref = refs[index];
+      const chapter = ref && ref.chapterId ? getChapter(ref.chapterId) : null;
+      if (chapter && chapter.subjectId === subjectId) {
+        const sectionIndex = Number(ref.sectionIndex) || 0;
+        return { chapter: chapter, sectionIndex: sectionIndex };
+      }
+    }
+    const sourceIds = Array.isArray(question.sourceIds) && question.sourceIds.length
+      ? question.sourceIds
+      : (question.sourceId ? [question.sourceId] : []);
+    for (let index = 0; index < sourceIds.length; index += 1) {
+      const chapter = getChapter(sourceIds[index]);
+      if (chapter && chapter.subjectId === subjectId) {
+        return { chapter: chapter, sectionIndex: 0 };
+      }
+    }
+    return null;
+  }
+
+  function questionGroupRuleFor(chapterId, text) {
+    const rules = QUESTION_GROUP_CHAPTER_RULES[chapterId] || [];
+    for (let index = 0; index < rules.length; index += 1) {
+      if (rules[index].test.test(text)) {
+        return { label: rules[index].label, order: 10 + index };
+      }
+    }
+    return null;
+  }
+
+  function questionGroupClassify(question, primary, type) {
+    const stem = String(question.stem || "");
+    if (QUESTION_GROUP_THEORY_PATTERN.test(stem)) {
+      return { label: "理論及代表人物", order: 900 };
+    }
+    if (primary && primary.chapter) {
+      const section = primary.sectionIndex ? primary.chapter.sections[primary.sectionIndex - 1] : null;
+      const rule = questionGroupRuleFor(primary.chapter.id, stem + " " + (section ? section.title : ""));
+      if (rule) {
+        return rule;
+      }
+      if (section) {
+        return {
+          label: questionGroupCleanSectionTitle(section.title),
+          order: 100 + primary.sectionIndex
+        };
+      }
+    }
+    return { label: type === "written" ? "本章綜合計算" : "本章綜合", order: 800 };
+  }
+
+  function questionGroupOrderForLabel(chapterId, label, chapter) {
+    const rules = QUESTION_GROUP_CHAPTER_RULES[chapterId] || [];
+    const ruleIndex = rules.findIndex(function (rule) {
+      return rule.label === label;
+    });
+    if (ruleIndex !== -1) {
+      return 10 + ruleIndex;
+    }
+    if (chapter) {
+      const sectionIndex = chapter.sections.findIndex(function (section) {
+        return questionGroupCleanSectionTitle(section.title) === label;
+      });
+      if (sectionIndex !== -1) {
+        return 100 + sectionIndex + 1;
+      }
+    }
+    if (label === "理論及代表人物") {
+      return 900;
+    }
+    if (label === "本章綜合" || label === "本章綜合計算") {
+      return 800;
+    }
+    return 950;
+  }
+
+  function questionGroupQuestionSort(a, b) {
+    return (a.year - b.year) || (a.session - b.session) || (a.number - b.number) || String(a.id).localeCompare(String(b.id));
+  }
+
+  function questionGroupSubjectTotals() {
+    const counts = {};
+    practiceQuestions.forEach(function (question) {
+      if (!question || !question.subject) return;
+      counts[question.subject] = (counts[question.subject] || 0) + 1;
+    });
+    writtenQuestions.forEach(function (question) {
+      if (!question || !question.subject) return;
+      counts[question.subject] = (counts[question.subject] || 0) + 1;
+    });
+    return counts;
+  }
+
+  function buildQuestionGroupState(subjectId) {
+    const subject = getSubject(subjectId) || (content.subjects || []).find(function (item) {
+      return item && item.id === subjectId;
+    });
+    if (!subject) {
+      return null;
+    }
+    const chapters = (subject.chapters || []).slice().sort(function (a, b) {
+      return (a.number || 0) - (b.number || 0);
+    });
+    const chapterById = new Map();
+    chapters.forEach(function (chapter) {
+      chapterById.set(chapter.id, chapter);
+    });
+    const chapterGroups = new Map();
+    const otherGroups = [];
+    const groupsByKey = new Map();
+    const questionMap = new Map();
+    const overrides = questionGroupLoadOverrides();
+    let assigned = 0;
+
+    function ensureGroup(chapterId, label, order) {
+      const key = chapterId + "::" + label;
+      let group = groupsByKey.get(key);
+      if (!group) {
+        const chapter = chapterId === "__other__" ? null : chapterById.get(chapterId) || null;
+        group = {
+          key: key,
+          chapterId: chapterId,
+          label: label,
+          order: Number.isFinite(order) ? order : 950,
+          chapter: chapter,
+          choice: [],
+          written: []
+        };
+        groupsByKey.set(key, group);
+        if (chapterId === "__other__") {
+          otherGroups.push(group);
+        } else {
+          if (!chapterGroups.has(chapterId)) {
+            chapterGroups.set(chapterId, []);
+          }
+          chapterGroups.get(chapterId).push(group);
+        }
+      }
+      return group;
+    }
+
+    function assign(question, type) {
+      if (!question || !question.id) return;
+      const primary = questionGroupPrimaryFor(question, subject);
+      const override = overrides[question.id] || null;
+      let chapterId = override && override.chapterId === "__other__"
+        ? "__other__"
+        : (override && override.chapterId && chapterById.has(override.chapterId)
+          ? override.chapterId
+          : (primary ? primary.chapter.id : "__other__"));
+      const chapter = chapterId === "__other__" ? null : chapterById.get(chapterId);
+      let label = override && typeof override.groupLabel === "string" ? override.groupLabel.trim() : "";
+      let order;
+      if (label) {
+        order = questionGroupOrderForLabel(chapterId, label, chapter);
+      } else {
+        const classified = questionGroupClassify(question, primary, type);
+        label = classified.label;
+        order = classified.order;
+      }
+      if (!chapter) {
+        chapterId = "__other__";
+        label = label || "其他";
+        order = 999;
+      }
+      const group = ensureGroup(chapterId, label, order);
+      group[type].push(question);
+      questionMap.set(question.id, {
+        question: question,
+        type: type,
+        groupKey: group.key,
+        chapterId: chapterId,
+        label: label,
+        primary: primary
+      });
+      assigned += 1;
+    }
+
+    practiceQuestions.filter(function (question) {
+      return question && question.subject === subjectId;
+    }).forEach(function (question) {
+      assign(question, "choice");
+    });
+    writtenQuestions.filter(function (question) {
+      return question && question.subject === subjectId;
+    }).forEach(function (question) {
+      assign(question, "written");
+    });
+
+    function sortGroups(groups) {
+      return groups.slice().sort(function (a, b) {
+        return (a.order - b.order) || a.label.localeCompare(b.label, "zh-Hant");
+      }).map(function (group) {
+        group.choice.sort(questionGroupQuestionSort);
+        group.written.sort(questionGroupQuestionSort);
+        return group;
+      });
+    }
+
+    const chapterList = chapters.map(function (chapter) {
+      const groups = sortGroups(chapterGroups.get(chapter.id) || []);
+      const choiceCount = groups.reduce(function (sum, group) { return sum + group.choice.length; }, 0);
+      const writtenCount = groups.reduce(function (sum, group) { return sum + group.written.length; }, 0);
+      return {
+        chapter: chapter,
+        groups: groups,
+        choiceCount: choiceCount,
+        writtenCount: writtenCount,
+        total: choiceCount + writtenCount
+      };
+    });
+    const other = sortGroups(otherGroups);
+    const chapterGroupLabels = new Map();
+    chapterList.forEach(function (item) {
+      chapterGroupLabels.set(item.chapter.id, item.groups.map(function (group) { return group.label; }));
+    });
+    const total = practiceQuestions.filter(function (question) {
+      return question && question.subject === subjectId;
+    }).length + writtenQuestions.filter(function (question) {
+      return question && question.subject === subjectId;
+    }).length;
+
+    questionGroupState = {
+      subjectId: subjectId,
+      subject: subject,
+      chapters: chapterList,
+      other: other,
+      groupsByKey: groupsByKey,
+      questionMap: questionMap,
+      chapterGroupLabels: chapterGroupLabels,
+      overrides: overrides,
+      assigned: assigned,
+      total: total
+    };
+    return questionGroupState;
+  }
+
+  function questionGroupSessionFor(question) {
+    return practiceSessionMap.get(question.sessionId) || writtenSessionEntry(question);
+  }
+
+  function questionGroupChapterLabel(chapter) {
+    return chapterLabel(chapter) + " " + chapter.title;
+  }
+
+  function questionGroupQuestionLabel(question, type) {
+    if (type === "written") {
+      return String(question.year) + " " + String(question.number);
+    }
+    return String(question.year) + " " + String(question.session) + " " + String(question.number);
+  }
+
+  function questionGroupQuestionKind(question, type) {
+    return type === "choice" ? "選擇題" : (question.kind || "計算題");
+  }
+
+  function questionGroupQuestionAria(question, type) {
+    const session = questionGroupSessionFor(question);
+    if (type === "choice") {
+      return String(question.year) + " 年第 " + question.session + " 次第 " + question.number + " 題選擇題";
+    }
+    return String(session.label || (question.year + " 年第 " + question.session + " 次")) + " 計算題第 " + question.number + " 題";
+  }
+
+  function questionGroupQuestionSummary(entry) {
+    const question = entry.question;
+    const type = entry.type;
+    const label = questionGroupQuestionLabel(question, type);
+    const kind = questionGroupQuestionKind(question, type);
+    const sessionBadge = type === "written" ? '<span class="qg-session">Q' + escapeHtml(question.session) + "</span>" : "";
+    return [
+      '<details class="qg-question qg-question-' + escapeHtml(type) + '" data-qg-question="' + escapeHtml(question.id) + '" data-qg-type="' + escapeHtml(type) + '" id="qg-question-' + escapeHtml(question.id) + '">',
+      '  <summary aria-label="' + escapeHtml(questionGroupQuestionAria(question, type)) + '">',
+      '    <span class="qg-question-label">' + escapeHtml(label) + "</span>",
+      sessionBadge,
+      '    <span class="qg-question-kind">' + escapeHtml(kind) + "</span>",
+      "  </summary>",
+      '  <div class="qg-question-body" data-qg-question-body></div>',
+      "</details>"
+    ].join("");
+  }
+
+  function renderQuestionGroupGroup(group, chapterId, index) {
+    const choiceCount = group.choice.length;
+    const writtenCount = group.written.length;
+    const id = "qg-group-" + String(chapterId || "other").replace(/[^a-zA-Z0-9_-]/g, "-") + "-" + index;
+    return [
+      '<details class="qg-group" id="' + escapeHtml(id) + '" data-qg-group-key="' + escapeHtml(group.key) + '" data-qg-group-label="' + escapeHtml(group.label) + '">',
+      '  <summary>',
+      '    <span class="qg-group-title">' + escapeHtml(group.label) + "</span>",
+      '    <span class="qg-group-counts">選擇 ' + choiceCount + " · 計算 " + writtenCount + "</span>",
+      "  </summary>",
+      '  <div class="qg-group-body" data-qg-group-body></div>',
+      "</details>"
+    ].join("");
+  }
+
+  function renderQuestionGroupChapter(item, index, selectedChapter) {
+    const chapter = item.chapter;
+    const open = chapter.id === selectedChapter;
+    return [
+      '<details class="qg-chapter" data-qg-chapter="' + escapeHtml(chapter.id) + '" id="qg-chapter-' + escapeHtml(chapter.id) + '"' + (open ? " open" : "") + ">",
+      '  <summary>',
+      '    <span class="qg-chapter-index">' + escapeHtml(chapterLabel(chapter)) + "</span>",
+      '    <span class="qg-chapter-title">' + escapeHtml(chapter.title) + "</span>",
+      '    <span class="qg-chapter-counts">' + item.groups.length + " 題組 · 選擇 " + item.choiceCount + " · 計算 " + item.writtenCount + "</span>",
+      "  </summary>",
+      '  <div class="qg-chapter-body">',
+      item.groups.length
+        ? item.groups.map(function (group, groupIndex) {
+            return renderQuestionGroupGroup(group, chapter.id, groupIndex + 1);
+          }).join("")
+        : '    <p class="qg-empty">這一章目前沒有考古題；可從其他題目的「調整分組」把題目加入本章。</p>',
+      "  </div>",
+      "</details>"
+    ].join("");
+  }
+
+  function renderQuestionGroupOther(state) {
+    const groups = state.other;
+    const total = groups.reduce(function (sum, group) {
+      return sum + group.choice.length + group.written.length;
+    }, 0);
+    return [
+      '<details class="qg-chapter qg-other" data-qg-chapter="__other__" id="qg-chapter-other">',
+      '  <summary>',
+      '    <span class="qg-chapter-index">其他</span>',
+      '    <span class="qg-chapter-title">待分類與跨章節題目</span>',
+      '    <span class="qg-chapter-counts">' + groups.length + " 題組 · " + total + " 題</span>",
+      "  </summary>",
+      '  <div class="qg-chapter-body">',
+      groups.length
+        ? groups.map(function (group, index) {
+            return renderQuestionGroupGroup(group, "__other__", index + 1);
+          }).join("")
+        : '    <p class="qg-empty">目前沒有未分類題目。若自動分類遇到無法判斷的題目，會集中在這裡，並可在題目內用下拉選單調整章節與題組。</p>',
+      "  </div>",
+      "</details>"
+    ].join("");
+  }
+
+  function renderQuestionGroupsPage(subjectId, chapterId, groupLabel, questionId) {
+    const totals = questionGroupSubjectTotals();
+    const subject = getSubject(subjectId) || (content.subjects || []).find(function (item) {
+      return item && item.id === subjectId;
+    }) || (content.subjects || []).find(function (item) { return item && item.id === "investment"; });
+    const state = buildQuestionGroupState(subject ? subject.id : "investment");
+    if (!state) {
+      return '<div class="page qg-page"><p class="empty-state">目前沒有題組資料。</p></div>';
+    }
+    const selectedChapter = chapterId && state.chapters.some(function (item) {
+      return item.chapter.id === chapterId;
+    }) ? chapterId : (chapterId === "__other__" ? "__other__" : (state.chapters[0] ? state.chapters[0].chapter.id : ""));
+    const totalGroups = state.chapters.reduce(function (sum, item) { return sum + item.groups.length; }, 0) + state.other.length;
+    const totalChoice = state.chapters.reduce(function (sum, item) { return sum + item.choiceCount; }, 0) + state.other.reduce(function (sum, group) { return sum + group.choice.length; }, 0);
+    const totalWritten = state.chapters.reduce(function (sum, item) { return sum + item.writtenCount; }, 0) + state.other.reduce(function (sum, group) { return sum + group.written.length; }, 0);
+    const tabs = (content.subjects || []).filter(Boolean).map(function (item) {
+      const active = item.id === state.subjectId;
+      return '<a class="qg-subject-tab' + (active ? " is-active" : "") + '" href="#/question-groups?subject=' + encodeURIComponent(item.id) + '"' + (active ? ' aria-current="page"' : "") + ">" + escapeHtml(item.name) + '<span>' + (totals[item.id] || 0) + " 題</span></a>";
+    }).join("");
+    const chapterJump = state.chapters.map(function (item) {
+      return '<option value="' + escapeHtml(item.chapter.id) + '"' + (item.chapter.id === selectedChapter ? " selected" : "") + ">" + escapeHtml(chapterLabel(item.chapter) + " " + item.chapter.title) + "（" + item.total + " 題）</option>";
+    }).join("");
+    return [
+      '<div class="page qg-page" data-qg-subject="' + escapeHtml(state.subjectId) + '" data-qg-assigned="' + state.assigned + '" data-qg-total="' + state.total + '">',
+      renderPageHead("考古題 · 題組解析", "題組解析", "先選科目，再依章節與出題概念查看題組。每題可展開題目、解答與應用公式；標有「推導」的公式可直接查看推導。分組可手動調整，設定儲存在本機瀏覽器。"),
+      '<nav class="qg-subject-tabs" aria-label="選擇科目">' + tabs + "</nav>",
+      '<section class="qg-toolbar" aria-label="題組解析工具">',
+      '  <div class="qg-toolbar-summary"><strong>' + escapeHtml(state.subject.name) + "</strong><span>" + state.total + " 題 · " + totalGroups + " 題組 · 選擇 " + totalChoice + " · 計算 " + totalWritten + "</span></div>",
+      '  <label class="qg-jump"><span>跳到章節</span><select data-qg-chapter-jump>' + chapterJump + "</select></label>",
+      '  <button class="btn btn-small" type="button" data-qg-export>複製分組 JSON</button>',
+      '  <button class="btn btn-small" type="button" data-qg-reset>清除自訂分組</button>',
+      "</section>",
+      '<p class="qg-note">自動分組先依章節與題幹關鍵字初分；同一題若跨章節，預設放在第一個章節。遇到不確定的題目時，展開題目後用「調整分組」選擇章節與題組，再按「決定分組」即可移動；也可選「其他／待分類」或建立新題組。章節依現有內容順序排列，若編號跳號代表該章目前沒有內容。自訂分組只存在這台裝置的瀏覽器。</p>',
+      '<div class="qg-chapter-list">' + state.chapters.map(function (item, index) {
+        return renderQuestionGroupChapter(item, index + 1, selectedChapter);
+      }).join("") + renderQuestionGroupOther(state) + "</div>",
+      '<div class="notice qg-footnote"><strong>使用提醒：</strong>「選擇題」與「計算題」分開列出；計算題按鈕顯示年份與題號，滑鼠移入或螢幕閱讀器會讀出完整年度、次別與題號。公式若已有推導資料，會顯示「推導」提示。</div>',
+      "</div>"
+    ].join("");
+  }
+
+  function questionGroupExtractFormulas(texts) {
+    const list = [];
+    const seen = new Set();
+    const pattern = /\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)/g;
+    texts.forEach(function (text) {
+      const source = String(text || "");
+      let match;
+      pattern.lastIndex = 0;
+      while ((match = pattern.exec(source))) {
+        const tex = String(match[1] !== undefined ? match[1] : match[2] || "").trim();
+        if (!tex || seen.has(tex)) continue;
+        seen.add(tex);
+        list.push({ name: "題目／解析公式 " + (list.length + 1), latex: tex, source: "題目或解析" });
+      }
+    });
+    return list;
+  }
+
+  function questionGroupSectionFormulas(entry) {
+    const primary = entry.primary;
+    if (!primary || !primary.chapter) {
+      return [];
+    }
+    const chapter = primary.chapter;
+    const section = primary.sectionIndex ? chapter.sections[primary.sectionIndex - 1] : null;
+    const list = [];
+    const seen = new Set();
+    const add = function (formula) {
+      if (!formula || !formula.latex) return;
+      const key = formulaTexLookupKey(formula.latex);
+      if (!key || seen.has(key)) return;
+      seen.add(key);
+      list.push(formula);
+    };
+    if (section) {
+      const library = chapter.subjectId === "macro" ? macroFormulaLibrary() : investmentChapterFormulaLibrary();
+      const group = (library.chapters || []).find(function (candidate) {
+        return candidate && candidate.id === chapter.id;
+      });
+      ((group && group.entries) || []).filter(function (formula) {
+        return formula && formula.sectionTitle === section.title;
+      }).forEach(function (formula) {
+        add({ id: formula.id, name: formula.name || "本節公式", latex: formula.latex, source: "本節公式" });
+      });
+      const formulaTex = formulaTexFor(chapter, section);
+      if (formulaTex && formulaTex.tex) {
+        add({ name: "本節公式", latex: formulaTex.tex, source: "本節公式" });
+      }
+    }
+    return list;
+  }
+
+  function questionGroupFormulas(entry) {
+    const question = entry.question;
+    const texts = [question.stem];
+    if (entry.type === "choice") {
+      const explanation = pastExamExplanationFor(question);
+      if (explanation) {
+        texts.push(explanation.summary || "");
+        Object.keys(explanation.options || {}).forEach(function (letter) {
+          texts.push(explanation.options[letter] || "");
+        });
+      }
+    } else {
+      (Array.isArray(question.answer) ? question.answer : [question.answer]).forEach(function (text) {
+        texts.push(text || "");
+      });
+    }
+    const extracted = questionGroupExtractFormulas(texts);
+    const sectionFormulas = questionGroupSectionFormulas(entry);
+    const list = [];
+    const seen = new Set();
+    extracted.concat(sectionFormulas).forEach(function (formula) {
+      const key = formulaTexLookupKey(formula.latex);
+      if (!key || seen.has(key)) return;
+      seen.add(key);
+      list.push(formula);
+    });
+    return list.slice(0, 8);
+  }
+
+  function renderQuestionGroupFormula(formula) {
+    const math = '<span class="ratio-math">' + renderKatex(formula.latex, true) + "</span>";
+    return [
+      '<div class="qg-formula">',
+      '  <div class="qg-formula-name">' + escapeHtml(formula.name || "公式") + "</div>",
+      formulaTriggerMarkup(math, { id: formula.id, name: formula.name || "公式", latex: formula.latex }),
+      "</div>"
+    ].join("");
+  }
+
+  function renderQuestionGroupSource(entry) {
+    const question = entry.question;
+    const session = questionGroupSessionFor(question);
+    const primary = entry.primary;
+    const chapter = primary && primary.chapter ? primary.chapter : (entry.chapterId !== "__other__" ? getChapter(entry.chapterId) : null);
+    const source = [];
+    if (chapter) {
+      const section = primary && primary.sectionIndex ? chapter.sections[primary.sectionIndex - 1] : null;
+      source.push('<a class="text-link" href="#/chapter/' + encodeURIComponent(chapter.id) + (section ? "?section=" + primary.sectionIndex : "") + '">' + escapeHtml(questionGroupChapterLabel(chapter)) + (section ? " · " + escapeHtml(sectionDisplayTitle(section)) : "") + "</a>");
+    }
+    source.push(escapeHtml(session.label || (question.year + " 年第 " + question.session + " 次")));
+    source.push(escapeHtml(entry.type === "choice" ? "第 " + question.number + " 題" : "計算題第 " + question.number + " 題"));
+    if (session.questionUrl) {
+      source.push('<a class="text-link" href="' + escapeHtml(session.questionUrl) + '" target="_blank" rel="noopener noreferrer">原始試題 PDF →</a>');
+    }
+    return '<div class="qg-source">' + source.join('<span aria-hidden="true"> · </span>') + "</div>";
+  }
+
+  function renderQuestionGroupClassify(entry) {
+    const question = entry.question;
+    const subject = questionGroupState ? questionGroupState.subject : null;
+    const chapters = questionGroupState ? questionGroupState.chapters : [];
+    const currentChapterId = entry.chapterId || (entry.primary && entry.primary.chapter ? entry.primary.chapter.id : (chapters[0] ? chapters[0].chapter.id : ""));
+    const otherLabels = questionGroupState ? questionGroupState.other.map(function (group) { return group.label; }) : [];
+    const labels = currentChapterId === "__other__" ? (otherLabels.length ? otherLabels : ["其他"]) : (questionGroupState && questionGroupState.chapterGroupLabels.get(currentChapterId) || []);
+    const groupLabels = labels.indexOf(entry.label) === -1 ? labels.concat(entry.label) : labels.slice();
+    const chapterOptions = chapters.map(function (item) {
+      return '<option value="' + escapeHtml(item.chapter.id) + '"' + (item.chapter.id === currentChapterId ? " selected" : "") + ">" + escapeHtml(chapterLabel(item.chapter) + " " + item.chapter.title) + "</option>";
+    }).join("") + '<option value="__other__"' + (currentChapterId === "__other__" ? " selected" : "") + '>其他／待分類（移到科目最後）</option>';
+    const groupOptions = groupLabels.map(function (label) {
+      return '<option value="' + escapeHtml(label) + '"' + (label === entry.label ? " selected" : "") + ">" + escapeHtml(label) + "</option>";
+    }).join("") + '<option value="__new__">＋建立新題組…</option>';
+    return [
+      '<details class="qg-classify" data-qg-classify="' + escapeHtml(question.id) + '">',
+      "  <summary>調整分組</summary>",
+      '  <div class="qg-classify-body">',
+      '    <p class="qg-classify-current">目前：' + escapeHtml(entry.label) + "（" + escapeHtml(subject ? subject.name : "") + "）</p>",
+      '    <label><span>章節</span><select data-qg-classify-chapter>' + chapterOptions + "</select></label>",
+      '    <label><span>題組</span><select data-qg-classify-group>' + groupOptions + "</select></label>",
+      '    <label class="qg-new-group" hidden><span>新題組名稱</span><input type="text" maxlength="40" placeholder="例如：存續期間計算" data-qg-new-group></label>',
+      '    <div class="qg-classify-actions">',
+      '      <button class="btn btn-primary btn-small" type="button" data-qg-classify-apply>決定分組</button>',
+      questionGroupOverrideFor(question.id) ? '      <button class="btn btn-small" type="button" data-qg-classify-clear>清除此題自訂</button>' : "",
+      "    </div>",
+      '    <p class="qg-classify-note">自訂分組儲存在本機瀏覽器；可複製上方 JSON 後續整理。</p>',
+      "  </div>",
+      "</details>"
+    ].join("");
+  }
+
+  function ensureQuestionGroupBody(groupElement) {
+    if (!groupElement || !questionGroupState) return;
+    const body = groupElement.querySelector("[data-qg-group-body]");
+    if (!body || body.getAttribute("data-rendered") === "true") return;
+    const group = questionGroupState.groupsByKey.get(groupElement.getAttribute("data-qg-group-key") || "");
+    if (!group) {
+      body.innerHTML = '<p class="qg-empty">找不到題組資料。</p>';
+      return;
+    }
+    body.innerHTML = [
+      group.choice.length ? [
+        '<section class="qg-kind-section">',
+        '  <h4>選擇題 <span>' + group.choice.length + " 題</span></h4>",
+        '  <div class="qg-question-list">' + group.choice.map(function (question) {
+          return questionGroupQuestionSummary({ question: question, type: "choice" });
+        }).join("") + "</div>",
+        "</section>"
+      ].join("") : "",
+      group.written.length ? [
+        '<section class="qg-kind-section">',
+        '  <h4>計算題（含申論題） <span>' + group.written.length + " 題</span></h4>",
+        '  <div class="qg-question-list">' + group.written.map(function (question) {
+          return questionGroupQuestionSummary({ question: question, type: "written" });
+        }).join("") + "</div>",
+        "</section>"
+      ].join("") : ""
+    ].join("");
+    body.setAttribute("data-rendered", "true");
+  }
+
+  function renderChoiceQuestionGroupBody(entry) {
+    const question = entry.question;
+    const explanation = pastExamExplanationFor(question);
+    const answer = Array.isArray(question.answer) ? question.answer : [];
+    const options = (question.options || []).map(function (text, index) {
+      const letter = "ABCD"[index];
+      const correct = answer.indexOf(letter) !== -1;
+      const optionNote = explanation && explanation.options ? explanation.options[letter] : "";
+      return [
+        '<div class="qg-option' + (correct ? " is-correct" : "") + '">',
+        '  <span class="qg-option-letter">' + letter + "</span>",
+        '  <div class="qg-option-content">',
+        '    <p class="qg-option-text">' + renderInlineMath(text) + "</p>",
+        optionNote ? '    <p class="qg-option-note">' + renderInlineMath(optionNote) + "</p>" : "",
+        "  </div>",
+        "</div>"
+      ].join("");
+    }).join("");
+    const formulas = questionGroupFormulas(entry);
+    return [
+      '<div class="qg-question-stem">' + renderInlineMath(question.stem) + "</div>",
+      '<div class="qg-answer-line"><strong>答案</strong> ' + escapeHtml(answer.join("、") || "—") + "</div>",
+      explanation && explanation.summary ? '<div class="qg-explanation">' + renderInlineMath(explanation.summary) + "</div>" : "",
+      options ? '<div class="qg-options">' + options + "</div>" : "",
+      formulas.length ? '<section class="qg-formulas"><h4>應用到的公式</h4><div class="qg-formula-list">' + formulas.map(renderQuestionGroupFormula).join("") + "</div></section>" : "",
+      renderQuestionGroupSource(entry),
+      '<div class="qg-question-actions">' + reviewButtonHtml(reviewQuestionKey(question)) + "</div>",
+      renderQuestionGroupClassify(entry)
+    ].join("");
+  }
+
+  function renderWrittenQuestionGroupBody(entry) {
+    const question = entry.question;
+    const answers = Array.isArray(question.answer) ? question.answer : [String(question.answer || "")];
+    const formulas = questionGroupFormulas(entry);
+    return [
+      renderWrittenStem(question),
+      '<div class="qg-written-answer"><h4>解題過程</h4>' + answers.map(function (text) {
+        return '<div class="qg-answer-block">' + renderWrittenAnswer(text) + "</div>";
+      }).join("") + "</div>",
+      formulas.length ? '<section class="qg-formulas"><h4>應用到的公式</h4><div class="qg-formula-list">' + formulas.map(renderQuestionGroupFormula).join("") + "</div></section>" : "",
+      '<p class="qg-answer-note">' + escapeHtml(question.note || "本站參考解答（非官方）") + "</p>",
+      renderQuestionGroupSource(entry),
+      '<div class="qg-question-actions">' + reviewButtonHtml(reviewQuestionKey(question)) + "</div>",
+      renderQuestionGroupClassify(entry)
+    ].join("");
+  }
+
+  function ensureQuestionGroupQuestionBody(questionElement) {
+    if (!questionElement || !questionGroupState) return;
+    const body = questionElement.querySelector("[data-qg-question-body]");
+    if (!body || body.getAttribute("data-rendered") === "true") return;
+    const entry = questionGroupState.questionMap.get(questionElement.getAttribute("data-qg-question") || "");
+    if (!entry) {
+      body.innerHTML = '<p class="qg-empty">找不到題目資料。</p>';
+      return;
+    }
+    body.innerHTML = entry.type === "choice" ? renderChoiceQuestionGroupBody(entry) : renderWrittenQuestionGroupBody(entry);
+    body.setAttribute("data-rendered", "true");
+  }
+
+  function questionGroupUpdateClassifyGroups(panel) {
+    if (!panel || !questionGroupState) return;
+    const chapterSelect = panel.querySelector("[data-qg-classify-chapter]");
+    const groupSelect = panel.querySelector("[data-qg-classify-group]");
+    if (!chapterSelect || !groupSelect) return;
+    const chapterId = chapterSelect.value;
+    const labels = chapterId === "__other__"
+      ? (questionGroupState.other.length ? questionGroupState.other.map(function (group) { return group.label; }) : ["其他"])
+      : (questionGroupState.chapterGroupLabels.get(chapterId) || []);
+    const current = groupSelect.value;
+    const options = labels.map(function (label) {
+      return '<option value="' + escapeHtml(label) + '">' + escapeHtml(label) + "</option>";
+    }).join("") + '<option value="__new__">＋建立新題組…</option>';
+    groupSelect.innerHTML = options;
+    if (labels.indexOf(current) !== -1) {
+      groupSelect.value = current;
+    } else if (labels.length) {
+      groupSelect.value = labels[0];
+    } else {
+      groupSelect.value = "__new__";
+    }
+    questionGroupToggleNewGroup(panel);
+  }
+
+  function questionGroupToggleNewGroup(panel) {
+    if (!panel) return;
+    const groupSelect = panel.querySelector("[data-qg-classify-group]");
+    const wrap = panel.querySelector(".qg-new-group");
+    if (!groupSelect || !wrap) return;
+    wrap.hidden = groupSelect.value !== "__new__";
+  }
+
+  function questionGroupNavigate(subjectId, chapterId, groupLabel, questionId) {
+    const params = new URLSearchParams();
+    params.set("subject", subjectId);
+    if (chapterId) params.set("chapter", chapterId);
+    if (groupLabel) params.set("group", groupLabel);
+    if (questionId) params.set("q", questionId);
+    const next = "#/question-groups?" + params.toString();
+    if (location.hash === next) {
+      render();
+    } else {
+      location.hash = next;
+    }
+  }
+
+  function revealQuestionGroupTarget() {
+    const route = parseRoute();
+    if (route.parts[0] !== "question-groups") {
+      return;
+    }
+    const chapterId = route.query.get("chapter") || "";
+    const groupLabel = route.query.get("group") || "";
+    const questionId = route.query.get("q") || "";
+    window.requestAnimationFrame(function () {
+      if (chapterId) {
+        const chapter = document.querySelector('[data-qg-chapter="' + CSS.escape(chapterId) + '"]');
+        if (chapter) chapter.open = true;
+      }
+      let targetGroup = null;
+      if (groupLabel) {
+        const groups = Array.prototype.slice.call(document.querySelectorAll(".qg-group"));
+        targetGroup = groups.find(function (group) {
+          return group.getAttribute("data-qg-group-label") === groupLabel;
+        });
+      }
+      if (!targetGroup && questionId && questionGroupState) {
+        const entry = questionGroupState.questionMap.get(questionId);
+        if (entry) {
+          targetGroup = document.querySelector('[data-qg-group-key="' + CSS.escape(entry.groupKey) + '"]');
+        }
+      }
+      if (targetGroup) {
+        targetGroup.open = true;
+        ensureQuestionGroupBody(targetGroup);
+      }
+      window.requestAnimationFrame(function () {
+        if (questionId) {
+          const targetQuestion = document.querySelector('[data-qg-question="' + CSS.escape(questionId) + '"]');
+          if (targetQuestion) {
+            targetQuestion.open = true;
+            ensureQuestionGroupQuestionBody(targetQuestion);
+            targetQuestion.scrollIntoView({ behavior: "smooth", block: "start" });
+            return;
+          }
+        }
+        if (targetGroup) {
+          targetGroup.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        if (chapterId) {
+          const chapter = document.querySelector('[data-qg-chapter="' + CSS.escape(chapterId) + '"]');
+          if (chapter) chapter.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+  }
+
+  function bindQuestionGroupEvents() {
+    document.addEventListener("toggle", function (event) {
+      const target = event.target;
+      if (!target || !target.classList) return;
+      if (target.classList.contains("qg-group") && target.open) {
+        ensureQuestionGroupBody(target);
+      }
+      if (target.classList.contains("qg-question") && target.open) {
+        ensureQuestionGroupQuestionBody(target);
+      }
+    }, true);
+
+    document.addEventListener("change", function (event) {
+      const target = event.target;
+      if (!target || !target.closest) return;
+      if (target.closest("[data-qg-classify-chapter]")) {
+        questionGroupUpdateClassifyGroups(target.closest(".qg-classify"));
+        return;
+      }
+      if (target.closest("[data-qg-classify-group]")) {
+        questionGroupToggleNewGroup(target.closest(".qg-classify"));
+        return;
+      }
+      const jump = target.closest("[data-qg-chapter-jump]");
+      if (jump && questionGroupState) {
+        questionGroupNavigate(questionGroupState.subjectId, jump.value, "", "");
+      }
+    });
+
+    document.addEventListener("click", function (event) {
+      const target = event.target && event.target.closest ? event.target : null;
+      if (!target) return;
+      const apply = target.closest("[data-qg-classify-apply]");
+      if (apply) {
+        const panel = apply.closest(".qg-classify");
+        if (!panel || !questionGroupState) return;
+        const chapterSelect = panel.querySelector("[data-qg-classify-chapter]");
+        const groupSelect = panel.querySelector("[data-qg-classify-group]");
+        const newGroup = panel.querySelector("[data-qg-new-group]");
+        if (!chapterSelect || !groupSelect) return;
+        let label = groupSelect.value;
+        if (label === "__new__") {
+          label = (newGroup && newGroup.value || "").trim();
+          if (!label) {
+            if (newGroup) newGroup.focus();
+            return;
+          }
+        }
+        const questionId = panel.getAttribute("data-qg-classify") || "";
+        if (!questionId || !chapterSelect.value) return;
+        questionGroupSetOverride(questionId, chapterSelect.value, label);
+        questionGroupNavigate(questionGroupState.subjectId, chapterSelect.value, label, questionId);
+        return;
+      }
+      const clear = target.closest("[data-qg-classify-clear]");
+      if (clear) {
+        const panel = clear.closest(".qg-classify");
+        if (!panel || !questionGroupState) return;
+        const questionId = panel.getAttribute("data-qg-classify") || "";
+        if (!questionId) return;
+        const entry = questionGroupState.questionMap.get(questionId);
+        questionGroupClearOverride(questionId);
+        const chapterSelect = panel.querySelector("[data-qg-classify-chapter]");
+        const chapterId = entry && entry.primary && entry.primary.chapter
+          ? entry.primary.chapter.id
+          : (chapterSelect && chapterSelect.value && chapterSelect.value !== "__other__" ? chapterSelect.value : (questionGroupState.chapters[0] ? questionGroupState.chapters[0].chapter.id : ""));
+        questionGroupNavigate(questionGroupState.subjectId, chapterId, "", questionId);
+        return;
+      }
+      const exportButton = target.closest("[data-qg-export]");
+      if (exportButton) {
+        const text = JSON.stringify(questionGroupLoadOverrides(), null, 2);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            toast("已複製分組 JSON");
+          }).catch(function () {
+            window.prompt("複製分組 JSON", text);
+          });
+        } else {
+          window.prompt("複製分組 JSON", text);
+        }
+        return;
+      }
+      const reset = target.closest("[data-qg-reset]");
+      if (reset) {
+        if (!window.confirm("確定要清除所有自訂題組分組嗎？此動作無法復原。")) return;
+        questionGroupSaveOverrides({});
+        if (questionGroupState) {
+          questionGroupNavigate(questionGroupState.subjectId, questionGroupState.chapters[0] ? questionGroupState.chapters[0].chapter.id : "", "", "");
+        }
+      }
+    });
+  }
+
   function renderMacroCurrentEventsCard() {
     return [
       '<a class="subject-written-cta" href="#/macro-current">',
@@ -11345,14 +12274,14 @@
       "        </div>",
       '        <span class="subject-written-cta-arrow">開始練考古題 →</span>',
       "      </a>",
-      '      <a class="subject-written-cta" href="#/exam-forecast">',
+      '      <a class="subject-written-cta" href="#/question-groups">',
       '        <div>',
-      '          <p class="eyebrow">考前猜題</p>',
-      '          <strong>用考前猜題抓命題方向</strong>',
-      "          <span>2026 年 12 月四科 " + forecastSeries + " 題組／" + forecastParts + " 個部分；附完整參考解答、39 條整合公式與 2 組敏感度分析，可依科目、程度、題型與主題篩選。</span>",
-      '          <span class="subject-written-cta-note">4 科 · ' + forecastSeries + " 題組 · " + forecastParts + " 個部分</span>",
+      '          <p class="eyebrow">題組解析</p>',
+      '          <strong>把考古題依章節與出題概念分組</strong>',
+      "          <span>7 科 7,813 題依章節與概念整理成題組；選擇題與計算題分開列出，可展開題目、解答與公式，並手動調整分類。</span>",
+      '          <span class="subject-written-cta-note">7 科 · 7,813 題 · 選擇題與計算題</span>',
       "        </div>",
-      '        <span class="subject-written-cta-arrow">查看考前猜題 →</span>',
+      '        <span class="subject-written-cta-arrow">查看題組解析 →</span>',
       "      </a>",
       "    </div>",
       "  </section>",
@@ -12585,6 +13514,7 @@
       law: false,
       "past-exams": route.parts[0] === "past-exams",
       "exam-forecast": route.parts[0] === "exam-forecast",
+      "question-groups": route.parts[0] === "question-groups",
       review: route.parts[0] === "review",
       "mermaid-lab": route.parts[0] === "lab" && route.parts[1] === "mermaid",
       sources: route.parts[0] === "sources",
@@ -12687,7 +13617,7 @@
     readingProgress.style.width = percent + "%";
   }
 
-  const DEFAULT_DESCRIPTION = "證券投資分析人員與期貨交易分析人員考試備考站：總體經濟學、投資學、會計學、證券法規與期貨三科的章節筆記、名詞、KaTeX 公式、1,507 條法規、105–115 年 7,168 題考古題與考前猜題。";
+  const DEFAULT_DESCRIPTION = "證券投資分析人員與期貨交易分析人員考試備考站：總體經濟學、投資學、會計學、證券法規與期貨三科的章節筆記、名詞、KaTeX 公式、1,507 條法規、105–115 年 7,168 題考古題、題組解析與考前猜題。";
 
   function routeDescription(route) {
     const parts = route.parts || [];
@@ -12734,6 +13664,9 @@
     }
     if (parts[0] === "macro-current") {
       return "15 個近二年總經時事、20 則美國重大經濟新聞摘要、KaTeX 公式與考試框架。";
+    }
+    if (parts[0] === "question-groups") {
+      return "依科目、章節與出題概念整理 7,813 題考古題：選擇題與計算題分開列出，可展開題目、解答與公式，並手動調整題組。";
     }
     if (parts[0] === "exam-forecast") {
       return "2026 年 12 月四科 97 題組／118 個部分考前猜題，含完整解答、39 條整合公式與敏感度分析。";
@@ -13041,6 +13974,9 @@
     } else if (route.parts[0] === "macro-current") {
       html = renderMacroCurrentEvents();
       title = "近二年重要國際金融時事與總經政策｜" + examBrand;
+    } else if (route.parts[0] === "question-groups") {
+      html = renderQuestionGroupsPage(route.query.get("subject"), route.query.get("chapter"), route.query.get("group"), route.query.get("q"));
+      title = "題組解析｜" + examBrand;
     } else if (route.parts[0] === "exam-forecast") {
       const forecastSubject = route.query.get("subject");
       const forecastLabel = { macro: "總體經濟學", investment: "投資學", accounting: "會計學", law: "證券法規" }[forecastSubject];
@@ -13096,6 +14032,8 @@
           window.scrollTo({ top: 0, behavior: "auto" });
         }
       });
+    } else if (route.parts[0] === "question-groups") {
+      revealQuestionGroupTarget();
     } else if (route.parts[0] === "exam-forecast" && route.query.get("question")) {
       const questionId = route.query.get("question");
       window.requestAnimationFrame(function () {
@@ -14734,6 +15672,7 @@
   function init() {
     buildSearchIndex();
     bindEvents();
+    bindQuestionGroupEvents();
     setupScrollRegionObservers();
     updateThemeButton();
     initReview();

@@ -391,7 +391,7 @@ function navHtml(depth, subjectBase) {
     '  <a href="' + subjectHref(subjectBase, "futures-derivatives") + '">期貨選擇權</a>',
     '  <a href="' + staticHref(depth, "chapters") + '">章節索引</a>',
     '  <a href="' + staticHref(depth, "past-exams") + '">考古題</a>',
-    '  <a href="' + staticHref(depth, "exam-forecast") + '">考前猜題</a>',
+    '  <a href="' + rootHref(depth, "#/question-groups") + '">題組解析</a>',
     "</nav>"
   ].join("");
 }
@@ -412,7 +412,7 @@ function footerHtml(depth, subjectBase) {
     '      <a href="' + subjectHref(subjectBase, "futures-derivatives") + '">期貨選擇權</a>',
     '      <a href="' + staticHref(depth, "chapters") + '">章節索引</a>',
     '      <a href="' + staticHref(depth, "past-exams") + '">考古題</a>',
-    '      <a href="' + staticHref(depth, "exam-forecast") + '">考前猜題</a>',
+    '      <a href="' + rootHref(depth, "#/question-groups") + '">題組解析</a>',
     '      <a href="' + rootHref(depth, "#/sources") + '">資料來源</a>',
     '      <a href="' + rootHref(depth, "#/lab/mermaid") + '">Mermaid 圖表</a>',
     "    </nav>",
@@ -678,7 +678,7 @@ function subjectPage(subject, slug) {
     '  <div class="landing-actions">',
     '    <a class="btn btn-primary" href="' + rootHref(2, "#/subject/" + slug) + '">進入互動版 →</a>',
     '    <a class="btn" href="' + practiceHref + '">練本科考古題</a>',
-    '    <a class="btn" href="' + staticHref(2, "exam-forecast") + '">看考前猜題</a>',
+    '    <a class="btn" href="' + rootHref(2, "#/question-groups") + '">看題組解析</a>',
     "  </div>",
     "</section>",
     '<section class="landing-section">',
@@ -926,7 +926,7 @@ function nobelPage() {
     "  </div>",
     '  <div class="landing-actions">',
     '    <a class="btn btn-primary" href="' + rootHref(1, "#/nobel") + '">查看諾貝爾模型 →</a>',
-    '    <a class="btn" href="' + staticHref(1, "exam-forecast") + '">看考前猜題</a>',
+    '    <a class="btn" href="' + rootHref(1, "#/question-groups") + '">看題組解析</a>',
     "  </div>",
     "</section>",
     '<section class="landing-section">',
