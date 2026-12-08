@@ -3410,6 +3410,12 @@ async function checkQuestionGroups(send, events, args) {
     if (groupState.details !== 2) problems.push("duration detail panels " + groupState.details);
     if (groupState.overflow > 1) problems.push("group overflow " + groupState.overflow);
 
+    await evaluate(send, `(() => {
+      const group = Array.from(document.querySelectorAll(".qg-group")).find((item) => item.getAttribute("data-qg-group-label") === "存續期間、凸性與免疫");
+      const chip = group ? group.querySelector(".qg-question-chip") : null;
+      if (chip) chip.scrollIntoView({ block: "center" });
+    })()`);
+    await sleep(250);
     const chipPoint = await evaluate(send, `(() => {
       const group = Array.from(document.querySelectorAll(".qg-group")).find((item) => item.getAttribute("data-qg-group-label") === "存續期間、凸性與免疫");
       const chip = group ? group.querySelector(".qg-question-chip") : null;
