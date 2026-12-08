@@ -9243,6 +9243,21 @@
 
   const QUESTION_GROUP_OVERRIDES_KEY = "analyst-question-group-overrides-v1";
   const QUESTION_GROUP_THEORY_PATTERN = /(誰|何人|代表人物|提出者|諾貝爾|經濟學家|學者|學派|由誰|哪位|理論[^。；]{0,24}(提出|主張|代表))/;
+  const QUESTION_GROUP_SUBJECT_LABELS = {
+    "macro": "總體經濟學",
+    "investment": "投資學",
+    "accounting": "會計學",
+    "law": "證券法規",
+    "futures-law": "期貨法規",
+    "futures-risk": "風險管理",
+    "futures-derivatives": "期貨衍生性商品"
+  };
+
+  function questionGroupSubjectLabel(subject) {
+    const id = typeof subject === "string" ? subject : (subject && subject.id);
+    return QUESTION_GROUP_SUBJECT_LABELS[id] || (subject && subject.name) || id || "科目";
+  }
+
   const QUESTION_GROUP_CHAPTER_RULES = {
     "investment-07": [
       { label: "債券價格定理", test: /馬凱爾|Malkiel|債券價格定理/i },
@@ -9726,7 +9741,7 @@
     const totalWritten = state.chapters.reduce(function (sum, item) { return sum + item.writtenCount; }, 0) + state.other.reduce(function (sum, group) { return sum + group.written.length; }, 0);
     const tabs = (content.subjects || []).filter(Boolean).map(function (item) {
       const active = item.id === state.subjectId;
-      return '<a class="qg-subject-tab' + (active ? " is-active" : "") + '" href="#/question-groups?subject=' + encodeURIComponent(item.id) + '"' + (active ? ' aria-current="page"' : "") + ">" + escapeHtml(item.name) + '<span>' + (totals[item.id] || 0) + " 題</span></a>";
+      return '<a class="qg-subject-tab' + (active ? " is-active" : "") + '" href="#/question-groups?subject=' + encodeURIComponent(item.id) + '"' + (active ? ' aria-current="page"' : "") + ">" + escapeHtml(questionGroupSubjectLabel(item)) + '<span>' + (totals[item.id] || 0) + " 題</span></a>";
     }).join("");
     const chapterJump = state.chapters.map(function (item) {
       return '<option value="' + escapeHtml(item.chapter.id) + '"' + (item.chapter.id === selectedChapter ? " selected" : "") + ">" + escapeHtml(chapterLabel(item.chapter) + " " + item.chapter.title) + "（" + item.total + " 題）</option>";
@@ -9736,7 +9751,7 @@
       renderPageHead("考古題 · 題組解析", "題組解析", "先選科目，再依章節與出題概念查看題組。每題可展開題目、解答與應用公式；標有「推導」的公式可直接查看推導。分組可手動調整，設定儲存在本機瀏覽器。"),
       '<nav class="qg-subject-tabs" aria-label="選擇科目">' + tabs + "</nav>",
       '<section class="qg-toolbar" aria-label="題組解析工具">',
-      '  <div class="qg-toolbar-summary"><strong>' + escapeHtml(state.subject.name) + "</strong><span>" + state.total + " 題 · " + totalGroups + " 題組 · 選擇 " + totalChoice + " · 計算 " + totalWritten + "</span></div>",
+      '  <div class="qg-toolbar-summary"><strong>' + escapeHtml(questionGroupSubjectLabel(state.subject)) + "</strong><span>" + state.total + " 題 · " + totalGroups + " 題組 · 選擇 " + totalChoice + " · 計算 " + totalWritten + "</span></div>",
       '  <label class="qg-jump"><span>跳到章節</span><select data-qg-chapter-jump>' + chapterJump + "</select></label>",
       '  <button class="btn btn-small" type="button" data-qg-export>複製分組 JSON</button>',
       '  <button class="btn btn-small" type="button" data-qg-reset>清除自訂分組</button>',
@@ -9877,7 +9892,7 @@
       '<details class="qg-classify" data-qg-classify="' + escapeHtml(question.id) + '">',
       "  <summary>調整分組</summary>",
       '  <div class="qg-classify-body">',
-      '    <p class="qg-classify-current">目前：' + escapeHtml(entry.label) + "（" + escapeHtml(subject ? subject.name : "") + "）</p>",
+      '    <p class="qg-classify-current">目前：' + escapeHtml(entry.label) + "（" + escapeHtml(questionGroupSubjectLabel(subject)) + "）</p>",
       '    <label><span>章節</span><select data-qg-classify-chapter>' + chapterOptions + "</select></label>",
       '    <label><span>題組</span><select data-qg-classify-group>' + groupOptions + "</select></label>",
       '    <label class="qg-new-group" hidden><span>新題組名稱</span><input type="text" maxlength="40" placeholder="例如：存續期間計算" data-qg-new-group></label>',
