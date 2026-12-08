@@ -3411,28 +3411,31 @@ async function checkQuestionGroups(send, events, args) {
     if (groupState.overflow > 1) problems.push("group overflow " + groupState.overflow);
 
     await evaluate(send, `(() => {
+      document.documentElement.style.scrollBehavior = "auto";
       const group = Array.from(document.querySelectorAll(".qg-group")).find((item) => item.getAttribute("data-qg-group-label") === "存續期間、凸性與免疫");
       const chip = group ? group.querySelector(".qg-question-chip") : null;
       if (chip) chip.scrollIntoView({ block: "center" });
     })()`);
-    await sleep(250);
+    await sleep(180);
     const chipPoint = await evaluate(send, `(() => {
       const group = Array.from(document.querySelectorAll(".qg-group")).find((item) => item.getAttribute("data-qg-group-label") === "存續期間、凸性與免疫");
       const chip = group ? group.querySelector(".qg-question-chip") : null;
       if (!chip) return null;
-      const rect = chip.getBoundingClientRect();
-      return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+      chip.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+      return true;
     })()`);
     if (chipPoint && viewport.width === 1280) {
-      await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: chipPoint.x, y: chipPoint.y });
-      await sleep(160);
+      await sleep(180);
       const preview = await evaluate(send, `(() => {
         const tip = document.querySelector(".qg-preview");
         return { visible: Boolean(tip && !tip.hidden), text: tip ? tip.textContent : "" };
       })()`);
       if (!preview.visible || preview.text.indexOf("存續") === -1 || preview.text.indexOf("A.") === -1) problems.push("hover preview missing options");
-      await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 4, y: 4 });
-      await sleep(80);
+      await evaluate(send, `(() => {
+        const chip = Array.from(document.querySelectorAll(".qg-group")).find((item) => item.getAttribute("data-qg-group-label") === "存續期間、凸性與免疫")?.querySelector(".qg-question-chip");
+        if (chip) chip.dispatchEvent(new MouseEvent("mouseout", { bubbles: true }));
+      })()`);
+      await sleep(100);
     } else if (viewport.width === 1280) {
       problems.push("hover chip missing");
     }
@@ -3521,6 +3524,46 @@ async function checkQuestionGroups(send, events, args) {
       if (!applyReady) problems.push("manual classification did not re-open question");
       if (applyState.group !== "高登成長模型") problems.push("manual group " + applyState.group);
       await evaluate(send, `try { localStorage.removeItem("analyst-question-group-overrides-v1"); } catch (error) {}`);
+
+      await send("Page.navigate", { url: urlFor(args.base, "/#/question-groups?subject=investment&chapter=investment-03&q=115Q1-investment-written-1") });
+      const writtenReady = await waitFor(send, `Boolean(document.querySelector('.qg-question-chip.is-active'))`);
+      await sleep(500);
+      const writtenPoint = await evaluate(send, `(() => {
+        document.documentElement.style.scrollBehavior = "auto";
+        const chip = document.querySelector(".qg-question-chip.is-active");
+        if (!chip) return null;
+        chip.scrollIntoView({ block: "center" });
+        return true;
+      })()`);
+      await sleep(180);
+      await evaluate(send, `(() => {
+        const chip = document.querySelector(".qg-question-chip.is-active");
+        if (chip) chip.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+      })()`);
+      await sleep(180);
+      if (writtenPoint) {
+        const writtenPreview = await evaluate(send, `(() => {
+          const tip = document.querySelector(".qg-preview.is-written");
+          return {
+            visible: Boolean(tip && !tip.hidden),
+            tables: tip ? tip.querySelectorAll("table").length : 0,
+            rows: tip ? tip.querySelectorAll("tr").length : 0,
+            fullStem: tip ? tip.textContent.indexOf("何家公司具有較高的非系統性風險") !== -1 : false,
+            pointer: tip ? getComputedStyle(tip).pointerEvents : "",
+            overflow: document.documentElement.scrollWidth - window.innerWidth
+          };
+        })()`);
+        if (!writtenReady) problems.push("written question chip missing");
+        if (!writtenPreview.visible) problems.push("written preview missing");
+        if (writtenPreview.tables < 1 || writtenPreview.rows < 4) problems.push("written preview table missing");
+        if (!writtenPreview.fullStem) problems.push("written preview truncated");
+        if (writtenPreview.pointer !== "auto") problems.push("written preview not scrollable");
+        if (writtenPreview.overflow > 1) problems.push("written preview overflow " + writtenPreview.overflow);
+        await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 4, y: 4 });
+        await sleep(100);
+      } else {
+        problems.push("written hover chip missing");
+      }
     }
 
     const errors = events

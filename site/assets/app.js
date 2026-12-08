@@ -10115,6 +10115,7 @@
   }
 
   let questionGroupPreviewTimer = null;
+  let questionGroupPreviewHideTimer = null;
   let questionGroupPreviewElement = null;
 
   function ensureQuestionGroupPreview() {
@@ -10126,6 +10127,15 @@
     element.id = "qg-preview";
     element.setAttribute("role", "tooltip");
     element.hidden = true;
+    element.addEventListener("mouseenter", function () {
+      if (questionGroupPreviewHideTimer) {
+        window.clearTimeout(questionGroupPreviewHideTimer);
+        questionGroupPreviewHideTimer = null;
+      }
+    });
+    element.addEventListener("mouseleave", function () {
+      questionGroupHidePreview();
+    });
     document.body.appendChild(element);
     questionGroupPreviewElement = element;
     return element;
@@ -10136,31 +10146,62 @@
       window.clearTimeout(questionGroupPreviewTimer);
       questionGroupPreviewTimer = null;
     }
+    if (questionGroupPreviewHideTimer) {
+      window.clearTimeout(questionGroupPreviewHideTimer);
+      questionGroupPreviewHideTimer = null;
+    }
     if (questionGroupPreviewElement) {
       questionGroupPreviewElement.hidden = true;
       questionGroupPreviewElement.textContent = "";
     }
   }
 
+  function questionGroupSchedulePreviewHide() {
+    if (questionGroupPreviewHideTimer) {
+      window.clearTimeout(questionGroupPreviewHideTimer);
+    }
+    questionGroupPreviewHideTimer = window.setTimeout(function () {
+      questionGroupPreviewHideTimer = null;
+      questionGroupHidePreview();
+    }, 180);
+  }
+
+  function questionGroupHidePreviewOnScroll(event) {
+    if (questionGroupPreviewElement && event.target === questionGroupPreviewElement) {
+      return;
+    }
+    questionGroupHidePreview();
+  }
+
   function questionGroupShowPreview(chip) {
     if (!chip || !questionGroupState || !document.body.contains(chip)) return;
+    if (questionGroupPreviewHideTimer) {
+      window.clearTimeout(questionGroupPreviewHideTimer);
+      questionGroupPreviewHideTimer = null;
+    }
     const entry = questionGroupState.questionMap.get(chip.getAttribute("data-qg-question") || "");
     if (!entry) return;
     const element = ensureQuestionGroupPreview();
     const question = entry.question;
     const label = questionGroupQuestionLabel(question, entry.type);
     const kind = questionGroupQuestionKind(question, entry.type);
-    const stem = String(question.stem || "").replace(/\s+/g, " ").trim();
-    const parts = [label + " · " + kind];
-    parts.push(stem.length > 160 ? stem.slice(0, 160) + "…" : stem);
-    if (entry.type === "choice" && Array.isArray(question.options) && question.options.length) {
-      parts.push("選項：");
-      question.options.forEach(function (text, index) {
-        const optionText = String(text || "").replace(/\s+/g, " ").trim();
-        parts.push(String.fromCharCode(65 + index) + ". " + (optionText.length > 90 ? optionText.slice(0, 90) + "…" : optionText));
-      });
+    const isWritten = entry.type === "written";
+    element.classList.toggle("is-written", isWritten);
+    if (isWritten) {
+      element.innerHTML = '<div class="qg-preview-title">' + escapeHtml(label + " · " + kind) + "</div>" + renderWrittenStem(question);
+    } else {
+      const stem = String(question.stem || "").replace(/\s+/g, " ").trim();
+      const parts = [label + " · " + kind];
+      parts.push(stem.length > 160 ? stem.slice(0, 160) + "…" : stem);
+      if (Array.isArray(question.options) && question.options.length) {
+        parts.push("選項：");
+        question.options.forEach(function (text, index) {
+          const optionText = String(text || "").replace(/\s+/g, " ").trim();
+          parts.push(String.fromCharCode(65 + index) + ". " + (optionText.length > 90 ? optionText.slice(0, 90) + "…" : optionText));
+        });
+      }
+      element.textContent = parts.join("\n");
     }
-    element.textContent = parts.join("\n");
     element.hidden = false;
     const rect = chip.getBoundingClientRect();
     const width = element.offsetWidth;
@@ -10198,11 +10239,11 @@
       const chip = event.target && event.target.closest ? event.target.closest(".qg-question-chip") : null;
       if (!chip) return;
       const related = event.relatedTarget;
-      if (related && related.closest && related.closest(".qg-question-chip") === chip) return;
-      questionGroupHidePreview();
+      if (related && related.closest && (related.closest(".qg-question-chip") === chip || related.closest(".qg-preview.is-written"))) return;
+      questionGroupSchedulePreviewHide();
     });
 
-    document.addEventListener("scroll", questionGroupHidePreview, true);
+    document.addEventListener("scroll", questionGroupHidePreviewOnScroll, true);
     window.addEventListener("resize", questionGroupHidePreview);
 
     document.addEventListener("change", function (event) {

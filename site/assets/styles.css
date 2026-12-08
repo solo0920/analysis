@@ -14830,3 +14830,44 @@ body.header-hidden .exam-search-sidebar {
     padding: 10px;
   }
 }
+
+.qg-preview.is-written {
+  max-width: min(760px, calc(100vw - 16px));
+  max-height: min(82vh, 900px);
+  overflow: auto;
+  padding: 12px 14px;
+  white-space: normal;
+  pointer-events: auto;
+  font-size: 0.82rem;
+}
+
+.qg-preview-title {
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.qg-preview.is-written .written-stem-body {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.75;
+}
+
+.qg-preview.is-written .written-stem-p {
+  margin: 0 0 7px;
+  font-size: 0.82rem;
+  line-height: 1.75;
+}
+
+.qg-preview.is-written .written-stem-body p:last-child {
+  margin-bottom: 0;
+}
+
+.qg-preview.is-written .written-answer-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.qg-preview.is-written .written-answer-table {
+  font-size: 0.74rem;
+}
