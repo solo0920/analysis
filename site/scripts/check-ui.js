@@ -3004,6 +3004,110 @@ async function checkQuestionScopeEditor(send, events, args) {
   return failed;
 }
 
+async function checkFormulaDerivations(send, events, args) {
+  const pages = [
+    { hash: "/#/macro/formulas", label: "macro", triggers: 20, sample: "macro-01.gini", steps: 4, title: "吉尼係數" },
+    { hash: "/#/investment/chapter-formulas", label: "investment", triggers: 40, sample: "investment-05.correlation", steps: 4, title: "單因子模型" }
+  ];
+  let failures = 0;
+  for (const viewport of [
+    { width: 1280, height: 1000, mobile: false, theme: "light" },
+    { width: 390, height: 900, mobile: true, theme: "dark" }
+  ]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: viewport.width,
+      height: viewport.height,
+      deviceScaleFactor: 1,
+      mobile: viewport.mobile
+    });
+    for (const page of pages) {
+      events.length = 0;
+      await send("Page.navigate", { url: urlFor(args.base, page.hash) });
+      const ready = await waitFor(send, `document.readyState === "complete" && document.querySelectorAll(".formula-derivation-trigger").length === ${page.triggers}`);
+      await evaluate(send, `document.documentElement.setAttribute("data-theme", ${JSON.stringify(viewport.theme)})`);
+      await sleep(200);
+      const pageState = await evaluate(send, `({
+        triggers: document.querySelectorAll(".formula-derivation-trigger").length,
+        hints: document.querySelectorAll(".formula-derivation-hint").length,
+        sample: Boolean(document.querySelector('[data-formula-derivation="${page.sample}"]')),
+        katexErrors: document.querySelectorAll(".katex-error").length,
+        overflow: document.documentElement.scrollWidth - window.innerWidth
+      })`);
+      const problems = [];
+      if (!ready) problems.push("triggers " + pageState.triggers + " != " + page.triggers);
+      if (pageState.hints !== page.triggers) problems.push("hints " + pageState.hints + " != " + page.triggers);
+      if (!pageState.sample) problems.push("sample trigger missing");
+      if (pageState.katexErrors) problems.push("katex errors " + pageState.katexErrors);
+      if (pageState.overflow > 1) problems.push("overflow " + pageState.overflow);
+
+      const opened = await evaluate(send, `(() => {
+        const trigger = document.querySelector('[data-formula-derivation="${page.sample}"]');
+        if (!trigger) return false;
+        trigger.click();
+        return true;
+      })()`);
+      const modalReady = opened && await waitFor(send, `Boolean(document.querySelector(".formula-derivation-modal") && !document.querySelector(".formula-derivation-modal").hidden)`);
+      const modalState = await evaluate(send, `(() => {
+        const modal = document.querySelector(".formula-derivation-modal");
+        const dialog = modal ? modal.querySelector(".formula-derivation-dialog") : null;
+        return {
+          title: (document.querySelector("#formula-derivation-title") || {}).textContent || "",
+          steps: modal ? modal.querySelectorAll(".formula-derivation-step").length : 0,
+          katex: modal ? modal.querySelectorAll(".katex").length : 0,
+          katexErrors: modal ? modal.querySelectorAll(".katex-error").length : 0,
+          result: Boolean(modal && modal.querySelector(".formula-derivation-result .katex")),
+          overflow: document.documentElement.scrollWidth - window.innerWidth,
+          dialogOverflow: dialog ? dialog.scrollWidth - dialog.clientWidth : 0,
+          bodyOverflow: getComputedStyle(document.body).overflow,
+          focusInside: Boolean(dialog && dialog.contains(document.activeElement))
+        };
+      })()`);
+      if (!modalReady) problems.push("modal did not open");
+      if (modalState.title.indexOf(page.title) === -1) problems.push("title " + modalState.title);
+      if (modalState.steps !== page.steps) problems.push("steps " + modalState.steps + " != " + page.steps);
+      if (!modalState.result) problems.push("result missing");
+      if (modalState.katex < 6) problems.push("modal katex " + modalState.katex);
+      if (modalState.katexErrors) problems.push("modal katex errors " + modalState.katexErrors);
+      if (modalState.overflow > 1) problems.push("modal page overflow " + modalState.overflow);
+      if (modalState.dialogOverflow > 1) problems.push("dialog overflow " + modalState.dialogOverflow);
+      if (modalState.bodyOverflow !== "hidden") problems.push("body overflow " + modalState.bodyOverflow);
+      if (!modalState.focusInside) problems.push("modal focus not inside");
+
+      await evaluate(send, `document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }))`);
+      await sleep(150);
+      const closed = await evaluate(send, `(() => {
+        const modal = document.querySelector(".formula-derivation-modal");
+        const trigger = document.querySelector('[data-formula-derivation="${page.sample}"]');
+        return {
+          hidden: Boolean(modal && modal.hidden),
+          focusReturned: Boolean(trigger && document.activeElement === trigger),
+          bodyOverflow: getComputedStyle(document.body).overflow
+        };
+      })()`);
+      if (!closed.hidden) problems.push("escape did not close");
+      if (!closed.focusReturned) problems.push("focus did not return");
+      if (closed.bodyOverflow !== "visible") problems.push("body overflow after close " + closed.bodyOverflow);
+
+      await evaluate(send, `document.querySelector('[data-formula-derivation="${page.sample}"]').click()`);
+      await waitFor(send, `Boolean(document.querySelector(".formula-derivation-modal") && !document.querySelector(".formula-derivation-modal").hidden)`);
+      await evaluate(send, `document.querySelector(".formula-derivation-backdrop").click()`);
+      await sleep(150);
+      const backdropClosed = await evaluate(send, `Boolean(document.querySelector(".formula-derivation-modal") && document.querySelector(".formula-derivation-modal").hidden)`);
+      if (!backdropClosed) problems.push("backdrop did not close");
+
+      const errors = events
+        .filter((event) => event.method === "Runtime.exceptionThrown")
+        .map((event) => event.params.exceptionDetails.text)
+        .concat(events.filter((event) => event.method === "Log.entryAdded" && event.params.entry.level === "error").map((event) => event.params.entry.text || ""));
+      if (errors.length) problems.push("console errors: " + errors.join(" | "));
+      if (problems.length) failures += 1;
+      console.log((problems.length ? "FAIL" : "ok  ") + " formula derivations " + page.label + " " + viewport.width + "px " + viewport.theme +
+        (problems.length ? " — " + problems.join("; ") : " (" + page.triggers + " triggers)"));
+    }
+  }
+  return failures;
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const connection = await connect(args.cdp);
@@ -3246,6 +3350,11 @@ async function main() {
     })) {
       failed += await checkHoverTooltipDelay(send, events, args);
     }
+    if (args.only.some(function (name) {
+      return name === "macro-formulas" || name === "investment-chapter-formulas";
+    })) {
+      failed += await checkFormulaDerivations(send, events, args);
+    }
     ws.close();
     if (failed) {
       console.error("UI checks failed: " + failed);
@@ -3309,6 +3418,8 @@ async function main() {
     if (problems.length) failed += 1;
     console.log((problems.length ? "FAIL" : "ok  ") + " content " + check.name + (problems.length ? " — " + problems.join("; ") : ""));
   }
+
+  failed += await checkFormulaDerivations(send, events, args);
 
   // Search overlay smoke check at desktop light.
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false });

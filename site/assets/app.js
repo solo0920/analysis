@@ -4621,6 +4621,61 @@
     return library && Array.isArray(library.chapters) ? library : { meta: {}, chapters: [] };
   }
 
+  function formulaDerivationLibrary() {
+    const library = window.FORMULA_DERIVATIONS;
+    return library && typeof library === "object" ? library : {};
+  }
+
+  function formulaDerivationFor(entryId) {
+    const key = String(entryId || "");
+    const derivation = formulaDerivationLibrary()[key];
+    return derivation && typeof derivation === "object" ? derivation : null;
+  }
+
+  function chapterFormulaEntryById(entryId) {
+    const key = String(entryId || "");
+    if (!key) {
+      return null;
+    }
+    const libraries = [
+      { subjectId: "macro", subjectLabel: "總體經濟學", library: macroFormulaLibrary() },
+      { subjectId: "investment", subjectLabel: "投資學", library: investmentChapterFormulaLibrary() }
+    ];
+    for (let i = 0; i < libraries.length; i += 1) {
+      const item = libraries[i];
+      const groups = chapterFormulaGroups(item.library);
+      for (let j = 0; j < groups.length; j += 1) {
+        const group = groups[j];
+        const entry = group.entries.find(function (candidate) {
+          return candidate && candidate.id === key;
+        });
+        if (entry) {
+          return {
+            subjectId: item.subjectId,
+            subjectLabel: item.subjectLabel,
+            chapter: group.chapter,
+            entry: entry
+          };
+        }
+      }
+    }
+    return null;
+  }
+
+  function renderChapterFormulaMath(entry) {
+    const math = '<span class="ratio-math">' + renderKatex(entry.latex, false) + "</span>";
+    const derivation = formulaDerivationFor(entry.id);
+    if (!derivation) {
+      return math;
+    }
+    return [
+      '<button type="button" class="formula-derivation-trigger" data-formula-derivation="' + escapeHtml(entry.id) + '" aria-haspopup="dialog" aria-label="查看「' + escapeHtml(entry.name) + '」的公式推導">',
+      math,
+      '<span class="formula-derivation-hint" aria-hidden="true">推導</span>',
+      "</button>"
+    ].join("");
+  }
+
   function renderChapterFormulaLibrary(library, options) {
     const idPrefix = options && options.idPrefix ? options.idPrefix : "chapter-formula-";
     return chapterFormulaGroups(library).map(function (item) {
@@ -4638,10 +4693,11 @@
         '    <table class="ratio-table formula-library-table macro-formula-table">',
         '      <thead><tr><th scope="col">公式名稱</th><th scope="col">公式</th><th scope="col">說明</th><th scope="col">出處</th></tr></thead>',
         "      <tbody>" + item.entries.map(function (entry) {
+          const hasDerivation = Boolean(formulaDerivationFor(entry.id));
           return [
             "<tr>",
             '<th scope="row"><span class="formula-name">' + escapeHtml(entry.name) + "</span></th>",
-            '<td class="ratio-formula" data-label="公式"><span class="ratio-math">' + renderKatex(entry.latex, false) + "</span></td>",
+            '<td class="ratio-formula' + (hasDerivation ? " has-derivation" : "") + '" data-label="公式">' + renderChapterFormulaMath(entry) + "</td>",
             '<td data-label="說明">' + renderInlineMath(entry.note) + "</td>",
             '<td data-label="出處"><a class="text-link" href="' + escapeHtml(chapterFormulaSectionHref(chapter.id, entry.sectionTitle)) + '">' + escapeHtml(entry.sectionTitle) + "</a></td>",
             "</tr>"
@@ -4697,7 +4753,7 @@
       },
       sectionEyebrow: "依章節排序",
       sectionTitle: "第 1–14 章公式",
-      sectionNote: "公式以 KaTeX 排版；同一公式若在不同章節重複出現，只保留第一次出現的章節。",
+      sectionNote: "公式以 KaTeX 排版；標有「推導」的公式可點選查看推導步驟。同一公式若在不同章節重複出現，只保留第一次出現的章節。",
       actions: '<a class="btn" href="#/subject/macro">← 回總體經濟學</a><a class="btn" href="#/macro/special">特殊情形圖解 →</a>',
       tocHref: "#/macro/formulas"
     });
@@ -4717,10 +4773,126 @@
       },
       sectionEyebrow: "依章節排序",
       sectionTitle: "各章公式",
-      sectionNote: "公式以 KaTeX 排版；同一公式若在不同章節重複出現，只保留第一次出現的章節。完整比率與技術指標另見投資學公式總表。",
+      sectionNote: "公式以 KaTeX 排版；標有「推導」的公式可點選查看推導步驟。同一公式若在不同章節重複出現，只保留第一次出現的章節。完整比率與技術指標另見投資學公式總表。",
       actions: '<a class="btn" href="#/subject/investment">← 回投資學</a><a class="btn" href="#/investment/formulas">依主題公式總表 →</a>',
       tocHref: "#/investment/chapter-formulas"
     });
+  }
+
+  let formulaDerivationModal = null;
+  let formulaDerivationReturnFocus = null;
+
+  function ensureFormulaDerivationModal() {
+    if (formulaDerivationModal && document.body.contains(formulaDerivationModal)) {
+      return formulaDerivationModal;
+    }
+    const modal = document.createElement("div");
+    modal.className = "formula-derivation-modal";
+    modal.hidden = true;
+    modal.innerHTML = [
+      '<div class="formula-derivation-backdrop" data-formula-derivation-close></div>',
+      '<div class="formula-derivation-dialog" role="dialog" aria-modal="true" aria-labelledby="formula-derivation-title" tabindex="-1">',
+      '  <div class="formula-derivation-head">',
+      "    <div>",
+      '      <p class="eyebrow">公式推導</p>',
+      '      <h2 id="formula-derivation-title"></h2>',
+      '      <p class="formula-derivation-meta"></p>',
+      "    </div>",
+      '    <button type="button" class="formula-derivation-close" data-formula-derivation-close aria-label="關閉推導視窗">×</button>',
+      "  </div>",
+      '  <div class="formula-derivation-body">',
+      '    <div class="formula-derivation-original"></div>',
+      '    <p class="formula-derivation-lead"></p>',
+      '    <ol class="formula-derivation-steps"></ol>',
+      '    <div class="formula-derivation-result"></div>',
+      '    <p class="formula-derivation-note"></p>',
+      "  </div>",
+      "</div>"
+    ].join("");
+    modal.addEventListener("click", function (event) {
+      const target = event.target && event.target.closest ? event.target : null;
+      if (target && target.closest("[data-formula-derivation-close]")) {
+        event.preventDefault();
+        closeFormulaDerivation();
+      }
+    });
+    document.body.appendChild(modal);
+    formulaDerivationModal = modal;
+    return modal;
+  }
+
+  function formulaDerivationFocusables() {
+    if (!formulaDerivationModal) {
+      return [];
+    }
+    return Array.prototype.slice.call(formulaDerivationModal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter(function (element) {
+      return !element.disabled && element.getAttribute("aria-hidden") !== "true" && element.offsetParent !== null;
+    });
+  }
+
+  function openFormulaDerivation(entryId, trigger) {
+    const found = chapterFormulaEntryById(entryId);
+    const derivation = formulaDerivationFor(entryId);
+    if (!found || !derivation) {
+      return false;
+    }
+    const modal = ensureFormulaDerivationModal();
+    formulaDerivationReturnFocus = trigger || document.activeElement;
+    const title = modal.querySelector("#formula-derivation-title");
+    const meta = modal.querySelector(".formula-derivation-meta");
+    const original = modal.querySelector(".formula-derivation-original");
+    const lead = modal.querySelector(".formula-derivation-lead");
+    const steps = modal.querySelector(".formula-derivation-steps");
+    const result = modal.querySelector(".formula-derivation-result");
+    const note = modal.querySelector(".formula-derivation-note");
+    title.textContent = derivation.title || "「" + found.entry.name + "」的公式推導";
+    meta.textContent = found.subjectLabel + " · " + chapterLabel(found.chapter) + " " + found.chapter.title + " · " + found.entry.sectionTitle;
+    original.innerHTML = '<p class="formula-derivation-label">原始公式</p><div class="formula-derivation-math is-original">' + renderKatex(found.entry.latex, true) + "</div>";
+    lead.innerHTML = derivation.lead ? renderInlineMath(derivation.lead) : "";
+    lead.hidden = !derivation.lead;
+    steps.innerHTML = (Array.isArray(derivation.steps) ? derivation.steps : []).map(function (step, index) {
+      const body = step.body ? '<p class="formula-derivation-text">' + renderInlineMath(step.body) + "</p>" : "";
+      const latex = step.latex ? '<div class="formula-derivation-math">' + renderKatex(step.latex, true) + "</div>" : "";
+      return [
+        '<li class="formula-derivation-step">',
+        '  <div class="formula-derivation-step-head">',
+        '    <span class="formula-derivation-step-num" aria-hidden="true">' + (index + 1) + "</span>",
+        "    <h3>" + escapeHtml(step.title || "步驟 " + (index + 1)) + "</h3>",
+        "  </div>",
+        body,
+        latex,
+        "</li>"
+      ].join("");
+    }).join("");
+    if (derivation.result) {
+      result.hidden = false;
+      result.innerHTML = '<p class="formula-derivation-result-label">整理後結果</p><div class="formula-derivation-math is-result">' + renderKatex(derivation.result, true) + "</div>";
+    } else {
+      result.hidden = true;
+      result.innerHTML = "";
+    }
+    note.innerHTML = derivation.note ? renderInlineMath(derivation.note) : "";
+    note.hidden = !derivation.note;
+    modal.hidden = false;
+    document.body.classList.add("formula-derivation-open");
+    const dialog = modal.querySelector(".formula-derivation-dialog");
+    if (dialog) {
+      dialog.focus();
+    }
+    return true;
+  }
+
+  function closeFormulaDerivation() {
+    if (!formulaDerivationModal || formulaDerivationModal.hidden) {
+      return;
+    }
+    formulaDerivationModal.hidden = true;
+    document.body.classList.remove("formula-derivation-open");
+    const target = formulaDerivationReturnFocus;
+    formulaDerivationReturnFocus = null;
+    if (target && document.body.contains(target) && typeof target.focus === "function") {
+      target.focus({ preventScroll: true });
+    }
   }
 
   function renderFormulaVariableSymbol(symbol) {
@@ -13555,6 +13727,12 @@
 
     document.addEventListener("click", function (event) {
       const target = event.target && event.target.closest ? event.target : null;
+      const formulaTrigger = target ? target.closest("[data-formula-derivation]") : null;
+      if (formulaTrigger) {
+        event.preventDefault();
+        openFormulaDerivation(formulaTrigger.getAttribute("data-formula-derivation"), formulaTrigger);
+        return;
+      }
       const tocLink = target ? target.closest(".macro-formula-toc-link") : null;
       if (tocLink && !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
         const destination = document.getElementById(tocLink.getAttribute("data-target") || "");
@@ -13571,7 +13749,45 @@
       suppressNextPageAnimation = true;
     });
 
+    document.addEventListener("keydown", function (event) {
+      if (!formulaDerivationModal || formulaDerivationModal.hidden) {
+        return;
+      }
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        closeFormulaDerivation();
+        return;
+      }
+      if (event.key !== "Tab") {
+        return;
+      }
+      const focusables = formulaDerivationFocusables();
+      if (!focusables.length) {
+        event.preventDefault();
+        const dialog = formulaDerivationModal.querySelector(".formula-derivation-dialog");
+        if (dialog) {
+          dialog.focus();
+        }
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey) {
+        if (active === first || !formulaDerivationModal.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || !formulaDerivationModal.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
+      event.stopPropagation();
+    }, true);
+
     window.addEventListener("hashchange", function () {
+      closeFormulaDerivation();
       const nextRoute = parseRoute();
       if (!(nextRoute.parts[0] === "past-exams" && nextRoute.parts[1] !== "written")) {
         pastFuzzyQuery = "";

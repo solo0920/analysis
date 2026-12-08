@@ -210,7 +210,7 @@ not_found_handling = "404-page"
 - `#/`：首頁
 - `#/subject/macro`：總體經濟學章節地圖（含學派演進圖 CTA）
 - `#/macro/evolution`：總體經濟學學派演進圖獨立頁
-- `#/macro/formulas`：總體經濟學公式專區（14 章、45 條；依章節順序排列、重複公式只保留第一次出現；每條可連回所屬章節與節次）
+- `#/macro/formulas`：總體經濟學公式專區（14 章、45 條；依章節順序排列、重複公式只保留第一次出現；每條可連回所屬章節與節次；標有「推導」的公式可開啟推導步驟）
 - `#/subject/macro?evolution=1`：舊網址，仍會開啟學派演進圖獨立頁
 - `#/subject/law`：證券交易相關法規與實務章節地圖
 - `#/lab/mermaid`：Mermaid × Pele 圖表總覽（17 張流程／樹狀／推導圖的 SVG／MMD 對照、.mmd 下載與全站風格切換）
@@ -224,7 +224,7 @@ not_found_handling = "404-page"
 - `#/nobel?models=1`：跳到 17 組模型索引
 - `#/subject/investment`：投資學章節地圖
 - `#/investment/formulas`：投資學公式總表（比例分析 32 條、核心公式 66 條、選擇權評價優先順序 7 項）
-- `#/investment/chapter-formulas`：投資學公式專區（16 章、91 條；依章節順序排列、重複公式只保留第一次出現；每條可連回所屬章節與節次）
+- `#/investment/chapter-formulas`：投資學公式專區（16 章、91 條；依章節順序排列、重複公式只保留第一次出現；每條可連回所屬章節與節次；標有「推導」的公式可開啟推導步驟）
 - `#/investment/technical`：技術分析 50 指標（5 類；舊網址 `#/investment/technical-indicators` 也可開啟）
 - `#/subject/accounting`：會計學第 1–23 章章節地圖
 - `#/subject/futures-law`、`#/subject/futures-risk`、`#/subject/futures-derivatives`：期貨三科 20／13／18 章複習架構；`#/past-exams`：歷屆考古題練習庫（證券四科 107–115 年 3,710 題與期貨三科 105–115 年 3,458 題選擇題）；左側 sidebar 未搜尋時顯示目前篩選題目、搜尋後顯示結果，右側顯示練習／瀏覽面板；年度與科目選擇會記住到下一個變更（`analyst-past-exam-filter-v1`）；「熱門題型排行」按鈕展開依題數排序的題型 chips，點選可篩選
@@ -358,6 +358,7 @@ ExamSolutionData[] {
 - **投資學核心公式庫只有一份**：`window.INVESTMENT_FORMULA_LIBRARY` 以 10 類、66 條公式整理貨幣時間價值、投資報酬與風險、投資組合、資產定價、股票評價、債券分析、衍生性商品與 Greeks、風險管理、績效評估與資本結構；每筆有 `latex`、`note`、`priority`、`examSkill`、`variables` 與選填 `chapterId`，公式總表頁與技術分析章節可共用。
 - **總體經濟學公式專區只有一份**：`window.MACRO_FORMULA_LIBRARY` 依第 1–14 章順序整理 45 條公式，涵蓋國民所得會計、古典學派、簡單凱因斯、貨幣與銀行、IS-LM、AD-AS、成長、失業與通膨、開放經濟、金融體系、利率與金融工具；每筆有 `latex`、`note`、`sectionTitle`，以正規化後 TeX 去重，重複公式只保留第一次出現的章節。`#/macro/formulas` 由同一份資料分章渲染，總體經濟學快速導覽最後新增「公式專區」按鈕，靜態 `/subjects/macro/` 與章節頁同步。
 - **投資學各章公式專區只有一份**：`window.INVESTMENT_CHAPTER_FORMULA_LIBRARY` 依投資學章節順序整理 16 章、91 條公式，涵蓋金融市場、金融工具、報酬與風險、投資組合、CAPM、效率市場、債券、股票、選擇權、期貨、其他衍生性商品、總體與產業分析、財務比率、技術指標、投資策略與績效評估；每筆有 `latex`、`note`、`sectionTitle`，以正規化後 TeX 去重，重複公式只保留第一次出現的章節。`#/investment/chapter-formulas` 由同一份資料分章渲染，投資學快速導覽最後新增「公式專區」按鈕，靜態 `/subjects/investment/` 與章節頁同步；既有的 `#/investment/formulas` 仍保留依主題分類的公式總表。
+- **公式推導集中在 `window.FORMULA_DERIVATIONS`**：`content-macro-formula-derivations.js` 收 20 筆總體經濟學推導、`content-investment-formula-derivations.js` 收 40 筆投資學推導，以公式 id 為鍵，分開存放避免把大量推導文字塞進公式清單。每筆格式為 `{ title, lead, steps: [{ title, body, latex }], result, note }`；`body`／`note` 使用 `\(...\)` 行內數學，`latex`／`result` 使用 TeX。只有需要推導的公式才收錄，定義式不強行補推導。公式專區把有推導資料的公式渲染為按鈕並顯示「推導」提示，點選後開啟延遲建立的 modal；支援 Escape、點擊背景關閉、焦點返回原公式與 Tab 焦點限制，不改變路由。驗證器會檢查 key 對應的公式存在、步驟欄位完整，以及所有推導 TeX 可編譯。
 - **技術分析指標只有一份**：`window.INVESTMENT_TECHNICAL_INDICATORS` 以 5 類、50 種指標整理趨勢、動能、波動率與通道、成交量與資金流、支撐壓力與複合指標；每筆有公式、參數、限制、優先級與選填章節連結，供獨立的 `#/investment/technical` 頁面與投資學第十五章使用；公式總表不再重複顯示技術指標。
 - `variables` 與 `parameters` 都是 `[符號, 名稱, 說明]` 陣列；`svg` 為內嵌的 SVG 字串。
 - 模型圖放在 `diagrams-macro*.js`（總體經濟 32 張，含 1 張教學流程圖、1 張 NFIA 觀念圖與 5 張學派模型補充）、`diagrams-investment.js`（投資學 15 張）與 `diagrams-accounting.js`（會計學 9 張）；另有 1 張總體與 4 張投資 Mermaid 推導圖由 `diagrams-mermaid.js` 建立，以「章節 ID#節次索引」對應；同一節次需要多張圖時，可用 `章節 ID#節次索引-序號`，渲染器會依序顯示。`sectionTitle` 由驗證器比對，避免節次搬動後把圖掛錯位置；總體圖只掛總體章節，投資圖只掛投資章節，會計圖只掛會計章節。
@@ -394,7 +395,7 @@ node site/scripts/check-ui.js
 node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 ```
 
-`check-ui.js` 會檢查主要路由（首頁、科目、章節、考古題、題庫模糊搜尋、計算／申論題、申論題模糊搜尋、複習題、複習題模糊搜尋、考前猜題、諾貝爾、模型總覽、總經時事、總經公式專區、投資公式專區）在 390／1280、深淺主題下的 selector、`.katex-error`、水平溢出與 console errors，並以 17 個內容斷言核對 2026 NKPC、已修正的會計例題、泰勒法則、古典學派新章、investment-04／macro-01 的 boxed 公式堆疊，以及四科科目首頁與章節頁的快速章節按鈕數量／active 章號；另檢查搜尋範圍「全部／章節名詞／考古題」的結果類型與 `aria-pressed`，以「跨代利他」檢查小節正文索引與「跨代莉他」錯字模糊搜尋，並檢查點選後跳到 `section-2-sub-1`、標示 `mark.search-highlight` 且仍在視窗內；另以題庫模糊搜尋實測「存續期間」可得到 12 筆結果，並檢查選擇題與計算／申論題切換年度／科目時 `#main` 子節點、搜尋框、篩選列與列表節點不變、沒有 route loader；練習模式另檢查「顯示答案／下一題／上一題」按鈕順序與下一題前進；選擇題另檢查 sidebar 題目列表、搜尋、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換、只有年度／科目兩列、無次別與精確篩選、115 年 252 題；計算／申論題另檢查未搜尋 645 題 sidebar、搜尋結果 sidebar、右側題卡、預設展開參考解答、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換與清除後恢復、只有年度／科目兩列、無次別與精確篩選；複習題另檢查「目前清單／全題庫」搜尋範圍、預設目前清單、全題庫加入一題後可在目前清單搜尋到、移除後恢復；另以「利率」實測選擇題 sidebar 52 筆、計算／申論題 sidebar 95 筆全部顯示，狀態「共 N 筆」等於實際題目數；並檢查兩頁「熱門題型排行」按鈕、題型 chips 依題數遞減、含利率／外匯／通膨、點選利率後清單數等於 chip 題數、全部題型恢復與收起後清除。
+`check-ui.js` 會檢查主要路由（首頁、科目、章節、考古題、題庫模糊搜尋、計算／申論題、申論題模糊搜尋、複習題、複習題模糊搜尋、考前猜題、諾貝爾、模型總覽、總經時事、總經公式專區、投資公式專區）在 390／1280、深淺主題下的 selector、`.katex-error`、水平溢出與 console errors，並在兩個公式專區實測 20／40 個「推導」按鈕、點選開啟、步驟與結果、Escape／背景關閉、焦點返回、手機版對話框不溢出與 0 `.katex-error`，並以 17 個內容斷言核對 2026 NKPC、已修正的會計例題、泰勒法則、古典學派新章、investment-04／macro-01 的 boxed 公式堆疊，以及四科科目首頁與章節頁的快速章節按鈕數量／active 章號；另檢查搜尋範圍「全部／章節名詞／考古題」的結果類型與 `aria-pressed`，以「跨代利他」檢查小節正文索引與「跨代莉他」錯字模糊搜尋，並檢查點選後跳到 `section-2-sub-1`、標示 `mark.search-highlight` 且仍在視窗內；另以題庫模糊搜尋實測「存續期間」可得到 12 筆結果，並檢查選擇題與計算／申論題切換年度／科目時 `#main` 子節點、搜尋框、篩選列與列表節點不變、沒有 route loader；練習模式另檢查「顯示答案／下一題／上一題」按鈕順序與下一題前進；選擇題另檢查 sidebar 題目列表、搜尋、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換、只有年度／科目兩列、無次別與精確篩選、115 年 252 題；計算／申論題另檢查未搜尋 645 題 sidebar、搜尋結果 sidebar、右側題卡、預設展開參考解答、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換與清除後恢復、只有年度／科目兩列、無次別與精確篩選；複習題另檢查「目前清單／全題庫」搜尋範圍、預設目前清單、全題庫加入一題後可在目前清單搜尋到、移除後恢復；另以「利率」實測選擇題 sidebar 52 筆、計算／申論題 sidebar 95 筆全部顯示，狀態「共 N 筆」等於實際題目數；並檢查兩頁「熱門題型排行」按鈕、題型 chips 依題數遞減、含利率／外匯／通膨、點選利率後清單數等於 chip 題數、全部題型恢復與收起後清除。
 
 可用 `--only <route>` 只跑指定路由與其互動檢查，例如 `node site/scripts/check-ui.js --only written-exams`；其他路由的內容、搜尋、申論題 smoke test 不會執行。完整 60 組只在路由／全域版面變更時跑。分級與指令見 [`documents/qa-playbook.md`](../documents/qa-playbook.md)；測試範圍規範見 [`specs/004-targeted-testing/spec.md`](../specs/004-targeted-testing/spec.md)。`--base` 指向正式站時另檢查 404 頁。`check-ui.js` 不在 `verify.sh` 內（GitHub Actions runner 不保證有 Chrome），屬部署前手動檢查；部署後改用 `check-live.sh`。
 
@@ -874,6 +875,8 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 2026-12-07 總體經濟學新增「公式專區」：`#/macro/formulas` 依第 1–14 章順序整理 45 條 KaTeX 公式，涵蓋國民所得會計、古典學派、簡單凱因斯、貨幣與銀行、IS-LM、AD-AS、成長、失業與通膨、開放經濟、金融體系、利率與金融工具；每條附公式名稱、說明與所屬節次連結，重複公式以正規化 TeX 去重，只保留第一次出現。總體經濟學快速導覽在 15 個章節連結後新增「公式專區」按鈕，靜態 `/subjects/macro/` 與各章靜態頁同步；公式頁另提供 14 章索引，點選後在頁內捲動，不改變 SPA 路由。1280／390、深淺主題：14 章分組、45 列、59 個 KaTeX、0 `.katex-error`、0 頁面水平溢出；驗證器 368,086 項、失敗 0，`check-ui.js` 新增公式頁與快速導覽 active 狀態檢查。
 
 2026-12-07 投資學新增「公式專區」：`#/investment/chapter-formulas` 依投資學章節順序整理 16 章、91 條 KaTeX 公式，涵蓋金融市場、金融工具、報酬與風險、投資組合、CAPM、效率市場、債券、股票、選擇權、期貨、其他衍生性商品、總體與產業分析、財務比率、技術指標、投資策略與績效評估；每條附公式名稱、說明與所屬節次連結，重複公式以正規化 TeX 去重，只保留第一次出現。另補上單因子模型的共變異數與相關係數 \(\operatorname{Cov}(R_i,R_j)=\beta_i\beta_j\sigma_M^2\)、\(\rho_{ij}=\beta_i\beta_j\sigma_M^2/(\sigma_i\sigma_j)\)，在 `investment-05` 第 5 節加入一般寫法、\(\operatorname{Cov}(\epsilon_i,\epsilon_j)=0\) 假設、數值例（\(\rho=0.768\)）與考試提醒，並收錄於公式專區。投資學快速導覽在章節連結後新增「公式專區」按鈕，靜態 `/subjects/investment/` 與各章靜態頁同步；既有 `#/investment/formulas` 仍保留依主題分類的公式總表，並在頁尾加入「各章公式專區」連結。1280／390、深淺主題：16 章分組、91 列、0 `.katex-error`、0 頁面水平溢出；驗證器 369,542 項、失敗 0，`check-ui.js` 新增投資公式頁與快速導覽 active 狀態檢查。
+
+2026-12-08 公式專區新增可展開的推導：新增 `window.FORMULA_DERIVATIONS`，`content-macro-formula-derivations.js` 收錄 20 筆總體經濟學推導、`content-investment-formula-derivations.js` 收錄 40 筆投資學推導，合計 60 筆、195 個步驟，以公式 id 對應兩份章節公式庫。公式專區只在有推導資料的公式旁顯示「推導」提示，點選後開啟 modal，依序呈現原始公式、推導說明、步驟、整理後結果與提醒；支援 Escape、點擊背景關閉、焦點返回原公式與 Tab 焦點限制，不改變路由。內容涵蓋吉尼係數、簡單凱因斯乘數、IS-LM、AD-AS、貨幣乘數、利率平價、存續期間、凸性、Gordon 成長模型、二項式定價、Black–Scholes、買賣權平價、避險比率、杜邦分析、Jensen Alpha、M² 與 EMA 等；投資學 `investment-05` 的單因子模型共變異數／相關係數可從公式頁直接查看完整推導。1280／390、深淺主題與 `file://`：20／40 個推導按鈕全部可開啟，步驟與結果正常，Escape／背景關閉、焦點返回正常，0 `.katex-error`、0 頁面水平溢出、手機版對話框 0 溢出；驗證器 372,959 項、失敗 0，`check-ui.js` 新增兩個公式專區的推導 modal 回歸檢查。
 
 ## 更新流程
 
