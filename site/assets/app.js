@@ -9259,6 +9259,103 @@
   }
 
   const QUESTION_GROUP_MACRO_SPECIAL_LABEL = "專有學派名詞及代表人物事件";
+  const QUESTION_GROUP_SPECIAL_LABELS = {
+    "macro": QUESTION_GROUP_MACRO_SPECIAL_LABEL,
+    "investment": "專有名詞、理論與代表人物",
+    "accounting": "專有名詞、準則與重要事件",
+    "law": "專有名詞、制度與重要事件",
+    "futures-law": "專有名詞、制度與重要事件",
+    "futures-risk": "專有名詞、模型與代表人物",
+    "futures-derivatives": "專有名詞、理論與代表人物"
+  };
+  const QUESTION_GROUP_SPECIAL_TITLES = {
+    "macro": "學派、代表人物與國際貨幣事件",
+    "investment": "理論、人物與市場重要概念",
+    "accounting": "準則、制度與重要事件",
+    "law": "制度、修法與重要事件",
+    "futures-law": "制度、修法與重要事件",
+    "futures-risk": "模型、協定與代表人物事件",
+    "futures-derivatives": "理論、模型與代表人物事件"
+  };
+  const QUESTION_GROUP_SPECIAL_ASK = /(何者|下列|敘述|說明|定義|意義|特性|方法|理論|假說|模型|學派|提出|誰|哪位|代表|觀點|看法|主張|稱為|功能|目的|限制|假設|分類|形式|差異|比較|正確|錯誤|非|主要|哪一|何種)/i;
+  const QUESTION_GROUP_SPECIAL_CALC = /(計算|求(?:出|算|解|值|得)|多少|約為|為多少|已知|假設[^。；]{0,24}[0-9]|報酬率[^。；]{0,16}[0-9]|β[^。；]{0,12}[0-9]|標準差[^。；]{0,16}[0-9]|價格[^。；]{0,12}\$|\$[0-9]|％|%)/i;
+  const QUESTION_GROUP_SPECIAL_PATTERNS = {
+    "investment": /(效率市場|行為財務|展望理論|隨機漫步|投資組合理論|資本資產定價|CAPM|套利定價|APT|Black[–-]?Scholes|Fama-French|道氏理論|道瓊理論|Markowitz|馬可維茲|Sharpe|夏普|Treynor|崔納|Jensen|詹森|Gordon|高登|Modigliani|米勒|Dow|道氏|Elliott|艾略特|Graham|葛拉漢|Buffett|巴菲特|Soros|索羅斯|Sortino|Kahneman|Tversky|Mazuy|諾貝爾|馬凱爾|Malkiel|效率市場假說|行為財務學)/i,
+    "accounting": /(IFRS|IAS|國際財務報導準則|國際會計準則|財務會計準則|評價準則|審計準則|證券發行人財務報告編製準則|關係企業合併營業報告書|杜邦|Dupont|安隆|博達|樂陞|力霸|舞弊|公司治理)/i,
+    "law": /(樂陞|博達|安隆|兆豐|南山|必翔|浩鼎|黑心油|弊案|掏空|背信|非常規交易|修法|修正|增訂|釋字|大法官|吹哨者|公司治理藍圖|主動式交易所交易基金|COVID-19)/i,
+    "futures-law": /(修正|增訂|公布|行政院核准|合作協定|主動式交易所交易基金|霸菱|非法期貨|地下期貨|代操|吸金)/i
+  };
+  const QUESTION_GROUP_SPECIAL_IDS = {
+    "futures-risk": new Set([
+      "futures-105Q2-futures-risk-written-3",
+      "futures-105Q2-futures-risk-17",
+      "futures-105Q2-futures-risk-20",
+      "futures-105Q2-futures-risk-22",
+      "futures-105Q2-futures-risk-23",
+      "futures-105Q2-futures-risk-24",
+      "futures-105Q2-futures-risk-25",
+      "futures-105Q3-futures-risk-09",
+      "futures-105Q3-futures-risk-21",
+      "futures-105Q3-futures-risk-22",
+      "futures-105Q3-futures-risk-28",
+      "futures-105Q3-futures-risk-30",
+      "futures-105Q4-futures-risk-33",
+      "futures-106Q4-futures-risk-written-1",
+      "futures-107Q2-futures-risk-25",
+      "futures-107Q3-futures-risk-24",
+      "futures-112Q1-futures-risk-25",
+      "futures-112Q1-futures-risk-29",
+      "futures-112Q3-futures-risk-23",
+      "futures-113Q1-futures-risk-written-3",
+      "futures-113Q1-futures-risk-33",
+      "futures-114Q3-futures-risk-04",
+      "futures-115Q2-futures-risk-written-1",
+      "futures-115Q2-futures-risk-15"
+    ]),
+    "futures-derivatives": new Set([
+      "futures-105Q1-futures-derivatives-04",
+      "futures-105Q1-futures-derivatives-09",
+      "futures-105Q1-futures-derivatives-26",
+      "futures-105Q3-futures-derivatives-33",
+      "futures-105Q4-futures-derivatives-02",
+      "futures-105Q4-futures-derivatives-32",
+      "futures-106Q1-futures-derivatives-25",
+      "futures-106Q1-futures-derivatives-34",
+      "futures-107Q1-futures-derivatives-21",
+      "futures-107Q3-futures-derivatives-27",
+      "futures-107Q4-futures-derivatives-02",
+      "futures-107Q4-futures-derivatives-17",
+      "futures-109Q2-futures-derivatives-09",
+      "futures-109Q2-futures-derivatives-22",
+      "futures-109Q4-futures-derivatives-29",
+      "futures-110Q1-futures-derivatives-20",
+      "futures-110Q2-futures-derivatives-27",
+      "futures-111Q1-futures-derivatives-17",
+      "futures-111Q3-futures-derivatives-22",
+      "futures-111Q3-futures-derivatives-23",
+      "futures-112Q2-futures-derivatives-02",
+      "futures-112Q2-futures-derivatives-08",
+      "futures-112Q3-futures-derivatives-16",
+      "futures-112Q3-futures-derivatives-20",
+      "futures-113Q1-futures-derivatives-written-2",
+      "futures-113Q1-futures-derivatives-05",
+      "futures-113Q2-futures-derivatives-written-2",
+      "futures-114Q1-futures-derivatives-written-3",
+      "futures-114Q1-futures-derivatives-21",
+      "futures-115Q1-futures-derivatives-11",
+      "futures-115Q1-futures-derivatives-29",
+      "futures-115Q2-futures-derivatives-26"
+    ])
+  };
+
+  function questionGroupSpecialLabel(subjectId) {
+    return QUESTION_GROUP_SPECIAL_LABELS[subjectId] || "專有名詞與重要事件";
+  }
+
+  function questionGroupSpecialTitle(subjectId) {
+    return QUESTION_GROUP_SPECIAL_TITLES[subjectId] || "專有名詞與重要事件";
+  }
+
   const QUESTION_GROUP_MACRO_SPECIAL_DIRECT = /(古典學派|新興古典|新古典學派|新興凱因斯|貨幣學派|實質景氣循環|供給面學派|奧地利學派|芝加哥學派|凱因斯學派|Keynesians?\s*學派|重貨幣學派|理性預期|盧卡斯|Lucas|基蘭德|Kydland|普雷斯科特|Prescott|亞當[·‧.]?史密斯|Adam Smith|傅利曼|Friedman|海耶克|Hayek|熊彼德|Schumpeter|李嘉圖|Ricardo|馬斯垂克|Maastricht|牙買加|Jamaica|布雷頓森林|Bretton Woods|史密森|Smithsonian|黃金本位|金本位|黃金去貨幣化|廣場協議|廣場協定|創造性毀滅|比較利益定律|諾貝爾經濟學獎(?:的)?得主|哪一位經濟學家|哪位經濟學家|哪一位學者|哪位學者)/i;
   const QUESTION_GROUP_MACRO_SPECIAL_ASK = /(學派|理論|主張|認為|稱為|何人|哪位|誰|條約|協定|簽署|體系|黃金|匯率|哪一位)/;
   const QUESTION_GROUP_MACRO_SPECIAL_OPTIONS = /(馬斯垂克|牙買加|布雷頓森林|李嘉圖|理性預期|盧卡斯|路卡斯|Kydland|Prescott|古典學派|新興古典|新興凱因斯|貨幣學派|實質景氣循環|供給學派|學派)/i;
@@ -9276,6 +9373,25 @@
       return true;
     }
     return false;
+  }
+
+  function questionGroupSpecialMatch(question, type, subjectId) {
+    if (subjectId === "macro") {
+      return questionGroupMacroSpecialMatch(question, type);
+    }
+    const ids = QUESTION_GROUP_SPECIAL_IDS[subjectId];
+    if (ids && ids.has(question.id)) {
+      return true;
+    }
+    const pattern = QUESTION_GROUP_SPECIAL_PATTERNS[subjectId];
+    if (!pattern) {
+      return false;
+    }
+    const stem = String(question && question.stem || "");
+    if (type === "written" && QUESTION_GROUP_SPECIAL_CALC.test(stem)) {
+      return false;
+    }
+    return pattern.test(stem) && QUESTION_GROUP_SPECIAL_ASK.test(stem) && !QUESTION_GROUP_SPECIAL_CALC.test(stem);
   }
 
   const QUESTION_GROUP_CHAPTER_RULES = {
@@ -9547,7 +9663,7 @@
       if (!question || !question.id) return;
       const primary = questionGroupPrimaryFor(question, subject);
       const override = overrides[question.id] || null;
-      const autoSpecial = subjectId === "macro" && !override && questionGroupMacroSpecialMatch(question, type);
+      const autoSpecial = !override && questionGroupSpecialMatch(question, type, subjectId);
       let chapterId = autoSpecial
         ? "__special__"
         : (override && (override.chapterId === "__other__" || override.chapterId === "__special__")
@@ -9557,7 +9673,7 @@
             : (primary ? primary.chapter.id : "__other__")));
       const chapter = chapterId === "__other__" || chapterId === "__special__" ? null : chapterById.get(chapterId);
       let label = autoSpecial
-        ? QUESTION_GROUP_MACRO_SPECIAL_LABEL
+        ? questionGroupSpecialLabel(subjectId)
         : (override && typeof override.groupLabel === "string" ? override.groupLabel.trim() : "");
       let order;
       if (autoSpecial) {
@@ -9575,7 +9691,7 @@
         order = 999;
       }
       if (chapterId === "__special__" && !label) {
-        label = QUESTION_GROUP_MACRO_SPECIAL_LABEL;
+        label = questionGroupSpecialLabel(subjectId);
         order = 0;
       }
       const group = ensureGroup(chapterId, label, order);
@@ -9645,6 +9761,8 @@
       questionMap: questionMap,
       chapterGroupLabels: chapterGroupLabels,
       special: special,
+      specialLabel: questionGroupSpecialLabel(subjectId),
+      specialTitle: questionGroupSpecialTitle(subjectId),
       overrides: overrides,
       assigned: assigned,
       total: total
@@ -9747,7 +9865,7 @@
       '<details class="qg-chapter qg-special" data-qg-chapter="__special__" id="qg-chapter-special"' + (selectedChapter === "__special__" ? " open" : "") + '>',
       '  <summary>',
       '    <span class="qg-chapter-index">專有</span>',
-      '    <span class="qg-chapter-title">學派、代表人物與國際貨幣事件</span>',
+      '    <span class="qg-chapter-title">' + escapeHtml(state.specialTitle || "專有名詞與重要事件") + '</span>',
       '    <span class="qg-chapter-counts">' + groups.length + " 題組 · " + total + " 題</span>",
       "  </summary>",
       '  <div class="qg-chapter-body">',
@@ -9788,7 +9906,7 @@
       const question = entry.question;
       const chapter = entry.chapterId === "__special__" || entry.chapterId === "__other__" ? null : getChapter(entry.chapterId);
       const chapterText = entry.chapterId === "__special__"
-        ? QUESTION_GROUP_MACRO_SPECIAL_LABEL
+        ? (state.specialLabel || questionGroupSpecialLabel(state.subjectId))
         : (entry.chapterId === "__other__" ? "其他／待分類" : (chapter ? questionGroupChapterLabel(chapter) : ""));
       const label = questionGroupQuestionLabel(question, entry.type);
       const kind = questionGroupQuestionKind(question, entry.type);
@@ -9900,7 +10018,7 @@
       const active = item.id === state.subjectId;
       return '<a class="qg-subject-tab' + (active ? " is-active" : "") + '" href="#/question-groups?subject=' + encodeURIComponent(item.id) + '"' + (active ? ' aria-current="page"' : "") + ">" + escapeHtml(questionGroupSubjectLabel(item)) + '<span>' + (totals[item.id] || 0) + " 題</span></a>";
     }).join("");
-    const chapterJump = (state.special.length ? '<option value="__special__"' + (selectedChapter === "__special__" ? " selected" : "") + ">" + escapeHtml(QUESTION_GROUP_MACRO_SPECIAL_LABEL) + "（" + state.special.reduce(function (sum, group) { return sum + group.choice.length + group.written.length; }, 0) + " 題）</option>" : "") + state.chapters.map(function (item) {
+    const chapterJump = (state.special.length ? '<option value="__special__"' + (selectedChapter === "__special__" ? " selected" : "") + ">" + escapeHtml(state.specialLabel || questionGroupSpecialLabel(state.subjectId)) + "（" + state.special.reduce(function (sum, group) { return sum + group.choice.length + group.written.length; }, 0) + " 題）</option>" : "") + state.chapters.map(function (item) {
       return '<option value="' + escapeHtml(item.chapter.id) + '"' + (item.chapter.id === selectedChapter ? " selected" : "") + ">" + escapeHtml(chapterLabel(item.chapter) + " " + item.chapter.title) + "（" + item.total + " 題）</option>";
     }).join("");
     return [
@@ -10039,11 +10157,11 @@
     const specialLabels = questionGroupState ? questionGroupState.special.map(function (group) { return group.label; }) : [];
     const otherLabels = questionGroupState ? questionGroupState.other.map(function (group) { return group.label; }) : [];
     const labels = currentChapterId === "__special__"
-      ? (specialLabels.length ? specialLabels : [QUESTION_GROUP_MACRO_SPECIAL_LABEL])
+      ? (specialLabels.length ? specialLabels : [(questionGroupState && questionGroupState.specialLabel) || "專有名詞與重要事件"])
       : (currentChapterId === "__other__" ? (otherLabels.length ? otherLabels : ["其他"]) : (questionGroupState && questionGroupState.chapterGroupLabels.get(currentChapterId) || []));
     const groupLabels = labels.indexOf(entry.label) === -1 ? labels.concat(entry.label) : labels.slice();
     const specialOption = questionGroupState && questionGroupState.special.length
-      ? '<option value="__special__"' + (currentChapterId === "__special__" ? " selected" : "") + ">" + escapeHtml(QUESTION_GROUP_MACRO_SPECIAL_LABEL) + "（科目最前）</option>"
+      ? '<option value="__special__"' + (currentChapterId === "__special__" ? " selected" : "") + ">" + escapeHtml(questionGroupState.specialLabel || "專有名詞與重要事件") + "（科目最前）</option>"
       : "";
     const chapterOptions = specialOption + chapters.map(function (item) {
       return '<option value="' + escapeHtml(item.chapter.id) + '"' + (item.chapter.id === currentChapterId ? " selected" : "") + ">" + escapeHtml(chapterLabel(item.chapter) + " " + item.chapter.title) + "</option>";
@@ -10200,7 +10318,7 @@
     if (!chapterSelect || !groupSelect) return;
     const chapterId = chapterSelect.value;
     const labels = chapterId === "__special__"
-      ? (questionGroupState.special.length ? questionGroupState.special.map(function (group) { return group.label; }) : [QUESTION_GROUP_MACRO_SPECIAL_LABEL])
+      ? (questionGroupState.special.length ? questionGroupState.special.map(function (group) { return group.label; }) : [questionGroupState.specialLabel || "專有名詞與重要事件"])
       : (chapterId === "__other__"
         ? (questionGroupState.other.length ? questionGroupState.other.map(function (group) { return group.label; }) : ["其他"])
         : (questionGroupState.chapterGroupLabels.get(chapterId) || []));

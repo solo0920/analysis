@@ -3476,6 +3476,112 @@ async function checkQuestionGroups(send, events, args) {
     const fuzzyFirst = await evaluate(send, `(document.querySelector("[data-qg-search-result]") || {}).textContent || ""`);
     if (!fuzzyReady || fuzzyFirst.indexOf("盧卡斯") === -1) problems.push("question fuzzy search failed " + fuzzyFirst.slice(0, 50));
 
+    const specialChecks = [
+      {
+        subject: "investment",
+        title: "理論、人物與市場重要概念",
+        label: "專有名詞、理論與代表人物",
+        min: 25,
+        max: 40,
+        ids: ["107Q1-investment-07", "108Q3-investment-26", "109Q1-investment-35", "113Q2-investment-32"]
+      },
+      {
+        subject: "accounting",
+        title: "準則、制度與重要事件",
+        label: "專有名詞、準則與重要事件",
+        min: 15,
+        max: 30,
+        ids: ["107Q1-accounting-25", "110Q3-accounting-17", "111Q2-accounting-27", "113Q2-accounting-18"]
+      },
+      {
+        subject: "law",
+        title: "制度、修法與重要事件",
+        label: "專有名詞、制度與重要事件",
+        min: 12,
+        max: 30,
+        ids: ["107Q3-law-12", "109Q2-law-13", "114Q2-law-written-1"]
+      },
+      {
+        subject: "futures-law",
+        title: "制度、修法與重要事件",
+        label: "專有名詞、制度與重要事件",
+        min: 12,
+        max: 30,
+        ids: ["futures-105Q1-futures-law-08", "futures-106Q4-futures-law-03", "futures-110Q1-futures-law-written-1", "futures-112Q2-futures-law-04"]
+      },
+      {
+        subject: "futures-risk",
+        title: "模型、協定與代表人物事件",
+        label: "專有名詞、模型與代表人物",
+        min: 20,
+        max: 35,
+        ids: ["futures-105Q2-futures-risk-written-3", "futures-112Q1-futures-risk-29", "futures-114Q3-futures-risk-04"]
+      },
+      {
+        subject: "futures-derivatives",
+        title: "理論、模型與代表人物事件",
+        label: "專有名詞、理論與代表人物",
+        min: 28,
+        max: 45,
+        ids: ["futures-107Q1-futures-derivatives-21", "futures-109Q2-futures-derivatives-09", "futures-113Q2-futures-derivatives-written-2"]
+      }
+    ];
+    for (const special of specialChecks) {
+      events.length = 0;
+      await send("Page.navigate", { url: urlFor(args.base, "/#/question-groups?subject=" + special.subject + "&chapter=__special__") });
+      const specialReady = await waitFor(send, `Boolean(document.querySelector('.qg-special[open]'))`);
+      await sleep(200);
+      const specialState = await evaluate(send, `(() => {
+        const section = document.querySelector(".qg-special");
+        const firstNormal = Array.from(document.querySelectorAll('.qg-chapter[data-qg-chapter]')).find((item) => {
+          const id = item.getAttribute("data-qg-chapter");
+          return id !== "__special__" && id !== "__other__";
+        });
+        const countText = section ? section.querySelector(".qg-chapter-counts").textContent : "";
+        const numbers = countText.match(/\\d+/g) || [];
+        return {
+          open: Boolean(section && section.open),
+          position: section ? section.getAttribute("data-qg-chapter") : "",
+          title: section ? section.querySelector(".qg-chapter-title").textContent : "",
+          groupLabel: section && section.querySelector(".qg-group") ? section.querySelector(".qg-group").getAttribute("data-qg-group-label") : "",
+          before: Boolean(section && firstNormal && (section.compareDocumentPosition(firstNormal) & Node.DOCUMENT_POSITION_FOLLOWING)),
+          count: numbers.length ? Number(numbers[numbers.length - 1]) : -1,
+          katexErrors: document.querySelectorAll(".katex-error").length,
+          overflow: document.documentElement.scrollWidth - window.innerWidth
+        };
+      })()`);
+      await evaluate(send, `(() => {
+        const group = document.querySelector(".qg-special .qg-group");
+        if (!group) return;
+        group.open = true;
+        group.dispatchEvent(new Event("toggle", { bubbles: true }));
+      })()`);
+      await sleep(250);
+      const specialContent = await evaluate(send, `(() => {
+        const group = document.querySelector(".qg-special .qg-group");
+        const ids = ${JSON.stringify(special.ids)};
+        return {
+          chips: group ? group.querySelectorAll(".qg-question-chip").length : 0,
+          missing: ids.filter((id) => !group || !group.querySelector('[data-qg-question="' + id + '"]'))
+        };
+      })()`);
+      if (!specialReady || !specialState.open) problems.push(special.subject + " special group not open");
+      if (specialState.position !== "__special__") problems.push(special.subject + " special position " + specialState.position);
+      if (specialState.title !== special.title) problems.push(special.subject + " special title " + specialState.title);
+      if (specialState.groupLabel !== special.label) problems.push(special.subject + " special group label " + specialState.groupLabel);
+      if (!specialState.before) problems.push(special.subject + " special group not before chapter 1");
+      if (specialState.count < special.min || specialState.count > special.max) problems.push(special.subject + " special count " + specialState.count);
+      if (specialContent.chips !== specialState.count) problems.push(special.subject + " special chips " + specialContent.chips + " != " + specialState.count);
+      if (specialContent.missing.length) problems.push(special.subject + " special missing " + specialContent.missing.join(","));
+      if (specialState.katexErrors) problems.push(special.subject + " special katex errors " + specialState.katexErrors);
+      if (specialState.overflow > 1) problems.push(special.subject + " special overflow " + specialState.overflow);
+      const specialErrors = events
+        .filter((event) => event.method === "Runtime.exceptionThrown")
+        .map((event) => event.params.exceptionDetails.text)
+        .concat(events.filter((event) => event.method === "Log.entryAdded" && event.params.entry.level === "error").map((event) => event.params.entry.text || ""));
+      if (specialErrors.length) problems.push(special.subject + " special console errors: " + specialErrors.join(" | "));
+    }
+
     events.length = 0;
     await send("Page.navigate", { url: urlFor(args.base, "/#/question-groups?subject=investment&chapter=investment-07") });
     const chapterReady = await waitFor(send, `Boolean(document.querySelector('.qg-chapter[data-qg-chapter="investment-07"][open]'))`);
