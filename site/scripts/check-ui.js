@@ -3380,6 +3380,52 @@ async function checkQuestionGroups(send, events, args) {
     }
 
     events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/question-groups?subject=macro&chapter=__special__") });
+    const specialReady = await waitFor(send, `Boolean(document.querySelector('.qg-special[open]'))`);
+    await sleep(250);
+    const specialState = await evaluate(send, `(() => {
+      const special = document.querySelector(".qg-special");
+      const firstChapter = document.querySelector('.qg-chapter[data-qg-chapter="macro-01"]');
+      return {
+        open: Boolean(special && special.open),
+        title: special ? special.querySelector(".qg-chapter-title").textContent : "",
+        groupLabel: special && special.querySelector(".qg-group") ? special.querySelector(".qg-group").getAttribute("data-qg-group-label") : "",
+        before: Boolean(special && firstChapter && (special.compareDocumentPosition(firstChapter) & Node.DOCUMENT_POSITION_FOLLOWING)),
+        assigned: Number((document.querySelector(".qg-page") || {}).getAttribute ? document.querySelector(".qg-page").getAttribute("data-qg-assigned") : -1),
+        total: Number((document.querySelector(".qg-page") || {}).getAttribute ? document.querySelector(".qg-page").getAttribute("data-qg-total") : -2),
+        katexErrors: document.querySelectorAll(".katex-error").length,
+        overflow: document.documentElement.scrollWidth - window.innerWidth
+      };
+    })()`);
+    await evaluate(send, `(() => {
+      const group = document.querySelector(".qg-special .qg-group");
+      if (!group) return;
+      group.open = true;
+      group.dispatchEvent(new Event("toggle", { bubbles: true }));
+    })()`);
+    await sleep(250);
+    const specialQuestions = await evaluate(send, `(() => {
+      const group = document.querySelector(".qg-special .qg-group");
+      const ids = ["107Q3-macro-18", "111Q2-macro-03", "113Q1-macro-13"];
+      return {
+        chips: group ? group.querySelectorAll(".qg-question-chip").length : 0,
+        lucas: Boolean(group && group.querySelector('[data-qg-question="107Q3-macro-18"]')),
+        jamaica: Boolean(group && group.querySelector('[data-qg-question="111Q2-macro-03"]')),
+        maastricht: Boolean(group && group.querySelector('[data-qg-question="113Q1-macro-13"]')),
+        missing: ids.filter((id) => !group || !group.querySelector('[data-qg-question="' + id + '"]'))
+      };
+    })()`);
+    if (!specialReady || !specialState.open) problems.push("macro special group not open");
+    if (specialState.title.indexOf("學派") === -1) problems.push("macro special title " + specialState.title);
+    if (specialState.groupLabel !== "專有學派名詞及代表人物事件") problems.push("macro special group label " + specialState.groupLabel);
+    if (!specialState.before) problems.push("macro special group not before chapter 1");
+    if (specialState.assigned !== specialState.total) problems.push("macro special assigned " + specialState.assigned + " != " + specialState.total);
+    if (specialQuestions.chips < 40) problems.push("macro special chips " + specialQuestions.chips);
+    if (!specialQuestions.lucas || !specialQuestions.jamaica || !specialQuestions.maastricht) problems.push("macro special missing " + specialQuestions.missing.join(","));
+    if (specialState.katexErrors) problems.push("macro special katex errors " + specialState.katexErrors);
+    if (specialState.overflow > 1) problems.push("macro special overflow " + specialState.overflow);
+
+    events.length = 0;
     await send("Page.navigate", { url: urlFor(args.base, "/#/question-groups?subject=investment&chapter=investment-07") });
     const chapterReady = await waitFor(send, `Boolean(document.querySelector('.qg-chapter[data-qg-chapter="investment-07"][open]'))`);
     await evaluate(send, `document.documentElement.setAttribute("data-theme", ${JSON.stringify(viewport.theme)})`);

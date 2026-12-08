@@ -14871,3 +14871,19 @@ body.header-hidden .exam-search-sidebar {
 .qg-preview.is-written .written-answer-table {
   font-size: 0.74rem;
 }
+
+.qg-special {
+  border-color: var(--gold);
+}
+
+.qg-special > summary {
+  background: var(--gold-soft);
+}
+
+.qg-special .qg-chapter-index {
+  background: var(--gold);
+}
+
+.qg-special[open] > summary {
+  border-bottom-color: var(--gold);
+}
