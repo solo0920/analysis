@@ -10181,7 +10181,7 @@
       '      <button class="btn btn-primary btn-small" type="button" data-qg-classify-apply>決定分組</button>',
       questionGroupOverrideFor(question.id) ? '      <button class="btn btn-small" type="button" data-qg-classify-clear>清除此題自訂</button>' : "",
       "    </div>",
-      '    <p class="qg-classify-note">自訂分組儲存在本機瀏覽器；可複製上方 JSON 後續整理。</p>',
+      '    <p class="qg-classify-note">自訂分組儲存在本機瀏覽器；重新整理後仍會保留。</p>',
       "  </div>",
       "</details>"
     ].join("");
