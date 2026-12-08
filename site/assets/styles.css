@@ -14887,3 +14887,138 @@ body.header-hidden .exam-search-sidebar {
 .qg-special[open] > summary {
   border-bottom-color: var(--gold);
 }
+
+.qg-search-box {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.qg-search-box input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.qg-search-box input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.qg-search-results {
+  margin: -4px 0 16px;
+  overflow: auto;
+  max-height: 380px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.qg-search-results[hidden] {
+  display: none;
+}
+
+.qg-search-count,
+.qg-search-empty {
+  margin: 0;
+  padding: 8px 12px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.qg-search-result {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.qg-search-result:last-child {
+  border-bottom: 0;
+}
+
+.qg-search-result:hover,
+.qg-search-result:focus-visible {
+  background: var(--accent-soft);
+}
+
+.qg-search-result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.qg-search-result-label {
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.qg-search-result-meta {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.qg-search-result-stem {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 680px) {
+  .qg-search-box {
+    flex-basis: 100%;
+  }
+}
+
+.qg-preview-stem {
+  margin-bottom: 7px;
+}
+
+.qg-preview-options {
+  display: grid;
+  gap: 3px;
+}
+
+.qg-preview-options-label {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.qg-preview-option {
+  color: var(--ink-soft);
+}
+
+.qg-preview-option-letter {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.qg-preview-option.is-correct {
+  color: var(--success);
+}
+
+.qg-preview-option.is-correct .qg-preview-option-letter {
+  color: var(--success);
+}

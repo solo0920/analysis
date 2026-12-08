@@ -9782,6 +9782,104 @@
     ].join("");
   }
 
+  function questionGroupBuildSearchEntries(state) {
+    const entries = [];
+    state.questionMap.forEach(function (entry) {
+      const question = entry.question;
+      const chapter = entry.chapterId === "__special__" || entry.chapterId === "__other__" ? null : getChapter(entry.chapterId);
+      const chapterText = entry.chapterId === "__special__"
+        ? QUESTION_GROUP_MACRO_SPECIAL_LABEL
+        : (entry.chapterId === "__other__" ? "其他／待分類" : (chapter ? questionGroupChapterLabel(chapter) : ""));
+      const label = questionGroupQuestionLabel(question, entry.type);
+      const kind = questionGroupQuestionKind(question, entry.type);
+      const stem = String(question.stem || "").replace(/\s+/g, " ").trim();
+      const options = Array.isArray(question.options) ? question.options.join(" ") : "";
+      const answers = Array.isArray(question.answer) ? question.answer.join(" ") : String(question.answer || "");
+      const rawText = [stem, options, answers].filter(Boolean).join(" · ");
+      const searchText = normalize([stem, options, answers, chapterText, entry.label, label, kind, question.year, question.session, question.number].join(" "));
+      entries.push({
+        id: question.id,
+        type: entry.type,
+        label: label,
+        kind: kind,
+        chapterText: chapterText,
+        groupLabel: entry.label,
+        stem: stem,
+        rawText: rawText,
+        searchText: searchText
+      });
+    });
+    return entries;
+  }
+
+  function questionGroupSearchResults(query) {
+    if (!questionGroupState || !Array.isArray(questionGroupState.searchEntries)) {
+      return [];
+    }
+    const source = normalize(query);
+    if (!source) {
+      return [];
+    }
+    const grams = characterBigrams(source);
+    const rawQuery = String(query || "").trim().toLowerCase();
+    return questionGroupState.searchEntries.map(function (item) {
+      const index = item.searchText.indexOf(source);
+      const exactScore = index !== -1 ? 1000 - Math.min(index, 300) + Math.min(source.length, 20) * 3 : 0;
+      const fuzzyScore = characterFuzzyScore(grams, item.searchText) * 120;
+      let snippet = item.stem.length > 110 ? item.stem.slice(0, 110) + "…" : item.stem;
+      const rawIndex = rawQuery ? item.rawText.toLowerCase().indexOf(rawQuery) : -1;
+      if (rawIndex !== -1) {
+        const start = Math.max(0, rawIndex - 42);
+        const end = Math.min(item.rawText.length, start + 118);
+        snippet = (start > 0 ? "…" : "") + item.rawText.slice(start, end) + (end < item.rawText.length ? "…" : "");
+      }
+      return { item: item, score: Math.max(exactScore, fuzzyScore), snippet: snippet };
+    }).filter(function (item) {
+      return item.score > 18;
+    }).sort(function (a, b) {
+      return b.score - a.score || a.item.label.localeCompare(b.item.label, "zh-Hant");
+    }).slice(0, 12);
+  }
+
+  function renderQuestionGroupSearchResults(query) {
+    const panel = document.querySelector("[data-qg-search-results]");
+    if (!panel) {
+      return;
+    }
+    const source = String(query || "").trim();
+    if (!source) {
+      panel.hidden = true;
+      panel.innerHTML = "";
+      return;
+    }
+    const results = questionGroupSearchResults(source);
+    panel.hidden = false;
+    if (!results.length) {
+      panel.innerHTML = '<p class="qg-search-empty">沒有符合「' + escapeHtml(source) + '」的題目。</p>';
+      return;
+    }
+    panel.innerHTML = [
+      '<p class="qg-search-count">找到 ' + results.length + ' 題</p>',
+      results.map(function (result) {
+        const item = result.item;
+        return [
+          '<button type="button" class="qg-search-result" data-qg-search-result="' + escapeHtml(item.id) + '" role="option">',
+          '  <span class="qg-search-result-head"><span class="qg-search-result-label">' + escapeHtml(item.label) + '</span><span class="qg-search-result-meta">' + escapeHtml([item.chapterText].concat(item.groupLabel !== item.chapterText ? [item.groupLabel] : [], [item.kind]).filter(Boolean).join(" · ")) + "</span></span>",
+          '  <span class="qg-search-result-stem">' + escapeHtml(result.snippet) + "</span>",
+          "</button>"
+        ].join("");
+      }).join("")
+    ].join("");
+  }
+
+  function questionGroupHideSearchResults() {
+    const panel = document.querySelector("[data-qg-search-results]");
+    if (panel) {
+      panel.hidden = true;
+      panel.innerHTML = "";
+    }
+  }
+
   function renderQuestionGroupsPage(subjectId, chapterId, groupLabel, questionId) {
     const totals = questionGroupSubjectTotals();
     const subject = getSubject(subjectId) || (content.subjects || []).find(function (item) {
@@ -9791,6 +9889,7 @@
     if (!state) {
       return '<div class="page qg-page"><p class="empty-state">目前沒有題組資料。</p></div>';
     }
+    state.searchEntries = questionGroupBuildSearchEntries(state);
     const selectedChapter = chapterId === "__special__" || chapterId === "__other__"
       ? chapterId
       : (chapterId && state.chapters.some(function (item) { return item.chapter.id === chapterId; }) ? chapterId : (state.chapters[0] ? state.chapters[0].chapter.id : ""));
@@ -9811,10 +9910,10 @@
       '<section class="qg-toolbar" aria-label="題組解析工具">',
       '  <div class="qg-toolbar-summary"><strong>' + escapeHtml(questionGroupSubjectLabel(state.subject)) + "</strong><span>" + state.total + " 題 · " + totalGroups + " 題組 · 選擇 " + totalChoice + " · 計算 " + totalWritten + "</span></div>",
       '  <label class="qg-jump"><span>跳到章節</span><select data-qg-chapter-jump>' + chapterJump + "</select></label>",
-      '  <button class="btn btn-small" type="button" data-qg-export>複製分組 JSON</button>',
-      '  <button class="btn btn-small" type="button" data-qg-reset>清除自訂分組</button>',
+      '  <label class="qg-search-box"><span>搜尋題目</span><input type="search" data-qg-search placeholder="題幹、選項、章節或題組" autocomplete="off" aria-label="搜尋本科題目"></label>',
       "</section>",
-      '<p class="qg-note">自動分組先依章節與題幹關鍵字初分；同一題若跨章節，預設放在第一個章節。遇到不確定的題目時，展開題目後用「調整分組」選擇章節與題組，再按「決定分組」即可移動；也可選「其他／待分類」或建立新題組。章節依現有內容順序排列，若編號跳號代表該章目前沒有內容。自訂分組只存在這台裝置的瀏覽器。</p>',
+      '<div class="qg-search-results" data-qg-search-results aria-live="polite" hidden></div>',
+      '<p class="qg-note">自動分組先依章節與題幹關鍵字初分；同一題若跨章節，預設放在第一個章節。遇到不確定的題目時，展開題目後用「調整分組」選擇章節與題組，再按「決定分組」即可移動；也可選「其他／待分類」或建立新題組。章節依現有內容順序排列，若編號跳號代表該章目前沒有內容。自訂分組只存在這台裝置的瀏覽器，重新整理後仍會保留。</p>',
       '<div class="qg-chapter-list">' + renderQuestionGroupSpecial(state, selectedChapter) + state.chapters.map(function (item, index) {
         return renderQuestionGroupChapter(item, index + 1, selectedChapter);
       }).join("") + renderQuestionGroupOther(state) + "</div>",
@@ -10197,6 +10296,7 @@
 
   let questionGroupPreviewTimer = null;
   let questionGroupPreviewHideTimer = null;
+  let questionGroupSearchTimer = null;
   let questionGroupPreviewElement = null;
 
   function ensureQuestionGroupPreview() {
@@ -10272,16 +10372,19 @@
       element.innerHTML = '<div class="qg-preview-title">' + escapeHtml(label + " · " + kind) + "</div>" + renderWrittenStem(question);
     } else {
       const stem = String(question.stem || "").replace(/\s+/g, " ").trim();
-      const parts = [label + " · " + kind];
-      parts.push(stem.length > 160 ? stem.slice(0, 160) + "…" : stem);
-      if (Array.isArray(question.options) && question.options.length) {
-        parts.push("選項：");
-        question.options.forEach(function (text, index) {
-          const optionText = String(text || "").replace(/\s+/g, " ").trim();
-          parts.push(String.fromCharCode(65 + index) + ". " + (optionText.length > 90 ? optionText.slice(0, 90) + "…" : optionText));
-        });
-      }
-      element.textContent = parts.join("\n");
+      const answer = Array.isArray(question.answer) ? question.answer : [];
+      const options = Array.isArray(question.options) ? question.options : [];
+      const optionHtml = options.map(function (text, index) {
+        const letter = String.fromCharCode(65 + index);
+        const optionText = String(text || "").replace(/\s+/g, " ").trim();
+        const correct = answer.indexOf(letter) !== -1;
+        return '<span class="qg-preview-option' + (correct ? " is-correct" : "") + '"><span class="qg-preview-option-letter">' + letter + ".</span> " + escapeHtml(optionText.length > 90 ? optionText.slice(0, 90) + "…" : optionText) + "</span>";
+      }).join("");
+      element.innerHTML = [
+        '<div class="qg-preview-title">' + escapeHtml(label + " · " + kind) + "</div>",
+        '<div class="qg-preview-stem">' + escapeHtml(stem.length > 160 ? stem.slice(0, 160) + "…" : stem) + "</div>",
+        options.length ? '<div class="qg-preview-options"><span class="qg-preview-options-label">選項</span>' + optionHtml + "</div>" : ""
+      ].join("");
     }
     element.hidden = false;
     const rect = chip.getBoundingClientRect();
@@ -10344,9 +10447,36 @@
       }
     });
 
+    document.addEventListener("input", function (event) {
+      const input = event.target && event.target.closest ? event.target.closest("[data-qg-search]") : null;
+      if (!input) return;
+      if (questionGroupSearchTimer) {
+        window.clearTimeout(questionGroupSearchTimer);
+      }
+      questionGroupSearchTimer = window.setTimeout(function () {
+        questionGroupSearchTimer = null;
+        renderQuestionGroupSearchResults(input.value);
+      }, 80);
+    });
+
     document.addEventListener("click", function (event) {
       const target = event.target && event.target.closest ? event.target : null;
       if (!target) return;
+      const searchResult = target.closest("[data-qg-search-result]");
+      if (searchResult) {
+        const questionId = searchResult.getAttribute("data-qg-search-result") || "";
+        const entry = questionGroupState ? questionGroupState.questionMap.get(questionId) : null;
+        const input = document.querySelector("[data-qg-search]");
+        if (input) input.value = "";
+        questionGroupHideSearchResults();
+        if (entry) {
+          questionGroupNavigate(questionGroupState.subjectId, entry.chapterId, entry.label, questionId);
+        }
+        return;
+      }
+      if (!target.closest(".qg-search-box") && !target.closest("[data-qg-search-results]")) {
+        questionGroupHideSearchResults();
+      }
       const chip = target.closest(".qg-question-chip");
       if (chip) {
         event.preventDefault();
@@ -10391,31 +10521,24 @@
         questionGroupNavigate(questionGroupState.subjectId, chapterId, "", questionId);
         return;
       }
-      const exportButton = target.closest("[data-qg-export]");
-      if (exportButton) {
-        const text = JSON.stringify(questionGroupLoadOverrides(), null, 2);
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            toast("已複製分組 JSON");
-          }).catch(function () {
-            window.prompt("複製分組 JSON", text);
-          });
-        } else {
-          window.prompt("複製分組 JSON", text);
-        }
-        return;
-      }
-      const reset = target.closest("[data-qg-reset]");
-      if (reset) {
-        if (!window.confirm("確定要清除所有自訂題組分組嗎？此動作無法復原。")) return;
-        questionGroupSaveOverrides({});
-        if (questionGroupState) {
-          questionGroupNavigate(questionGroupState.subjectId, questionGroupState.chapters[0] ? questionGroupState.chapters[0].chapter.id : "", "", "");
-        }
-      }
     });
 
     document.addEventListener("keydown", function (event) {
+      const input = event.target && event.target.closest ? event.target.closest("[data-qg-search]") : null;
+      if (input && event.key === "Enter") {
+        const first = document.querySelector("[data-qg-search-result]");
+        if (first) {
+          event.preventDefault();
+          first.click();
+        }
+        return;
+      }
+      if (input && event.key === "Escape") {
+        event.preventDefault();
+        input.value = "";
+        questionGroupHideSearchResults();
+        return;
+      }
       if (event.key === "Escape") {
         questionGroupHidePreview();
       }

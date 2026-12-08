@@ -3425,6 +3425,57 @@ async function checkQuestionGroups(send, events, args) {
     if (specialState.katexErrors) problems.push("macro special katex errors " + specialState.katexErrors);
     if (specialState.overflow > 1) problems.push("macro special overflow " + specialState.overflow);
 
+    const searchState = await evaluate(send, `(() => {
+      return {
+        input: Boolean(document.querySelector("[data-qg-search]")),
+        exportButtons: document.querySelectorAll("[data-qg-export]").length,
+        resetButtons: document.querySelectorAll("[data-qg-reset]").length
+      };
+    })()`);
+    if (!searchState.input) problems.push("question search input missing");
+    if (searchState.exportButtons || searchState.resetButtons) problems.push("question toolbar export/reset still present");
+    await evaluate(send, `(() => {
+      const input = document.querySelector("[data-qg-search]");
+      input.value = "牙買加";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    })()`);
+    const searchReady = await waitFor(send, `document.querySelectorAll("[data-qg-search-result]").length > 0`);
+    const searchResults = await evaluate(send, `(() => {
+      const panel = document.querySelector("[data-qg-search-results]");
+      return {
+        count: document.querySelectorAll("[data-qg-search-result]").length,
+        first: panel ? panel.querySelector("[data-qg-search-result]").textContent : "",
+        hidden: panel ? panel.hidden : true
+      };
+    })()`);
+    if (!searchReady) problems.push("question search returned no result");
+    if (searchResults.count < 1) problems.push("question search count " + searchResults.count);
+    if (searchResults.first.indexOf("牙買加") === -1) problems.push("question search first result " + searchResults.first.slice(0, 60));
+    if (searchResults.hidden) problems.push("question search panel hidden");
+    await evaluate(send, `document.querySelector("[data-qg-search-result]").click()`);
+    const searchOpened = await waitFor(send, `Boolean(document.querySelector('.qg-question-chip.is-active[data-qg-question="111Q2-macro-03"]')) && Boolean(document.querySelector(".qg-question-detail:not([hidden])"))`);
+    const searchOpenState = await evaluate(send, `(() => {
+      const chip = document.querySelector(".qg-question-chip.is-active");
+      const detail = document.querySelector(".qg-question-detail:not([hidden])");
+      return {
+        question: chip ? chip.getAttribute("data-qg-question") : "",
+        text: detail ? detail.textContent : "",
+        overflow: document.documentElement.scrollWidth - window.innerWidth
+      };
+    })()`);
+    if (!searchOpened) problems.push("question search result did not open");
+    if (searchOpenState.question !== "111Q2-macro-03") problems.push("question search opened " + searchOpenState.question);
+    if (searchOpenState.text.indexOf("牙買加") === -1) problems.push("question search detail missing target");
+    if (searchOpenState.overflow > 1) problems.push("question search overflow " + searchOpenState.overflow);
+    await evaluate(send, `(() => {
+      const input = document.querySelector("[data-qg-search]");
+      input.value = "盧卡司";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    })()`);
+    const fuzzyReady = await waitFor(send, `document.querySelectorAll("[data-qg-search-result]").length > 0`);
+    const fuzzyFirst = await evaluate(send, `(document.querySelector("[data-qg-search-result]") || {}).textContent || ""`);
+    if (!fuzzyReady || fuzzyFirst.indexOf("盧卡斯") === -1) problems.push("question fuzzy search failed " + fuzzyFirst.slice(0, 50));
+
     events.length = 0;
     await send("Page.navigate", { url: urlFor(args.base, "/#/question-groups?subject=investment&chapter=investment-07") });
     const chapterReady = await waitFor(send, `Boolean(document.querySelector('.qg-chapter[data-qg-chapter="investment-07"][open]'))`);
@@ -3474,9 +3525,19 @@ async function checkQuestionGroups(send, events, args) {
       await sleep(180);
       const preview = await evaluate(send, `(() => {
         const tip = document.querySelector(".qg-preview");
-        return { visible: Boolean(tip && !tip.hidden), text: tip ? tip.textContent : "" };
+        const correct = tip ? tip.querySelector(".qg-preview-option.is-correct") : null;
+        const wrong = tip ? tip.querySelector(".qg-preview-option:not(.is-correct)") : null;
+        return {
+          visible: Boolean(tip && !tip.hidden),
+          text: tip ? tip.textContent : "",
+          correct: tip ? tip.querySelectorAll(".qg-preview-option.is-correct").length : 0,
+          correctColor: correct ? getComputedStyle(correct).color : "",
+          wrongColor: wrong ? getComputedStyle(wrong).color : ""
+        };
       })()`);
       if (!preview.visible || preview.text.indexOf("存續") === -1 || preview.text.indexOf("A.") === -1) problems.push("hover preview missing options");
+      if (preview.correct !== 1) problems.push("hover preview correct option " + preview.correct);
+      if (preview.correctColor === preview.wrongColor) problems.push("hover preview correct color not distinct");
       await evaluate(send, `(() => {
         const chip = Array.from(document.querySelectorAll(".qg-group")).find((item) => item.getAttribute("data-qg-group-label") === "存續期間、凸性與免疫")?.querySelector(".qg-question-chip");
         if (chip) chip.dispatchEvent(new MouseEvent("mouseout", { bubbles: true }));
