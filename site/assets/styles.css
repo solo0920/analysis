@@ -2073,6 +2073,13 @@ a.landing-item:hover {
   animation: rise-in 220ms ease both;
 }
 
+/* 焦點只是移到對話框容器，讓螢幕閱讀器從標題開始；容器本身不是控制項，
+   不應在滑鼠滾輪操作時突然出現整圈藍色焦點環。 */
+.formula-derivation-dialog:focus,
+.formula-derivation-dialog:focus-visible {
+  outline: none;
+}
+
 .formula-derivation-head {
   display: flex;
   align-items: flex-start;

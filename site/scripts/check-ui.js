@@ -3073,6 +3073,29 @@ async function checkFormulaDerivations(send, events, args) {
       if (modalState.bodyOverflow !== "hidden") problems.push("body overflow " + modalState.bodyOverflow);
       if (!modalState.focusInside) problems.push("modal focus not inside");
 
+      const dialogCenter = await evaluate(send, `(() => {
+        const dialog = document.querySelector(".formula-derivation-dialog");
+        if (!dialog) return null;
+        const rect = dialog.getBoundingClientRect();
+        return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+      })()`);
+      if (!dialogCenter) {
+        problems.push("dialog missing before scroll");
+      } else {
+        await send("Input.dispatchMouseEvent", { type: "mouseWheel", x: dialogCenter.x, y: dialogCenter.y, deltaX: 0, deltaY: 160 });
+        await sleep(150);
+        const scrollState = await evaluate(send, `(() => {
+          const dialog = document.querySelector(".formula-derivation-dialog");
+          return {
+            outline: getComputedStyle(dialog).outlineStyle,
+            focusVisible: dialog.matches(":focus-visible"),
+            scrollTop: dialog.scrollTop
+          };
+        })()`);
+        if (scrollState.outline !== "none") problems.push("focus outline appears while scrolling");
+        if (scrollState.focusVisible && scrollState.outline !== "none") problems.push("focus visible ring while scrolling");
+      }
+
       await evaluate(send, `document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }))`);
       await sleep(150);
       const closed = await evaluate(send, `(() => {

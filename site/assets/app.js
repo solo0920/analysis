@@ -4877,7 +4877,8 @@
     document.body.classList.add("formula-derivation-open");
     const dialog = modal.querySelector(".formula-derivation-dialog");
     if (dialog) {
-      dialog.focus();
+      dialog.scrollTop = 0;
+      dialog.focus({ preventScroll: true });
     }
     return true;
   }
