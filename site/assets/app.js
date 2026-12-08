@@ -10151,7 +10151,16 @@
     const label = questionGroupQuestionLabel(question, entry.type);
     const kind = questionGroupQuestionKind(question, entry.type);
     const stem = String(question.stem || "").replace(/\s+/g, " ").trim();
-    element.textContent = label + " · " + kind + "\n" + (stem.length > 180 ? stem.slice(0, 180) + "…" : stem);
+    const parts = [label + " · " + kind];
+    parts.push(stem.length > 160 ? stem.slice(0, 160) + "…" : stem);
+    if (entry.type === "choice" && Array.isArray(question.options) && question.options.length) {
+      parts.push("選項：");
+      question.options.forEach(function (text, index) {
+        const optionText = String(text || "").replace(/\s+/g, " ").trim();
+        parts.push(String.fromCharCode(65 + index) + ". " + (optionText.length > 90 ? optionText.slice(0, 90) + "…" : optionText));
+      });
+    }
+    element.textContent = parts.join("\n");
     element.hidden = false;
     const rect = chip.getBoundingClientRect();
     const width = element.offsetWidth;

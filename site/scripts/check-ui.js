@@ -3430,7 +3430,7 @@ async function checkQuestionGroups(send, events, args) {
         const tip = document.querySelector(".qg-preview");
         return { visible: Boolean(tip && !tip.hidden), text: tip ? tip.textContent : "" };
       })()`);
-      if (!preview.visible || preview.text.indexOf("存續") === -1) problems.push("hover preview missing");
+      if (!preview.visible || preview.text.indexOf("存續") === -1 || preview.text.indexOf("A.") === -1) problems.push("hover preview missing options");
       await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 4, y: 4 });
       await sleep(80);
     } else if (viewport.width === 1280) {
