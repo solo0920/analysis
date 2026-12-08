@@ -9628,21 +9628,25 @@
     return String(session.label || (question.year + " 年第 " + question.session + " 次")) + " 計算題第 " + question.number + " 題";
   }
 
-  function questionGroupQuestionSummary(entry) {
+  function questionGroupSlug(value) {
+    const source = String(value || "");
+    let hash = 0;
+    for (let index = 0; index < source.length; index += 1) {
+      hash = ((hash << 5) - hash + source.charCodeAt(index)) | 0;
+    }
+    return "qg-" + Math.abs(hash).toString(36);
+  }
+
+  function questionGroupQuestionChip(entry, detailId) {
     const question = entry.question;
     const type = entry.type;
     const label = questionGroupQuestionLabel(question, type);
-    const kind = questionGroupQuestionKind(question, type);
-    const sessionBadge = type === "written" ? '<span class="qg-session">Q' + escapeHtml(question.session) + "</span>" : "";
+    const sessionBadge = type === "written" ? '<span class="qg-chip-session">Q' + escapeHtml(question.session) + "</span>" : "";
     return [
-      '<details class="qg-question qg-question-' + escapeHtml(type) + '" data-qg-question="' + escapeHtml(question.id) + '" data-qg-type="' + escapeHtml(type) + '" id="qg-question-' + escapeHtml(question.id) + '">',
-      '  <summary aria-label="' + escapeHtml(questionGroupQuestionAria(question, type)) + '">',
-      '    <span class="qg-question-label">' + escapeHtml(label) + "</span>",
+      '<button type="button" class="qg-question-chip qg-question-chip-' + escapeHtml(type) + '" data-qg-question="' + escapeHtml(question.id) + '" data-qg-type="' + escapeHtml(type) + '" aria-label="' + escapeHtml(questionGroupQuestionAria(question, type)) + '" aria-expanded="false" aria-controls="' + escapeHtml(detailId) + '">',
+      '  <span class="qg-chip-label">' + escapeHtml(label) + "</span>",
       sessionBadge,
-      '    <span class="qg-question-kind">' + escapeHtml(kind) + "</span>",
-      "  </summary>",
-      '  <div class="qg-question-body" data-qg-question-body></div>',
-      "</details>"
+      "</button>"
     ].join("");
   }
 
@@ -9896,21 +9900,25 @@
       body.innerHTML = '<p class="qg-empty">找不到題組資料。</p>';
       return;
     }
+    const choiceDetailId = "qg-detail-" + questionGroupSlug(group.key) + "-choice";
+    const writtenDetailId = "qg-detail-" + questionGroupSlug(group.key) + "-written";
     body.innerHTML = [
       group.choice.length ? [
-        '<section class="qg-kind-section">',
+        '<section class="qg-kind-section" data-qg-kind="choice">',
         '  <h4>選擇題 <span>' + group.choice.length + " 題</span></h4>",
-        '  <div class="qg-question-list">' + group.choice.map(function (question) {
-          return questionGroupQuestionSummary({ question: question, type: "choice" });
+        '  <div class="qg-question-chip-list" role="list">' + group.choice.map(function (question) {
+          return questionGroupQuestionChip({ question: question, type: "choice" }, choiceDetailId);
         }).join("") + "</div>",
+        '  <div class="qg-question-detail" id="' + escapeHtml(choiceDetailId) + '" data-qg-question-detail="choice" hidden></div>',
         "</section>"
       ].join("") : "",
       group.written.length ? [
-        '<section class="qg-kind-section">',
+        '<section class="qg-kind-section" data-qg-kind="written">',
         '  <h4>計算題（含申論題） <span>' + group.written.length + " 題</span></h4>",
-        '  <div class="qg-question-list">' + group.written.map(function (question) {
-          return questionGroupQuestionSummary({ question: question, type: "written" });
+        '  <div class="qg-question-chip-list" role="list">' + group.written.map(function (question) {
+          return questionGroupQuestionChip({ question: question, type: "written" }, writtenDetailId);
         }).join("") + "</div>",
+        '  <div class="qg-question-detail" id="' + escapeHtml(writtenDetailId) + '" data-qg-question-detail="written" hidden></div>',
         "</section>"
       ].join("") : ""
     ].join("");
@@ -9965,17 +9973,46 @@
     ].join("");
   }
 
-  function ensureQuestionGroupQuestionBody(questionElement) {
-    if (!questionElement || !questionGroupState) return;
-    const body = questionElement.querySelector("[data-qg-question-body]");
-    if (!body || body.getAttribute("data-rendered") === "true") return;
-    const entry = questionGroupState.questionMap.get(questionElement.getAttribute("data-qg-question") || "");
-    if (!entry) {
-      body.innerHTML = '<p class="qg-empty">找不到題目資料。</p>';
-      return;
+  function questionGroupDetailForChip(chip) {
+    if (!chip) return null;
+    const section = chip.closest(".qg-kind-section");
+    return section ? section.querySelector("[data-qg-question-detail]") : null;
+  }
+
+  function openQuestionGroupChip(chip, toggle) {
+    if (!chip || !questionGroupState) return false;
+    const entry = questionGroupState.questionMap.get(chip.getAttribute("data-qg-question") || "");
+    const panel = questionGroupDetailForChip(chip);
+    if (!entry || !panel) return false;
+    const group = chip.closest(".qg-group");
+    const already = chip.classList.contains("is-active") && !panel.hidden;
+    if (group) {
+      group.querySelectorAll(".qg-question-chip").forEach(function (other) {
+        if (other !== chip) {
+          other.classList.remove("is-active");
+          other.setAttribute("aria-expanded", "false");
+        }
+      });
+      group.querySelectorAll(".qg-question-detail").forEach(function (other) {
+        if (other !== panel) {
+          other.hidden = true;
+          other.innerHTML = "";
+        }
+      });
     }
-    body.innerHTML = entry.type === "choice" ? renderChoiceQuestionGroupBody(entry) : renderWrittenQuestionGroupBody(entry);
-    body.setAttribute("data-rendered", "true");
+    if (toggle && already) {
+      chip.classList.remove("is-active");
+      chip.setAttribute("aria-expanded", "false");
+      panel.hidden = true;
+      panel.innerHTML = "";
+      return false;
+    }
+    chip.classList.add("is-active");
+    chip.setAttribute("aria-expanded", "true");
+    panel.hidden = false;
+    panel.innerHTML = entry.type === "choice" ? renderChoiceQuestionGroupBody(entry) : renderWrittenQuestionGroupBody(entry);
+    panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return true;
   }
 
   function questionGroupUpdateClassifyGroups(panel) {
@@ -10056,11 +10093,12 @@
       }
       window.requestAnimationFrame(function () {
         if (questionId) {
-          const targetQuestion = document.querySelector('[data-qg-question="' + CSS.escape(questionId) + '"]');
+          const targetQuestion = document.querySelector('.qg-question-chip[data-qg-question="' + CSS.escape(questionId) + '"]');
           if (targetQuestion) {
-            targetQuestion.open = true;
-            ensureQuestionGroupQuestionBody(targetQuestion);
-            targetQuestion.scrollIntoView({ behavior: "smooth", block: "start" });
+            openQuestionGroupChip(targetQuestion, false);
+            const section = targetQuestion.closest(".qg-kind-section");
+            const panel = section ? section.querySelector(".qg-question-detail") : null;
+            (panel || targetQuestion).scrollIntoView({ behavior: "smooth", block: "start" });
             return;
           }
         }
@@ -10076,17 +10114,87 @@
     });
   }
 
+  let questionGroupPreviewTimer = null;
+  let questionGroupPreviewElement = null;
+
+  function ensureQuestionGroupPreview() {
+    if (questionGroupPreviewElement && document.body.contains(questionGroupPreviewElement)) {
+      return questionGroupPreviewElement;
+    }
+    const element = document.createElement("div");
+    element.className = "qg-preview";
+    element.id = "qg-preview";
+    element.setAttribute("role", "tooltip");
+    element.hidden = true;
+    document.body.appendChild(element);
+    questionGroupPreviewElement = element;
+    return element;
+  }
+
+  function questionGroupHidePreview() {
+    if (questionGroupPreviewTimer) {
+      window.clearTimeout(questionGroupPreviewTimer);
+      questionGroupPreviewTimer = null;
+    }
+    if (questionGroupPreviewElement) {
+      questionGroupPreviewElement.hidden = true;
+      questionGroupPreviewElement.textContent = "";
+    }
+  }
+
+  function questionGroupShowPreview(chip) {
+    if (!chip || !questionGroupState || !document.body.contains(chip)) return;
+    const entry = questionGroupState.questionMap.get(chip.getAttribute("data-qg-question") || "");
+    if (!entry) return;
+    const element = ensureQuestionGroupPreview();
+    const question = entry.question;
+    const label = questionGroupQuestionLabel(question, entry.type);
+    const kind = questionGroupQuestionKind(question, entry.type);
+    const stem = String(question.stem || "").replace(/\s+/g, " ").trim();
+    element.textContent = label + " · " + kind + "\n" + (stem.length > 180 ? stem.slice(0, 180) + "…" : stem);
+    element.hidden = false;
+    const rect = chip.getBoundingClientRect();
+    const width = element.offsetWidth;
+    const height = element.offsetHeight;
+    let left = Math.min(Math.max(8, rect.left), window.innerWidth - width - 8);
+    let top = rect.bottom + 8;
+    if (top + height > window.innerHeight - 8) {
+      top = rect.top - height - 8;
+    }
+    if (top < 8) top = 8;
+    element.style.left = left + "px";
+    element.style.top = top + "px";
+    chip.setAttribute("aria-describedby", "qg-preview");
+  }
+
   function bindQuestionGroupEvents() {
     document.addEventListener("toggle", function (event) {
       const target = event.target;
-      if (!target || !target.classList) return;
-      if (target.classList.contains("qg-group") && target.open) {
+      if (target && target.classList && target.classList.contains("qg-group") && target.open) {
         ensureQuestionGroupBody(target);
       }
-      if (target.classList.contains("qg-question") && target.open) {
-        ensureQuestionGroupQuestionBody(target);
-      }
     }, true);
+
+    document.addEventListener("mouseover", function (event) {
+      const chip = event.target && event.target.closest ? event.target.closest(".qg-question-chip") : null;
+      if (!chip) return;
+      questionGroupHidePreview();
+      questionGroupPreviewTimer = window.setTimeout(function () {
+        questionGroupPreviewTimer = null;
+        questionGroupShowPreview(chip);
+      }, 100);
+    });
+
+    document.addEventListener("mouseout", function (event) {
+      const chip = event.target && event.target.closest ? event.target.closest(".qg-question-chip") : null;
+      if (!chip) return;
+      const related = event.relatedTarget;
+      if (related && related.closest && related.closest(".qg-question-chip") === chip) return;
+      questionGroupHidePreview();
+    });
+
+    document.addEventListener("scroll", questionGroupHidePreview, true);
+    window.addEventListener("resize", questionGroupHidePreview);
 
     document.addEventListener("change", function (event) {
       const target = event.target;
@@ -10108,6 +10216,13 @@
     document.addEventListener("click", function (event) {
       const target = event.target && event.target.closest ? event.target : null;
       if (!target) return;
+      const chip = target.closest(".qg-question-chip");
+      if (chip) {
+        event.preventDefault();
+        questionGroupHidePreview();
+        openQuestionGroupChip(chip, true);
+        return;
+      }
       const apply = target.closest("[data-qg-classify-apply]");
       if (apply) {
         const panel = apply.closest(".qg-classify");
@@ -10166,6 +10281,12 @@
         if (questionGroupState) {
           questionGroupNavigate(questionGroupState.subjectId, questionGroupState.chapters[0] ? questionGroupState.chapters[0].chapter.id : "", "", "");
         }
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        questionGroupHidePreview();
       }
     });
   }

@@ -14581,6 +14581,11 @@ body.header-hidden .exam-search-sidebar {
   display: block;
   width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.qg-formula .katex-display {
+  margin: 0;
 }
 
 .qg-formula-name {
@@ -14726,5 +14731,99 @@ body.header-hidden .exam-search-sidebar {
 
   .qg-option {
     padding: 7px;
+  }
+}
+
+/* Compact question chips and hover preview */
+.qg-question-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.qg-question-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 54px;
+  min-height: 34px;
+  padding: 5px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+}
+
+.qg-question-chip:hover,
+.qg-question-chip:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.qg-question-chip.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.qg-chip-session {
+  color: var(--muted);
+  font-size: 0.58rem;
+  font-weight: 700;
+}
+
+.qg-question-chip.is-active .qg-chip-session {
+  color: var(--accent-ink);
+}
+
+.qg-question-detail {
+  scroll-margin-top: 90px;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.qg-question-detail[hidden] {
+  display: none;
+}
+
+.qg-preview {
+  position: fixed;
+  z-index: 520;
+  max-width: min(330px, calc(100vw - 16px));
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  line-height: 1.6;
+  white-space: pre-line;
+  pointer-events: none;
+}
+
+@media (max-width: 680px) {
+  .qg-question-chip {
+    min-width: 48px;
+    min-height: 32px;
+    padding: 4px 7px;
+    font-size: 0.68rem;
+  }
+
+  .qg-question-detail {
+    padding: 10px;
   }
 }

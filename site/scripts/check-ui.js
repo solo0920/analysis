@@ -3395,45 +3395,70 @@ async function checkQuestionGroups(send, events, args) {
     const groupState = await evaluate(send, `(() => {
       const group = Array.from(document.querySelectorAll(".qg-group")).find((item) => item.getAttribute("data-qg-group-label") === "存續期間、凸性與免疫");
       return {
-        questions: group ? group.querySelectorAll(".qg-question").length : 0,
-        choice: group ? group.querySelectorAll(".qg-question-choice").length : 0,
-        written: group ? group.querySelectorAll(".qg-question-written").length : 0,
+        chips: group ? group.querySelectorAll(".qg-question-chip").length : 0,
+        choice: group ? group.querySelectorAll(".qg-question-chip-choice").length : 0,
+        written: group ? group.querySelectorAll(".qg-question-chip-written").length : 0,
+        details: group ? group.querySelectorAll(".qg-question-detail").length : 0,
         overflow: document.documentElement.scrollWidth - window.innerWidth
       };
     })()`);
     if (!chapterReady) problems.push("investment-07 chapter not open");
     if (!opened) problems.push("duration group missing");
-    if (groupState.questions < 50) problems.push("duration questions " + groupState.questions);
+    if (groupState.chips < 50) problems.push("duration chips " + groupState.chips);
     if (groupState.choice < 40) problems.push("duration choice " + groupState.choice);
     if (groupState.written < 5) problems.push("duration written " + groupState.written);
+    if (groupState.details !== 2) problems.push("duration detail panels " + groupState.details);
     if (groupState.overflow > 1) problems.push("group overflow " + groupState.overflow);
+
+    const chipPoint = await evaluate(send, `(() => {
+      const group = Array.from(document.querySelectorAll(".qg-group")).find((item) => item.getAttribute("data-qg-group-label") === "存續期間、凸性與免疫");
+      const chip = group ? group.querySelector(".qg-question-chip") : null;
+      if (!chip) return null;
+      const rect = chip.getBoundingClientRect();
+      return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    })()`);
+    if (chipPoint && viewport.width === 1280) {
+      await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: chipPoint.x, y: chipPoint.y });
+      await sleep(160);
+      const preview = await evaluate(send, `(() => {
+        const tip = document.querySelector(".qg-preview");
+        return { visible: Boolean(tip && !tip.hidden), text: tip ? tip.textContent : "" };
+      })()`);
+      if (!preview.visible || preview.text.indexOf("存續") === -1) problems.push("hover preview missing");
+      await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 4, y: 4 });
+      await sleep(80);
+    } else if (viewport.width === 1280) {
+      problems.push("hover chip missing");
+    }
 
     const questionOpened = await evaluate(send, `(() => {
       const group = Array.from(document.querySelectorAll(".qg-group")).find((item) => item.getAttribute("data-qg-group-label") === "存續期間、凸性與免疫");
-      const question = group ? group.querySelector(".qg-question") : null;
-      if (!question) return false;
-      question.open = true;
-      question.dispatchEvent(new Event("toggle", { bubbles: true }));
+      const chip = group ? group.querySelector(".qg-question-chip") : null;
+      if (!chip) return false;
+      chip.click();
       return true;
     })()`);
     await sleep(350);
     const questionState = await evaluate(send, `(() => {
-      const question = document.querySelector(".qg-question[open]");
+      const chip = document.querySelector(".qg-question-chip.is-active");
+      const panel = document.querySelector(".qg-question-detail:not([hidden])");
       return {
-        label: question ? question.querySelector(".qg-question-label").textContent : "",
-        body: Boolean(question && question.querySelector(".qg-question-body").textContent.trim()),
-        formulas: question ? question.querySelectorAll(".qg-formula").length : 0,
-        derivations: question ? question.querySelectorAll(".formula-derivation-trigger").length : 0,
-        classify: Boolean(question && question.querySelector(".qg-classify")),
-        chapterSelects: question ? question.querySelectorAll("[data-qg-classify-chapter]").length : 0,
-        groupSelects: question ? question.querySelectorAll("[data-qg-classify-group]").length : 0,
-        applyButtons: question ? question.querySelectorAll("[data-qg-classify-apply]").length : 0,
-        katexErrors: question ? question.querySelectorAll(".katex-error").length : 0,
+        label: chip ? chip.textContent.trim() : "",
+        expanded: chip ? chip.getAttribute("aria-expanded") : "",
+        body: Boolean(panel && panel.textContent.trim()),
+        formulas: panel ? panel.querySelectorAll(".qg-formula").length : 0,
+        derivations: panel ? panel.querySelectorAll(".formula-derivation-trigger").length : 0,
+        classify: Boolean(panel && panel.querySelector(".qg-classify")),
+        chapterSelects: panel ? panel.querySelectorAll("[data-qg-classify-chapter]").length : 0,
+        groupSelects: panel ? panel.querySelectorAll("[data-qg-classify-group]").length : 0,
+        applyButtons: panel ? panel.querySelectorAll("[data-qg-classify-apply]").length : 0,
+        katexErrors: panel ? panel.querySelectorAll(".katex-error").length : 0,
         overflow: document.documentElement.scrollWidth - window.innerWidth
       };
     })()`);
-    if (!questionOpened) problems.push("question did not open");
-    if (!questionState.body) problems.push("question body empty");
+    if (!questionOpened) problems.push("question chip did not open");
+    if (!questionState.body) problems.push("question detail empty");
+    if (questionState.expanded !== "true") problems.push("question chip aria-expanded " + questionState.expanded);
     if (questionState.formulas < 1) problems.push("question formulas " + questionState.formulas);
     if (questionState.derivations < 1) problems.push("question derivations " + questionState.derivations);
     if (!questionState.classify || questionState.chapterSelects !== 1 || questionState.groupSelects !== 1 || questionState.applyButtons !== 1) problems.push("classify controls missing");
@@ -3441,7 +3466,7 @@ async function checkQuestionGroups(send, events, args) {
     if (questionState.overflow > 1) problems.push("question overflow " + questionState.overflow);
 
     const formulaClicked = await evaluate(send, `(() => {
-      const button = document.querySelector(".qg-question[open] .formula-derivation-trigger");
+      const button = document.querySelector(".qg-question-detail:not([hidden]) .formula-derivation-trigger");
       if (!button) return false;
       button.click();
       return true;
@@ -3463,7 +3488,7 @@ async function checkQuestionGroups(send, events, args) {
 
     if (viewport.width === 1280) {
       const applyTest = await evaluate(send, `(() => {
-        const panel = document.querySelector(".qg-question[open] .qg-classify");
+        const panel = document.querySelector(".qg-question-detail:not([hidden]) .qg-classify");
         if (!panel) return false;
         panel.open = true;
         const chapter = panel.querySelector("[data-qg-classify-chapter]");
@@ -3478,13 +3503,13 @@ async function checkQuestionGroups(send, events, args) {
         panel.querySelector("[data-qg-classify-apply]").click();
         return true;
       })()`);
-      const applyReady = applyTest && await waitFor(send, `location.hash.indexOf("chapter=investment-08") !== -1 && Boolean(document.querySelector('.qg-question[open]'))`);
+      const applyReady = applyTest && await waitFor(send, `location.hash.indexOf("chapter=investment-08") !== -1 && Boolean(document.querySelector('.qg-question-detail:not([hidden])'))`);
       const applyState = await evaluate(send, `(() => {
-        const question = document.querySelector(".qg-question[open]");
+        const chip = document.querySelector(".qg-question-chip.is-active");
         return {
           hash: location.hash,
-          group: question ? question.closest(".qg-group")?.getAttribute("data-qg-group-label") : "",
-          label: question ? question.querySelector(".qg-question-label").textContent : ""
+          group: chip ? chip.closest(".qg-group")?.getAttribute("data-qg-group-label") : "",
+          label: chip ? chip.textContent.trim() : ""
         };
       })()`);
       if (!applyReady) problems.push("manual classification did not re-open question");
