@@ -6,6 +6,30 @@
 window.FORMULA_DERIVATIONS = window.FORMULA_DERIVATIONS || {};
 
 Object.assign(window.FORMULA_DERIVATIONS, {
+  "investment-02.discount-rate": {
+    title: "票券貼現率：以面額為基礎的年化折價",
+    lead: String.raw`票券市場習慣用「面額」而不是「買價」作為貼現率的基礎，並以 360 天年化。`,
+    steps: [
+      {
+        title: "貼現金額",
+        body: String.raw`面額 \(F\) 與買價 \(P\) 的差額，就是投資人賺到的折價。`,
+        latex: String.raw`\text{貼現金額}=F-P`
+      },
+      {
+        title: "以面額為基礎",
+        body: String.raw`票券貼現率的分母是面額，不是買價。`,
+        latex: String.raw`\text{貼現率}=\frac{F-P}{F}\times\frac{360}{d}`
+      },
+      {
+        title: "由貼現率反推價格",
+        body: String.raw`把上式移項，可以用報價的貼現率算出買價。`,
+        latex: String.raw`P=F\left(1-\text{貼現率}\times\frac{d}{360}\right)`
+      }
+    ],
+    result: String.raw`\text{貼現率}=\frac{F-P}{F}\times\frac{360}{d},\qquad P=F\left(1-\text{貼現率}\times\frac{d}{360}\right)`,
+    note: String.raw`\(d\) 是距到期天數。貼現率用的是單利與 360 天慣例，和以買價為基礎的持有期間報酬率不同；天數與年化基準要一致。`
+  },
+
   "risk.geometric": {
     title: "幾何平均報酬率：從複利終值反推",
     lead: String.raw`幾何平均是讓「每期都賺同一個報酬率」也能得到相同終值的報酬率。`,
@@ -324,6 +348,155 @@ Object.assign(window.FORMULA_DERIVATIONS, {
     note: String.raw`\(R^2\) 高只代表系統風險占比高，不代表報酬高；它衡量的是市場因子對報酬變異的解釋力。`
   },
 
+  "tvm.ear": {
+    title: "有效年利率：把名目利率換成一年實際成長率",
+    lead: String.raw`名目利率 \(r\) 每年複利 \(m\) 次時，每期利率是 \(r/m\)；把一年內滾入的複利效果算進去，就是有效年利率。`,
+    steps: [
+      {
+        title: "每期利率",
+        body: String.raw`一年複利 \(m\) 次，每次以 \(r/m\) 計息。`,
+        latex: String.raw`i_{\text{每期}}=\frac{r}{m}`
+      },
+      {
+        title: "一年後終值",
+        body: String.raw`本金 1 元經過 \(m\) 期複利後的終值。`,
+        latex: String.raw`1\times\left(1+\frac{r}{m}\right)^m`
+      },
+      {
+        title: "扣掉本金",
+        body: String.raw`有效年利率是「一年後的成長比例」減 1。`,
+        latex: String.raw`EAR=\left(1+\frac{r}{m}\right)^m-1`
+      }
+    ],
+    result: String.raw`EAR=\left(1+\frac{r}{m}\right)^m-1`,
+    note: String.raw`\(m\to\infty\) 時 \(EAR\to e^r-1\)，就是連續複利。名目利率相同時，複利次數越多，有效年利率越高。`
+  },
+
+  "bond.zero": {
+    title: "零息債券價格：只有到期面額的現值",
+    lead: String.raw`零息債券期間不付息，投資人只在到期日收到面額 \(F\)，所以價格就是面額的折現值。`,
+    steps: [
+      {
+        title: "現金流",
+        body: String.raw`到期前沒有票息，只有第 \(n\) 期收到面額。`,
+        latex: String.raw`CF_t=0\quad(t=1,\dots,n-1),\qquad CF_n=F`
+      },
+      {
+        title: "折現",
+        body: String.raw`把面額以到期殖利率 \(y\) 折現 \(n\) 期。`,
+        latex: String.raw`P=\frac{F}{(1+y)^n}`
+      }
+    ],
+    result: String.raw`P=\frac{F}{(1+y)^n}`,
+    note: String.raw`零息債券的存續期間等於到期期間；價格對殖利率的敏感度比同到期日的付息債券高。`
+  },
+
+  "risk.var": {
+    title: "風險值 VaR：常態報酬下的尾端分位數",
+    lead: String.raw`VaR 是「在給定信心水準下，特定期間內最多可能損失多少」；常態假設下可以用標準常態分位數直接換算。`,
+    steps: [
+      {
+        title: "報酬分配",
+        body: String.raw`假設期間報酬 \(R\) 服從常態分配，期望值 \(\mu\)、標準差 \(\sigma\)。`,
+        latex: String.raw`R\sim N(\mu,\sigma^2)`
+      },
+      {
+        title: "標準化",
+        body: String.raw`把報酬減去期望值、除以標準差。`,
+        latex: String.raw`Z=\frac{R-\mu}{\sigma}\sim N(0,1)`
+      },
+      {
+        title: "尾端機率",
+        body: String.raw`VaR 對應左尾機率 \(\alpha\)，例如 95% 信心水準對應 \(\alpha=5\%\)。`,
+        latex: String.raw`P(R\le -VaR_\alpha)=\alpha\quad\Longleftrightarrow\quad \frac{-VaR_\alpha-\mu}{\sigma}=z_\alpha`
+      },
+      {
+        title: "解出 VaR",
+        body: String.raw`\(z_\alpha\) 是標準常態左尾 \(\alpha\) 分位數（通常為負值）。`,
+        latex: String.raw`VaR_\alpha=-(\mu+z_\alpha\sigma)`
+      }
+    ],
+    result: String.raw`VaR_\alpha=-(\mu+z_\alpha\sigma)`,
+    note: String.raw`常態假設低估厚尾風險；實務上會用歷史模擬、蒙地卡羅或極值理論補強。VaR 只說「最多損失」的分位數，沒有描述超過 VaR 後的損失大小。`
+  },
+
+  "capital.dol": {
+    title: "營運槓桿程度：EBIT 對銷售變動的敏感度",
+    lead: String.raw`營運槓桿衡量銷售變動 1% 時，營業利益變動幾%。固定成本越高，槓桿越大。`,
+    steps: [
+      {
+        title: "營業利益",
+        body: String.raw`售價 \(P\)、單位變動成本 \(V\)、固定成本 \(FC\)、銷量 \(Q\)。`,
+        latex: String.raw`EBIT=Q(P-V)-FC`
+      },
+      {
+        title: "銷售變動的影響",
+        body: String.raw`固定成本不隨銷量變動，所以 EBIT 的變動只來自邊際貢獻。`,
+        latex: String.raw`\Delta EBIT=(P-V)\Delta Q`
+      },
+      {
+        title: "寫成百分比",
+        latex: String.raw`\%\Delta EBIT=\frac{(P-V)\Delta Q}{EBIT},\qquad \%\Delta Sales=\frac{P\Delta Q}{PQ}=\frac{\Delta Q}{Q}`
+      },
+      {
+        title: "相除",
+        body: String.raw`把兩個百分比相除，整理後分子是總邊際貢獻。`,
+        latex: String.raw`DOL=\frac{\%\Delta EBIT}{\%\Delta Sales}=\frac{Q(P-V)}{EBIT}=\frac{\text{邊際貢獻}}{EBIT}`
+      }
+    ],
+    result: String.raw`DOL=\frac{Q(P-V)}{EBIT}=\frac{\text{邊際貢獻}}{EBIT}`,
+    note: String.raw`固定成本越高，EBIT 越小，DOL 越大；景氣好時放大獲利，景氣差時放大虧損。`
+  },
+
+  "capital.dfl": {
+    title: "財務槓桿程度：EPS 對 EBIT 變動的敏感度",
+    lead: String.raw`財務槓桿衡量 EBIT 變動 1% 時，每股盈餘變動幾%。利息是固定費用，會放大 EPS 的波動。`,
+    steps: [
+      {
+        title: "每股盈餘",
+        body: String.raw`利息 \(I\)、稅率 \(T\)、流通在外股數 \(N\)。`,
+        latex: String.raw`EPS=\frac{(EBIT-I)(1-T)}{N}`
+      },
+      {
+        title: "EBIT 變動",
+        body: String.raw`利息與稅率不變時，EPS 的變動只來自 EBIT。`,
+        latex: String.raw`\Delta EPS=\frac{\Delta EBIT(1-T)}{N}`
+      },
+      {
+        title: "相除",
+        latex: String.raw`DFL=\frac{\%\Delta EPS}{\%\Delta EBIT}=\frac{\Delta EBIT(1-T)/N}{(EBIT-I)(1-T)/N}\cdot\frac{EBIT}{\Delta EBIT}`
+      },
+      {
+        title: "整理",
+        latex: String.raw`DFL=\frac{EBIT}{EBIT-I}`
+      }
+    ],
+    result: String.raw`DFL=\frac{EBIT}{EBIT-I}`,
+    note: String.raw`\(EBIT\) 越接近利息 \(I\)，DFL 越大，財務風險越高；\(I=0\) 時 DFL=1。`
+  },
+
+  "capital.dtl": {
+    title: "總槓桿程度：銷售變動對 EPS 的總效果",
+    lead: String.raw`總槓桿把營運槓桿與財務槓桿串起來，衡量銷售變動 1% 時 EPS 變動幾%。`,
+    steps: [
+      {
+        title: "定義",
+        latex: String.raw`DTL=\frac{\%\Delta EPS}{\%\Delta Sales}`
+      },
+      {
+        title: "拆成兩段",
+        body: String.raw`用 EBIT 當中介，把總效果拆成「銷售→EBIT」與「EBIT→EPS」兩段。`,
+        latex: String.raw`DTL=\frac{\%\Delta EPS}{\%\Delta EBIT}\times\frac{\%\Delta EBIT}{\%\Delta Sales}`
+      },
+      {
+        title: "代入定義",
+        latex: String.raw`DTL=DFL\times DOL`
+      }
+    ],
+    result: String.raw`DTL=DOL\times DFL`,
+    note: String.raw`總槓桿同時包含營運風險與財務風險；固定成本與利息越高，DTL 越大。`
+  },
+
   "investment-07.tvm": {
     title: "貨幣時間價值：複利、折現與年金",
     lead: String.raw`從複利終值反推現值，再把年金寫成等比級數。`,
@@ -506,24 +679,90 @@ Object.assign(window.FORMULA_DERIVATIONS, {
 
   "equity.gordon": {
     title: "Gordon 成長模型：成長型永續年金",
-    lead: String.raw`股利以固定成長率 \(g\) 成長，把無限期股利折現後是等比級數。`,
+    lead: String.raw`股利以固定成長率 \(g\) 成長，把無限期股利折現後是等比級數。以下先把無窮等比級數的求和公式完整推導一次，再代回 Gordon 模型。`,
     steps: [
       {
         title: "股利序列",
+        body: String.raw`本期股利 \(D_0\) 以固定成長率 \(g\) 成長，第 \(t\) 期股利為：`,
         latex: String.raw`D_t=D_0(1+g)^t`
       },
       {
         title: "現值",
+        body: String.raw`把每期股利以必要報酬率 \(r\) 折現，股票價值是無限期折現值的總和。`,
         latex: String.raw`P_0=\sum_{t=1}^{\infty}\frac{D_0(1+g)^t}{(1+r)^t}`
       },
       {
-        title: "等比級數",
-        body: String.raw`首項 \(D_0(1+g)/(1+r)\)，公比 \((1+g)/(1+r)\)；\(r>g\) 時收斂。`,
-        latex: String.raw`P_0=\frac{D_0(1+g)}{r-g}=\frac{D_1}{r-g}`
+        title: "無窮等比級數：標準式",
+        body: String.raw`令首項為 \(a\)、公比為 \(R\)。無窮等比級數定義為部分和 \(S_N\) 在 \(N\to\infty\) 時的極限：`,
+        latex: String.raw`S=\sum_{k=0}^{\infty}aR^k=\lim_{N\to\infty}S_N,\qquad S_N=\sum_{k=0}^{N-1}aR^k`
+      },
+      {
+        title: "寫出部分和",
+        body: String.raw`把前 \(N\) 項逐項展開。`,
+        latex: String.raw`S_N=a+aR+aR^2+\cdots+aR^{N-1}`
+      },
+      {
+        title: "乘上公比後相減",
+        body: String.raw`將 \(S_N\) 乘上 \(R\)，再與原式相減；中間各項會兩兩抵消。`,
+        latex: String.raw`\begin{gathered}RS_N=aR+aR^2+\cdots+aR^N\\S_N-RS_N=a-aR^N\end{gathered}`
+      },
+      {
+        title: "解出部分和",
+        body: String.raw`當 \(R\ne1\) 時，兩邊同除以 \(1-R\)。`,
+        latex: String.raw`S_N=\frac{a(1-R^N)}{1-R}`
+      },
+      {
+        title: "取極限",
+        body: String.raw`無窮級數的和就是部分和的極限。`,
+        latex: String.raw`S=\lim_{N\to\infty}S_N=\lim_{N\to\infty}\frac{a(1-R^N)}{1-R}`
+      },
+      {
+        title: "收斂條件",
+        body: String.raw`只有 \(|R|<1\) 時 \(R^N\to0\)，極限才存在；\(|R|\ge1\) 時部分和會發散（\(a=0\) 的平凡情形除外）。`,
+        latex: String.raw`|R|<1\iff -1<R<1\quad\Longrightarrow\quad S=\frac{a}{1-R}`
+      },
+      {
+        title: "對照 Gordon 模型",
+        body: String.raw`把 \(t=1,2,\ldots\) 的股利折現值寫成 \(k=t-1\) 的等比級數：首項 \(a=D_0(1+g)/(1+r)\)，公比 \(R=(1+g)/(1+r)\)。`,
+        latex: String.raw`P_0=\sum_{k=0}^{\infty}\frac{D_0(1+g)}{1+r}\left(\frac{1+g}{1+r}\right)^k`
+      },
+      {
+        title: "代入求和公式",
+        body: String.raw`因為 \(r>g\) 時 \(0<R<1\)，級數收斂，可直接套用 \(S=a/(1-R)\)。`,
+        latex: String.raw`P_0=\frac{\frac{D_0(1+g)}{1+r}}{1-\frac{1+g}{1+r}}`
+      },
+      {
+        title: "整理結果",
+        body: String.raw`分子分母同乘 \(1+r\)，並利用 \(D_1=D_0(1+g)\)。`,
+        latex: String.raw`P_0=\frac{D_0(1+g)}{(1+r)-(1+g)}=\frac{D_1}{r-g}`
       }
     ],
     result: String.raw`P_0=\frac{D_1}{r-g}`,
-    note: String.raw`\(r>g\) 才收斂；長期 \(g\) 應低於經濟成長率。模型對 \(r\) 與 \(g\) 的假設非常敏感。`
+    note: String.raw`\(r>g\) 才收斂；若 \(r\le g\)，公比 \(R\ge1\)，級數發散，模型不適用。長期 \(g\) 應低於經濟成長率；模型對 \(r\) 與 \(g\) 的假設非常敏感。`
+  },
+
+  "investment-08::學習重點 3：股票報酬與風險": {
+    title: "股票報酬率：股利收益率加資本利得率",
+    lead: String.raw`持有股票的總報酬，來自收到的股利與股價漲跌；把持有期間報酬率拆開，就能分別解讀。`,
+    steps: [
+      {
+        title: "持有期間報酬率",
+        body: String.raw`期初股價 \(P_0\)、期末股價 \(P_1\)、期間股利 \(D_1\)。`,
+        latex: String.raw`HPR=\frac{P_1-P_0+D_1}{P_0}`
+      },
+      {
+        title: "拆成兩項",
+        body: String.raw`把分子拆成股利與資本利得。`,
+        latex: String.raw`HPR=\frac{D_1}{P_0}+\frac{P_1-P_0}{P_0}`
+      },
+      {
+        title: "命名",
+        body: String.raw`第一項是股利收益率，第二項是資本利得率。`,
+        latex: String.raw`\text{股票報酬率}=\text{股利收益率}+\text{資本利得率}`
+      }
+    ],
+    result: String.raw`HPR=\frac{D_1}{P_0}+\frac{P_1-P_0}{P_0}`,
+    note: String.raw`若期間有股票股利或分割，股價與股數要調整到同一基礎；資本利得率可正可負，股利收益率通常為正。`
   },
 
   "investment-08.growth-inputs": {
@@ -631,7 +870,7 @@ Object.assign(window.FORMULA_DERIVATIONS, {
       }
     ],
     result: String.raw`q=\frac{e^{r\Delta t}-d}{u-d},\qquad C_0=e^{-r\Delta t}[qC_u+(1-q)C_d]`,
-    note: String.raw`\(q\) 不是實際機率，而是讓複製組合與無風險資產等價的權重；賣權用同樣的 \(q\)，把 \(C\) 換成 \(P\)。`
+    note: String.raw`\(q\) 不是實際機率，而是讓複製組合與無風險資產等價的權重；賣權用同樣的 \(q\)，把 \(C\) 換成 \(P\)。若課程採單期單利，將 \(e^{r\Delta t}\) 換成 \(1+r\)，即 \(q=(1+r-d)/(u-d)\)。`
   },
 
   "investment-09.delta-hedge": {

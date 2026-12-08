@@ -3631,10 +3631,10 @@ window.INVESTMENT_OPTION_PRIORITIES = [
     goal: "會算風險中立機率與選擇權價格",
     summary: "先算上漲／下跌幅度與風險中立機率，再將買權與賣權的到期價值折現。",
     formulas: [
-      { label: "風險中立機率", latex: "p=\\frac{1+r-d}{u-d}" },
-      { label: "買權價格", latex: "C_0=\\frac{pC_u+(1-p)C_d}{1+r}" },
+      { id: "option.risk-neutral", label: "風險中立機率", latex: "p=\\frac{1+r-d}{u-d}" },
+      { id: "option.binomial-call", label: "買權價格", latex: "C_0=\\frac{pC_u+(1-p)C_d}{1+r}" },
       { label: "買權到期價值", latex: "C_u=\\max(uS_0-K,0),\\quad C_d=\\max(dS_0-K,0)" },
-      { label: "賣權價格", latex: "P_0=\\frac{pP_u+(1-p)P_d}{1+r}" },
+      { id: "option.binomial-put", label: "賣權價格", latex: "P_0=\\frac{pP_u+(1-p)P_d}{1+r}" },
       { label: "賣權到期價值", latex: "P_u=\\max(K-uS_0,0),\\quad P_d=\\max(K-dS_0,0)" }
     ],
     variables: [
@@ -3655,7 +3655,7 @@ window.INVESTMENT_OPTION_PRIORITIES = [
     goal: "記住公式與變數意義",
     summary: "歐式買權與賣權的封閉解；N(·) 為標準常態累積機率。",
     formulas: [
-      { label: "買權", latex: "C_0=S_0N(d_1)-Ke^{-rT}N(d_2)" },
+      { id: "option.black-scholes-call", label: "買權", latex: "C_0=S_0N(d_1)-Ke^{-rT}N(d_2)" },
       { label: "d₁ 與 d₂", latex: "d_1=\\frac{\\ln(S_0/K)+(r+\\sigma^2/2)T}{\\sigma\\sqrt{T}},\\quad d_2=d_1-\\sigma\\sqrt{T}" },
       { label: "賣權", latex: "P_0=Ke^{-rT}N(-d_2)-S_0N(-d_1)" }
     ],
@@ -3677,9 +3677,9 @@ window.INVESTMENT_OPTION_PRIORITIES = [
     goal: "會推算缺少的價格",
     summary: "同一履約價、同一到期日、歐式、無股利。",
     formulas: [
-      { label: "平價關係", latex: "C+Ke^{-rT}=P+S_0" },
-      { label: "由 Put 推 Call", latex: "C=P+S_0-Ke^{-rT}" },
-      { label: "由 Call 推 Put", latex: "P=C+Ke^{-rT}-S_0" }
+      { id: "option.put-call-parity", label: "平價關係", latex: "C+Ke^{-rT}=P+S_0" },
+      { id: "option.put-call-parity-call", label: "由 Put 推 Call", latex: "C=P+S_0-Ke^{-rT}" },
+      { id: "option.put-call-parity-put", label: "由 Call 推 Put", latex: "P=C+Ke^{-rT}-S_0" }
     ],
     variables: [
       { symbol: "C", definition: "歐式買權價格" },

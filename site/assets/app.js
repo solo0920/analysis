@@ -3640,7 +3640,7 @@
       side,
       "  </div>",
       "  <figcaption>" + renderInlineMath(diagram.caption) + "</figcaption>",
-      diagram.formula ? '  <div class="diagram-formula"><span class="diagram-formula-label">模型式</span><span class="ratio-math">' + renderKatex(diagram.formula, true) + "</span></div>" : "",
+      diagram.formula ? '  <div class="diagram-formula"><span class="diagram-formula-label">模型式</span>' + formulaBlockMarkup('<span class="ratio-math">' + renderKatex(diagram.formula, true) + "</span>", diagram.formula, { exactOnly: true }) + "</div>" : "",
       belowTables ? '  <div class="diagram-tables">' + belowTables + "</div>" : "",
       diagram.note ? '  <p class="diagram-note">' + renderInlineMath(diagram.note) + "</p>" : "",
       relatedBlock,
@@ -3879,7 +3879,7 @@
     }).join("");
   }
 
-  function renderSectionSubsections(section, sectionIndex, stackFormulas) {
+  function renderSectionSubsections(section, sectionIndex, stackFormulas, chapter) {
     const subsections = Array.isArray(section.subsections) ? section.subsections : [];
     if (!subsections.length) {
       return "";
@@ -3898,7 +3898,7 @@
           return "<p>" + renderHighlightedInlineMath(text, highlights) + "</p>";
         }).join("") + "</div>" : "",
         sub.table ? renderSectionTable(sub.table) : "",
-        sub.formula ? '  <div class="' + formulaClass + '" role="note">' + renderKatex(stackFormulas ? boxedFormulaTex(sub.formula) : sub.formula, true) + "</div>" : "",
+        sub.formula ? '  <div class="' + formulaClass + '" role="note">' + formulaBlockMarkup(renderKatex(stackFormulas ? boxedFormulaTex(sub.formula) : sub.formula, true), sub.formula, { sectionKey: formulaChipSectionKey(chapter, section) }) + "</div>" : "",
         diagram ? renderDiagram(diagram) : "",
         "</section>"
       ].join("");
@@ -3923,6 +3923,7 @@
           return "<p>" + renderHighlightedInlineMath(paragraph, sectionHighlights) + "</p>";
         }).join("") + "</div>",
         renderSectionTable(section.table),
+        renderSectionDerivationLinks(chapter, section),
         "</section>"
       ].join("");
     }
@@ -3954,10 +3955,10 @@
       const stackTex = formulaSource || (linkedRatio && linkedRatio.latex) || "";
       if (stackTex) {
         const stackNote = (formulaEntry && formulaEntry.note) || (linkedRatio && linkedRatio.note) || "";
-        formulaMarkup = '  <div class="' + formulaClass + '" role="note">' + renderKatex(boxedFormulaTex(stackTex), true) + (stackNote ? '<p class="formula-note">' + renderInlineMath(stackNote) + "</p>" : "") + "</div>";
+        formulaMarkup = '  <div class="' + formulaClass + '" role="note">' + formulaBlockMarkup(renderKatex(boxedFormulaTex(stackTex), true), stackTex, { chapter: chapter, section: section }) + (stackNote ? '<p class="formula-note">' + renderInlineMath(stackNote) + "</p>" : "") + "</div>";
       }
     } else if (formulaTex) {
-      formulaMarkup = '  <div class="formula formula-katex" role="note">' + renderKatex(formulaTex, true) + (formulaEntry && formulaEntry.note ? '<p class="formula-note">' + renderInlineMath(formulaEntry.note) + "</p>" : "") + "</div>";
+      formulaMarkup = '  <div class="formula formula-katex" role="note">' + formulaBlockMarkup(renderKatex(formulaTex, true), formulaTex, { chapter: chapter, section: section }) + (formulaEntry && formulaEntry.note ? '<p class="formula-note">' + renderInlineMath(formulaEntry.note) + "</p>" : "") + "</div>";
     } else if (section.formula) {
       formulaMarkup = '  <div class="formula" role="note">' + escapeHtml(section.formula) + "</div>";
     } else if (linkedRatio) {
@@ -3971,7 +3972,7 @@
         return "<p>" + renderHighlightedInlineMath(paragraph, sectionHighlights) + "</p>";
       }).join("") + "</div>",
       renderSectionTable(section.table),
-      renderSectionSubsections(section, index + 1, stackFormulas),
+      renderSectionSubsections(section, index + 1, stackFormulas, chapter),
       sectionDiagrams.map(renderDiagram).join(""),
       '  <div class="subheading">名詞速查</div>',
       renderTerms(section.terms, index + 1),
@@ -3979,6 +3980,7 @@
       ratioFormulas.length
         ? '  <div class="ratio-inline"><div class="subheading">比率公式總表</div><p class="ratio-inline-note">以下公式與投資學頁面的比率列表共用同一份資料。</p>' + renderRatioFormulaTables(ratioFormulas, { showChapter: false }) + "</div>"
         : "",
+      renderSectionDerivationLinks(chapter, section),
       renderSectionSolutions(chapter, index + 1),
       '  <div class="exam-box">',
       "    <h3>考試重點</h3>",
@@ -4337,7 +4339,8 @@
 
   function ratioFormulaMarkup(entry) {
     if (entry && entry.latex) {
-      return '<span class="ratio-math">' + renderKatex(entry.latex, false) + "</span>";
+      const math = '<span class="ratio-math">' + renderKatex(entry.latex, false) + "</span>";
+      return formulaTriggerMarkup(math, { id: entry.id, name: entry.name, latex: entry.latex });
     }
     return escapeHtml(entry ? entry.formula : "");
   }
@@ -4447,10 +4450,11 @@
     return [
       '<div class="option-formulas">',
       formulas.map(function (formula) {
+        const math = '<span class="ratio-math">' + renderKatex(formula.latex, false) + "</span>";
         return [
           '<div class="option-formula">',
           '<span class="option-formula-label">' + escapeHtml(formula.label) + "</span>",
-          '<span class="ratio-math">' + renderKatex(formula.latex, false) + "</span>",
+          formulaTriggerMarkup(math, { id: formula.id, name: formula.label, latex: formula.latex, exact: true }),
           "</div>"
         ].join("");
       }).join(""),
@@ -4626,54 +4630,422 @@
     return library && typeof library === "object" ? library : {};
   }
 
-  function formulaDerivationFor(entryId) {
-    const key = String(entryId || "");
-    const derivation = formulaDerivationLibrary()[key];
-    return derivation && typeof derivation === "object" ? derivation : null;
+  function formulaDerivationAliasLibrary() {
+    const aliases = window.FORMULA_DERIVATION_ALIASES;
+    return aliases && typeof aliases === "object" ? aliases : {};
   }
 
-  function chapterFormulaEntryById(entryId) {
-    const key = String(entryId || "");
-    if (!key) {
-      return null;
+  function formulaDerivationReferenceLibrary() {
+    const references = window.FORMULA_DERIVATION_REFERENCES;
+    return references && typeof references === "object" ? references : {};
+  }
+
+  function formulaReferenceLibrary() {
+    const references = window.FORMULA_REFERENCES;
+    return references && typeof references === "object" ? references : {};
+  }
+
+  function formulaDerivationKeyFor(entryId) {
+    const aliases = formulaDerivationAliasLibrary();
+    const library = formulaDerivationLibrary();
+    let key = String(entryId || "");
+    const seen = new Set();
+    while (key && !seen.has(key)) {
+      seen.add(key);
+      if (library[key] && typeof library[key] === "object") {
+        return key;
+      }
+      if (!aliases[key]) {
+        break;
+      }
+      key = String(aliases[key] || "");
     }
+    return "";
+  }
+
+  function formulaDerivationFor(entryId) {
+    const key = formulaDerivationKeyFor(entryId);
+    return key ? formulaDerivationLibrary()[key] : null;
+  }
+
+  function formulaDerivationRecord(entryId) {
+    const key = formulaDerivationKeyFor(entryId);
+    return key ? { key: key, derivation: formulaDerivationLibrary()[key] } : null;
+  }
+
+  function formulaReferencesFor(derivationKey) {
+    const list = formulaDerivationReferenceLibrary()[derivationKey];
+    return Array.isArray(list) ? list.filter(Boolean) : [];
+  }
+
+  let formulaEntryIndexCache = null;
+
+  function formulaEntryIndex() {
+    if (formulaEntryIndexCache) {
+      return formulaEntryIndexCache;
+    }
+    const index = new Map();
+    const add = function (entry, meta) {
+      if (!entry || !entry.id || index.has(entry.id)) {
+        return;
+      }
+      index.set(entry.id, Object.assign({ entry: entry }, meta));
+    };
     const libraries = [
       { subjectId: "macro", subjectLabel: "總體經濟學", library: macroFormulaLibrary() },
       { subjectId: "investment", subjectLabel: "投資學", library: investmentChapterFormulaLibrary() }
     ];
-    for (let i = 0; i < libraries.length; i += 1) {
-      const item = libraries[i];
-      const groups = chapterFormulaGroups(item.library);
-      for (let j = 0; j < groups.length; j += 1) {
-        const group = groups[j];
-        const entry = group.entries.find(function (candidate) {
-          return candidate && candidate.id === key;
+    libraries.forEach(function (item) {
+      chapterFormulaGroups(item.library).forEach(function (group) {
+        group.entries.forEach(function (entry) {
+          add(entry, { subjectId: item.subjectId, subjectLabel: item.subjectLabel, chapter: group.chapter });
         });
-        if (entry) {
-          return {
-            subjectId: item.subjectId,
-            subjectLabel: item.subjectLabel,
-            chapter: group.chapter,
-            entry: entry
-          };
+      });
+    });
+    const investmentCore = window.INVESTMENT_FORMULA_LIBRARY;
+    (investmentCore && Array.isArray(investmentCore.categories) ? investmentCore.categories : []).forEach(function (group) {
+      (Array.isArray(group.entries) ? group.entries : []).forEach(function (entry) {
+        add(entry, { subjectId: "investment", subjectLabel: "投資學", chapter: entry.chapterId ? getChapter(entry.chapterId) : null });
+      });
+    });
+    const technical = window.INVESTMENT_TECHNICAL_INDICATORS;
+    (technical && Array.isArray(technical.categories) ? technical.categories : []).forEach(function (group) {
+      (Array.isArray(group.entries) ? group.entries : []).forEach(function (entry) {
+        add(entry, { subjectId: "investment", subjectLabel: "投資學", chapter: entry.chapterId ? getChapter(entry.chapterId) : null });
+      });
+    });
+    (Array.isArray(window.INVESTMENT_RATIO_FORMULAS) ? window.INVESTMENT_RATIO_FORMULAS : []).forEach(function (entry) {
+      add(entry, { subjectId: "investment", subjectLabel: "投資學", chapter: entry.chapterId ? getChapter(entry.chapterId) : null });
+    });
+    (Array.isArray(window.INVESTMENT_OPTION_PRIORITIES) ? window.INVESTMENT_OPTION_PRIORITIES : []).forEach(function (topic) {
+      (Array.isArray(topic && topic.formulas) ? topic.formulas : []).forEach(function (formula) {
+        if (!formula || !formula.id || !formula.latex) {
+          return;
         }
+        add({ id: formula.id, name: formula.label, latex: formula.latex, note: topic.topic || "" }, { subjectId: "investment", subjectLabel: "投資學", chapter: null });
+      });
+    });
+    const references = formulaReferenceLibrary();
+    Object.keys(references).forEach(function (id) {
+      const reference = references[id];
+      if (!reference || !reference.latex) {
+        return;
       }
+      add({ id: id, name: reference.title, latex: reference.latex, note: reference.note || "" }, { subjectId: "math", subjectLabel: "數學工具", chapter: null });
+    });
+    formulaEntryIndexCache = index;
+    return index;
+  }
+
+  function formulaEntryById(entryId) {
+    const key = String(entryId || "");
+    if (!key) {
+      return null;
+    }
+    const found = formulaEntryIndex().get(key);
+    if (found) {
+      return found;
+    }
+    const derivationKey = formulaDerivationKeyFor(key);
+    if (derivationKey && derivationKey !== key) {
+      return formulaEntryIndex().get(derivationKey) || null;
     }
     return null;
   }
 
-  function renderChapterFormulaMath(entry) {
-    const math = '<span class="ratio-math">' + renderKatex(entry.latex, false) + "</span>";
-    const derivation = formulaDerivationFor(entry.id);
-    if (!derivation) {
-      return math;
+  function formulaTexLookupKey(tex) {
+    return String(tex || "")
+      .replace(/\\begin\{[^}]+\}|\\end\{[^}]+\}/g, "")
+      .replace(/\\left|\\right/g, "")
+      .replace(/\\dfrac|\\tfrac/g, "\\frac")
+      .replace(/\\operatorname\{([^{}]*)\}/g, "$1")
+      .replace(/\\mathrm\{([^{}]*)\}/g, "$1")
+      .replace(/\\text\{([^{}]*)\}/g, "$1")
+      .replace(/\\[,;!]/g, "")
+      .replace(/\\quad|\\qquad/g, "")
+      .replace(/\\cdot|\\times/g, "*")
+      .replace(/\\/g, "")
+      .replace(/[{}\s&]/g, "")
+      .trim()
+      .toLowerCase();
+  }
+
+  function stripFormulaBox(tex) {
+    let value = String(tex || "").trim();
+    if (value.indexOf("\\boxed{") === 0 && value.charAt(value.length - 1) === "}") {
+      value = value.slice(7, -1);
     }
+    return value;
+  }
+
+  function formulaTexVariants(tex) {
+    const raw = String(tex || "");
+    const withoutEnv = raw.replace(/\\begin\{[^}]+\}|\\end\{[^}]+\}/g, "");
+    const lines = withoutEnv.split(/\\\\/).map(function (line) {
+      return line.replace(/^\s*\[[^\]]*\]\s*/, "").trim();
+    }).filter(Boolean);
+    const variants = [raw].concat(lines);
+    return variants.map(stripFormulaBox).filter(Boolean);
+  }
+
+  let formulaTexIndexCache = null;
+
+  function formulaTexIndex() {
+    if (formulaTexIndexCache) {
+      return formulaTexIndexCache;
+    }
+    const index = [];
+    const seen = new Set();
+    formulaEntryIndex().forEach(function (found) {
+      const derivationKey = formulaDerivationKeyFor(found.entry.id);
+      if (!derivationKey) {
+        return;
+      }
+      const variants = formulaTexVariants(found.entry.latex);
+      variants.forEach(function (variant) {
+        const key = formulaTexLookupKey(variant);
+        if (!key || key.length < 6) {
+          return;
+        }
+        const dedupe = found.entry.id + "|" + key;
+        if (seen.has(dedupe)) {
+          return;
+        }
+        seen.add(dedupe);
+        index.push({ key: key, found: found, derivationKey: derivationKey });
+      });
+    });
+    index.sort(function (a, b) {
+      return b.key.length - a.key.length;
+    });
+    formulaTexIndexCache = index;
+    return index;
+  }
+
+  function formulaMatchesForTex(tex, limit) {
+    const sources = formulaTexVariants(tex).map(formulaTexLookupKey).filter(Boolean);
+    if (!sources.length) {
+      return [];
+    }
+    const matches = [];
+    const seen = new Set();
+    formulaTexIndex().forEach(function (item) {
+      if (!item.derivationKey || seen.has(item.derivationKey)) {
+        return;
+      }
+      const exact = sources.indexOf(item.key) !== -1;
+      const contained = item.key.length >= 8 && sources.some(function (source) {
+        return source.indexOf(item.key) !== -1;
+      });
+      if (!exact && !contained) {
+        return;
+      }
+      seen.add(item.derivationKey);
+      matches.push({ key: item.key, found: item.found, derivationKey: item.derivationKey, exact: exact });
+    });
+    matches.sort(function (a, b) {
+      return (b.exact ? 1 : 0) - (a.exact ? 1 : 0) || b.key.length - a.key.length;
+    });
+    return typeof limit === "number" ? matches.slice(0, limit) : matches;
+  }
+
+  function formulaMatchForTex(tex) {
+    const matches = formulaMatchesForTex(tex, 1);
+    return matches.length ? matches[0] : null;
+  }
+
+  function formulaExactMatchForTex(tex) {
+    const sources = formulaTexVariants(tex).map(formulaTexLookupKey).filter(Boolean);
+    if (!sources.length) {
+      return null;
+    }
+    const item = formulaTexIndex().find(function (candidate) {
+      return sources.indexOf(candidate.key) !== -1 && candidate.derivationKey;
+    });
+    return item || null;
+  }
+
+  function chapterSectionDerivationEntries(chapter, section) {
+    if (!chapter || !section) {
+      return [];
+    }
+    const library = chapter.id.indexOf("macro-") === 0 ? macroFormulaLibrary() : investmentChapterFormulaLibrary();
+    const group = (library.chapters || []).find(function (candidate) {
+      return candidate && candidate.id === chapter.id;
+    });
+    const seen = new Set();
+    return ((group && Array.isArray(group.entries)) ? group.entries : []).filter(function (entry) {
+      if (!entry || !entry.id || seen.has(entry.id)) {
+        return false;
+      }
+      seen.add(entry.id);
+      return Boolean(formulaDerivationFor(entry.id)) && entry.sectionTitle === section.title;
+    });
+  }
+
+  function renderSectionDerivationLinks(chapter, section) {
+    const sectionKey = formulaChipSectionKey(chapter, section);
+    const entries = chapterSectionDerivationEntries(chapter, section).filter(function (entry) {
+      return !formulaChipRendered(sectionKey, entry.id);
+    });
+    if (!entries.length) {
+      return "";
+    }
+    const chips = formulaDerivationChipsMarkupFromEntries(entries, { label: false });
+    if (!chips) {
+      return "";
+    }
+    markFormulaChipRendered(sectionKey, entries);
+    return '<div class="section-derivation-links"><div class="subheading">本節公式推導</div>' + chips + "</div>";
+  }
+
+  function formulaTriggerMarkup(content, options) {
+    const opts = options || {};
+    const match = opts.id
+      ? (formulaEntryById(opts.id) ? { found: formulaEntryById(opts.id), derivationKey: formulaDerivationKeyFor(opts.id) } : null)
+      : (opts.latex ? (opts.exact ? formulaExactMatchForTex(opts.latex) : formulaMatchForTex(opts.latex)) : null);
+    if (!match || !match.derivationKey) {
+      return content;
+    }
+    const triggerId = opts.id || (match.found && match.found.entry && match.found.entry.id);
+    if (!triggerId || !formulaEntryById(triggerId)) {
+      return content;
+    }
+    const name = opts.name || (match.found && match.found.entry && match.found.entry.name) || "公式";
+    const blockClass = opts.block ? " is-block" : "";
     return [
-      '<button type="button" class="formula-derivation-trigger" data-formula-derivation="' + escapeHtml(entry.id) + '" aria-haspopup="dialog" aria-label="查看「' + escapeHtml(entry.name) + '」的公式推導">',
-      math,
+      '<button type="button" class="formula-derivation-trigger' + blockClass + '" data-formula-derivation="' + escapeHtml(triggerId) + '" aria-haspopup="dialog" aria-label="查看「' + escapeHtml(name) + '」的公式推導">',
+      content,
       '<span class="formula-derivation-hint" aria-hidden="true">推導</span>',
       "</button>"
     ].join("");
+  }
+
+  function formulaDerivationChipsMarkup(tex, options) {
+    const opts = options || {};
+    const matches = formulaMatchesForTex(tex, opts.limit || 4);
+    if (!matches.length) {
+      return "";
+    }
+    return [
+      '<div class="formula-derivation-links">',
+      '<span class="formula-derivation-links-label">本節推導</span>',
+      matches.map(function (match) {
+        const entry = match.found.entry;
+        return '<button type="button" class="formula-derivation-chip" data-formula-derivation="' + escapeHtml(entry.id) + '" aria-haspopup="dialog">' + escapeHtml(entry.name) + '<span aria-hidden="true">推導</span></button>';
+      }).join(""),
+      "</div>"
+    ].join("");
+  }
+
+  let formulaChipRegistry = new Map();
+
+  function formulaChipSectionKey(chapter, section) {
+    return chapter && section ? chapter.id + "::" + section.title : "";
+  }
+
+  function formulaChipRendered(sectionKey, entryId) {
+    if (!sectionKey) {
+      return false;
+    }
+    const rendered = formulaChipRegistry.get(sectionKey);
+    return Boolean(rendered && rendered.has(entryId));
+  }
+
+  function markFormulaChipRendered(sectionKey, entries) {
+    if (!sectionKey) {
+      return;
+    }
+    let rendered = formulaChipRegistry.get(sectionKey);
+    if (!rendered) {
+      rendered = new Set();
+      formulaChipRegistry.set(sectionKey, rendered);
+    }
+    entries.forEach(function (entry) {
+      if (entry && entry.id) {
+        rendered.add(entry.id);
+      }
+    });
+  }
+
+  function formulaDerivationChipsMarkupFromEntries(entries, options) {
+    const opts = options || {};
+    const unique = [];
+    const seen = new Set();
+    (entries || []).forEach(function (entry) {
+      if (!entry || !entry.id || seen.has(entry.id) || !formulaDerivationFor(entry.id)) {
+        return;
+      }
+      seen.add(entry.id);
+      unique.push(entry);
+    });
+    if (!unique.length) {
+      return "";
+    }
+    const label = opts.label === false ? "" : '<span class="formula-derivation-links-label">本節推導</span>';
+    return [
+      '<div class="formula-derivation-links">',
+      label,
+      unique.map(function (entry) {
+        return '<button type="button" class="formula-derivation-chip" data-formula-derivation="' + escapeHtml(entry.id) + '" aria-haspopup="dialog">' + escapeHtml(entry.name) + '<span aria-hidden="true">推導</span></button>';
+      }).join(""),
+      "</div>"
+    ].join("");
+  }
+
+  function formulaBlockMarkup(mathHtml, tex, options) {
+    const opts = options || {};
+    if (opts.exactOnly) {
+      const exact = formulaExactMatchForTex(tex);
+      if (!exact) {
+        return mathHtml;
+      }
+      return formulaTriggerMarkup(mathHtml, {
+        id: exact.found.entry.id,
+        name: exact.found.entry.name,
+        block: true
+      });
+    }
+    const sectionKey = opts.sectionKey || formulaChipSectionKey(opts.chapter, opts.section);
+    const sectionEntries = opts.chapter && opts.section ? chapterSectionDerivationEntries(opts.chapter, opts.section) : [];
+    const matches = formulaMatchesForTex(tex, opts.limit || 4);
+    const entries = (sectionEntries.length ? sectionEntries : matches.map(function (match) {
+      return match.found.entry;
+    })).filter(function (entry) {
+      return !formulaChipRendered(sectionKey, entry && entry.id);
+    });
+    const unique = [];
+    const seen = new Set();
+    entries.forEach(function (entry) {
+      if (!entry || !entry.id || seen.has(entry.id) || !formulaDerivationFor(entry.id)) {
+        return;
+      }
+      seen.add(entry.id);
+      unique.push(entry);
+    });
+    if (unique.length === 1) {
+      const only = unique[0];
+      const sources = formulaTexVariants(tex).map(formulaTexLookupKey);
+      const entryKey = formulaTexLookupKey(only.latex);
+      if (entryKey && sources.some(function (source) { return source.indexOf(entryKey) !== -1; })) {
+        markFormulaChipRendered(sectionKey, unique);
+        return formulaTriggerMarkup(mathHtml, { id: only.id, name: only.name, block: true });
+      }
+    }
+    const chips = formulaDerivationChipsMarkupFromEntries(unique);
+    if (chips) {
+      markFormulaChipRendered(sectionKey, unique);
+    }
+    return chips ? mathHtml + chips : mathHtml;
+  }
+
+  function chapterFormulaEntryById(entryId) {
+    return formulaEntryById(entryId);
+  }
+
+  function renderChapterFormulaMath(entry) {
+    const math = '<span class="ratio-math">' + renderKatex(entry.latex, false) + "</span>";
+    return formulaTriggerMarkup(math, { id: entry.id, name: entry.name, latex: entry.latex });
   }
 
   function renderChapterFormulaLibrary(library, options) {
@@ -4781,6 +5153,8 @@
 
   let formulaDerivationModal = null;
   let formulaDerivationReturnFocus = null;
+  let formulaDerivationCurrentId = "";
+  let formulaDerivationHistory = [];
 
   function ensureFormulaDerivationModal() {
     if (formulaDerivationModal && document.body.contains(formulaDerivationModal)) {
@@ -4794,6 +5168,7 @@
       '<div class="formula-derivation-dialog" role="dialog" aria-modal="true" aria-labelledby="formula-derivation-title" tabindex="-1">',
       '  <div class="formula-derivation-head">',
       "    <div>",
+      '      <button type="button" class="formula-derivation-back" data-formula-derivation-back hidden>← 返回上一個推導</button>',
       '      <p class="eyebrow">公式推導</p>',
       '      <h2 id="formula-derivation-title"></h2>',
       '      <p class="formula-derivation-meta"></p>',
@@ -4802,6 +5177,7 @@
       "  </div>",
       '  <div class="formula-derivation-body">',
       '    <div class="formula-derivation-original"></div>',
+      '    <div class="formula-derivation-references"></div>',
       '    <p class="formula-derivation-lead"></p>',
       '    <ol class="formula-derivation-steps"></ol>',
       '    <div class="formula-derivation-result"></div>',
@@ -4811,9 +5187,23 @@
     ].join("");
     modal.addEventListener("click", function (event) {
       const target = event.target && event.target.closest ? event.target : null;
-      if (target && target.closest("[data-formula-derivation-close]")) {
+      if (!target) {
+        return;
+      }
+      if (target.closest("[data-formula-derivation-close]")) {
         event.preventDefault();
         closeFormulaDerivation();
+        return;
+      }
+      if (target.closest("[data-formula-derivation-back]")) {
+        event.preventDefault();
+        goBackFormulaDerivation();
+        return;
+      }
+      const referenceTrigger = target.closest("[data-formula-reference-open]");
+      if (referenceTrigger) {
+        event.preventDefault();
+        openFormulaDerivation(referenceTrigger.getAttribute("data-formula-reference-open"), referenceTrigger, { fromReference: true });
       }
     });
     document.body.appendChild(modal);
@@ -4830,24 +5220,108 @@
     });
   }
 
-  function openFormulaDerivation(entryId, trigger) {
-    const found = chapterFormulaEntryById(entryId);
-    const derivation = formulaDerivationFor(entryId);
-    if (!found || !derivation) {
+  function formulaReferenceInfo(referenceId) {
+    const found = formulaEntryById(referenceId);
+    if (!found || !found.entry || !found.entry.latex) {
+      return null;
+    }
+    const record = formulaDerivationRecord(referenceId);
+    const reference = formulaReferenceLibrary()[referenceId] || {};
+    return {
+      id: String(referenceId),
+      found: found,
+      title: found.entry.name || "先備公式",
+      latex: found.entry.latex,
+      note: found.entry.note || "",
+      steps: Array.isArray(reference.steps) ? reference.steps : [],
+      hasDerivation: Boolean(record),
+      derivationKey: record ? record.key : ""
+    };
+  }
+
+  function renderFormulaReferenceSteps(steps) {
+    if (!Array.isArray(steps) || !steps.length) {
+      return "";
+    }
+    return [
+      '<details class="formula-reference-details">',
+      "  <summary>完整推導</summary>",
+      '  <ol class="formula-reference-steps">',
+      steps.map(function (step, index) {
+        const body = step.body ? '<p class="formula-derivation-text">' + renderInlineMath(step.body) + "</p>" : "";
+        const latex = step.latex ? '<div class="formula-derivation-math">' + renderKatex(step.latex, true) + "</div>" : "";
+        return [
+          '<li class="formula-derivation-step">',
+          '  <div class="formula-derivation-step-head">',
+          '    <span class="formula-derivation-step-num" aria-hidden="true">' + (index + 1) + "</span>",
+          "    <h3>" + escapeHtml(step.title || "步驟 " + (index + 1)) + "</h3>",
+          "  </div>",
+          body,
+          latex,
+          "</li>"
+        ].join("");
+      }).join(""),
+      "  </ol>",
+      "</details>"
+    ].join("");
+  }
+
+  function renderFormulaReferences(derivationKey) {
+    const references = formulaReferencesFor(derivationKey).map(formulaReferenceInfo).filter(Boolean);
+    if (!references.length) {
+      return "";
+    }
+    return [
+      '<div class="formula-derivation-references">',
+      '  <p class="formula-derivation-label">先備公式</p>',
+      '  <p class="formula-derivation-references-note">以下公式會用在這一頁的推導中，先列出來才不會少一步。</p>',
+      '  <div class="formula-reference-list">',
+      references.map(function (reference) {
+        const button = reference.hasDerivation
+          ? '<button type="button" class="formula-reference-open" data-formula-reference-open="' + escapeHtml(reference.id) + '" aria-haspopup="dialog">查看推導</button>'
+          : "";
+        return [
+          '<article class="formula-reference-card">',
+          '  <div class="formula-reference-head">',
+          '    <h3>' + escapeHtml(reference.title) + "</h3>",
+          button,
+          "  </div>",
+          '  <div class="formula-derivation-math">' + renderKatex(reference.latex, true) + "</div>",
+          reference.note ? '  <p class="formula-reference-note">' + renderInlineMath(reference.note) + "</p>" : "",
+          renderFormulaReferenceSteps(reference.steps),
+          "</article>"
+        ].join("");
+      }).join(""),
+      "  </div>",
+      "</div>"
+    ].join("");
+  }
+
+  function renderFormulaDerivation(entryId) {
+    const found = formulaEntryById(entryId);
+    const record = formulaDerivationRecord(entryId);
+    if (!found || !found.entry || !record || !record.derivation) {
       return false;
     }
+    const derivation = record.derivation;
     const modal = ensureFormulaDerivationModal();
-    formulaDerivationReturnFocus = trigger || document.activeElement;
     const title = modal.querySelector("#formula-derivation-title");
     const meta = modal.querySelector(".formula-derivation-meta");
     const original = modal.querySelector(".formula-derivation-original");
+    const references = modal.querySelector(".formula-derivation-references");
     const lead = modal.querySelector(".formula-derivation-lead");
     const steps = modal.querySelector(".formula-derivation-steps");
     const result = modal.querySelector(".formula-derivation-result");
     const note = modal.querySelector(".formula-derivation-note");
     title.textContent = derivation.title || "「" + found.entry.name + "」的公式推導";
-    meta.textContent = found.subjectLabel + " · " + chapterLabel(found.chapter) + " " + found.chapter.title + " · " + found.entry.sectionTitle;
+    const metaParts = [found.subjectLabel || "公式"];
+    if (found.chapter) {
+      metaParts.push(chapterLabel(found.chapter) + " " + found.chapter.title);
+    }
+    metaParts.push(found.entry.sectionTitle || "先備公式");
+    meta.textContent = metaParts.join(" · ");
     original.innerHTML = '<p class="formula-derivation-label">原始公式</p><div class="formula-derivation-math is-original">' + renderKatex(found.entry.latex, true) + "</div>";
+    references.innerHTML = renderFormulaReferences(record.key);
     lead.innerHTML = derivation.lead ? renderInlineMath(derivation.lead) : "";
     lead.hidden = !derivation.lead;
     steps.innerHTML = (Array.isArray(derivation.steps) ? derivation.steps : []).map(function (step, index) {
@@ -4883,12 +5357,65 @@
     return true;
   }
 
+  function updateFormulaDerivationBack() {
+    if (!formulaDerivationModal) {
+      return;
+    }
+    const button = formulaDerivationModal.querySelector("[data-formula-derivation-back]");
+    if (button) {
+      button.hidden = formulaDerivationHistory.length === 0;
+    }
+  }
+
+  function openFormulaDerivation(entryId, trigger, options) {
+    const opts = options || {};
+    const modal = ensureFormulaDerivationModal();
+    if (!opts.fromReference) {
+      formulaDerivationReturnFocus = trigger || document.activeElement;
+      formulaDerivationHistory = [];
+    } else if (formulaDerivationCurrentId) {
+      const dialog = modal.querySelector(".formula-derivation-dialog");
+      formulaDerivationHistory.push({
+        id: formulaDerivationCurrentId,
+        scrollTop: dialog ? dialog.scrollTop : 0
+      });
+    }
+    if (!renderFormulaDerivation(entryId)) {
+      if (opts.fromReference && formulaDerivationHistory.length) {
+        formulaDerivationHistory.pop();
+      }
+      return false;
+    }
+    formulaDerivationCurrentId = String(entryId);
+    updateFormulaDerivationBack();
+    return true;
+  }
+
+  function goBackFormulaDerivation() {
+    const previous = formulaDerivationHistory.pop();
+    if (!previous) {
+      return;
+    }
+    if (!renderFormulaDerivation(previous.id)) {
+      return;
+    }
+    formulaDerivationCurrentId = previous.id;
+    updateFormulaDerivationBack();
+    const dialog = formulaDerivationModal ? formulaDerivationModal.querySelector(".formula-derivation-dialog") : null;
+    if (dialog && typeof previous.scrollTop === "number") {
+      dialog.scrollTop = previous.scrollTop;
+    }
+  }
+
   function closeFormulaDerivation() {
     if (!formulaDerivationModal || formulaDerivationModal.hidden) {
       return;
     }
     formulaDerivationModal.hidden = true;
     document.body.classList.remove("formula-derivation-open");
+    formulaDerivationHistory = [];
+    formulaDerivationCurrentId = "";
+    updateFormulaDerivationBack();
     const target = formulaDerivationReturnFocus;
     formulaDerivationReturnFocus = null;
     if (target && document.body.contains(target) && typeof target.focus === "function") {
@@ -11872,6 +12399,7 @@
   }
 
   function renderChapter(chapter) {
+    formulaChipRegistry = new Map();
     const subject = getSubject(chapter.subjectId);
     if (!subject) {
       return renderNotFound();

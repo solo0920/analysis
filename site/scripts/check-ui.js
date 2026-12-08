@@ -3006,8 +3006,8 @@ async function checkQuestionScopeEditor(send, events, args) {
 
 async function checkFormulaDerivations(send, events, args) {
   const pages = [
-    { hash: "/#/macro/formulas", label: "macro", triggers: 20, sample: "macro-01.gini", steps: 4, title: "吉尼係數" },
-    { hash: "/#/investment/chapter-formulas", label: "investment", triggers: 40, sample: "investment-05.correlation", steps: 4, title: "單因子模型" }
+    { hash: "/#/macro/formulas", label: "macro", triggers: 21, sample: "macro-01.gini", steps: 4, title: "吉尼係數" },
+    { hash: "/#/investment/chapter-formulas", label: "investment", triggers: 42, sample: "investment-05.correlation", steps: 4, title: "單因子模型" }
   ];
   let failures = 0;
   for (const viewport of [
@@ -3127,6 +3127,202 @@ async function checkFormulaDerivations(send, events, args) {
       console.log((problems.length ? "FAIL" : "ok  ") + " formula derivations " + page.label + " " + viewport.width + "px " + viewport.theme +
         (problems.length ? " — " + problems.join("; ") : " (" + page.triggers + " triggers)"));
     }
+  }
+  return failures + await checkFormulaDerivationReferences(send, events, args);
+}
+
+async function checkFormulaDerivationReferences(send, events, args) {
+  let failures = 0;
+  for (const viewport of [
+    { width: 1280, height: 1000, mobile: false, theme: "light" },
+    { width: 390, height: 900, mobile: true, theme: "dark" }
+  ]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: viewport.width,
+      height: viewport.height,
+      deviceScaleFactor: 1,
+      mobile: viewport.mobile
+    });
+
+    // 章節正文：Gordon 公式以「本節推導」chip 呈現，modal 內要先列無窮等比級數。
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/chapter/investment-08?section=4") });
+    const chapterReady = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector('[data-formula-derivation="equity.gordon"]'))`);
+    await evaluate(send, `document.documentElement.setAttribute("data-theme", ${JSON.stringify(viewport.theme)})`);
+    await sleep(200);
+    const chapterState = await evaluate(send, `({
+      chips: document.querySelectorAll(".formula-derivation-chip").length,
+      gordon: Boolean(document.querySelector('[data-formula-derivation="equity.gordon"]')),
+      growth: Boolean(document.querySelector('[data-formula-derivation="investment-08.growth-inputs"]')),
+      katexErrors: document.querySelectorAll(".katex-error").length,
+      overflow: document.documentElement.scrollWidth - window.innerWidth
+    })`);
+    const chapterProblems = [];
+    if (!chapterReady) chapterProblems.push("Gordon chip missing");
+    if (!chapterState.gordon) chapterProblems.push("equity.gordon trigger missing");
+    if (!chapterState.growth) chapterProblems.push("growth-inputs trigger missing");
+    if (chapterState.katexErrors) chapterProblems.push("katex errors " + chapterState.katexErrors);
+    if (chapterState.overflow > 1) chapterProblems.push("overflow " + chapterState.overflow);
+
+    await evaluate(send, `document.querySelector('[data-formula-derivation="equity.gordon"]').click()`);
+    const gordonReady = await waitFor(send, `Boolean(document.querySelector(".formula-derivation-modal") && !document.querySelector(".formula-derivation-modal").hidden)`);
+    const gordonState = await evaluate(send, `(() => {
+      const modal = document.querySelector(".formula-derivation-modal");
+      const dialog = modal ? modal.querySelector(".formula-derivation-dialog") : null;
+      return {
+        title: (document.querySelector("#formula-derivation-title") || {}).textContent || "",
+        steps: modal ? modal.querySelectorAll(".formula-derivation-steps > .formula-derivation-step").length : 0,
+        references: modal ? modal.querySelectorAll(".formula-reference-card").length : 0,
+        referenceTitle: (modal && modal.querySelector(".formula-reference-card h3") ? modal.querySelector(".formula-reference-card h3").textContent : ""),
+        referenceSteps: modal ? modal.querySelectorAll(".formula-reference-steps .formula-derivation-step").length : 0,
+        katexErrors: modal ? modal.querySelectorAll(".katex-error").length : 0,
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+        dialogOverflow: dialog ? dialog.scrollWidth - dialog.clientWidth : 0
+      };
+    })()`);
+    if (!gordonReady) chapterProblems.push("Gordon modal did not open");
+    if (gordonState.title.indexOf("Gordon") === -1) chapterProblems.push("Gordon title " + gordonState.title);
+    if (gordonState.steps !== 11) chapterProblems.push("Gordon steps " + gordonState.steps + " != 11");
+    if (gordonState.references !== 1) chapterProblems.push("Gordon references " + gordonState.references + " != 1");
+    if (gordonState.referenceTitle.indexOf("無窮等比級數") === -1) chapterProblems.push("reference title " + gordonState.referenceTitle);
+    if (gordonState.referenceSteps !== 5) chapterProblems.push("reference steps " + gordonState.referenceSteps + " != 5");
+    if (gordonState.katexErrors) chapterProblems.push("modal katex errors " + gordonState.katexErrors);
+    if (gordonState.overflow > 1) chapterProblems.push("modal page overflow " + gordonState.overflow);
+    if (gordonState.dialogOverflow > 1) chapterProblems.push("modal dialog overflow " + gordonState.dialogOverflow);
+    await evaluate(send, `document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }))`);
+    await sleep(150);
+
+    // 表格型章節也要有本節推導入口（investment-17 第 2 單元沒有 formula 區塊）。
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/chapter/investment-17?section=2") });
+    const tableReady = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector('#section-2 .section-derivation-links'))`);
+    const tableState = await evaluate(send, `({
+      sharpe: Boolean(document.querySelector('#section-2 [data-formula-derivation="sharpe-ratio"]')),
+      jensen: Boolean(document.querySelector('#section-2 [data-formula-derivation="jensen-alpha"]')),
+      katexErrors: document.querySelectorAll(".katex-error").length,
+      overflow: document.documentElement.scrollWidth - window.innerWidth
+    })`);
+    if (!tableReady) chapterProblems.push("table-only derivation links missing");
+    if (!tableState.sharpe) chapterProblems.push("sharpe trigger missing");
+    if (!tableState.jensen) chapterProblems.push("jensen trigger missing");
+    if (tableState.katexErrors) chapterProblems.push("table-only katex errors " + tableState.katexErrors);
+    if (tableState.overflow > 1) chapterProblems.push("table-only overflow " + tableState.overflow);
+
+    // 先備公式可開啟、可返回：以總體乘數推導引用均衡所得為例。
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/macro/formulas") });
+    const macroReady = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector('[data-formula-derivation="macro-03.multipliers"]'))`);
+    await evaluate(send, `document.querySelector('[data-formula-derivation="macro-03.multipliers"]').click()`);
+    await waitFor(send, `Boolean(document.querySelector(".formula-derivation-modal") && !document.querySelector(".formula-derivation-modal").hidden)`);
+    const referenceState = await evaluate(send, `(() => {
+      const modal = document.querySelector(".formula-derivation-modal");
+      return {
+        references: modal ? modal.querySelectorAll(".formula-reference-card").length : 0,
+        openButtons: modal ? modal.querySelectorAll(".formula-reference-open").length : 0,
+        referenceTitle: (modal && modal.querySelector(".formula-reference-card h3") ? modal.querySelector(".formula-reference-card h3").textContent : "")
+      };
+    })()`);
+    if (!macroReady) chapterProblems.push("macro multipliers trigger missing");
+    if (referenceState.references !== 1) chapterProblems.push("macro references " + referenceState.references + " != 1");
+    if (referenceState.openButtons !== 1) chapterProblems.push("macro reference open buttons " + referenceState.openButtons + " != 1");
+    if (referenceState.referenceTitle.indexOf("均衡所得") === -1) chapterProblems.push("macro reference title " + referenceState.referenceTitle);
+    const referenceOpened = await evaluate(send, `(() => {
+      const button = document.querySelector(".formula-reference-open");
+      if (!button) return false;
+      button.click();
+      return true;
+    })()`);
+    await sleep(250);
+    const backState = await evaluate(send, `(() => {
+      const modal = document.querySelector(".formula-derivation-modal");
+      const back = modal ? modal.querySelector(".formula-derivation-back") : null;
+      return {
+        title: (document.querySelector("#formula-derivation-title") || {}).textContent || "",
+        backVisible: Boolean(back && !back.hidden),
+        steps: modal ? modal.querySelectorAll(".formula-derivation-steps > .formula-derivation-step").length : 0
+      };
+    })()`);
+    if (!referenceOpened) chapterProblems.push("reference button did not open");
+    if (!backState.backVisible) chapterProblems.push("reference back button hidden");
+    if (backState.title.indexOf("均衡所得") === -1) chapterProblems.push("reference title after open " + backState.title);
+    if (backState.steps !== 4) chapterProblems.push("reference steps " + backState.steps + " != 4");
+    await evaluate(send, `document.querySelector(".formula-derivation-back").click()`);
+    await sleep(250);
+    const returnedState = await evaluate(send, `(() => {
+      const modal = document.querySelector(".formula-derivation-modal");
+      const back = modal ? modal.querySelector(".formula-derivation-back") : null;
+      return {
+        title: (document.querySelector("#formula-derivation-title") || {}).textContent || "",
+        backHidden: Boolean(!back || back.hidden)
+      };
+    })()`);
+    if (returnedState.title.indexOf("乘數") === -1) chapterProblems.push("back title " + returnedState.title);
+    if (!returnedState.backHidden) chapterProblems.push("back button still visible");
+    await evaluate(send, `document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }))`);
+    await sleep(150);
+
+    // 主題公式總表與技術指標頁：有推導的公式也要能點。
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/investment/formulas") });
+    const coreReady = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector('[data-formula-derivation="tvm.pv"]'))`);
+    const coreState = await evaluate(send, `({
+      triggers: document.querySelectorAll(".formula-derivation-trigger").length,
+      ratioTriggers: document.querySelectorAll("#ratio-formulas .formula-derivation-trigger").length,
+      optionTriggers: document.querySelectorAll(".option-formulas .formula-derivation-trigger").length,
+      tvm: Boolean(document.querySelector('[data-formula-derivation="tvm.pv"]')),
+      bond: Boolean(document.querySelector('[data-formula-derivation="bond.price"]')),
+      option: Boolean(document.querySelector('[data-formula-derivation="option.put-call-parity"]')),
+      katexErrors: document.querySelectorAll(".katex-error").length,
+      overflow: document.documentElement.scrollWidth - window.innerWidth
+    })`);
+    if (!coreReady) chapterProblems.push("core formula trigger missing");
+    if (coreState.triggers < 40) chapterProblems.push("core triggers " + coreState.triggers + " < 40");
+    if (coreState.ratioTriggers < 3) chapterProblems.push("ratio triggers " + coreState.ratioTriggers + " < 3");
+    if (coreState.optionTriggers < 7) chapterProblems.push("option triggers " + coreState.optionTriggers + " < 7");
+    if (!coreState.tvm) chapterProblems.push("tvm.pv trigger missing");
+    if (!coreState.bond) chapterProblems.push("bond.price trigger missing");
+    if (!coreState.option) chapterProblems.push("option put-call parity trigger missing");
+    if (coreState.katexErrors) chapterProblems.push("core katex errors " + coreState.katexErrors);
+    if (coreState.overflow > 1) chapterProblems.push("core overflow " + coreState.overflow);
+
+    await evaluate(send, `document.querySelector('[data-formula-derivation="option.put-call-parity"]').click()`);
+    await sleep(250);
+    const optionModalState = await evaluate(send, `(() => {
+      const modal = document.querySelector(".formula-derivation-modal");
+      return {
+        title: (document.querySelector("#formula-derivation-title") || {}).textContent || "",
+        steps: modal ? modal.querySelectorAll(".formula-derivation-steps > .formula-derivation-step").length : 0,
+        katexErrors: modal ? modal.querySelectorAll(".katex-error").length : 0
+      };
+    })()`);
+    if (optionModalState.title.indexOf("買賣權平價") === -1) chapterProblems.push("option modal title " + optionModalState.title);
+    if (optionModalState.steps !== 3) chapterProblems.push("option modal steps " + optionModalState.steps + " != 3");
+    if (optionModalState.katexErrors) chapterProblems.push("option modal katex errors " + optionModalState.katexErrors);
+    await evaluate(send, `document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }))`);
+    await sleep(150);
+
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/investment/technical") });
+    const technicalReady = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector('[data-formula-derivation="technical.ema"]'))`);
+    const technicalState = await evaluate(send, `({
+      triggers: document.querySelectorAll(".formula-derivation-trigger").length,
+      ema: Boolean(document.querySelector('[data-formula-derivation="technical.ema"]')),
+      katexErrors: document.querySelectorAll(".katex-error").length,
+      overflow: document.documentElement.scrollWidth - window.innerWidth
+    })`);
+    if (!technicalReady) chapterProblems.push("technical EMA trigger missing");
+    if (technicalState.triggers < 1) chapterProblems.push("technical triggers " + technicalState.triggers);
+    if (technicalState.katexErrors) chapterProblems.push("technical katex errors " + technicalState.katexErrors);
+    if (technicalState.overflow > 1) chapterProblems.push("technical overflow " + technicalState.overflow);
+
+    const errors = events
+      .filter((event) => event.method === "Runtime.exceptionThrown")
+      .map((event) => event.params.exceptionDetails.text)
+      .concat(events.filter((event) => event.method === "Log.entryAdded" && event.params.entry.level === "error").map((event) => event.params.entry.text || ""));
+    if (errors.length) chapterProblems.push("console errors: " + errors.join(" | "));
+    if (chapterProblems.length) failures += 1;
+    console.log((chapterProblems.length ? "FAIL" : "ok  ") + " formula references " + viewport.width + "px " + viewport.theme +
+      (chapterProblems.length ? " — " + chapterProblems.join("; ") : ""));
   }
   return failures;
 }

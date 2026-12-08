@@ -92,6 +92,40 @@ Object.assign(window.FORMULA_DERIVATIONS, {
     note: String.raw`分母是「漏出」的總和：儲蓄漏出 \(1-c\)、稅收漏出 \(ct\)、進口漏出 \(m\)。漏出越多，乘數越小。`
   },
 
+  "macro-03.tax": {
+    title: "定額稅與累進稅：租稅函數如何改變均衡所得",
+    lead: String.raw`把租稅寫成所得的函數，代回可支配所得與總支出，就能看出定額稅與累進稅的差別。`,
+    steps: [
+      {
+        title: "定額稅",
+        body: String.raw`定額稅 \(T=T_a\)，可支配所得 \(Y_d=Y-T_a\)。`,
+        latex: String.raw`Y=C_a+c(Y-T_a)+I_a+G_a`
+      },
+      {
+        title: "解出定額稅均衡",
+        body: String.raw`把含 \(Y\) 的項移到左邊。`,
+        latex: String.raw`Y(1-c)=C_a-cT_a+I_a+G_a=A_a\quad\Longrightarrow\quad Y=\frac{A_a}{1-c}`
+      },
+      {
+        title: "累進稅",
+        body: String.raw`累進稅 \(T=T_a+tY\)，可支配所得 \(Y_d=(1-t)Y-T_a\)。`,
+        latex: String.raw`Y=C_a+c[(1-t)Y-T_a]+I_a+G_a`
+      },
+      {
+        title: "解出累進稅均衡",
+        body: String.raw`整理後 \(Y[1-c(1-t)]=A_a\)。`,
+        latex: String.raw`Y=\frac{A_a}{1-c(1-t)}`
+      },
+      {
+        title: "比較乘數",
+        body: String.raw`累進稅使分母多出 \(ct\)，乘數變小，所得波動較平穩。`,
+        latex: String.raw`\frac{1}{1-c(1-t)}<\frac{1}{1-c}\quad(t>0)`
+      }
+    ],
+    result: String.raw`\text{定額稅：}Y=\frac{A_a}{1-c},\qquad \text{累進稅：}Y=\frac{A_a}{1-c(1-t)}`,
+    note: String.raw`\(A_a=C_a-cT_a+I_a+G_a\)。累進稅是自動穩定器：景氣好時稅收增加、乘數變小，景氣差時稅收減少、緩和所得下降。`
+  },
+
   "macro-03.multipliers": {
     title: "政府支出、定額稅與移轉支付乘數",
     lead: String.raw`乘數就是均衡所得對政策工具的一階偏導數。`,
@@ -460,7 +494,7 @@ Object.assign(window.FORMULA_DERIVATIONS, {
 
   "macro-14.gordon": {
     title: "Gordon 成長模型：無限成長股利的等比級數",
-    lead: String.raw`把無限期成長股利折現，利用等比級數求和。`,
+    lead: String.raw`把無限期成長股利折現，利用無窮等比級數求和；以下先推導求和公式，再代回模型。`,
     steps: [
       {
         title: "股利序列",
@@ -472,13 +506,28 @@ Object.assign(window.FORMULA_DERIVATIONS, {
         latex: String.raw`P_0=\sum_{t=1}^{\infty}\frac{D_0(1+g)^t}{(1+r)^t}`
       },
       {
-        title: "等比級數求和",
-        body: String.raw`首項為 \(D_0(1+g)/(1+r)\)，公比為 \((1+g)/(1+r)\)；當 \(r>g\) 時級數收斂。`,
-        latex: String.raw`P_0=\frac{D_0(1+g)}{1+r}\cdot\frac{1}{1-\frac{1+g}{1+r}}=\frac{D_1}{r-g}`
+        title: "無窮等比級數的部分和",
+        body: String.raw`令首項 \(a\)、公比 \(R\)。先把前 \(N\) 項相加。`,
+        latex: String.raw`S_N=\sum_{k=0}^{N-1}aR^k=a+aR+\cdots+aR^{N-1}`
+      },
+      {
+        title: "乘公比後相減",
+        body: String.raw`將 \(S_N\) 乘上 \(R\) 後與原式相減，中間各項抵消。`,
+        latex: String.raw`(1-R)S_N=a-aR^N`
+      },
+      {
+        title: "取極限",
+        body: String.raw`當 \(|R|<1\) 時 \(R^N\to0\)，部分和收斂到 \(a/(1-R)\)；\(|R|\ge1\) 時發散。`,
+        latex: String.raw`S=\lim_{N\to\infty}S_N=\frac{a}{1-R}\quad(|R|<1)`
+      },
+      {
+        title: "代入首項與公比",
+        body: String.raw`首項為 \(D_0(1+g)/(1+r)\)，公比為 \((1+g)/(1+r)\)；\(r>g\) 時公比小於 1，級數收斂。`,
+        latex: String.raw`P_0=\frac{\frac{D_0(1+g)}{1+r}}{1-\frac{1+g}{1+r}}=\frac{D_1}{r-g}`
       }
     ],
     result: String.raw`P_0=\frac{D_1}{r-g}`,
-    note: String.raw`\(r\le g\) 時模型不收斂；長期而言 \(g\) 不可能高於經濟成長率。`
+    note: String.raw`\(r\le g\) 時公比 \(R\ge1\)，模型不收斂；長期而言 \(g\) 不可能高於經濟成長率。`
   },
 
   "macro-14.forward-fx": {
