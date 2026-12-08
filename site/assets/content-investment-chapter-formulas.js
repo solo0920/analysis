@@ -248,7 +248,7 @@ window.INVESTMENT_CHAPTER_FORMULA_LIBRARY = {
           id: "investment-07.duration",
           name: "存續期間與修正存續期間",
           latex: String.raw`D_M=\frac{\sum_t t\cdot PV(CF_t)}{P},\quad D_{\text{mod}}=\frac{D_M}{1+y/m}`,
-          note: "D_M 為 Macaulay 存續期間；D_mod 用於估算殖利率變動對價格的百分比影響。",
+          note: "D_M 為 Macaulay 存續期間；D_mod 用於估算殖利率變動對價格的百分比影響。可買回債券在低利率區間可能有負凸性，宜改用有效存續期間與有效凸性。",
           sectionTitle: "學習重點 3：存續期間與利率風險"
         },
         {

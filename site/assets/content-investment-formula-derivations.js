@@ -564,7 +564,7 @@ Object.assign(window.FORMULA_DERIVATIONS, {
       }
     ],
     result: String.raw`D_M=\frac{\sum_tt\cdot PV(CF_t)}{P},\qquad D_{\text{mod}}=\frac{D_M}{1+y/m}`,
-    note: String.raw`\(D_{\text{mod}}\) 越大，利率風險越大；零息債券的 \(D_M\) 等於到期期間。`
+    note: String.raw`\(D_{\text{mod}}\) 越大，利率風險越大；零息債券的 \(D_M\) 等於到期期間。可買回債券的有效存續期間會隨利率變動，低利率時可能縮短，應另看有效凸性。`
   },
 
   "bond.convexity": {
@@ -583,10 +583,15 @@ Object.assign(window.FORMULA_DERIVATIONS, {
       {
         title: "為什麼重要",
         body: String.raw`凸性為正時，利率下降的價格漲幅大於利率上升的價格跌幅，對投資人有利。`
+      },
+      {
+        title: "可買回債券的負凸性",
+        body: String.raw`可買回債券等於普通債券減去買回權價值。低利率時買回權價值上升，價格上漲被買回價截斷，曲線凹向原點，凸性可能由正轉負。`,
+        latex: String.raw`P_{\text{callable}}=P_{\text{straight}}-V_{\text{call}},\qquad C_{\text{callable}}<0\ \text{（低利率區間）}`
       }
     ],
     result: String.raw`\text{Convexity}=\frac{1}{P}\sum_t\frac{t(t+1)CF_t}{(1+y)^{t+2}}`,
-    note: String.raw`存續期間只捕捉一階效果；利率變動越大，凸性項越重要。`
+    note: String.raw`存續期間只捕捉一階效果；利率變動越大，凸性項越重要。可買回債券在低利率區間可能出現負凸性（曲線凹向原點），此時凸性項為負，價格上漲空間受買回價限制。`
   },
 
   "investment-07::學習重點 4：利率期限結構": {

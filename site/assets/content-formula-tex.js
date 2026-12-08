@@ -76,7 +76,7 @@ PDI &= PI - T_p = C + S
 
   "investment-07::學習重點 1：債券價格與現金流": { tex: String.raw`P = \sum_{t=1}^{n}\frac{C}{(1+y)^t}+\frac{F}{(1+y)^n}`, note: "C 為每期票息、F 為面額、y 為每期殖利率、n 為期數。" },
   "investment-07::學習重點 2：債券收益率衡量": { tex: String.raw`\text{當期收益率}=\frac{\text{每年票面利息}}{\text{目前價格}}`, note: "當期收益率只考慮票息，不考慮資本利得；YTM 為持有至到期的內部報酬率，假設票息按 YTM 再投資。" },
-  "investment-07::學習重點 3：存續期間與利率風險": { tex: String.raw`\begin{gathered}\text{價格變動率}\approx -D^*\Delta y+\frac{1}{2}\times\text{凸性}\times(\Delta y)^2\\D^*=\frac{D}{1+y/k}\end{gathered}`, note: "D 為 Macaulay 存續期間（年）、y 為年化殖利率、k 為每年付息次數；Δy 與凸性採相同週期，Δy 用小數，1 個百分點 = 0.01。" },
+  "investment-07::學習重點 3：存續期間與利率風險": { tex: String.raw`\begin{gathered}\text{價格變動率}\approx -D^*\Delta y+\frac{1}{2}\times\text{凸性}\times(\Delta y)^2\\D^*=\frac{D}{1+y/k}\end{gathered}`, note: "D 為 Macaulay 存續期間（年）、y 為年化殖利率、k 為每年付息次數；Δy 與凸性採相同週期，Δy 用小數，1 個百分點 = 0.01。callable bond 在低利率區間可能出現負凸性，存續期間與凸性會隨利率變動，宜用有效存續期間／有效凸性。" },
   "investment-07::學習重點 4：利率期限結構": { tex: String.raw`(1+y_n)^n=(1+y_1)(1+f_2)\cdots(1+f_n)`, note: "y_n 為 n 期即期利率、f_t 為隱含遠期利率；無套利、相同複利單位。" },
   "investment-07::學習重點 5：利率水準的決定": { tex: String.raw`i\approx r+\pi^e`, note: "費雪方程式；i 為名目利率、r 為實質利率、πᵉ 為預期通膨率。" },
   "investment-07::學習重點 6：債券投資組合管理": { tex: String.raw`\begin{gathered}BPV=\text{修正存續期間}\times\text{市場價值}\times0.0001\\\text{免疫條件：資產 }BPV\approx\text{負債 }BPV\end{gathered}`, note: "BPV 為基準點價值；多個負債另需資產現值不低於負債及凸性條件。" },

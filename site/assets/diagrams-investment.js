@@ -165,46 +165,123 @@ window.INVESTMENT_DIAGRAMS = {
   },
   "investment-07#2": {
     sectionTitle: "學習重點 3：存續期間與利率風險",
-    title: "債券價格與殖利率：存續期間近似與凸性",
-    caption: "債券價格與殖利率呈反向且凸向原點的關係。修正存續期間給出 y₀ 處的切線，只適合小幅利率變動；利率變動越大，實際價格因凸性而高於切線估計。",
+    title: "債券價格與殖利率：凸性、切線近似與可買回債券的負凸性",
+    caption: "左：普通債券價格與殖利率呈反向且凸向原點；虛線是 y₀ 的存續期間切線，利率變動越大，實際價格越高於切線。右：可買回債券等於普通債券減去買回權價值；利率下降至買回價附近時，發行人行使買回權的誘因增加，價格上漲被截斷，低利率區間可能出現負凸性（曲線由凸轉凹）。",
     svg: `
-<svg viewBox="0 0 640 340" role="img" aria-labelledby="dg-inv-bond-title" xmlns="http://www.w3.org/2000/svg">
-  <title id="dg-inv-bond-title">債券價格與殖利率：存續期間近似與凸性</title>
-  <line class="dg-axis" x1="80" y1="300" x2="600" y2="300"></line>
-  <line class="dg-axis" x1="80" y1="300" x2="80" y2="60"></line>
-  <text class="dg-label-sm" x="600" y="338" text-anchor="end">殖利率 y</text>
-  <text class="dg-label-sm" x="62" y="44" text-anchor="end">價格 P</text>
-  <line class="dg-guide" x1="80" y1="180" x2="590" y2="180"></line>
-  <line class="dg-guide" x1="80" y1="60" x2="590" y2="60"></line>
-  <text class="dg-label-sm" x="72" y="64" text-anchor="end">115</text>
-  <text class="dg-label-sm" x="72" y="184" text-anchor="end">100</text>
-  <text class="dg-label-sm" x="72" y="304" text-anchor="end">85</text>
-  <path class="dg-curve" d="M80 84 C 170 105 260 148 330 170 C 400 185 490 215 580 238"></path>
-  <line class="dg-curve-soft" x1="80" y1="90" x2="580" y2="250"></line>
-  <line class="dg-guide" x1="330" y1="170" x2="330" y2="300"></line>
-  <circle class="dg-point" cx="330" cy="170" r="5"></circle>
-  <text class="dg-label-sm" x="430" y="176">實際價格（含凸性）</text>
-  <text class="dg-label-sm" x="120" y="150">切線：存續期間近似</text>
-  <text class="dg-label-sm" x="410" y="262">凸性：實際價格高於切線</text>
-  <text class="dg-label-sm" x="338" y="292">y₀</text>
-  <text class="dg-label-sm" x="80" y="322" text-anchor="middle">2%</text>
-  <text class="dg-label-sm" x="205" y="322" text-anchor="middle">4%</text>
-  <text class="dg-label-sm" x="330" y="322" text-anchor="middle">6%</text>
-  <text class="dg-label-sm" x="455" y="322" text-anchor="middle">8%</text>
-  <text class="dg-label-sm" x="580" y="322" text-anchor="middle">10%</text>
+<svg viewBox="0 0 760 440" role="img" aria-labelledby="dg-inv-bond-title dg-inv-bond-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="dg-inv-bond-title">債券價格與殖利率：凸性、切線近似與可買回債券的負凸性</title>
+  <desc id="dg-inv-bond-desc">左圖為普通債券的價格殖利率曲線，實線為實際價格，虛線為存續期間切線；右圖比較普通債券與可買回債券，可買回債券在低利率區間價格上漲被買回價限制，呈現負凸性。</desc>
+  <defs>
+    <marker id="dg-inv-call-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="dg-arrow-head-soft" d="M0,0 L10,5 L0,10 z"></path>
+    </marker>
+  </defs>
+
+  <rect class="dg-panel" x="16" y="16" width="356" height="408" rx="12"></rect>
+  <rect class="dg-panel" x="388" y="16" width="356" height="408" rx="12"></rect>
+
+  <text class="dg-label dg-label-strong" x="194" y="44" text-anchor="middle">普通債券（Option-free）</text>
+  <text class="dg-label-sm" x="194" y="64" text-anchor="middle">凸性為正：利率下降時漲幅大於切線</text>
+
+  <line class="dg-axis" x1="66" y1="348" x2="344" y2="348"></line>
+  <line class="dg-axis" x1="66" y1="348" x2="66" y2="88"></line>
+  <line class="dg-grid" x1="66" y1="322" x2="344" y2="322"></line>
+  <line class="dg-grid" x1="66" y1="270" x2="344" y2="270"></line>
+  <line class="dg-grid" x1="66" y1="218" x2="344" y2="218"></line>
+  <line class="dg-grid" x1="66" y1="166" x2="344" y2="166"></line>
+  <line class="dg-grid" x1="66" y1="114" x2="344" y2="114"></line>
+  <line class="dg-grid" x1="66" y1="88" x2="66" y2="348"></line>
+  <line class="dg-grid" x1="121.6" y1="88" x2="121.6" y2="348"></line>
+  <line class="dg-grid" x1="177.2" y1="88" x2="177.2" y2="348"></line>
+  <line class="dg-grid" x1="232.8" y1="88" x2="232.8" y2="348"></line>
+  <line class="dg-grid" x1="288.4" y1="88" x2="288.4" y2="348"></line>
+
+  <text class="dg-label-xs" x="58" y="326" text-anchor="end">80</text>
+  <text class="dg-label-xs" x="58" y="274" text-anchor="end">90</text>
+  <text class="dg-label-xs" x="58" y="222" text-anchor="end">100</text>
+  <text class="dg-label-xs" x="58" y="170" text-anchor="end">110</text>
+  <text class="dg-label-xs" x="58" y="118" text-anchor="end">120</text>
+  <text class="dg-label-xs" x="58" y="80" text-anchor="end">價格 P</text>
+  <text class="dg-label-xs" x="66" y="366" text-anchor="middle">2%</text>
+  <text class="dg-label-xs" x="121.6" y="366" text-anchor="middle">4%</text>
+  <text class="dg-label-xs" x="177.2" y="366" text-anchor="middle">6%</text>
+  <text class="dg-label-xs" x="232.8" y="366" text-anchor="middle">8%</text>
+  <text class="dg-label-xs" x="288.4" y="366" text-anchor="middle">10%</text>
+  <text class="dg-label-xs" x="344" y="366" text-anchor="middle">12%</text>
+  <text class="dg-label-xs" x="344" y="382" text-anchor="end">殖利率 y</text>
+
+  <line class="dg-curve-soft" x1="66" y1="130.4" x2="288.4" y2="305.6"></line>
+  <path class="dg-curve" d="M66.0 120.0 L 73.0 126.8 L 79.9 133.4 L 86.8 140.0 L 93.8 146.6 L 100.8 153.0 L 107.7 159.3 L 114.7 165.5 L 121.6 171.7 L 128.6 177.8 L 135.5 183.8 L 142.4 189.7 L 149.4 195.5 L 156.4 201.2 L 163.3 206.9 L 170.3 212.5 L 177.2 218.0 L 184.1 223.4 L 191.1 228.8 L 198.0 234.1 L 205.0 239.3 L 211.9 244.5 L 218.9 249.6 L 225.8 254.6 L 232.8 259.5 L 239.8 264.4 L 246.7 269.2 L 253.7 274.0 L 260.6 278.7 L 267.5 283.3 L 274.5 287.9 L 281.5 292.4 L 288.4 296.8 L 295.4 301.2 L 302.3 305.6 L 309.3 309.9 L 316.2 314.1 L 323.2 318.3 L 330.1 322.4 L 337.1 326.5 L 344.0 330.5"></path>
+  <line class="dg-guide" x1="177.2" y1="218" x2="177.2" y2="348"></line>
+  <circle class="dg-point" cx="177.2" cy="218" r="5"></circle>
+  <text class="dg-label-sm" x="185" y="211">P = 100</text>
+  <text class="dg-label-sm" x="72" y="116">切線：存續期間近似</text>
+  <text class="dg-label-sm" x="232" y="246">實際價格（凸性）</text>
+  <text class="dg-label-xs" x="194" y="404" text-anchor="middle">凸性為正：實際價格高於切線，漲多跌少</text>
+
+  <text class="dg-label dg-label-strong" x="566" y="44" text-anchor="middle">可買回債券（Callable）</text>
+  <text class="dg-label-sm" x="566" y="64" text-anchor="middle">低利率區可能出現負凸性</text>
+  <line class="dg-curve-soft" x1="500" y1="80" x2="520" y2="80"></line>
+  <text class="dg-label-xs" x="526" y="84">普通債券</text>
+  <line class="dg-curve" x1="610" y1="80" x2="630" y2="80"></line>
+  <text class="dg-label-xs" x="636" y="84">可買回</text>
+
+  <line class="dg-axis" x1="436" y1="348" x2="714" y2="348"></line>
+  <line class="dg-axis" x1="436" y1="348" x2="436" y2="88"></line>
+  <line class="dg-grid" x1="436" y1="322" x2="714" y2="322"></line>
+  <line class="dg-grid" x1="436" y1="270" x2="714" y2="270"></line>
+  <line class="dg-grid" x1="436" y1="218" x2="714" y2="218"></line>
+  <line class="dg-grid" x1="436" y1="166" x2="714" y2="166"></line>
+  <line class="dg-grid" x1="436" y1="114" x2="714" y2="114"></line>
+  <line class="dg-grid" x1="436" y1="88" x2="436" y2="348"></line>
+  <line class="dg-grid" x1="491.6" y1="88" x2="491.6" y2="348"></line>
+  <line class="dg-grid" x1="547.2" y1="88" x2="547.2" y2="348"></line>
+  <line class="dg-grid" x1="602.8" y1="88" x2="602.8" y2="348"></line>
+  <line class="dg-grid" x1="658.4" y1="88" x2="658.4" y2="348"></line>
+
+  <text class="dg-label-xs" x="428" y="326" text-anchor="end">80</text>
+  <text class="dg-label-xs" x="428" y="274" text-anchor="end">90</text>
+  <text class="dg-label-xs" x="428" y="222" text-anchor="end">100</text>
+  <text class="dg-label-xs" x="428" y="170" text-anchor="end">110</text>
+  <text class="dg-label-xs" x="428" y="118" text-anchor="end">120</text>
+  <text class="dg-label-xs" x="428" y="80" text-anchor="end">價格 P</text>
+  <text class="dg-label-xs" x="436" y="366" text-anchor="middle">2%</text>
+  <text class="dg-label-xs" x="491.6" y="366" text-anchor="middle">4%</text>
+  <text class="dg-label-xs" x="547.2" y="366" text-anchor="middle">6%</text>
+  <text class="dg-label-xs" x="602.8" y="366" text-anchor="middle">8%</text>
+  <text class="dg-label-xs" x="658.4" y="366" text-anchor="middle">10%</text>
+  <text class="dg-label-xs" x="714" y="366" text-anchor="middle">12%</text>
+  <text class="dg-label-xs" x="714" y="382" text-anchor="end">殖利率 y</text>
+
+  <path class="dg-area-gold" d="M436.0 120.0 L 442.9 126.8 L 449.9 133.4 L 456.9 140.0 L 463.8 146.6 L 470.8 153.0 L 477.7 159.3 L 484.6 165.5 L 491.6 171.7 L 498.6 177.8 L 505.5 183.8 L 512.5 189.7 L 519.4 195.5 L 526.4 201.2 L 533.3 206.9 L 540.3 212.5 L 547.2 218.0 L 436.0 202.4 L 442.6 202.5 L 449.1 202.7 L 455.5 202.9 L 461.8 203.2 L 468.1 203.5 L 474.3 204.0 L 480.4 204.4 L 486.3 205.0 L 492.2 205.6 L 497.9 206.3 L 503.5 207.1 L 509.0 207.9 L 514.3 208.9 L 519.5 209.9 L 524.5 211.0 L 529.4 212.2 L 534.1 213.5 L 538.7 214.9 L 543.0 216.4 L 547.2 218.0 Z"></path>
+  <path class="dg-curve-soft" d="M436.0 120.0 L 442.9 126.8 L 449.9 133.4 L 456.9 140.0 L 463.8 146.6 L 470.8 153.0 L 477.7 159.3 L 484.6 165.5 L 491.6 171.7 L 498.6 177.8 L 505.5 183.8 L 512.5 189.7 L 519.4 195.5 L 526.4 201.2 L 533.3 206.9 L 540.3 212.5 L 547.2 218.0 L 554.1 223.4 L 561.1 228.8 L 568.0 234.1 L 575.0 239.3 L 582.0 244.5 L 588.9 249.6 L 595.9 254.6 L 602.8 259.5 L 609.8 264.4 L 616.7 269.2 L 623.6 274.0 L 630.6 278.7 L 637.5 283.3 L 644.5 287.9 L 651.5 292.4 L 658.4 296.8 L 665.4 301.2 L 672.3 305.6 L 679.3 309.9 L 686.2 314.1 L 693.2 318.3 L 700.1 322.4 L 707.0 326.5 L 714.0 330.5"></path>
+  <line class="dg-guide" x1="436" y1="202.4" x2="547.2" y2="202.4"></line>
+  <path class="dg-curve" d="M714.0 330.5 L 707.0 326.5 L 700.1 322.4 L 693.2 318.3 L 686.2 314.1 L 679.3 309.9 L 672.3 305.6 L 665.4 301.2 L 658.4 296.8 L 651.5 292.4 L 644.5 287.9 L 637.5 283.3 L 630.6 278.7 L 623.6 274.0 L 616.7 269.2 L 609.8 264.4 L 602.8 259.5 L 595.9 254.6 L 588.9 249.6 L 582.0 244.5 L 575.0 239.3 L 568.0 234.1 L 561.1 228.8 L 554.1 223.4 L 547.2 218.0 C 520 207, 480 203, 436 202.4"></path>
+  <line class="dg-guide" x1="547.2" y1="218" x2="547.2" y2="348"></line>
+  <circle class="dg-point" cx="547.2" cy="218" r="5"></circle>
+    <text class="dg-label-xs" x="442" y="196">買回價 103（上限）</text>
+  <text class="dg-label-sm" x="470" y="180" text-anchor="middle">買回權價值</text>
+  <path class="dg-arrow-line" d="M 470 246 L 495 214" marker-end="url(#dg-inv-call-arrow)"></path>
+  <text class="dg-label-sm" x="448" y="262">負凸性區</text>
+  <text class="dg-label-xs" x="566" y="396" text-anchor="middle">可買回債券 = 普通債券 − 買回權價值</text>
+  <text class="dg-label-xs" x="566" y="412" text-anchor="middle">利率越低，買回權價值越高，價格上漲越受限</text>
 </svg>`,
     variables: [
       ["P", "債券價格", "未來現金流的現值。"],
       ["y", "殖利率", "市場要求的每期報酬率。"],
       ["D*", "修正存續期間", "價格對利率的一階敏感度。"],
-      ["C", "凸性", "價格對利率的二階敏感度。"]
+      ["C", "凸性", "價格對殖利率的二階敏感度；可買回債券在低利率區間可能為負。"],
+      ["P_callable", "可買回債券價格", "普通債券價格減去買回權價值。"],
+      ["V_call", "買回權價值", "利率越低、越接近買回價，買回權價值越高。"]
     ],
     parameters: [
-      ["F", "面額", "到期償還的本金。"],
-      ["c", "票面利率", "決定每期票息。"],
-      ["n", "期數", "距離到期的期數。"]
+      ["F", "面額", "到期償還的本金，圖中假設 100。"],
+      ["c", "票面利率", "決定每期票息，圖中假設 6%。"],
+      ["n", "期數", "距離到期的期數，圖中假設 5 年。"],
+      ["Call Price", "買回價", "發行人可提前買回的價格，圖中假設 103。"],
+      ["Call Protection", "買回保護期", "發行人在此期間內不得行使買回權。"]
     ],
-    note: "切線近似只在 Δy 很小時準確；利率上升時，存續期間會高估價格跌幅，利率下降時則低估價格漲幅。凸性越大，這個差異越明顯。"
+    note: "圖為示意：假設 5 年期、6% 票面、年付息、面額 100、買回價 103。負凸性不是「價格一定下跌」，而是利率下降時價格漲幅小於普通債券；利率上升時，買回權價值下降，可買回債券的價格跌幅可能接近普通債券。實際曲線取決於到期日、票面利率、買回價、買回保護期與利率波動率，評估時應使用有效存續期間與有效凸性。"
   },
   "investment-09#1": {
     sectionTitle: "學習重點 2：到期價值與損益",
