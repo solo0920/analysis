@@ -15228,7 +15228,33 @@ body.header-hidden .exam-search-sidebar {
 }
 
 .stat-concept-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
   margin-bottom: 6px;
+}
+
+.stat-concept-question-count {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.stat-concept-question-count.is-empty {
+  border-style: dashed;
+}
+
+.stat-chapter-links-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.55;
 }
 
 .stat-concept-card p {

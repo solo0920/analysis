@@ -1785,8 +1785,9 @@ const pastExamExpectedChapterTotals = {
   "macro-13": 190, "macro-14": 47,
 };
 const pastSearchIndex = loaded.pastSearchIndex || [];
+const pastSearchWrittenQuestions = Array.isArray(pastWritten.questions) ? pastWritten.questions : [];
 check(Array.isArray(pastSearchIndex), "考古題搜尋索引格式錯誤");
-check(pastSearchIndex.length === pastExamQuestions.length, "考古題搜尋索引應包含全部 7,168 題（目前 " + pastSearchIndex.length + " 題）");
+check(pastSearchIndex.length === pastExamQuestions.length + pastSearchWrittenQuestions.length, "考古題搜尋索引應包含全部 7,813 題選擇題與計算／申論題（目前 " + pastSearchIndex.length + " 題）");
 const pastSearchIndexById = new Map();
 pastSearchIndex.forEach(function (item, index) {
   check(Boolean(item) && typeof item.id === "string" && item.id.length > 0, "考古題搜尋索引缺少題目 ID：" + (index + 1));
@@ -1796,16 +1797,32 @@ pastSearchIndex.forEach(function (item, index) {
   check(!pastSearchIndexById.has(item.id), "考古題搜尋索引題目重複：" + item.id);
   pastSearchIndexById.set(item.id, item);
   check(typeof item.stem === "string" && item.stem.trim().length > 0, "考古題搜尋索引題幹為空：" + item.id);
-  check(Array.isArray(item.options) && (item.options.length === 3 || item.options.length === 4), "考古題搜尋索引選項應為三或四個：" + item.id);
-  check(Array.isArray(item.answer) && item.answer.length >= 1 && item.answer.length <= 4, "考古題搜尋索引答案數量錯誤：" + item.id);
+  if (item.type === "written") {
+    check(Array.isArray(item.options) && item.options.length === 0, "計算／申論題搜尋索引不應有選項：" + item.id);
+    check(Array.isArray(item.answer) && item.answer.length >= 1, "計算／申論題搜尋索引缺少參考解答：" + item.id);
+  } else {
+    check(Array.isArray(item.options) && (item.options.length === 3 || item.options.length === 4), "考古題搜尋索引選項應為三或四個：" + item.id);
+    check(Array.isArray(item.answer) && item.answer.length >= 1 && item.answer.length <= 4, "考古題搜尋索引答案數量錯誤：" + item.id);
+  }
 });
 pastExamQuestions.forEach(function (question) {
   const entry = pastSearchIndexById.get(question.id);
   check(Boolean(entry), "考古題搜尋索引缺少題目：" + question.id);
   if (entry) {
+    check(entry.type !== "written", "選擇題搜尋索引類型錯誤：" + question.id);
     check(entry.stem === question.stem, "考古題搜尋索引題幹不是全文：" + question.id);
     check(JSON.stringify(entry.options) === JSON.stringify(question.options), "考古題搜尋索引選項與題庫不一致：" + question.id);
     check(JSON.stringify(entry.answer) === JSON.stringify(question.answer), "考古題搜尋索引答案與題庫不一致：" + question.id);
+  }
+});
+pastSearchWrittenQuestions.forEach(function (question) {
+  const entry = pastSearchIndexById.get(question.id);
+  check(Boolean(entry), "計算／申論題搜尋索引缺少題目：" + question.id);
+  if (entry) {
+    check(entry.type === "written", "計算／申論題搜尋索引類型錯誤：" + question.id);
+    check(entry.stem === question.stem, "計算／申論題搜尋索引題幹不是全文：" + question.id);
+    check(Array.isArray(entry.options) && entry.options.length === 0, "計算／申論題搜尋索引不應有選項：" + question.id);
+    check(JSON.stringify(entry.answer) === JSON.stringify(question.answer), "計算／申論題搜尋索引答案與題庫不一致：" + question.id);
   }
 });
 

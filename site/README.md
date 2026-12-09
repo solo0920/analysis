@@ -63,7 +63,7 @@ site/
 │   ├── build-chapter-data-bundles.js  # 產生章節專用考古題／申論題／解題
 │   ├── build-statistics-question-index.js # 從人工確認關聯產生統計頁精簡題目索引
 │   ├── build-law-article-bundles.js   # 產生法規章節全文分包
-│   ├── build-past-search-index.js     # 產生 7,168 題考古題搜尋索引
+│   ├── build-past-search-index.js     # 產生 7,813 題考古題搜尋索引
 │   ├── validate-content.js     # 章節界線、來源引用、模型圖與內容結構驗證
 │   ├── validate-seo.js         # canonical、OG、JSON-LD、Sitemap、robots.txt 與 llms.txt 驗證
 │   ├── build-static-landing-pages.js # 產生 150 個靜態頁與 151 個 URL 的 sitemap
@@ -125,7 +125,7 @@ site/
     ├── content-exam-forecast.js # 單一題庫：97 題組／118 個部分、level／topic／type、39 條整合公式與敏感度
     ├── content-exam-forecast-answers.js # 118 個部分完整參考解答
     ├── content-core-bundle.js  # 核心科目資料合併／minified bundle（建置產生）
-    ├── content-past-exam-search.js # 7,168 題考古題搜尋索引（預設背景載入；題幹、選項與答案完整索引）
+    ├── content-past-exam-search.js # 7,813 題考古題搜尋索引（預設背景載入；選擇題與計算／申論題題幹、選項、答案與參考解答）
     ├── bootstrap.js            # 路由分包載入器與跨 bundle 原地重整；首頁核心 1.19 MB
     ├── content-chapter-supplements.js # 13 個章節進階補給（總體 6、投資 5、法規 2）
     ├── content-exam-gap-supplements.js # 題庫導向補充：macro 14 節、investment 15 節、accounting 4 節、law 2 節；42 個小節
@@ -271,12 +271,12 @@ not_found_handling = "404-page"
 
 ## 快速搜尋（MiniSearch 第一階段）
 
-- 精確搜尋由 `app.js` 的 `performSearch()` 負責：正規化字串、對章節／單元／名詞／考前猜題與 7,168 題考古題的題幹、選項、答案做線性掃描與欄位評分。
+- 精確搜尋由 `app.js` 的 `performSearch()` 負責：正規化字串、對章節／單元／名詞／考前猜題與 7,813 題考古題的題幹、選項、答案與計算／申論參考解答做線性掃描與欄位評分；章節索引另包含 `highlights`、`formulaNote`、表格、圖表、名詞與解題內容。
 - 章節索引除標題、正文、表格與名詞外，也納入每個學習重點的 `subsections`（標題、正文、表格、公式）、`points`、`memory`、`formula`、`FORMULA_TEX` 註記、比率公式、圖表標題／圖說／變數／參數與章節解題策略；小節與圖表各自成為可點回該節的結果，因此「跨代利他」「兩期預算限制」這類只出現在小節正文的詞也能搜到。
 - 搜尋面板上方提供「全部／章節名詞／考古題」三個範圍按鈕；切換後精確搜尋、MiniSearch 與字元 bigram 結果都會依結果類型過濾。章節名詞包含章、節、重點、小節、圖表與名詞；考古題只保留考古題；考前猜題只在「全部」顯示。按鈕以 `aria-pressed` 表示目前範圍，關閉再開啟會保留上次選擇。
 - 章節搜尋結果會附帶 `highlight`；小節、名詞卡與圖表另附 `target`。點選後直接跳到對應位置或章節內容的第一個命中處，並以 `mark.search-highlight` 標示查詢字串；標記為白色底＋細邊框，淺色主題保留原字色，深色主題改深字以維持對比。標示最多 30 處，會跳過 KaTeX、SVG、`sr-only` 與既有標記，避免破壞公式與無障礙文字。
-- 7,168 題考古題索引預設在首頁完成 render 後以 `requestIdleCallback` 背景載入；第一次開啟搜尋面板也會觸發載入，不需要再按「載入考古題搜尋」。
-- 索引包含題目 ID、題幹全文、四個選項、答案、年度、科目與場次；原始索引約 1.45 MB，gzip 約 440 KB。題幹與選項可被搜尋，答案保留在索引資料中。
+- 7,813 題考古題索引預設在首頁完成 render 後以 `requestIdleCallback` 背景載入；第一次開啟搜尋面板也會觸發載入，不需要再按「載入考古題搜尋」。
+- 索引包含題目 ID、題型、題幹全文、選項、答案、年度、科目與場次；計算／申論題另含 `kind` 與完整參考解答。原始索引約 4.27 MB，gzip 約 1.23 MB；選擇題與計算／申論題的題幹、選項、答案與參考解答都可被搜尋。
 - 精確結果依「題幹命中 → 科目／場次命中 → 題幹或選項命中 → 出現次數」排序；模糊結果依 MiniSearch 分數與字元 bigram 相似度排序。
 - MiniSearch 作為第一層模糊補位，索引核心條目與全部考古題；另以字元 bigram coverage／Dice 作為 CJK 錯字後援，例如「比較利益定率」可找到「比較利益定律」。
 - 精確結果優先，模糊結果另外標示「相似結果（模糊搜尋 · 依相關度）」；查詢長度 ≥ 2 時啟用模糊搜尋。
@@ -447,7 +447,7 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 - 全站中文以臺灣繁體中文為準；英文只保留得主姓名、專有名詞、公式符號、縮寫與技術名稱。內容異動後以 `s2t` 字元掃描或人工複查確認沒有新增簡體字。
 - 跨模型初審結果記錄在 `documents/content_review_checklist.md` 與 `documents/reviews/`；模型只作輔助，官方公告與正式教材仍是最終依據。
 
-目前 `validate-content.js` 執行 385,184 項檢查，失敗數為 0（含八個學習科目章節界線、網站內容不得再出現「第 X 篇」、統計學 12 章／37 個概念／88 條公式／146 題人工關聯的 ID、章節、公式適用條件與 KaTeX 實編譯、統計題目精簡索引與原題庫一致性、投資學比例公式綁定、66 條投資學核心公式與 50 種技術分析指標的欄位、優先級、章節連結與 KaTeX 實編譯、165 個 KaTeX 公式綁定與 10,920 個行內公式／264 個區塊公式實編譯、111 筆公式推導與 7 條先備公式的引用／別名／KaTeX 檢查、效率市場比較表欄列結構、32 張總體既有章節圖、15 張投資學既有教學圖、8 張會計學教學圖與 6 張 Mermaid 推導圖、學派演進圖的模型／諾貝爾綁定、法規全文資料綁定、7,168 題選擇題（證券 3,710 題、期貨 3,458 題逐選項解析）、645 題計算／申論題與題意檢核、107–115 年章節解題（343 節次、601 例題）、15 個總經時事（12 個主題含 26 條公式；20 則 TOP 20 摘要整合、8 大主題、5 題申論）與參考資料、97 題組／118 個部分單一題庫（74 個題組對應主題公式）、21 組多部分題組、39 條整合公式、2 組敏感度分析、13 個章節進階補給、14 個法規深度補給與 15 張法規速讀卡、137 個章節出處分布與繁體中文守門檢查）。
+目前 `validate-content.js` 執行 398,802 項檢查，失敗數為 0（含八個學習科目章節界線、網站內容不得再出現「第 X 篇」、統計學 12 章／37 個概念／88 條公式／146 題人工關聯的 ID、章節、公式適用條件與 KaTeX 實編譯、統計題目精簡索引與原題庫一致性、投資學比例公式綁定、66 條投資學核心公式與 50 種技術分析指標的欄位、優先級、章節連結與 KaTeX 實編譯、165 個 KaTeX 公式綁定與 10,920 個行內公式／264 個區塊公式實編譯、111 筆公式推導與 7 條先備公式的引用／別名／KaTeX 檢查、效率市場比較表欄列結構、32 張總體既有章節圖、15 張投資學既有教學圖、8 張會計學教學圖與 6 張 Mermaid 推導圖、學派演進圖的模型／諾貝爾綁定、法規全文資料綁定、7,168 題選擇題（證券 3,710 題、期貨 3,458 題逐選項解析）、645 題計算／申論題與題意檢核、107–115 年章節解題（343 節次、601 例題）、15 個總經時事（12 個主題含 26 條公式；20 則 TOP 20 摘要整合、8 大主題、5 題申論）與參考資料、97 題組／118 個部分單一題庫（74 個題組對應主題公式）、21 組多部分題組、39 條整合公式、2 組敏感度分析、13 個章節進階補給、14 個法規深度補給與 15 張法規速讀卡、137 個章節出處分布與繁體中文守門檢查）。
 
 諾貝爾年表的年份與得主另以 `site/scripts/verify-nobel-api.js` 對照官方 API；2026-10-20 執行結果為 58 屆、0 筆不一致。此檢查需要網路，不列入離線驗證；2025、2026 屆公式已對照官方科學背景，2019–2020 屆公式與學說方向、2021 LATE 公式與 2022–2024 學說方向亦已核對（2019、2020 網站公式為概念式），2019–2026 代表原始論文書目已核對；2019–2026 每年至少一篇代表論文完成全文抽查（2026 為 Hall；Woodford 2003 專書未逐條）；其餘屆公式、全文、學說摘述與模型圖仍待原始文獻逐條核對。
 
@@ -923,6 +923,9 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 2026-12-09 統計學公式補上推導：新增 `content-statistics-formula-derivations.js`，收錄 42 筆需要推導的統計公式，涵蓋有限母體修正標準誤、樣本變異數的 \(n-1\)、幾何平均與 CAGR、Fisher 方程式、72 法則、加法法則、貝氏定理、變異數計算式、兩資產組合變異數、二項與 Poisson 分配、對數常態平均數、均勻與指數分配、抽樣標準誤、Z／t 統計量、卡方、F、MSE、比例標準誤、平均數信賴區間、樣本數、兩獨立樣本與成對 t、ANOVA F、OLS 斜率／截距、\(R^2\)、殘差標準誤、斜率標準誤、Beta、CAPM、OLS 矩陣解、調整後 \(R^2\)、整體／巢狀 F、VIF、AIC／BIC、隨機漫步、GARCH、常態 VaR、ES、時間平方根法則與 Jensen Alpha，共 161 個步驟。`FORMULA_DERIVATION_ALIASES` 另讓樣本共變異數、樣本標準差、CAGR、組合變異數、z 檢定、t 信賴區間、OLS 截距、巢狀 F 與 ES 定義共用同一份推導，統計公式頁因此有 51 個公式可開啟「推導」；統計章節頁另以「本節公式推導」chip 呈現。`formulaEntryIndex()` 與 `chapterSectionDerivationEntries()` 加入統計公式庫，統計章節正文會顯示「本節公式推導」chip；統計公式頁的說明文案同步移除「沒有推導資料」。驗證器新增統計公式 id 集合、42 筆推導與 9 條別名檢查，總推導數調整為 111 筆、399 個步驟。1280／390、深淺主題實測統計公式頁 51 個推導按鈕、統計章節 chip、modal 步驟與結果、0 `.katex-error`、0 水平溢出；驗證器 384,116 項、失敗 0，`check-ui.js` 128 個 route/viewport/theme 檢查通過。
 2026-12-09 修正公式表格的分式字級：`formulaTableTex()` 在公式表格與選擇權公式卡加上 `\displaystyle`，並把 `\frac`／`\tfrac` 轉成 `\dfrac`，讓分式中的字母與其他行同級；`renderChapterFormulaMath()`、`ratioFormulaMarkup()` 與 `renderOptionFormulaList()` 共用這個轉換，涵蓋總體、投資、統計章節公式專區、比率表、核心公式表、技術指標與選擇權公式。表格列高由內容自動撐開，390px 卡片版仍可水平捲動；1280／390、深淺主題實測統計學第 5、6 章與投資學第 9 章分式不再縮小，0 `.katex-error`、0 頁面水平溢出。`check-ui.js` 新增公式表格與選擇權公式卡的分式字級檢查（不得小於主公式字級的 0.9 倍）。驗證器 384,116 項、失敗 0；完整 `check-ui.js` 128 個 route/viewport/theme 檢查通過。
 2026-12-09 擴充統計學考古題關聯：逐一檢查 7,168 題選擇題與 645 題計算／申論題後，把題幹明確使用統計學習重點的題目加入 `content-statistics-links.js`，由 35 題增至 146 題、238 個概念關聯。新增關聯涵蓋抽樣與拔靴法、算術／幾何平均、偏態、物價指數與平減指數、成長率、機率與條件機率、期望值、共變異數與相關係數、投資組合風險、二項／Poisson／常態／對數常態分配、CAPM／Beta、因子模型、時間序列、GARCH／EWMA、VaR／ES、Sharpe／Treynor／Jensen／Sortino 等；`role` 以 `core` 標示題目主要概念，`supporting` 標示計算所需的前備概念。部分學習重點（例如假設檢定、多元迴歸診斷、調整後 R²）在目前考古題中沒有直接題目，因此不強行加入。`build-statistics-question-index.js` 重建 146 題精簡索引，統計章節頁與考古題／題組的「統計觀念」chip 會同步增加。驗證器 385,184 項、失敗 0；1280／390、深淺主題與完整 `check-ui.js` 128 個 route/viewport/theme 檢查通過。
+2026-12-09 搜尋涵蓋全部章節內容與 7,813 題考古題：`buildSearchIndex()` 補上 `section.highlights`、`section.formulaNote`、`ratioFormulaId` 對應公式與小節 highlights／formulaNote，確保章節正文、表格、公式說明、名詞、圖表、解題與補充內容都進入精確與 MiniSearch 索引。`build-past-search-index.js` 將 645 題計算／申論題併入 `content-past-exam-search.js`，索引選擇題與計算／申論題的題型、題幹、選項、答案與參考解答；`appendPastExamSearchIndex()` 依題型連到 `#/past-exams?question=` 或 `#/past-exams/written?question=`，補齊期貨三科科目名稱，並把答案納入 fuzzy 文字。搜尋測試新增章節 highlight、formulaNote、計算／申論參考解答與期貨題目四項斷言，並檢查索引總數 7,813。索引維持 lazy load，原始約 4.27 MB、gzip 約 1.23 MB。驗證器 398,802 項、失敗 0；完整 `check-ui.js` 128 個 route/viewport/theme 檢查通過。
+
+2026-12-09 統計學習重點顯示直接關聯題數：統計章節的概念卡新增「N 題」徽章；沒有直接考古題的學習重點顯示「暫無直接考古題」，章節下方說明統計學是共同基礎科目、部分純統計概念在目前題庫沒有直接題目，不強行連結。以 `statistics-08` 為例，單母體／雙母體檢定、型一／型二錯誤與 ANOVA 顯示暫無直接考古題；`check-ui.js` 新增 `statistics-empty-concept` 斷言。
 
 ## 更新流程
 

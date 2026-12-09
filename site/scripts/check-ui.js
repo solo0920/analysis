@@ -147,6 +147,7 @@ const CONTENT_CHECKS = [
   { name: "statistics-formulas-page", path: "/#/statistics/formulas", selector: "#statistics-formulas", contains: "統計學公式專區", minKatex: 80 },
   { name: "statistics-formulas-quick-nav", path: "/#/statistics/formulas", selector: ".subject-quick-nav", contains: "統計學首頁", quickNums: 12, quickHomeActive: false, quickFormula: true, quickFormulaActive: true },
   { name: "subject-quick-nav-statistics", path: "/#/subject/statistics", selector: ".subject-quick-nav", contains: "統計學首頁", quickNums: 12, quickHomeActive: true, quickFormula: true, quickFormulaActive: false },
+  { name: "statistics-empty-concept", path: "/#/chapter/statistics-08", selector: "#stat-chapter-links .stat-concept-question-count.is-empty", contains: "暫無直接考古題" },
   { name: "chapter-quick-nav-statistics", path: "/#/chapter/statistics-02", selector: ".subject-quick-nav", contains: "統計學首頁", quickNums: 12, quickActive: "02", quickHomeActive: false, quickFormula: true, quickFormulaActive: false },
   { name: "investment-04-formula-stack", path: "/#/chapter/investment-04?section=2", selector: "#section-2 .section-subsection .formula-stack", contains: "E(Rp)", minFbox: 3 },
   { name: "investment-04-cal", path: "/#/chapter/investment-04?section=4", selector: "#section-4", contains: "資本配置線", minKatex: 40, minFbox: 4 },
@@ -4450,6 +4451,7 @@ async function main() {
     return {
       types: types,
       count: types.length,
+      indexTotal: Array.isArray(window.PAST_EXAM_SEARCH_INDEX) ? window.PAST_EXAM_SEARCH_INDEX.length : 0,
       pressed: Array.from(document.querySelectorAll("[data-search-scope]")).map((button) => button.dataset.searchScope + ":" + button.getAttribute("aria-pressed"))
     };
   })()`);
@@ -4464,6 +4466,7 @@ async function main() {
   await waitFor(send, `document.querySelector('[data-search-scope="all"]').getAttribute("aria-pressed") === "true"`, 2000);
   const scopeProblems = [];
   if (allScope.count === 0) scopeProblems.push("all empty");
+  if (allScope.indexTotal !== 7813) scopeProblems.push("search index total " + allScope.indexTotal + " != 7813");
   if (!allScope.types.some((type) => type === "考古") || !allScope.types.some((type) => type !== "考古")) scopeProblems.push("all types " + allScope.types.join(","));
   if (coreScope.count === 0) scopeProblems.push("core empty");
   if (coreScope.types.some((type) => type === "考古" || type === "考前")) scopeProblems.push("core leaked " + coreScope.types.join(","));
@@ -4514,6 +4517,23 @@ async function main() {
   const fuzzySubsectionReady = await waitFor(send, `Array.from(document.querySelectorAll("#search-results .search-result")).some((el) => el.textContent.includes("李嘉圖等價定理"))`, 10000);
   if (!fuzzySubsectionReady) failed += 1;
   console.log((fuzzySubsectionReady ? "ok  " : "FAIL") + " search fuzzy subsection");
+
+  // Regression: section highlights, formula notes, written answers and futures questions must all be indexed.
+  async function expectSearchResult(query, hrefPart, label) {
+    await evaluate(send, `(() => {
+      const input = document.querySelector("#search-input");
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+      setter.call(input, ${JSON.stringify(query)});
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    })()`);
+    const found = await waitFor(send, `Array.from(document.querySelectorAll("#search-results .search-result")).some((el) => (el.getAttribute("href") || "").includes(${JSON.stringify(hrefPart)}))`, 12000);
+    if (!found) failed += 1;
+    console.log((found ? "ok  " : "FAIL") + " " + label);
+  }
+  await expectSearchResult("不是所有數字都能加減乘除", "chapter/statistics-01?section=2", "search section highlights");
+  await expectSearchResult("多期累積報酬須以複利串接", "chapter/statistics-01?section=2", "search formula notes");
+  await expectSearchResult("效率市場角度", "past-exams/written?question=107Q1-investment-written-3", "search written answer");
+  await expectSearchResult("限制交易對手違約風險", "past-exams?question=futures-115Q2-futures-derivatives-01", "search futures question");
 
   // Regression: past-exam stems with \(...\) must render as KaTeX inside search results.
   await evaluate(send, `(() => {

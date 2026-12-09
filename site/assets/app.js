@@ -10119,10 +10119,20 @@
   function renderStatisticsChapterLinks(chapter) {
     const concepts = statisticsConceptsForChapter(chapter.id);
     const questions = statisticsQuestionsForChapter(chapter.id);
+    const questionCountByConcept = new Map();
+    questions.forEach(function (item) {
+      item.refs.forEach(function (ref) {
+        const key = ref.conceptId;
+        questionCountByConcept.set(key, (questionCountByConcept.get(key) || 0) + 1);
+      });
+    });
     const conceptCards = concepts.map(function (concept) {
+      const questionCount = questionCountByConcept.get(concept.id) || 0;
       return [
         '<article class="stat-concept-card">',
-        '  <div class="stat-concept-card-head">' + renderStatConceptChip(concept, "") + "</div>",
+        '  <div class="stat-concept-card-head">' + renderStatConceptChip(concept, "") +
+          '<span class="stat-concept-question-count' + (questionCount ? "" : " is-empty") + '">' +
+          (questionCount ? questionCount + " 題" : "暫無直接考古題") + "</span></div>",
         "  <p>" + renderInlineMath(concept.shortDefinition) + "</p>",
         concept.formulaIds && concept.formulaIds.length
           ? (function () {
@@ -10161,6 +10171,7 @@
       concepts.length
         ? '  <div class="stat-concept-grid">' + conceptCards + "</div>"
         : '  <p class="stat-empty-note">本章概念會隨課程建置逐步補齊。</p>',
+      '  <p class="stat-chapter-links-note">「N 題」是該學習重點在 105–115 年考古題中的直接關聯題數。統計學是共同基礎科目，部分純統計概念在目前題庫沒有直接題目，會標示「暫無直接考古題」，不強行連結。</p>',
       '  <div class="stat-related-questions">',
       "    <h3>相關考古題</h3>",
       questions.length
@@ -15215,22 +15226,36 @@
       return;
     }
     const data = Array.isArray(window.PAST_EXAM_SEARCH_INDEX) ? window.PAST_EXAM_SEARCH_INDEX : [];
-    const subjectNames = { macro: "總體經濟學", investment: "投資學", accounting: "會計學", law: "證券法規" };
+    const subjectNames = {
+      macro: "總體經濟學",
+      investment: "投資學",
+      accounting: "會計學",
+      law: "證券法規",
+      "futures-law": "期貨法規",
+      "futures-risk": "風險管理",
+      "futures-derivatives": "期貨與選擇權"
+    };
     const pastFuzzyDocuments = [];
     data.forEach(function (question) {
-      const text = [String(question.stem || "")].concat(question.options || []).join(" ");
+      const isWritten = question.type === "written";
+      const options = Array.isArray(question.options) ? question.options : [];
+      const answer = Array.isArray(question.answer) ? question.answer : (question.answer ? [question.answer] : []);
+      const text = [String(question.stem || "")].concat(options, answer).join(" ");
+      const typeLabel = isWritten ? "計算／申論" : "考古題";
       const entry = {
         id: "past-" + question.id,
         type: "考古",
         typeClass: "",
         title: String(question.stem || "").slice(0, 90),
-        sub: (question.year || "") + " 年 · " + (subjectNames[question.subject] || question.subject) + " · 考古題",
+        sub: (question.year || "") + " 年 · " + (subjectNames[question.subject] || question.subject) + " · " + typeLabel,
         text: text,
-        options: question.options || [],
-        answer: question.answer || [],
-        href: "#/past-exams?question=" + encodeURIComponent(question.id),
+        options: options,
+        answer: answer,
+        href: isWritten
+          ? "#/past-exams/written?question=" + encodeURIComponent(question.id)
+          : "#/past-exams?question=" + encodeURIComponent(question.id),
         nTitle: normalize(String(question.stem || "")),
-        nSub: normalize((question.year || "") + " " + (subjectNames[question.subject] || question.subject)),
+        nSub: normalize((question.year || "") + " " + (subjectNames[question.subject] || question.subject) + " " + typeLabel),
         nText: normalize(text)
       };
       searchState.index.push(entry);
@@ -15274,7 +15299,7 @@
       return;
     }
     pastSearchLoading = true;
-    updatePastSearchStatus("正在載入 7,168 題考古題索引…");
+    updatePastSearchStatus("正在載入 7,813 題考古題索引…");
     window.__loadPastSearch().then(function () {
       appendPastExamSearchIndex();
     }).catch(function (error) {
@@ -15351,8 +15376,10 @@
     return [
       subsection.title || "",
       Array.isArray(subsection.body) ? subsection.body.join(" ") : "",
+      Array.isArray(subsection.highlights) ? subsection.highlights.join(" ") : "",
       searchTextFromTable(subsection.table),
       searchTextFromFormula(subsection.formula),
+      subsection.formulaNote || "",
       searchTextFromDiagram(diagram)
     ].filter(Boolean).join(" ");
   }
@@ -15384,16 +15411,22 @@
         ].join(" ");
       }).join(" ") : ""
     ].join(" ") : "";
+    const linkedRatioFormula = section.ratioFormulaId
+      ? investmentRatioFormulas().find(function (entry) { return entry.id === section.ratioFormulaId; })
+      : null;
     return [
       Array.isArray(section.body) ? section.body.join(" ") : "",
+      Array.isArray(section.highlights) ? section.highlights.join(" ") : "",
       searchTextFromTable(section.table),
       Array.isArray(section.points) ? section.points.join(" ") : "",
       section.memory || "",
       searchTextFromFormula(section.formula),
+      section.formulaNote || "",
       formulaEntry && formulaEntry.note ? formulaEntry.note : "",
       ratioFormulas.map(function (entry) {
         return [entry.name, entry.formula, entry.note].filter(Boolean).join(" ");
       }).join(" "),
+      linkedRatioFormula ? [linkedRatioFormula.name, linkedRatioFormula.formula, linkedRatioFormula.note].filter(Boolean).join(" ") : "",
       sectionDiagrams.map(searchTextFromDiagram).join(" "),
       solutionText
     ].filter(Boolean).join(" ");
