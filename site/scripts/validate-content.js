@@ -106,7 +106,7 @@ const mermaidFiles = ["diagrams-mermaid.js", "diagrams-mermaid-static.js"];
 function loadContent() {
   const context = { window: {} };
   vm.createContext(context);
-  ["content-macro.js", "content-macro-2.js", "content-macro-3.js", "content-macro-special.js", "content-macro-evolution.js", "content-investment.js", "content-investment-formulas.js", "content-investment-technical.js", "content-investment-chapter-formulas.js", "content-macro-formula-derivations.js", "content-investment-formula-derivations.js", "content-formula-references.js", "content-accounting.js", "content-accounting-2.js", "content-law.js", "content-futures.js", "content-law-articles.js", "content-futures-law-articles.js", "content-chapter-supplements.js", "content-exam-gap-supplements.js", "content-law-deepdive.js", "content-law-deepdive-2.js", "content-law-quickread.js", "content-formula-tex.js", "content-statistics.js", "content-statistics-formulas.js", "content-statistics-links.js", "content-statistics-question-index.js", "content-macro-formulas.js", "content.js", "content-nobel.js", "content-macro-current.js", "content-exam-forecast.js", "content-exam-forecast-answers.js", "content-past-exam-stats.js", "content-past-exams-written.js", "content-written-layouts.js", "content-futures-written-layouts.js", "content-past-exams.js", "content-past-exam-search.js", "content-past-exams-explanations.js", "content-futures-explanations.js", "content-exam-solutions-115.js", "content-exam-solutions-114.js", "content-exam-solutions-113.js", "content-exam-solutions-112.js", "content-exam-solutions-111.js", "content-exam-solutions-110.js", "content-exam-solutions-109.js", "content-exam-solutions-108.js", "content-exam-solutions-107.js"].forEach(function (file) {
+  ["content-macro.js", "content-macro-2.js", "content-macro-3.js", "content-macro-special.js", "content-macro-evolution.js", "content-investment.js", "content-investment-formulas.js", "content-investment-technical.js", "content-investment-chapter-formulas.js", "content-macro-formula-derivations.js", "content-investment-formula-derivations.js", "content-statistics-formula-derivations.js", "content-formula-references.js", "content-accounting.js", "content-accounting-2.js", "content-law.js", "content-futures.js", "content-law-articles.js", "content-futures-law-articles.js", "content-chapter-supplements.js", "content-exam-gap-supplements.js", "content-law-deepdive.js", "content-law-deepdive-2.js", "content-law-quickread.js", "content-formula-tex.js", "content-statistics.js", "content-statistics-formulas.js", "content-statistics-links.js", "content-statistics-question-index.js", "content-macro-formulas.js", "content.js", "content-nobel.js", "content-macro-current.js", "content-exam-forecast.js", "content-exam-forecast-answers.js", "content-past-exam-stats.js", "content-past-exams-written.js", "content-written-layouts.js", "content-futures-written-layouts.js", "content-past-exams.js", "content-past-exam-search.js", "content-past-exams-explanations.js", "content-futures-explanations.js", "content-exam-solutions-115.js", "content-exam-solutions-114.js", "content-exam-solutions-113.js", "content-exam-solutions-112.js", "content-exam-solutions-111.js", "content-exam-solutions-110.js", "content-exam-solutions-109.js", "content-exam-solutions-108.js", "content-exam-solutions-107.js"].forEach(function (file) {
     const fullPath = path.join(siteDir, "assets", file);
     vm.runInContext(fs.readFileSync(fullPath, "utf8"), context, { filename: file });
   });
@@ -951,18 +951,25 @@ optionPriorities.forEach(function (topic) {
   });
 });
 
+const statisticsFormulaIds = new Set();
+(Array.isArray(loaded.statisticsFormulas) ? loaded.statisticsFormulas : []).forEach(function (formula) {
+  if (formula && formula.id) {
+    statisticsFormulaIds.add(formula.id);
+  }
+});
+
 const formulaDerivationKeys = Object.keys(formulaDerivations);
 let formulaDerivationStepCount = 0;
 let formulaDerivationTexCount = 0;
 let formulaDerivationCompiled = 0;
-check(formulaDerivationKeys.length === 69, "公式推導應有 69 筆（目前 " + formulaDerivationKeys.length + " 筆）");
+check(formulaDerivationKeys.length === 111, "公式推導應有 111 筆（目前 " + formulaDerivationKeys.length + " 筆）");
 formulaDerivationKeys.forEach(function (key) {
   const derivation = formulaDerivations[key];
   check(Boolean(derivation && typeof derivation === "object"), "公式推導格式錯誤：" + key);
   if (!derivation || typeof derivation !== "object") {
     return;
   }
-  check(macroFormulaIds.has(key) || investmentFormulaIds.has(key) || coreFormulaIds.has(key) || technicalFormulaIds.has(key) || ratioFormulaIds.has(key), "公式推導指向不存在的公式：" + key);
+  check(macroFormulaIds.has(key) || investmentFormulaIds.has(key) || statisticsFormulaIds.has(key) || coreFormulaIds.has(key) || technicalFormulaIds.has(key) || ratioFormulaIds.has(key), "公式推導指向不存在的公式：" + key);
   check(typeof derivation.title === "string" && derivation.title.trim().length > 0, "公式推導缺少 title：" + key);
   const steps = Array.isArray(derivation.steps) ? derivation.steps : [];
   check(steps.length >= 2, "公式推導至少要有 2 個步驟：" + key);
@@ -1018,16 +1025,18 @@ formulaDerivationKeys.forEach(function (key) {
     checkRenderedMath(derivation.note, "公式推導 " + key + " 的 note");
   }
 });
-check(formulaDerivationStepCount >= 120, "公式推導應至少包含 120 個步驟（目前 " + formulaDerivationStepCount + " 步）");
+check(formulaDerivationStepCount >= 390, "公式推導應至少包含 390 個步驟（目前 " + formulaDerivationStepCount + " 步）");
 check(!katex || formulaDerivationCompiled === formulaDerivationTexCount, "公式推導的 KaTeX 應全部可編譯（目前 " + formulaDerivationCompiled + "/" + formulaDerivationTexCount + "）");
 check(formulaDerivationKeys.filter(function (key) { return macroFormulaIds.has(key); }).length === 21, "總體經濟學公式推導應有 21 筆");
 check(formulaDerivationKeys.filter(function (key) { return investmentFormulaIds.has(key); }).length === 42, "投資學公式推導應有 42 筆");
+check(formulaDerivationKeys.filter(function (key) { return statisticsFormulaIds.has(key); }).length === 42, "統計學公式推導應有 42 筆");
 check(formulaDerivationKeys.filter(function (key) { return coreFormulaIds.has(key) && !macroFormulaIds.has(key) && !investmentFormulaIds.has(key); }).length === 6, "投資學核心公式應有 6 筆獨立推導");
 
 const referenceIds = new Set(Object.keys(formulaReferences));
 const knownFormulaIds = new Set([].concat(
   Array.from(macroFormulaIds),
   Array.from(investmentFormulaIds),
+  Array.from(statisticsFormulaIds),
   Array.from(coreFormulaIds),
   Array.from(technicalFormulaIds),
   Array.from(ratioFormulaIds),
@@ -2932,7 +2941,7 @@ console.log("KaTeX 編譯：" + formulaTexCompiled + "/" + formulaTexKeys.length
 console.log("投資學公式庫：" + formulaLibraryStats.entries + " 條（" + formulaLibraryStats.categories + " 類）；技術分析指標：" + technicalIndicatorStats.entries + " 條（" + technicalIndicatorStats.categories + " 類）");
 console.log("總體經濟學公式專區：" + macroFormulaEntryCount + " 條（" + macroFormulaChapters.length + " 章）");
 console.log("投資學公式專區：" + investmentFormulaEntryCount + " 條（" + investmentFormulaChapters.length + " 章）");
-console.log("公式推導：" + formulaDerivationKeys.length + " 筆（總體 21、投資 48；" + formulaDerivationStepCount + " 個步驟）");
+console.log("公式推導：" + formulaDerivationKeys.length + " 筆（總體 21、投資 48、統計 42；" + formulaDerivationStepCount + " 個步驟）");
 console.log("先備公式：" + referenceIds.size + " 條；推導引用：" + Object.keys(formulaDerivationReferences).length + " 筆；公式別名：" + Object.keys(formulaDerivationAliases).length + " 條");
 console.log("考古題：" + pastExamSessions.length + " 次、 " + pastExamQuestions.length + " 題（證券 107–115 年、期貨 105–115 年）");
 console.log("選擇題逐選項解析：" + pastExamExplanationIds.length + " 題");

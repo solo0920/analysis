@@ -2412,6 +2412,8 @@ async function checkStatisticsFormulaPage(send, events, args) {
         title: page ? page.textContent.includes("第 1–12 章統計公式") : false,
         quickFormulaActive: Boolean(document.querySelector(".subject-quick-nav-formula.is-active")),
         formulaHref: (document.querySelector(".subject-quick-nav-formula") || {}).getAttribute ? document.querySelector(".subject-quick-nav-formula").getAttribute("href") : "",
+        derivations: document.querySelectorAll("#statistics-formulas .formula-derivation-trigger").length,
+        sampleDerivation: Boolean(document.querySelector('[data-formula-derivation="stat-formula-ols-slope"]')),
         katex: document.querySelectorAll("#statistics-formulas .formula-library-table .katex").length,
         katexErrors: document.querySelectorAll(".katex-error").length,
         overflow: document.documentElement.scrollWidth - window.innerWidth
@@ -2426,9 +2428,14 @@ async function checkStatisticsFormulaPage(send, events, args) {
     if (!state.title) problems.push("section heading missing");
     if (!state.quickFormulaActive) problems.push("formula quick nav not active");
     if (state.formulaHref !== "#/statistics/formulas") problems.push("formula quick nav href " + state.formulaHref);
+    if (state.derivations !== 51) problems.push("derivation triggers " + state.derivations);
+    if (!state.sampleDerivation) problems.push("sample derivation trigger missing");
     if (state.katex < 88) problems.push("formula katex " + state.katex);
     if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
     if (state.overflow > 1) problems.push("overflow " + state.overflow);
+    await send("Page.navigate", { url: urlFor(args.base, "/#/chapter/statistics-09?section=1") });
+    const chapterDerivationReady = await waitFor(send, `Boolean(document.querySelector('[data-formula-derivation="stat-formula-ols-slope"]'))`);
+    if (!chapterDerivationReady) problems.push("chapter derivation link missing");
     if (problems.length) failed += 1;
     console.log((problems.length ? "FAIL" : "ok  ") + " statistics formulas " + viewport.width + "px" +
       (problems.length ? " — " + problems.join("; ") : ""));
@@ -3283,7 +3290,8 @@ async function checkQuestionScopeEditor(send, events, args) {
 async function checkFormulaDerivations(send, events, args) {
   const pages = [
     { hash: "/#/macro/formulas", label: "macro", triggers: 21, sample: "macro-01.gini", steps: 4, title: "吉尼係數" },
-    { hash: "/#/investment/chapter-formulas", label: "investment", triggers: 42, sample: "investment-05.correlation", steps: 4, title: "單因子模型" }
+    { hash: "/#/investment/chapter-formulas", label: "investment", triggers: 42, sample: "investment-05.correlation", steps: 4, title: "單因子模型" },
+    { hash: "/#/statistics/formulas", label: "statistics", triggers: 51, sample: "stat-formula-ols-slope", steps: 4, title: "OLS 斜率" }
   ];
   let failures = 0;
   for (const viewport of [
@@ -4316,7 +4324,7 @@ async function main() {
       failed += await checkHoverTooltipDelay(send, events, args);
     }
     if (args.only.some(function (name) {
-      return name === "macro-formulas" || name === "investment-chapter-formulas";
+      return name === "macro-formulas" || name === "investment-chapter-formulas" || name === "statistics-formulas";
     })) {
       failed += await checkFormulaDerivations(send, events, args);
     }

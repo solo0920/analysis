@@ -4824,7 +4824,8 @@
     };
     const libraries = [
       { subjectId: "macro", subjectLabel: "總體經濟學", library: macroFormulaLibrary() },
-      { subjectId: "investment", subjectLabel: "投資學", library: investmentChapterFormulaLibrary() }
+      { subjectId: "investment", subjectLabel: "投資學", library: investmentChapterFormulaLibrary() },
+      { subjectId: "statistics", subjectLabel: "統計學", library: statisticsChapterFormulaLibrary() }
     ];
     libraries.forEach(function (item) {
       chapterFormulaGroups(item.library).forEach(function (group) {
@@ -5000,7 +5001,11 @@
     if (!chapter || !section) {
       return [];
     }
-    const library = chapter.id.indexOf("macro-") === 0 ? macroFormulaLibrary() : investmentChapterFormulaLibrary();
+    const library = chapter.id.indexOf("macro-") === 0
+      ? macroFormulaLibrary()
+      : chapter.id.indexOf("statistics-") === 0
+        ? statisticsChapterFormulaLibrary()
+        : investmentChapterFormulaLibrary();
     const group = (library.chapters || []).find(function (candidate) {
       return candidate && candidate.id === chapter.id;
     });
@@ -5296,7 +5301,7 @@
       },
       sectionEyebrow: "依章節排序",
       sectionTitle: "第 1–12 章統計公式",
-      sectionNote: "公式以 KaTeX 排版；同一公式若在不同章節重複出現，只保留第一次出現的章節。統計學目前沒有公式推導資料，點擊章節連結可回到完整說明。",
+      sectionNote: "公式以 KaTeX 排版；標有「推導」的公式可點選查看推導步驟。同一公式若在不同章節重複出現，只保留第一次出現的章節。",
       actions: '<a class="btn" href="#/subject/statistics">← 回統計學</a>',
       tocHref: "#/statistics/formulas"
     });
