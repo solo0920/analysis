@@ -3315,6 +3315,15 @@ async function checkFormulaDerivations(send, events, args) {
         hints: document.querySelectorAll(".formula-derivation-hint").length,
         sample: Boolean(document.querySelector('[data-formula-derivation="${page.sample}"]')),
         katexErrors: document.querySelectorAll(".katex-error").length,
+        fractionScale: (() => {
+          const fraction = document.querySelector(".formula-library-table .mfrac");
+          const katex = fraction ? fraction.closest(".katex") : null;
+          const part = fraction ? fraction.querySelector(".mord") : null;
+          if (!katex || !part) return null;
+          const base = parseFloat(getComputedStyle(katex).fontSize);
+          const size = parseFloat(getComputedStyle(part).fontSize);
+          return base > 0 ? size / base : null;
+        })(),
         overflow: document.documentElement.scrollWidth - window.innerWidth
       })`);
       const problems = [];
@@ -3322,6 +3331,7 @@ async function checkFormulaDerivations(send, events, args) {
       if (pageState.hints !== page.triggers) problems.push("hints " + pageState.hints + " != " + page.triggers);
       if (!pageState.sample) problems.push("sample trigger missing");
       if (pageState.katexErrors) problems.push("katex errors " + pageState.katexErrors);
+      if (pageState.fractionScale != null && pageState.fractionScale < 0.9) problems.push("fraction scale " + pageState.fractionScale.toFixed(2));
       if (pageState.overflow > 1) problems.push("overflow " + pageState.overflow);
 
       const opened = await evaluate(send, `(() => {
@@ -3556,6 +3566,15 @@ async function checkFormulaDerivationReferences(send, events, args) {
       tvm: Boolean(document.querySelector('[data-formula-derivation="tvm.pv"]')),
       bond: Boolean(document.querySelector('[data-formula-derivation="bond.price"]')),
       option: Boolean(document.querySelector('[data-formula-derivation="option.put-call-parity"]')),
+      optionFractionScale: (() => {
+        const fraction = document.querySelector(".option-formulas .mfrac");
+        const katex = fraction ? fraction.closest(".katex") : null;
+        const part = fraction ? fraction.querySelector(".mord") : null;
+        if (!katex || !part) return null;
+        const base = parseFloat(getComputedStyle(katex).fontSize);
+        const size = parseFloat(getComputedStyle(part).fontSize);
+        return base > 0 ? size / base : null;
+      })(),
       katexErrors: document.querySelectorAll(".katex-error").length,
       overflow: document.documentElement.scrollWidth - window.innerWidth
     })`);
@@ -3566,6 +3585,7 @@ async function checkFormulaDerivationReferences(send, events, args) {
     if (!coreState.tvm) chapterProblems.push("tvm.pv trigger missing");
     if (!coreState.bond) chapterProblems.push("bond.price trigger missing");
     if (!coreState.option) chapterProblems.push("option put-call parity trigger missing");
+    if (coreState.optionFractionScale != null && coreState.optionFractionScale < 0.9) chapterProblems.push("option fraction scale " + coreState.optionFractionScale.toFixed(2));
     if (coreState.katexErrors) chapterProblems.push("core katex errors " + coreState.katexErrors);
     if (coreState.overflow > 1) chapterProblems.push("core overflow " + coreState.overflow);
 

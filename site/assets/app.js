@@ -502,6 +502,19 @@
     return '<span class="katex-fallback">' + escapeHtml(source) + "</span>";
   }
 
+  /* 公式表格以行內排版呈現，但分式需維持與其他字母相同字級：
+     加上 \displaystyle，並把 \frac／\tfrac 改為 \dfrac，連 cases 內的分式也不會縮小。 */
+  function formulaTableTex(tex) {
+    let source = String(tex == null ? "" : tex).trim();
+    if (!source) {
+      return "";
+    }
+    source = source
+      .replace(/\\frac(?![A-Za-z])/g, "\\dfrac")
+      .replace(/\\tfrac(?![A-Za-z])/g, "\\dfrac");
+    return /^\\displaystyle\b/.test(source) ? source : "\\displaystyle " + source;
+  }
+
   /* 將公式轉成 Image 1 的教材式排版：每個公式各自一個 \boxed，垂直堆疊。
      已含 \boxed 的資料維持原樣；gathered／aligned 會逐行拆開，
      aligned 的續行（& 開頭）先併回上一行，避免出現只有運算子的盒子。 */
@@ -4423,7 +4436,7 @@
 
   function ratioFormulaMarkup(entry) {
     if (entry && entry.latex) {
-      const math = '<span class="ratio-math">' + renderKatex(entry.latex, false) + "</span>";
+      const math = '<span class="ratio-math">' + renderKatex(formulaTableTex(entry.latex), false) + "</span>";
       return formulaTriggerMarkup(math, { id: entry.id, name: entry.name, latex: entry.latex });
     }
     return escapeHtml(entry ? entry.formula : "");
@@ -4534,7 +4547,7 @@
     return [
       '<div class="option-formulas">',
       formulas.map(function (formula) {
-        const math = '<span class="ratio-math">' + renderKatex(formula.latex, false) + "</span>";
+        const math = '<span class="ratio-math">' + renderKatex(formulaTableTex(formula.latex), false) + "</span>";
         return [
           '<div class="option-formula">',
           '<span class="option-formula-label">' + escapeHtml(formula.label) + "</span>",
@@ -5180,7 +5193,7 @@
   }
 
   function renderChapterFormulaMath(entry) {
-    const math = '<span class="ratio-math">' + renderKatex(entry.latex, false) + "</span>";
+    const math = '<span class="ratio-math">' + renderKatex(formulaTableTex(entry.latex), false) + "</span>";
     return formulaTriggerMarkup(math, { id: entry.id, name: entry.name, latex: entry.latex });
   }
 
