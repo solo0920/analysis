@@ -3,6 +3,9 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 
+echo "== Build statistics question index =="
+node site/scripts/build-statistics-question-index.js
+
 echo "== Build core bundle =="
 node site/scripts/build-core-bundle.js
 

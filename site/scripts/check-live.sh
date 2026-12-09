@@ -30,6 +30,8 @@ check_status "/" 200 "home"
 check_status "/robots.txt" 200 "robots.txt"
 check_status "/sitemap.xml" 200 "sitemap.xml"
 check_status "/chapters/" 200 "chapters index"
+check_status "/subjects/statistics/" 200 "statistics subject"
+check_status "/chapters/statistics-02/" 200 "statistics chapter"
 check_status "/assets/content-core-bundle.js" 200 "core bundle"
 check_status "/this-path-does-not-exist-$(date +%s)" 404 "404 page"
 

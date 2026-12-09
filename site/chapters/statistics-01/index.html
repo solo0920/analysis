@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-site-style="apple">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 1 章 統計學概論與資料類型｜統計學｜分析師備考站</title>
+  <meta name="description" content="統計學 第 1 章 統計學概論與資料類型：先分清楚母體與樣本、參數與統計量，並認識金融資料的尺度、時間結構與常見抽樣偏誤。 含名詞、考試重點、公式與考古題。">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="author" content="分析師備考站">
+  <meta name="theme-color" content="#f5f5f7">
+  <link rel="canonical" href="https://analysis.ragdemo.win/chapters/statistics-01/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="分析師備考站">
+  <meta property="og:title" content="第 1 章 統計學概論與資料類型｜統計學｜分析師備考站">
+  <meta property="og:description" content="統計學 第 1 章 統計學概論與資料類型：先分清楚母體與樣本、參數與統計量，並認識金融資料的尺度、時間結構與常見抽樣偏誤。 含名詞、考試重點、公式與考古題。">
+  <meta property="og:url" content="https://analysis.ragdemo.win/chapters/statistics-01/">
+  <meta property="og:image" content="https://analysis.ragdemo.win/assets/og-cover.jpg">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="分析師備考站：證券投資分析人員考試備考">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="第 1 章 統計學概論與資料類型｜統計學｜分析師備考站">
+  <meta name="twitter:description" content="統計學 第 1 章 統計學概論與資料類型：先分清楚母體與樣本、參數與統計量，並認識金融資料的尺度、時間結構與常見抽樣偏誤。 含名詞、考試重點、公式與考古題。">
+  <meta name="twitter:image" content="https://analysis.ragdemo.win/assets/og-cover.jpg">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("analyst-theme");
+        var siteStyle = localStorage.getItem("analyst-site-style") || localStorage.getItem("analyst-pele-style");
+        var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+        document.documentElement.dataset.siteStyle = siteStyle || "apple";
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.siteStyle = "apple";
+      }
+    })();
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://analysis.ragdemo.win/chapters/statistics-01/#webpage",
+      "url": "https://analysis.ragdemo.win/chapters/statistics-01/",
+      "name": "第 1 章 統計學概論與資料類型｜統計學｜分析師備考站",
+      "description": "統計學 第 1 章 統計學概論與資料類型：先分清楚母體與樣本、參數與統計量，並認識金融資料的尺度、時間結構與常見抽樣偏誤。 含名詞、考試重點、公式與考古題。",
+      "inLanguage": "zh-Hant-TW"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://analysis.ragdemo.win/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "統計學",
+          "item": "https://analysis.ragdemo.win/subjects/statistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "第 1 章 統計學概論與資料類型",
+          "item": "https://analysis.ragdemo.win/chapters/statistics-01/"
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://analysis.ragdemo.win/chapters/statistics-01/#resource",
+      "name": "第 1 章 統計學概論與資料類型",
+      "description": "統計學 第 1 章 統計學概論與資料類型：先分清楚母體與樣本、參數與統計量，並認識金融資料的尺度、時間結構與常見抽樣偏誤。 含名詞、考試重點、公式與考古題。",
+      "url": "https://analysis.ragdemo.win/chapters/statistics-01/",
+      "inLanguage": "zh-Hant-TW",
+      "isAccessibleForFree": true,
+      "learningResourceType": "章節備考筆記",
+      "educationalLevel": "證券投資分析人員考試",
+      "provider": {
+        "@type": "EducationalOrganization",
+        "name": "分析師備考站",
+        "url": "https://analysis.ragdemo.win/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://analysis.ragdemo.win/chapters/statistics-01/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "這章主要內容是什麼？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先分清楚母體與樣本、參數與統計量，並認識金融資料的尺度、時間結構與常見抽樣偏誤。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "這章有考古題嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "統計學本身沒有官方考古題；互動版會把已人工確認的投資學、總體經濟、風險管理與衍生性商品考古題連到本章統計概念。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "公式與名詞要到哪裡看？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "本頁先列名詞與考試重點；完整公式、圖表與逐選項解析請進入互動版章節頁。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="landing-header">
+  <div class="landing-header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark" aria-hidden="true">析</span>
+      <span class="brand-text"><strong>分析師備考站</strong><small>證券投資分析人員備考</small></span>
+    </a>
+<nav class="landing-nav" aria-label="主要導覽">  <a href="../../index.html">首頁</a>  <a href="../../subjects/statistics/">統計學</a>  <a href="../../subjects/macro/">總體經濟學</a>  <a href="../../subjects/investment/">投資學</a>  <a href="../../subjects/accounting/">會計學</a>  <a href="../../subjects/law/">證券法規</a>  <a href="../../subjects/futures-law/">期貨法規</a>  <a href="../../subjects/futures-risk/">風險管理</a>  <a href="../../subjects/futures-derivatives/">期貨選擇權</a>  <a href="../../chapters/">章節索引</a>  <a href="../../past-exams/">考古題</a>  <a href="../../index.html#/question-groups">題組解析</a></nav>
+  </div>
+</header>
+<main class="page landing-page">
+<nav class="subject-quick-nav" aria-label="快速切換章節">  <div class="subject-quick-nav-list">    <a class="subject-quick-nav-home" href="../../index.html#/subject/statistics">統計學首頁</a><a class="subject-quick-nav-num is-active" href="../../index.html#/chapter/statistics-01" data-tooltip="第 1 章 統計學概論與資料類型" aria-label="第 1 章 統計學概論與資料類型" aria-current="page">01</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-02" data-tooltip="第 2 章 敘述統計與報酬率" aria-label="第 2 章 敘述統計與報酬率">02</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-03" data-tooltip="第 3 章 機率與期望值" aria-label="第 3 章 機率與期望值">03</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-04" data-tooltip="第 4 章 常見機率分配與常態分配" aria-label="第 4 章 常見機率分配與常態分配">04</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-05" data-tooltip="第 5 章 抽樣、中央極限定理與標準誤" aria-label="第 5 章 抽樣、中央極限定理與標準誤">05</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-06" data-tooltip="第 6 章 估計與信賴區間" aria-label="第 6 章 估計與信賴區間">06</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-07" data-tooltip="第 7 章 假設檢定與母體比較" aria-label="第 7 章 假設檢定與母體比較">07</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-08" data-tooltip="第 8 章 共變異數與相關係數" aria-label="第 8 章 共變異數與相關係數">08</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-09" data-tooltip="第 9 章 簡單線性迴歸與 CAPM" aria-label="第 9 章 簡單線性迴歸與 CAPM">09</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-10" data-tooltip="第 10 章 多元迴歸與模型診斷" aria-label="第 10 章 多元迴歸與模型診斷">10</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-11" data-tooltip="第 11 章 時間序列基礎" aria-label="第 11 章 時間序列基礎">11</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-12" data-tooltip="第 12 章 風險衡量、績效評估與模擬" aria-label="第 12 章 風險衡量、績效評估與模擬">12</a>  </div></nav><section class="landing-hero">  <h1>統計學概論與資料類型</h1>  <p class="lede">先分清楚母體與樣本、參數與統計量，並認識金融資料的尺度、時間結構與常見抽樣偏誤。</p>  <div class="landing-stats">    <div><strong>1</strong><span>節</span></div>    <div><strong>13</strong><span>名詞</span></div>    <div><strong>0</strong><span>公式</span></div>    <div><strong>共同基礎</strong><span>科目定位</span></div>  </div>  <div class="landing-actions">    <a class="btn btn-primary" href="../../index.html#/chapter/statistics-01">進入互動版章節 →</a>    <a class="btn" href="../../subjects/statistics/">回科目總覽</a>  </div></section><section class="landing-section">  <h2>本章導讀</h2>  <div class="landing-chapter-list"><article class="landing-chapter">  <div class="landing-chapter-head"><span>第 1 節</span><h3>統計學、資料與抽樣</h3></div>  <p>統計學處理的是「用樣本認識母體」的問題。母體（population）是我們真正關心的全體，例如臺灣所有上市櫃公司、某市場所有交易日的報酬；樣本（sample）則是實際觀察到的部分。母體的特徵稱為參數（parameter），通常以 、 σ 、 p 表示；由樣本算出的特徵稱為統計量（statistic），例如 x 、 s 、 p 。推論統計的核心，就是用統計量估…</p>  <div class="landing-chapter-meta"><span>13 個名詞</span><a href="../../index.html#/chapter/statistics-01?section=1">閱讀本節 →</a></div></article></div></section><section class="landing-section">  <h2>名詞速查</h2>  <div class="landing-term-grid"><div class="landing-term"><strong>母體（Population）</strong><p>研究對象的全體；例如所有上市櫃公司或所有可能的市場狀態。</p></div><div class="landing-term"><strong>樣本（Sample）</strong><p>從母體中實際觀察到的一部分；統計推論以樣本資訊回推母體。</p></div><div class="landing-term"><strong>參數（Parameter）</strong><p>母體的未知特徵，例如母體平均數 <span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span></span></span></span></span>、母體標準差 <span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span>、母體比例 <span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span>。</p></div><div class="landing-term"><strong>統計量（Statistic）</strong><p>由樣本計算出的數值，例如樣本平均數 <span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">\bar{x}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5678em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span></span>、樣本標準差 <span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span>、樣本比例 <span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>p</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{p}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">p</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span></span></span></span></span>。</p></div><div class="landing-term"><strong>名目尺度（Nominal Scale）</strong><p>只分類、不排序；例如產業別、基金類型、信用評等代碼。</p></div><div class="landing-term"><strong>順序尺度（Ordinal Scale）</strong><p>可排序，但差距不一定相等；例如信用評等 AAA、AA、A。</p></div><div class="landing-term"><strong>區間尺度（Interval Scale）</strong><p>差距有意義，但沒有絕對零點；例如溫度、部分標準化指數。</p></div><div class="landing-term"><strong>比率尺度（Ratio Scale）</strong><p>有絕對零點，可做倍數比較；例如報酬率、價格、市值。</p></div><div class="landing-term"><strong>橫斷面資料（Cross-sectional Data）</strong><p>同一時點、多個個體的資料；例如某年所有公司的本益比。</p></div><div class="landing-term"><strong>時間序列資料（Time-series Data）</strong><p>同一對象、多個時點的資料；例如每日股價或每月 CPI。</p></div><div class="landing-term"><strong>縱橫資料（Panel Data）</strong><p>同時有個體與時間兩個維度的資料；例如多年多家公司的財務資料。</p></div><div class="landing-term"><strong>抽樣偏誤（Sampling Bias）</strong><p>抽樣機制使樣本無法代表母體，例如只訪問住宅電話或只研究存活公司。</p></div><div class="landing-term"><strong>倖存者偏誤（Survivorship Bias）</strong><p>只觀察存活下來的個體，忽略已退出或失敗者，常見於基金與公司研究。</p></div></div></section><section class="landing-section">  <h2>考試重點</h2>  <ul class="landing-list"><li>母體參數是固定但未知的常數；統計量會隨抽樣而變，具有抽樣分配。</li><li>名目、順序、區間、比率尺度的計算能力不同；不是所有數字都可以加減乘除。</li><li>時間序列與橫斷面資料的變異來源不同，不能直接用同一種獨立性假設。</li><li>樣本大不等於沒有偏誤；抽樣機制與覆蓋率決定代表性。</li><li>看到「平均」時，先確認是母體平均、樣本平均，還是加權平均。</li></ul></section><section class="landing-section">  <h2>統計知識連結</h2>  <p class="landing-note">統計學是共同基礎科目，沒有官方考古題。互動版章節頁會列出本章統計概念，以及已人工確認的相關投資學、總體經濟、風險管理與衍生性商品題目；題目只引用，不複製或改寫原有題庫。</p>  <div class="landing-actions"><a class="btn btn-primary" href="../../index.html#/chapter/statistics-01">看本章知識連結 →</a><a class="btn" href="../../subjects/statistics/">回統計學</a></div></section><section class="landing-section">  <h2>常見問題</h2>  <div class="home-faq"><details>  <summary>這章主要內容是什麼？</summary>  <p>先分清楚母體與樣本、參數與統計量，並認識金融資料的尺度、時間結構與常見抽樣偏誤。</p></details><details>  <summary>這章有考古題嗎？</summary>  <p>統計學本身沒有官方考古題；互動版會把已人工確認的投資學、總體經濟、風險管理與衍生性商品考古題連到本章統計概念。</p></details><details>  <summary>公式與名詞要到哪裡看？</summary>  <p>本頁先列名詞與考試重點；完整公式、圖表與逐選項解析請進入互動版章節頁。</p></details>  </div></section><nav class="landing-pager" aria-label="章節導覽"><span></span><a href="../statistics-02/">下一章：敘述統計與報酬率 →</a></nav>
+</main>
+<footer class="landing-footer">  <div class="landing-footer-inner">    <p><strong>分析師備考站</strong> — 證券投資分析人員與期貨交易分析人員考試的靜態備考筆記與題庫；內容以臺灣官方與繁體中文公開資料整理。</p>    <nav class="landing-footer-links" aria-label="頁尾導覽">      <a href="../../index.html">首頁</a>      <a href="../../subjects/statistics/">統計學</a>      <a href="../../subjects/macro/">總體經濟學</a>      <a href="../../subjects/investment/">投資學</a>      <a href="../../subjects/accounting/">會計學</a>      <a href="../../subjects/law/">證券法規</a>      <a href="../../subjects/futures-law/">期貨法規</a>      <a href="../../subjects/futures-risk/">風險管理</a>      <a href="../../subjects/futures-derivatives/">期貨選擇權</a>      <a href="../../chapters/">章節索引</a>      <a href="../../past-exams/">考古題</a>      <a href="../../index.html#/question-groups">題組解析</a>      <a href="../../index.html#/sources">資料來源</a>      <a href="../../index.html#/lab/mermaid">Mermaid 圖表</a>    </nav>    <p class="landing-footer-copy">© 2026 分析師備考站 · 靜態網站，無追蹤、無廣告。內容僅供考試複習，不代表官方認證。</p>  </div></footer>
+<script src="../../assets/quick-nav-tooltip.js"></script>
+</body>
+</html>

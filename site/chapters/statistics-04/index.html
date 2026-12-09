@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-site-style="apple">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 4 章 常見機率分配與常態分配｜統計學｜分析師備考站</title>
+  <meta name="description" content="統計學 第 4 章 常見機率分配與常態分配：理解常態、二項、Poisson、均勻、t、卡方與 F 分配的適用時機，並用 Z 值把機率轉成標準化距離。 含名詞、考試重點、公式與考古題。">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="author" content="分析師備考站">
+  <meta name="theme-color" content="#f5f5f7">
+  <link rel="canonical" href="https://analysis.ragdemo.win/chapters/statistics-04/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="分析師備考站">
+  <meta property="og:title" content="第 4 章 常見機率分配與常態分配｜統計學｜分析師備考站">
+  <meta property="og:description" content="統計學 第 4 章 常見機率分配與常態分配：理解常態、二項、Poisson、均勻、t、卡方與 F 分配的適用時機，並用 Z 值把機率轉成標準化距離。 含名詞、考試重點、公式與考古題。">
+  <meta property="og:url" content="https://analysis.ragdemo.win/chapters/statistics-04/">
+  <meta property="og:image" content="https://analysis.ragdemo.win/assets/og-cover.jpg">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="分析師備考站：證券投資分析人員考試備考">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="第 4 章 常見機率分配與常態分配｜統計學｜分析師備考站">
+  <meta name="twitter:description" content="統計學 第 4 章 常見機率分配與常態分配：理解常態、二項、Poisson、均勻、t、卡方與 F 分配的適用時機，並用 Z 值把機率轉成標準化距離。 含名詞、考試重點、公式與考古題。">
+  <meta name="twitter:image" content="https://analysis.ragdemo.win/assets/og-cover.jpg">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("analyst-theme");
+        var siteStyle = localStorage.getItem("analyst-site-style") || localStorage.getItem("analyst-pele-style");
+        var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+        document.documentElement.dataset.siteStyle = siteStyle || "apple";
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.siteStyle = "apple";
+      }
+    })();
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://analysis.ragdemo.win/chapters/statistics-04/#webpage",
+      "url": "https://analysis.ragdemo.win/chapters/statistics-04/",
+      "name": "第 4 章 常見機率分配與常態分配｜統計學｜分析師備考站",
+      "description": "統計學 第 4 章 常見機率分配與常態分配：理解常態、二項、Poisson、均勻、t、卡方與 F 分配的適用時機，並用 Z 值把機率轉成標準化距離。 含名詞、考試重點、公式與考古題。",
+      "inLanguage": "zh-Hant-TW"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://analysis.ragdemo.win/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "統計學",
+          "item": "https://analysis.ragdemo.win/subjects/statistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "第 4 章 常見機率分配與常態分配",
+          "item": "https://analysis.ragdemo.win/chapters/statistics-04/"
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://analysis.ragdemo.win/chapters/statistics-04/#resource",
+      "name": "第 4 章 常見機率分配與常態分配",
+      "description": "統計學 第 4 章 常見機率分配與常態分配：理解常態、二項、Poisson、均勻、t、卡方與 F 分配的適用時機，並用 Z 值把機率轉成標準化距離。 含名詞、考試重點、公式與考古題。",
+      "url": "https://analysis.ragdemo.win/chapters/statistics-04/",
+      "inLanguage": "zh-Hant-TW",
+      "isAccessibleForFree": true,
+      "learningResourceType": "章節備考筆記",
+      "educationalLevel": "證券投資分析人員考試",
+      "provider": {
+        "@type": "EducationalOrganization",
+        "name": "分析師備考站",
+        "url": "https://analysis.ragdemo.win/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://analysis.ragdemo.win/chapters/statistics-04/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "這章主要內容是什麼？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "理解常態、二項、Poisson、均勻、t、卡方與 F 分配的適用時機，並用 Z 值把機率轉成標準化距離。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "這章有考古題嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "統計學本身沒有官方考古題；互動版會把已人工確認的投資學、總體經濟、風險管理與衍生性商品考古題連到本章統計概念。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "公式與名詞要到哪裡看？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "本頁先列名詞與考試重點；完整公式、圖表與逐選項解析請進入互動版章節頁。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="landing-header">
+  <div class="landing-header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark" aria-hidden="true">析</span>
+      <span class="brand-text"><strong>分析師備考站</strong><small>證券投資分析人員備考</small></span>
+    </a>
+<nav class="landing-nav" aria-label="主要導覽">  <a href="../../index.html">首頁</a>  <a href="../../subjects/statistics/">統計學</a>  <a href="../../subjects/macro/">總體經濟學</a>  <a href="../../subjects/investment/">投資學</a>  <a href="../../subjects/accounting/">會計學</a>  <a href="../../subjects/law/">證券法規</a>  <a href="../../subjects/futures-law/">期貨法規</a>  <a href="../../subjects/futures-risk/">風險管理</a>  <a href="../../subjects/futures-derivatives/">期貨選擇權</a>  <a href="../../chapters/">章節索引</a>  <a href="../../past-exams/">考古題</a>  <a href="../../index.html#/question-groups">題組解析</a></nav>
+  </div>
+</header>
+<main class="page landing-page">
+<nav class="subject-quick-nav" aria-label="快速切換章節">  <div class="subject-quick-nav-list">    <a class="subject-quick-nav-home" href="../../index.html#/subject/statistics">統計學首頁</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-01" data-tooltip="第 1 章 統計學概論與資料類型" aria-label="第 1 章 統計學概論與資料類型">01</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-02" data-tooltip="第 2 章 敘述統計與報酬率" aria-label="第 2 章 敘述統計與報酬率">02</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-03" data-tooltip="第 3 章 機率與期望值" aria-label="第 3 章 機率與期望值">03</a><a class="subject-quick-nav-num is-active" href="../../index.html#/chapter/statistics-04" data-tooltip="第 4 章 常見機率分配與常態分配" aria-label="第 4 章 常見機率分配與常態分配" aria-current="page">04</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-05" data-tooltip="第 5 章 抽樣、中央極限定理與標準誤" aria-label="第 5 章 抽樣、中央極限定理與標準誤">05</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-06" data-tooltip="第 6 章 估計與信賴區間" aria-label="第 6 章 估計與信賴區間">06</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-07" data-tooltip="第 7 章 假設檢定與母體比較" aria-label="第 7 章 假設檢定與母體比較">07</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-08" data-tooltip="第 8 章 共變異數與相關係數" aria-label="第 8 章 共變異數與相關係數">08</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-09" data-tooltip="第 9 章 簡單線性迴歸與 CAPM" aria-label="第 9 章 簡單線性迴歸與 CAPM">09</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-10" data-tooltip="第 10 章 多元迴歸與模型診斷" aria-label="第 10 章 多元迴歸與模型診斷">10</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-11" data-tooltip="第 11 章 時間序列基礎" aria-label="第 11 章 時間序列基礎">11</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-12" data-tooltip="第 12 章 風險衡量、績效評估與模擬" aria-label="第 12 章 風險衡量、績效評估與模擬">12</a>  </div></nav><section class="landing-hero">  <h1>常見機率分配與常態分配</h1>  <p class="lede">理解常態、二項、Poisson、均勻、t、卡方與 F 分配的適用時機，並用 Z 值把機率轉成標準化距離。</p>  <div class="landing-stats">    <div><strong>1</strong><span>節</span></div>    <div><strong>13</strong><span>名詞</span></div>    <div><strong>1</strong><span>公式</span></div>    <div><strong>共同基礎</strong><span>科目定位</span></div>  </div>  <div class="landing-actions">    <a class="btn btn-primary" href="../../index.html#/chapter/statistics-04">進入互動版章節 →</a>    <a class="btn" href="../../subjects/statistics/">回科目總覽</a>  </div></section><section class="landing-section">  <h2>本章導讀</h2>  <div class="landing-chapter-list"><article class="landing-chapter">  <div class="landing-chapter-head"><span>第 1 節</span><h3>常態分配、Z 值與常見分配</h3></div>  <p>常態分配是連續型分配，呈鐘形、對稱，完全由平均數 與標準差 σ 決定。若 X N(,σ²) ，標準化後 Z=(X-)/(σ) N(0,1) 。Z 值代表觀察值距離平均數幾個標準差；常態分配下約 68% 的機率落在 ±σ 、95% 落在 ±2σ 、99.7% 落在 ±3σ ，這就是 68-95-99.7 法則。</p>  <div class="landing-chapter-meta"><span>13 個名詞</span><a href="../../index.html#/chapter/statistics-04?section=1">閱讀本節 →</a></div></article></div></section><section class="landing-section">  <h2>名詞速查</h2>  <div class="landing-term-grid"><div class="landing-term"><strong>常態分配（Normal Distribution）</strong><p>鐘形、對稱的連續分配；<span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∼</mo><mi>N</mi><mo stretchy="false">(</mo><mi>μ</mi><mo separator="true">,</mo><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">X\sim N(\mu,\sigma^2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord mathnormal">μ</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span>。</p></div><div class="landing-term"><strong>標準常態分配（Standard Normal）</strong><p>平均數 0、標準差 1 的常態分配；<span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>∼</mo><mi>N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Z\sim N(0,1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span>。</p></div><div class="landing-term"><strong>Z 分數（Z-score）</strong><p><span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mfrac><mrow><mi>X</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></mrow><annotation encoding="application/x-tex">Z=\frac{X-\mu}{\sigma}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2694em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9244em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">σ</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.4461em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0785em;">X</span><span class="mbin mtight">−</span><span class="mord mathnormal mtight">μ</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>，表示距離平均數幾個標準差。</p></div><div class="landing-term"><strong>68-95-99.7 法則</strong><p>常態分配下約 68%、95%、99.7% 的觀察值落在 1、2、3 個標準差內。</p></div><div class="landing-term"><strong>伯努利分配（Bernoulli）</strong><p>一次試驗只有成功／失敗兩種結果。</p></div><div class="landing-term"><strong>二項分配（Binomial）</strong><p>固定 <span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span> 次獨立伯努利試驗的成功次數分配。</p></div><div class="landing-term"><strong>Poisson 分配</strong><p>單位時間或面積內事件發生次數的分配；常用於違約或事故次數。</p></div><div class="landing-term"><strong>均勻分配（Uniform）</strong><p>區間內每個數值等機率的連續分配。</p></div><div class="landing-term"><strong>t 分配（Student's t）</strong><p>母體標準差未知、小樣本平均數推論用；尾部比常態厚。</p></div><div class="landing-term"><strong>卡方分配（Chi-square）</strong><p>由標準常態平方和構成，只用於非負值；常用於變異數與類別檢定。</p></div><div class="landing-term"><strong>F 分配</strong><p>兩個卡方變數除以自由度後的比值；只用於非負值，常用於變異數比較與 ANOVA。</p></div><div class="landing-term"><strong>厚尾（Fat Tails）</strong><p>極端值發生機率高於常態分配的現象；金融報酬常見。</p></div><div class="landing-term"><strong>波動度叢聚（Volatility Clustering）</strong><p>大波動後容易接大波動、小波動後容易接小波動的現象。</p></div></div></section><section class="landing-section">  <h2>考試重點</h2>  <ul class="landing-list"><li>常態分配完全由 <span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span></span></span></span></span> 與 <span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span> 決定；標準化後可用 Z 表查機率。</li><li>VaR 的 Z 值方向取決於損失定義；先確定左尾或右尾，再代入公式。</li><li>t 分配自由度越大越接近常態；卡方與 F 分配都只有非負值。</li><li>二項分配要求固定試驗次數與獨立性；Poisson 分配常用於事件次數。</li><li>常態假設不等於金融報酬真的常態；厚尾會使極端損失被低估。</li></ul></section><section class="landing-section">  <h2>本章公式</h2>  <ul class="landing-formula-list"><li><span class="landing-formula-text"><span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mfrac><mrow><mi>X</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></mrow><annotation encoding="application/x-tex">Z=\frac{X-\mu}{\sigma}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2694em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9244em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">σ</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.4461em;"><span class="pstrut" style="height:3em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0785em;">X</span><span class="mbin mtight">−</span><span class="mord mathnormal mtight">μ</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></span></li></ul>  <p class="landing-note">公式在互動版以 KaTeX 排版；實際計算請確認變數定義、單位與適用條件。</p></section><section class="landing-section">  <h2>統計知識連結</h2>  <p class="landing-note">統計學是共同基礎科目，沒有官方考古題。互動版章節頁會列出本章統計概念，以及已人工確認的相關投資學、總體經濟、風險管理與衍生性商品題目；題目只引用，不複製或改寫原有題庫。</p>  <div class="landing-actions"><a class="btn btn-primary" href="../../index.html#/chapter/statistics-04">看本章知識連結 →</a><a class="btn" href="../../subjects/statistics/">回統計學</a></div></section><section class="landing-section">  <h2>常見問題</h2>  <div class="home-faq"><details>  <summary>這章主要內容是什麼？</summary>  <p>理解常態、二項、Poisson、均勻、t、卡方與 F 分配的適用時機，並用 Z 值把機率轉成標準化距離。</p></details><details>  <summary>這章有考古題嗎？</summary>  <p>統計學本身沒有官方考古題；互動版會把已人工確認的投資學、總體經濟、風險管理與衍生性商品考古題連到本章統計概念。</p></details><details>  <summary>公式與名詞要到哪裡看？</summary>  <p>本頁先列名詞與考試重點；完整公式、圖表與逐選項解析請進入互動版章節頁。</p></details>  </div></section><nav class="landing-pager" aria-label="章節導覽"><a href="../statistics-03/">← 上一章：機率與期望值</a><a href="../statistics-05/">下一章：抽樣、中央極限定理與標準誤 →</a></nav>
+</main>
+<footer class="landing-footer">  <div class="landing-footer-inner">    <p><strong>分析師備考站</strong> — 證券投資分析人員與期貨交易分析人員考試的靜態備考筆記與題庫；內容以臺灣官方與繁體中文公開資料整理。</p>    <nav class="landing-footer-links" aria-label="頁尾導覽">      <a href="../../index.html">首頁</a>      <a href="../../subjects/statistics/">統計學</a>      <a href="../../subjects/macro/">總體經濟學</a>      <a href="../../subjects/investment/">投資學</a>      <a href="../../subjects/accounting/">會計學</a>      <a href="../../subjects/law/">證券法規</a>      <a href="../../subjects/futures-law/">期貨法規</a>      <a href="../../subjects/futures-risk/">風險管理</a>      <a href="../../subjects/futures-derivatives/">期貨選擇權</a>      <a href="../../chapters/">章節索引</a>      <a href="../../past-exams/">考古題</a>      <a href="../../index.html#/question-groups">題組解析</a>      <a href="../../index.html#/sources">資料來源</a>      <a href="../../index.html#/lab/mermaid">Mermaid 圖表</a>    </nav>    <p class="landing-footer-copy">© 2026 分析師備考站 · 靜態網站，無追蹤、無廣告。內容僅供考試複習，不代表官方認證。</p>  </div></footer>
+<script src="../../assets/quick-nav-tooltip.js"></script>
+</body>
+</html>

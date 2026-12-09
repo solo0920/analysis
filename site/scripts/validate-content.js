@@ -106,7 +106,7 @@ const mermaidFiles = ["diagrams-mermaid.js", "diagrams-mermaid-static.js"];
 function loadContent() {
   const context = { window: {} };
   vm.createContext(context);
-  ["content-macro.js", "content-macro-2.js", "content-macro-3.js", "content-macro-special.js", "content-macro-evolution.js", "content-investment.js", "content-investment-formulas.js", "content-investment-technical.js", "content-investment-chapter-formulas.js", "content-macro-formula-derivations.js", "content-investment-formula-derivations.js", "content-formula-references.js", "content-accounting.js", "content-accounting-2.js", "content-law.js", "content-futures.js", "content-law-articles.js", "content-futures-law-articles.js", "content-chapter-supplements.js", "content-exam-gap-supplements.js", "content-law-deepdive.js", "content-law-deepdive-2.js", "content-law-quickread.js", "content-formula-tex.js", "content-macro-formulas.js", "content.js", "content-nobel.js", "content-macro-current.js", "content-exam-forecast.js", "content-exam-forecast-answers.js", "content-past-exam-stats.js", "content-past-exams-written.js", "content-written-layouts.js", "content-futures-written-layouts.js", "content-past-exams.js", "content-past-exam-search.js", "content-past-exams-explanations.js", "content-futures-explanations.js", "content-exam-solutions-115.js", "content-exam-solutions-114.js", "content-exam-solutions-113.js", "content-exam-solutions-112.js", "content-exam-solutions-111.js", "content-exam-solutions-110.js", "content-exam-solutions-109.js", "content-exam-solutions-108.js", "content-exam-solutions-107.js"].forEach(function (file) {
+  ["content-macro.js", "content-macro-2.js", "content-macro-3.js", "content-macro-special.js", "content-macro-evolution.js", "content-investment.js", "content-investment-formulas.js", "content-investment-technical.js", "content-investment-chapter-formulas.js", "content-macro-formula-derivations.js", "content-investment-formula-derivations.js", "content-formula-references.js", "content-accounting.js", "content-accounting-2.js", "content-law.js", "content-futures.js", "content-law-articles.js", "content-futures-law-articles.js", "content-chapter-supplements.js", "content-exam-gap-supplements.js", "content-law-deepdive.js", "content-law-deepdive-2.js", "content-law-quickread.js", "content-formula-tex.js", "content-statistics.js", "content-statistics-formulas.js", "content-statistics-links.js", "content-statistics-question-index.js", "content-macro-formulas.js", "content.js", "content-nobel.js", "content-macro-current.js", "content-exam-forecast.js", "content-exam-forecast-answers.js", "content-past-exam-stats.js", "content-past-exams-written.js", "content-written-layouts.js", "content-futures-written-layouts.js", "content-past-exams.js", "content-past-exam-search.js", "content-past-exams-explanations.js", "content-futures-explanations.js", "content-exam-solutions-115.js", "content-exam-solutions-114.js", "content-exam-solutions-113.js", "content-exam-solutions-112.js", "content-exam-solutions-111.js", "content-exam-solutions-110.js", "content-exam-solutions-109.js", "content-exam-solutions-108.js", "content-exam-solutions-107.js"].forEach(function (file) {
     const fullPath = path.join(siteDir, "assets", file);
     vm.runInContext(fs.readFileSync(fullPath, "utf8"), context, { filename: file });
   });
@@ -140,6 +140,10 @@ function loadContent() {
     futuresLawArticles: context.window.FUTURES_LAW_ARTICLES || {},
     formulaTex: context.window.FORMULA_TEX || {},
     macroFormulaLibrary: context.window.MACRO_FORMULA_LIBRARY || { meta: {}, chapters: [] },
+    statisticsConcepts: context.window.STATISTICS_CONCEPTS || [],
+    statisticsFormulas: context.window.STATISTICS_FORMULAS || [],
+    statQuestionLinks: context.window.STAT_QUESTION_LINKS || {},
+    statQuestionIndex: context.window.STAT_QUESTION_INDEX || {},
     pastExams: context.window.PAST_EXAMS || { meta: {}, subjects: [], sessions: [], questions: [] },
     pastSearchIndex: Array.isArray(context.window.PAST_EXAM_SEARCH_INDEX) ? context.window.PAST_EXAM_SEARCH_INDEX : [],
     pastExamExplanations: context.window.PAST_EXAM_EXPLANATIONS || {},
@@ -308,6 +312,7 @@ const pastWritten = loaded.pastWritten || { meta: {}, questions: [] };
 const writtenLayouts = loaded.writtenLayouts || {};
 const examSolutions = loaded.examSolutions || [];
 const macroCurrent = loaded.macroCurrent || { meta: {}, events: [] };
+const statistics = content.subjects.find(function (subject) { return subject.id === "statistics"; });
 const macro = content.subjects.find(function (subject) { return subject.id === "macro"; });
 const investment = content.subjects.find(function (subject) { return subject.id === "investment"; });
 const accounting = content.subjects.find(function (subject) { return subject.id === "accounting"; });
@@ -319,7 +324,8 @@ const macroSource = parseMacroSource();
 const investmentSource = parseInvestmentSource();
 const accountingSource = parseAccountingSource();
 
-check(content.subjects.length === 7, "應有七個科目（證券四科＋期貨三科）");
+check(content.subjects.length === 8, "應有八個學習科目（七個考試科目＋統計學）");
+check(Boolean(statistics), "應有統計學科目");
 check(Boolean(macro), "應有總體經濟學科目");
 check(Boolean(investment), "應有投資學科目");
 check(Boolean(accounting), "應有會計學科目");
@@ -328,6 +334,7 @@ check(Boolean(futuresLaw), "應有期貨法規與自律規範科目");
 check(Boolean(futuresRisk), "應有衍生性商品之風險管理科目");
 check(Boolean(futuresDerivatives), "應有期貨、選擇權與其他衍生性商品科目");
 
+const statisticsSections = statistics.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
 const macroSections = macro.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
 const investmentSections = investment.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
 const accountingSections = accounting.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
@@ -335,6 +342,7 @@ const lawSections = law.chapters.reduce(function (sum, chapter) { return sum + c
 const futuresLawSections = futuresLaw.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
 const futuresRiskSections = futuresRisk.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
 const futuresDerivativesSections = futuresDerivatives.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
+check(statistics.parts.length === 5 && statistics.chapters.length === 12 && statisticsSections === 12, "統計學應為 5 階段、12 章、12 個核心單元");
 check(futuresLaw.parts.length === 3 && futuresLaw.chapters.length === 20 && futuresLawSections === 20, "期貨法規與自律規範應為 3 Part、20 章、20 個學習單元");
 check(futuresRisk.parts.length === 3 && futuresRisk.chapters.length === 13 && futuresRiskSections === 13, "衍生性商品之風險管理應為 3 Part、13 章、13 個學習單元");
 check(futuresDerivatives.parts.length === 3 && futuresDerivatives.chapters.length === 18 && futuresDerivativesSections === 18, "期貨、選擇權與其他衍生性商品應為 3 Part、18 章、18 個學習單元");
@@ -742,8 +750,8 @@ content.subjects.forEach(function (subject) {
 const formulaTexKeys = Object.keys(formulaTex);
 const formulaTexKeySet = new Set(formulaTexKeys);
 const formulaSectionKeySet = new Set(formulaSections.map(function (entry) { return entry.key; }));
-check(formulaSections.length === 129, "全站應有 129 個含公式的學習單元（目前 " + formulaSections.length + " 個）");
-check(formulaTexKeys.length === 129, "KaTeX 公式資料應有 129 筆（目前 " + formulaTexKeys.length + " 筆）");
+check(formulaSections.length >= 129, "全站至少應有 129 個含公式的學習單元（目前 " + formulaSections.length + " 個）");
+check(formulaTexKeys.length === formulaSections.length, "KaTeX 公式資料筆數應與含公式學習單元一致（目前 " + formulaTexKeys.length + " 筆／" + formulaSections.length + " 個）");
 check(formulaSections.every(function (entry) { return formulaTexKeySet.has(entry.key); }), "每個含公式的學習單元都應有 KaTeX 公式");
 check(formulaTexKeys.every(function (key) { return formulaSectionKeySet.has(key); }), "KaTeX 公式資料不得有對應不到學習單元的項目");
 check(formulaTexKeys.every(function (key) {
@@ -2540,7 +2548,10 @@ Object.keys(lazyPastStats.practice.years || {}).forEach(function (year) {
   check(yearData.questions.length === lazyPastStats.practice.years[year].count, "考古題年度分包題數與統計不一致：" + year);
   check(yearData.questions.every(function (question) { return question.year === Number(year); }), "考古題年度分包混入其他年度：" + year);
 });
-check(Object.keys(lazyPastStats.practice.chapters || {}).length === 125, "延遲載入用考古題統計應涵蓋 125 個章節（新章可為 0 題）");
+const allContentChapterCount = content.subjects.reduce(function (sum, subject) {
+  return sum + (subject.chapters || []).length;
+}, 0);
+check(Object.keys(lazyPastStats.practice.chapters || {}).length === allContentChapterCount, "延遲載入用考古題統計應涵蓋全部章節（目前 " + Object.keys(lazyPastStats.practice.chapters || {}).length + "／" + allContentChapterCount + "）");
 check(Object.keys(lazyPastStats.written.chapters || {}).length === 92, "延遲載入用考古題統計應涵蓋 92 個申論章節");
 ["macro", "investment", "accounting", "law", "futures-law", "futures-risk", "futures-derivatives"].forEach(function (subject) {
   check(lazyPastStats.practice.subjects[subject] === { macro: 994, investment: 924, accounting: 882, law: 910, "futures-law": 1155, "futures-risk": 1155, "futures-derivatives": 1148 }[subject], "延遲載入用考古題統計科目數錯誤：" + subject);
@@ -2836,9 +2847,72 @@ const totalInvestmentDiagrams = investmentDiagramKeys.length + mermaidNewInvestm
 const totalAccountingDiagrams = accountingDiagramKeys.length + mermaidNewAccountingCount;
 const totalChapterDiagrams = totalMacroDiagrams + totalInvestmentDiagrams + totalAccountingDiagrams;
 
+const statConceptIds = new Set();
+const statFormulaIds = new Set();
+const statQuestionIds = new Set();
+(pastExamQuestions || []).forEach(function (question) { statQuestionIds.add(question.id); });
+(writtenQuestions || []).forEach(function (question) { statQuestionIds.add(question.id); });
+loaded.statisticsConcepts.forEach(function (concept) {
+  check(Boolean(concept && concept.id), "統計概念缺少 id");
+  if (!concept || !concept.id) return;
+  check(!statConceptIds.has(concept.id), "統計概念 id 重複：" + concept.id);
+  statConceptIds.add(concept.id);
+  const chapter = statistics.chapters.find(function (item) { return item.id === concept.chapterId; });
+  check(Boolean(chapter), "統計概念 chapterId 不存在：" + concept.id + " → " + concept.chapterId);
+  if (chapter) {
+    check(Number(concept.sectionIndex) >= 1 && Number(concept.sectionIndex) <= chapter.sections.length, "統計概念 sectionIndex 超出範圍：" + concept.id);
+  }
+  check(typeof concept.shortDefinition === "string" && concept.shortDefinition.trim().length > 0, "統計概念缺少 shortDefinition：" + concept.id);
+  check(Array.isArray(concept.formulaIds), "統計概念 formulaIds 應為陣列：" + concept.id);
+  (concept.formulaIds || []).forEach(function (formulaId) {
+    check(loaded.statisticsFormulas.some(function (formula) { return formula.id === formulaId; }), "統計概念引用不存在的公式：" + concept.id + " → " + formulaId);
+  });
+});
+loaded.statisticsFormulas.forEach(function (formula) {
+  check(Boolean(formula && formula.id), "統計公式缺少 id");
+  if (!formula || !formula.id) return;
+  check(!statFormulaIds.has(formula.id), "統計公式 id 重複：" + formula.id);
+  statFormulaIds.add(formula.id);
+  check(typeof formula.name === "string" && formula.name.trim().length > 0, "統計公式缺少名稱：" + formula.id);
+  check(typeof formula.latex === "string" && formula.latex.trim().length > 0 && formula.latex.indexOf("$") === -1, "統計公式 latex 格式錯誤：" + formula.id);
+  check(Array.isArray(formula.variables) && formula.variables.length > 0, "統計公式缺少 variables：" + formula.id);
+  check(Boolean(formula.conceptId && statConceptIds.has(formula.conceptId)), "統計公式 conceptId 不存在：" + formula.id + " → " + formula.conceptId);
+  if (katex && formula.latex) {
+    try {
+      katex.renderToString(formula.latex, { displayMode: true, throwOnError: true, strict: "ignore", trust: false });
+    } catch (error) {
+      check(false, "統計公式 KaTeX 無法編譯：" + formula.id + " — " + error.message);
+    }
+  }
+});
+const statLinkIds = Object.keys(loaded.statQuestionLinks || {});
+statLinkIds.forEach(function (questionId) {
+  check(statQuestionIds.has(questionId), "統計題目關聯引用不存在的題目：" + questionId);
+  const refs = loaded.statQuestionLinks[questionId];
+  check(Array.isArray(refs) && refs.length > 0, "統計題目關聯格式錯誤：" + questionId);
+  const seenConcepts = new Set();
+  (Array.isArray(refs) ? refs : []).forEach(function (ref) {
+    check(Boolean(ref && ref.conceptId && statConceptIds.has(ref.conceptId)), "統計題目關聯引用不存在的概念：" + questionId + " → " + (ref && ref.conceptId));
+    check(["core", "supporting", "extension"].indexOf(ref.role) !== -1, "統計題目關聯 role 錯誤：" + questionId + " → " + ref.role);
+    check(!seenConcepts.has(ref.conceptId), "統計題目關聯概念重複：" + questionId + " → " + ref.conceptId);
+    seenConcepts.add(ref.conceptId);
+  });
+});
+check(Object.keys(loaded.statQuestionIndex || {}).length === statLinkIds.length, "統計題目精簡索引數應等於關聯題目數（目前 " + Object.keys(loaded.statQuestionIndex || {}).length + "／" + statLinkIds.length + "）");
+statLinkIds.forEach(function (questionId) {
+  const entry = loaded.statQuestionIndex[questionId];
+  check(Boolean(entry), "統計題目精簡索引缺少題目：" + questionId);
+  if (!entry) return;
+  check(entry.id === questionId && typeof entry.stem === "string" && entry.stem.trim().length > 0, "統計題目精簡索引內容錯誤：" + questionId);
+  check(Array.isArray(entry.concepts) && entry.concepts.length === loaded.statQuestionLinks[questionId].length, "統計題目精簡索引概念數不一致：" + questionId);
+});
+check(loaded.statisticsConcepts.length >= 25, "統計概念第一版至少應有 25 個（目前 " + loaded.statisticsConcepts.length + " 個）");
+check(loaded.statisticsFormulas.length >= 20, "統計公式第一版至少應有 20 條（目前 " + loaded.statisticsFormulas.length + " 條）");
+check(statLinkIds.length >= 30, "統計題目關聯第一版至少應有 30 題（目前 " + statLinkIds.length + " 題）");
+
 console.log("科目：" + content.subjects.length);
-console.log("章節：" + allChapters.length + "（總體經濟學 " + macro.chapters.length + "、投資學 " + investment.chapters.length + "、會計學 " + accounting.chapters.length + "、證券法規 " + law.chapters.length + "、期貨三科 " + (futuresLaw.chapters.length + futuresRisk.chapters.length + futuresDerivatives.chapters.length) + "）");
-console.log("學習單元：" + totalSections + "（總體經濟學 " + macroSections + " 節、投資學 " + investmentSections + " 個重點、會計學 " + accountingSections + " 個單元、證券法規 " + lawSections + " 節、期貨三科 " + (futuresLawSections + futuresRiskSections + futuresDerivativesSections) + " 節）");
+console.log("章節：" + allChapters.length + "（統計學 " + statistics.chapters.length + "、總體經濟學 " + macro.chapters.length + "、投資學 " + investment.chapters.length + "、會計學 " + accounting.chapters.length + "、證券法規 " + law.chapters.length + "、期貨三科 " + (futuresLaw.chapters.length + futuresRisk.chapters.length + futuresDerivatives.chapters.length) + "）");
+console.log("學習單元：" + totalSections + "（統計學 " + statisticsSections + " 個單元、總體經濟學 " + macroSections + " 節、投資學 " + investmentSections + " 個重點、會計學 " + accountingSections + " 個單元、證券法規 " + lawSections + " 節、期貨三科 " + (futuresLawSections + futuresRiskSections + futuresDerivativesSections) + " 節）");
 console.log("名詞卡：" + totalTerms);
 console.log("章節圖：" + totalMacroDiagrams + "（總體經濟學；含 1 張教學流程圖、1 張 NFIA 觀念圖與 1 張 MMD 模型地圖）");
 console.log("教學圖：" + (totalInvestmentDiagrams + totalAccountingDiagrams) + "（投資學 " + totalInvestmentDiagrams + "、會計學 " + totalAccountingDiagrams + "）");
@@ -2871,4 +2945,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log("驗證通過：總體經濟學（14 章、61 節）、投資學（16 章、69 個重點）、會計學（23 章、65 個單元）、證券法規（21 章、52 節、1,507 條官方全文）、期貨三科（51 章、51 節、812 條官方全文）、" + totalChapterDiagrams + " 張章節教學圖（總體 " + totalMacroDiagrams + "、投資 " + totalInvestmentDiagrams + "、會計 " + totalAccountingDiagrams + "；含 " + mermaidNewEntries.length + " 張 Mermaid 新推導圖）、129 個 KaTeX 公式、諾貝爾年表（1969–2026），以及 105–115 年證券四科與期貨三科 7,168 題考古題練習庫結構一致。");
+console.log("驗證通過：統計學（12 章、12 個核心單元、158 張名詞卡、" + loaded.statisticsConcepts.length + " 個概念、" + loaded.statisticsFormulas.length + " 條公式、" + statLinkIds.length + " 題關聯）、總體經濟學（14 章、61 節）、投資學（16 章、69 個重點）、會計學（23 章、65 個單元）、證券法規（21 章、52 節、1,507 條官方全文）、期貨三科（51 章、51 節、812 條官方全文）、" + totalChapterDiagrams + " 張章節教學圖（總體 " + totalMacroDiagrams + "、投資 " + totalInvestmentDiagrams + "、會計 " + totalAccountingDiagrams + "；含 " + mermaidNewEntries.length + " 張 Mermaid 新推導圖）、" + formulaSections.length + " 個 KaTeX 公式、諾貝爾年表（1969–2026），以及 105–115 年證券四科與期貨三科 7,168 題考古題練習庫結構一致。");

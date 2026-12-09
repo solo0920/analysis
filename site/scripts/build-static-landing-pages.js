@@ -62,6 +62,7 @@ function loadWindow(files) {
 
 const data = loadWindow(["content-core-bundle.js", "content-nobel.js", "content-macro-current.js"]);
 const subjects = [
+  { slug: "statistics", data: data.STATISTICS_SUBJECT },
   { slug: "macro", data: data.MACRO_SUBJECT },
   { slug: "investment", data: data.INVESTMENT_SUBJECT },
   { slug: "accounting", data: data.ACCOUNTING_SUBJECT },
@@ -382,6 +383,7 @@ function navHtml(depth, subjectBase) {
   return [
     '<nav class="landing-nav" aria-label="主要導覽">',
     '  <a href="' + rootHref(depth) + '">首頁</a>',
+    '  <a href="' + subjectHref(subjectBase, "statistics") + '">統計學</a>',
     '  <a href="' + subjectHref(subjectBase, "macro") + '">總體經濟學</a>',
     '  <a href="' + subjectHref(subjectBase, "investment") + '">投資學</a>',
     '  <a href="' + subjectHref(subjectBase, "accounting") + '">會計學</a>',
@@ -403,6 +405,7 @@ function footerHtml(depth, subjectBase) {
     "    <p><strong>分析師備考站</strong> — 證券投資分析人員與期貨交易分析人員考試的靜態備考筆記與題庫；內容以臺灣官方與繁體中文公開資料整理。</p>",
     '    <nav class="landing-footer-links" aria-label="頁尾導覽">',
     '      <a href="' + rootHref(depth) + '">首頁</a>',
+    '      <a href="' + subjectHref(subjectBase, "statistics") + '">統計學</a>',
     '      <a href="' + subjectHref(subjectBase, "macro") + '">總體經濟學</a>',
     '      <a href="' + subjectHref(subjectBase, "investment") + '">投資學</a>',
     '      <a href="' + subjectHref(subjectBase, "accounting") + '">會計學</a>',
@@ -616,6 +619,7 @@ function subjectQuickNav(subject, slug, activeChapterId) {
 function subjectPage(subject, slug) {
   const statsForSubject = subjectStats(subject);
   const isFutures = String(slug).indexOf("futures-") === 0;
+  const isStatistics = slug === "statistics";
   const questions = Number((stats.practice.subjects || {})[slug]) || 0;
   const written = Number((stats.written.subjects || {})[slug]) || 0;
   const yearRange = isFutures ? "105–115" : "107–115";
@@ -630,7 +634,9 @@ function subjectPage(subject, slug) {
     },
     {
       question: "有考古題可以練習嗎？",
-      answer: "有。考古題練習庫收錄 " + yearRange + " 年 " + formatNumber(questions) + " 題" + subject.name + "選擇題" + (written ? "，並可搭配 " + formatNumber(written) + " 題計算／申論題" : "") + "。"
+      answer: isStatistics
+        ? "統計學是共同基礎科目，本身沒有官方考古題；互動版會把已人工確認的投資學、總體經濟、風險管理與衍生性商品考古題連到對應統計單元。"
+        : "有。考古題練習庫收錄 " + yearRange + " 年 " + formatNumber(questions) + " 題" + subject.name + "選擇題" + (written ? "，並可搭配 " + formatNumber(written) + " 題計算／申論題" : "") + "。"
     },
     {
       question: "需要先讀完所有章節嗎？",
@@ -641,7 +647,9 @@ function subjectPage(subject, slug) {
     const chapterStats = subjectStats({ chapters: [chapter] });
     const chapterPractice = Number(((stats.practice.chapters || {})[chapter.id] || {}).count) || 0;
     const chapterWritten = Number(((stats.written.chapters || {})[chapter.id] || {}).count) || 0;
-    const meta = '<span>' + chapterStats.sections + " 節</span><span>" + chapterStats.terms + ' 個名詞</span><span>選擇題 ' + formatNumber(chapterPractice) + " 題 · 頻率 " + percentText(chapterPractice, questions) + '</span><span>申論題 ' + formatNumber(chapterWritten) + " 題 · 頻率 " + percentText(chapterWritten, written) + '</span><a href="' + chapterHref("../../chapters/", chapter.id) + '">閱讀章節 →</a>';
+    const meta = isStatistics
+      ? '<span>' + chapterStats.sections + " 節</span><span>" + chapterStats.terms + ' 個名詞</span><span>共同基礎</span><a href="' + chapterHref("../../chapters/", chapter.id) + '">閱讀章節 →</a>'
+      : '<span>' + chapterStats.sections + " 節</span><span>" + chapterStats.terms + ' 個名詞</span><span>選擇題 ' + formatNumber(chapterPractice) + " 題 · 頻率 " + percentText(chapterPractice, questions) + '</span><span>申論題 ' + formatNumber(chapterWritten) + " 題 · 頻率 " + percentText(chapterWritten, written) + '</span><a href="' + chapterHref("../../chapters/", chapter.id) + '">閱讀章節 →</a>';
     return [
       '<article class="landing-chapter">',
       '  <div class="landing-chapter-head"><span>' + escapeHtml(String(chapter.number || "").padStart(2, "0")) + "</span><h3>" + escapeHtml(cleanText(chapter.title)) + "</h3></div>",
@@ -666,19 +674,21 @@ function subjectPage(subject, slug) {
   const body = [
     subjectQuickNav(subject, slug),
     '<section class="landing-hero">',
-    '  <p class="eyebrow">科目總覽 · ' + (isFutures ? "期貨交易分析人員考試" : "證券投資分析人員考試") + "</p>",
+    '  <p class="eyebrow">科目總覽 · ' + (isStatistics ? "共同基礎科目" : (isFutures ? "期貨交易分析人員考試" : "證券投資分析人員考試")) + "</p>",
     "  <h1>" + escapeHtml(subject.name) + "</h1>",
     '  <p class="lede">' + escapeHtml(description) + "</p>",
     '  <div class="landing-stats">',
     "    <div><strong>" + statsForSubject.chapters + "</strong><span>章</span></div>",
     "    <div><strong>" + statsForSubject.sections + "</strong><span>學習單元</span></div>",
     "    <div><strong>" + formatNumber(statsForSubject.terms) + "</strong><span>名詞卡</span></div>",
-    "    <div><strong>" + formatNumber(questions) + "</strong><span>選擇題</span></div>",
+    "    <div><strong>" + (isStatistics ? (subject.parts || []).length : formatNumber(questions)) + "</strong><span>" + (isStatistics ? "階段" : "選擇題") + "</span></div>",
     "  </div>",
     '  <div class="landing-actions">',
     '    <a class="btn btn-primary" href="' + rootHref(2, "#/subject/" + slug) + '">進入互動版 →</a>',
-    '    <a class="btn" href="' + practiceHref + '">練本科考古題</a>',
-    '    <a class="btn" href="' + rootHref(2, "#/question-groups") + '">看題組解析</a>',
+    isStatistics
+      ? '    <a class="btn" href="' + staticHref(2, "chapters") + '">看章節索引</a>'
+      : '    <a class="btn" href="' + practiceHref + '">練本科考古題</a>',
+    isStatistics ? "" : '    <a class="btn" href="' + rootHref(2, "#/question-groups") + '">看題組解析</a>',
     "  </div>",
     "</section>",
     '<section class="landing-section">',
@@ -700,8 +710,8 @@ function subjectPage(subject, slug) {
     relativePath: "subjects/" + slug,
     html: pageHtml({
       depth: 2,
-      title: subject.name + "｜" + (isFutures ? "期貨交易分析人員考試" : "證券投資分析人員考試") + "備考筆記｜分析師備考站",
-      description: subject.name + "：" + tagline + " 共 " + statsForSubject.chapters + " 章、" + statsForSubject.sections + " 個學習單元；含名詞、考試重點、公式與考古題。",
+      title: subject.name + "｜" + (isStatistics ? "共同基礎科目" : (isFutures ? "期貨交易分析人員考試" : "證券投資分析人員考試")) + "備考筆記｜分析師備考站",
+      description: subject.name + "：" + tagline + " 共 " + statsForSubject.chapters + " 章、" + statsForSubject.sections + " 個學習單元；含名詞、考試重點、公式與相關考古題。",
       canonical: canonical,
       label: subject.name,
       body: body,
@@ -957,6 +967,7 @@ function nobelPage() {
 
 function chapterPage(subject, slug, chapter, index) {
   const isFutures = String(subject.id).indexOf("futures-") === 0;
+  const isStatistics = subject.id === "statistics";
   const yearRange = isFutures ? "105–115" : "107–115";
   const chapterPracticeHref = rootHref(2, "#/past-exams?chapter=" + encodeURIComponent(chapter.id));
   const formulaTex = data.FORMULA_TEX || {};
@@ -1004,7 +1015,9 @@ function chapterPage(subject, slug, chapter, index) {
     },
     {
       question: "這章有考古題嗎？",
-      answer: yearRange + " 年考古題中，本章共有 " + formatNumber(practice) + " 題選擇題與 " + formatNumber(written) + " 題計算／申論題可練習。"
+      answer: isStatistics
+        ? "統計學本身沒有官方考古題；互動版會把已人工確認的投資學、總體經濟、風險管理與衍生性商品考古題連到本章統計概念。"
+        : yearRange + " 年考古題中，本章共有 " + formatNumber(practice) + " 題選擇題與 " + formatNumber(written) + " 題計算／申論題可練習。"
     },
     {
       question: "公式與名詞要到哪裡看？",
@@ -1051,13 +1064,17 @@ function chapterPage(subject, slug, chapter, index) {
     '  <div class="landing-stats">',
     "    <div><strong>" + sections.length + "</strong><span>節</span></div>",
     "    <div><strong>" + terms.length + "</strong><span>名詞</span></div>",
-    "    <div><strong>" + formatNumber(practice) + "</strong><span>選擇題</span></div>",
-    "    <div><strong>" + formatNumber(written) + "</strong><span>計算／申論</span></div>",
+    isStatistics
+      ? "    <div><strong>" + formulas.length + "</strong><span>公式</span></div>"
+      : "    <div><strong>" + formatNumber(practice) + "</strong><span>選擇題</span></div>",
+    isStatistics
+      ? "    <div><strong>共同基礎</strong><span>科目定位</span></div>"
+      : "    <div><strong>" + formatNumber(written) + "</strong><span>計算／申論</span></div>",
     "  </div>",
     '  <div class="landing-actions">',
     '    <a class="btn btn-primary" href="' + rootHref(2, "#/chapter/" + chapter.id) + '">進入互動版章節 →</a>',
     '    <a class="btn" href="' + subjectPage + '">回科目總覽</a>',
-    '    <a class="btn" href="' + staticHref(2, "chapters") + '">章節索引</a>',
+    isStatistics ? "" : '    <a class="btn" href="' + staticHref(2, "chapters") + '">章節索引</a>',
     "  </div>",
     "</section>",
     '<section class="landing-section">',
@@ -1083,11 +1100,21 @@ function chapterPage(subject, slug, chapter, index) {
       '  <p class="landing-note">公式在互動版以 KaTeX 排版；實際計算請確認變數定義、單位與適用條件。</p>',
       "</section>"
     ].join("") : "",
-    '<section class="landing-section">',
-    "  <h2>考古題練習</h2>",
-    '  <p class="landing-note">' + yearRange + " 年考古題中，本章共有 " + formatNumber(practice) + " 題選擇題與 " + formatNumber(written) + " 題計算／申論題。可先作答再看解析，或回到章節頁複習。 </p>",
-    '  <div class="landing-actions"><a class="btn btn-primary" href="' + chapterPracticeHref + '">練本章考古題 →</a><a class="btn" href="' + rootHref(2, "#/chapter/" + chapter.id) + '">回互動版章節</a></div>',
-    "</section>",
+    isStatistics
+      ? [
+          '<section class="landing-section">',
+          "  <h2>統計知識連結</h2>",
+          '  <p class="landing-note">統計學是共同基礎科目，沒有官方考古題。互動版章節頁會列出本章統計概念，以及已人工確認的相關投資學、總體經濟、風險管理與衍生性商品題目；題目只引用，不複製或改寫原有題庫。</p>',
+          '  <div class="landing-actions"><a class="btn btn-primary" href="' + rootHref(2, "#/chapter/" + chapter.id) + '">看本章知識連結 →</a><a class="btn" href="' + subjectPage + '">回統計學</a></div>',
+          "</section>"
+        ].join("")
+      : [
+          '<section class="landing-section">',
+          "  <h2>考古題練習</h2>",
+          '  <p class="landing-note">' + yearRange + " 年考古題中，本章共有 " + formatNumber(practice) + " 題選擇題與 " + formatNumber(written) + " 題計算／申論題。可先作答再看解析，或回到章節頁複習。 </p>",
+          '  <div class="landing-actions"><a class="btn btn-primary" href="' + chapterPracticeHref + '">練本章考古題 →</a><a class="btn" href="' + rootHref(2, "#/chapter/" + chapter.id) + '">回互動版章節</a></div>',
+          "</section>"
+        ].join(""),
     faqHtml(faqs),
     pager
   ].join("");
@@ -1140,15 +1167,15 @@ function chaptersHubPage() {
     ].join("");
   }).join("");
   const faqs = [
-    { question: "總共有幾章？", answer: "四科共 " + totalChapters + " 章、" + totals.sections + " 個學習單元，另整理 " + formatNumber(totals.terms) + " 張名詞卡。" },
+    { question: "總共有幾章？", answer: subjects.length + " 科共 " + totalChapters + " 章、" + totals.sections + " 個學習單元，另整理 " + formatNumber(totals.terms) + " 張名詞卡。" },
     { question: "章節頁與互動版有什麼不同？", answer: "章節頁提供可直接閱讀與索引的摘要、名詞、考試重點與公式；互動版提供完整內容、圖表、逐選項解析與練習紀錄。" },
     { question: "要從哪裡開始？", answer: "先選科目，再依章節順序閱讀；時間有限時可先看考試重點與考古題出處。" }
   ];
   const body = [
     '<section class="landing-hero">',
-    '  <p class="eyebrow">四科 · 章節索引</p>',
-    "  <h1>73 章章節索引</h1>",
-    '  <p class="lede">總體經濟學、投資學、會計學與證券法規共 73 章；每章都有靜態摘要、名詞、考試重點與連回互動版的入口。</p>',
+    '  <p class="eyebrow">' + subjects.length + " 科 · 章節索引</p>",
+    "  <h1>" + totalChapters + " 章章節索引</h1>",
+    '  <p class="lede">統計學、總體經濟學、投資學、會計學、證券法規與期貨三科共 ' + totalChapters + ' 章；每章都有靜態摘要、名詞、考試重點與連回互動版的入口。</p>',
     '  <div class="landing-stats">',
     "    <div><strong>" + totalChapters + "</strong><span>章</span></div>",
     "    <div><strong>" + subjects.length + "</strong><span>科目</span></div>",
@@ -1167,8 +1194,8 @@ function chaptersHubPage() {
     relativePath: "chapters",
     html: pageHtml({
       depth: 1,
-      title: "73 章章節索引｜證券投資分析人員考試｜分析師備考站",
-      description: "總體經濟學、投資學、會計學與證券法規共 73 章的靜態索引：每章摘要、名詞、考試重點、公式與連回互動版章節頁。",
+      title: totalChapters + " 章章節索引｜證券與期貨分析人員考試｜分析師備考站",
+      description: "統計學、總體經濟學、投資學、會計學、證券法規與期貨三科共 " + totalChapters + " 章的靜態索引：每章摘要、名詞、考試重點、公式與連回互動版章節頁。",
       canonical: BASE_URL + "/chapters/",
       label: "章節索引",
       body: body,
@@ -1205,6 +1232,7 @@ subjects.forEach(function (entry) {
 });
 const urls = [
   { loc: BASE_URL + "/", priority: "1.0" },
+  { loc: BASE_URL + "/subjects/statistics/", priority: "0.9" },
   { loc: BASE_URL + "/subjects/macro/", priority: "0.9" },
   { loc: BASE_URL + "/subjects/investment/", priority: "0.9" },
   { loc: BASE_URL + "/subjects/accounting/", priority: "0.9" },

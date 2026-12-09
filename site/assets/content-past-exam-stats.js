@@ -3044,6 +3044,54 @@ window.PAST_EXAM_STATS = {
           "futures-115Q2": 2
         }
       },
+      "statistics-01": {
+        "count": 0,
+        "sessions": {}
+      },
+      "statistics-02": {
+        "count": 0,
+        "sessions": {}
+      },
+      "statistics-03": {
+        "count": 0,
+        "sessions": {}
+      },
+      "statistics-04": {
+        "count": 0,
+        "sessions": {}
+      },
+      "statistics-05": {
+        "count": 0,
+        "sessions": {}
+      },
+      "statistics-06": {
+        "count": 0,
+        "sessions": {}
+      },
+      "statistics-07": {
+        "count": 0,
+        "sessions": {}
+      },
+      "statistics-08": {
+        "count": 0,
+        "sessions": {}
+      },
+      "statistics-09": {
+        "count": 0,
+        "sessions": {}
+      },
+      "statistics-10": {
+        "count": 0,
+        "sessions": {}
+      },
+      "statistics-11": {
+        "count": 0,
+        "sessions": {}
+      },
+      "statistics-12": {
+        "count": 0,
+        "sessions": {}
+      },
       "macro-02": {
         "count": 0,
         "sessions": {}

@@ -19,7 +19,7 @@ function load(files, key) {
 const contentFiles = [
   "content-macro.js", "content-macro-2.js", "content-macro-3.js",
   "content-investment.js", "content-accounting.js", "content-accounting-2.js",
-  "content-law.js", "content-futures.js", "content-chapter-supplements.js", "content-law-deepdive.js",
+  "content-law.js", "content-futures.js", "content-statistics.js", "content-chapter-supplements.js", "content-law-deepdive.js",
   "content-law-deepdive-2.js", "content-law-quickread.js", "content.js"
 ];
 const content = load(contentFiles, "EXAM_CONTENT");

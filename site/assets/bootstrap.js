@@ -116,7 +116,9 @@
       if (subjectId === "macro") list.push("macroDiagrams");
       else if (subjectId === "investment") list.push("diagramsInvestment");
       else if (subjectId === "accounting") list.push("diagramsAccounting");
-      else if (subjectId === "law") list.push("lawArticle:" + chapterId);
+      else if (subjectId === "statistics") {
+        // 統計學目前沒有章節圖；不要為統計章節載入總體／投資圖表分包。
+      } else if (subjectId === "law") list.push("lawArticle:" + chapterId);
       else if (chapterId.indexOf("futures-law-") === 0) list.push("futuresLawArticle:" + chapterId);
       else if (subjectId !== "futures") list.push("diagrams");
     } else if (top === "lab" && parts[1] === "mermaid") {

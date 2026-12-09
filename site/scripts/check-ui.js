@@ -86,6 +86,9 @@ const ROUTES = [
   { name: "home", path: "/#/", selector: ".hero", expect: null },
   { name: "settings", path: "/#/", selector: "#settings-toggle", expect: 1 },
   { name: "subject", path: "/#/subject/macro", selector: ".subject-hero", expect: null },
+  { name: "statistics", path: "/#/subject/statistics", selector: ".subject-hero", expect: null },
+  { name: "statistics-chapter", path: "/#/chapter/statistics-02", selector: "#section-1", expect: 1 },
+  { name: "statistics-concepts", path: "/#/chapter/statistics-09", selector: ".stat-chapter-links", expect: 1 },
   { name: "futures-law", path: "/#/subject/futures-law", selector: ".subject-hero", expect: null },
   { name: "futures-risk", path: "/#/subject/futures-risk", selector: ".subject-hero", expect: null },
   { name: "futures-derivatives", path: "/#/subject/futures-derivatives", selector: ".subject-hero", expect: null },
@@ -2372,6 +2375,99 @@ async function checkHeaderNavNoFlicker(send, events, args) {
   return failed;
 }
 
+async function checkStatisticsLinks(send, events, args) {
+  let failed = 0;
+  for (const viewport of [
+    { width: 1280, height: 1000, mobile: false },
+    { width: 390, height: 900, mobile: true }
+  ]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: viewport.width,
+      height: viewport.height,
+      deviceScaleFactor: 1,
+      mobile: viewport.mobile
+    });
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/question-groups?subject=investment&chapter=investment-05&q=107Q1-investment-07") });
+    const questionReady = await waitFor(send, `Boolean(document.querySelector('.qg-question-chip.is-active'))`);
+    await sleep(300);
+    const questionState = await evaluate(send, `(() => {
+      const panel = document.querySelector(".qg-question-detail:not([hidden])");
+      return {
+        concepts: panel ? panel.querySelectorAll(".stat-concept-chip").length : 0,
+        heading: panel ? panel.textContent.indexOf("統計觀念") !== -1 : false,
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+        katexErrors: document.querySelectorAll(".katex-error").length
+      };
+    })()`);
+    const problems = [];
+    if (!questionReady) problems.push("statistics linked question did not open");
+    if (questionState.concepts < 1) problems.push("statistics concept chips " + questionState.concepts);
+    if (!questionState.heading) problems.push("statistics concept heading missing");
+    if (questionState.overflow > 1) problems.push("question overflow " + questionState.overflow);
+    if (questionState.katexErrors) problems.push("question katex errors " + questionState.katexErrors);
+    const opened = await evaluate(send, `(() => {
+      const chip = document.querySelector(".qg-question-detail:not([hidden]) .stat-concept-chip");
+      if (!chip) return false;
+      chip.click();
+      return true;
+    })()`);
+    const tooltipReady = opened && await waitFor(send, `Boolean(document.querySelector("#stat-concept-tooltip:not([hidden])"))`);
+    await sleep(150);
+    const tooltipState = await evaluate(send, `(() => {
+      const tip = document.querySelector("#stat-concept-tooltip");
+      const rect = tip ? tip.getBoundingClientRect() : null;
+      return {
+        title: tip ? (tip.querySelector("h2") || {}).textContent || "" : "",
+        formulas: tip ? tip.querySelectorAll(".katex").length : 0,
+        link: tip ? (tip.querySelector(".stat-concept-tooltip-link") || {}).getAttribute ? tip.querySelector(".stat-concept-tooltip-link").getAttribute("href") : "" : "",
+        mobile: tip ? tip.classList.contains("is-mobile") : false,
+        left: rect ? rect.left : -1,
+        right: rect ? rect.right : -1,
+        bottom: rect ? rect.bottom : -1,
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+        katexErrors: document.querySelectorAll(".katex-error").length
+      };
+    })()`);
+    if (!tooltipReady) problems.push("statistics tooltip did not open");
+    if (!tooltipState.title) problems.push("statistics tooltip title missing");
+    if (tooltipState.formulas < 1) problems.push("statistics tooltip formula missing");
+    if (!tooltipState.link || tooltipState.link.indexOf("#/chapter/statistics-") === -1) problems.push("statistics tooltip chapter link missing");
+    if (tooltipState.mobile !== viewport.mobile) problems.push("statistics tooltip mobile mode " + tooltipState.mobile);
+    if (tooltipState.left < -1 || tooltipState.right > viewport.width + 1) problems.push("statistics tooltip offscreen");
+    if (tooltipState.overflow > 1) problems.push("tooltip overflow " + tooltipState.overflow);
+    if (tooltipState.katexErrors) problems.push("tooltip katex errors " + tooltipState.katexErrors);
+    const chapterHref = tooltipState.link;
+    await send("Page.navigate", { url: args.base + "/?v=" + Date.now() + chapterHref });
+    const returnReady = await waitFor(send, `Boolean(document.querySelector(".stat-return-bar a"))`);
+    await sleep(250);
+    const chapterState = await evaluate(send, `(() => ({
+      concepts: document.querySelectorAll(".stat-concept-card").length,
+      related: document.querySelectorAll(".stat-related-question").length,
+      formula: document.querySelectorAll(".formula .katex").length,
+      examBlock: Boolean(document.querySelector("#chapter-exam-sources")),
+      returnHref: (document.querySelector(".stat-return-bar a") || {}).getAttribute ? document.querySelector(".stat-return-bar a").getAttribute("href") : "",
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      katexErrors: document.querySelectorAll(".katex-error").length
+    }))()`);
+    if (!returnReady) problems.push("statistics return bar missing");
+    if (chapterState.concepts < 1) problems.push("statistics chapter concepts missing");
+    if (chapterState.related < 1) problems.push("statistics chapter related questions missing");
+    if (chapterState.formula < 1) problems.push("statistics chapter formula missing");
+    if (chapterState.examBlock) problems.push("statistics chapter exam block should be hidden");
+    if (chapterState.returnHref.indexOf("question-groups") === -1) problems.push("statistics return href " + chapterState.returnHref);
+    if (chapterState.overflow > 1) problems.push("statistics chapter overflow " + chapterState.overflow);
+    if (chapterState.katexErrors) problems.push("statistics chapter katex errors " + chapterState.katexErrors);
+    await evaluate(send, `document.querySelector(".stat-return-bar a").click()`);
+    const returned = await waitFor(send, `Boolean(document.querySelector('.qg-question-chip.is-active[data-qg-question="107Q1-investment-07"]'))`);
+    if (!returned) problems.push("statistics return to question failed");
+    if (problems.length) failed += 1;
+    console.log((problems.length ? "FAIL" : "ok  ") + " statistics links " + viewport.width + "px" +
+      (problems.length ? " — " + problems.join("; ") : ""));
+  }
+  return failed;
+}
+
 async function checkSettingsMenu(send, events, args) {
   let failed = 0;
   for (const viewport of [
@@ -4123,6 +4219,9 @@ async function main() {
     if (args.only.indexOf("settings") !== -1) {
       failed += await checkSettingsMenu(send, events, args);
     }
+    if (args.only.indexOf("statistics") !== -1) {
+      failed += await checkStatisticsLinks(send, events, args);
+    }
     const allResultScopes = [];
     if (args.only.indexOf("past-exams") !== -1 || args.only.indexOf("past-search") !== -1 || args.only.indexOf("past-exam") !== -1) {
       allResultScopes.push("past");
@@ -4680,6 +4779,7 @@ async function main() {
   }
   if (!args.only) {
     failed += await checkSettingsMenu(send, events, args);
+    failed += await checkStatisticsLinks(send, events, args);
   }
 
   // 404 page only when testing a remote origin (local Python server has its own 404).

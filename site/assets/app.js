@@ -54,6 +54,10 @@
   const sourceMap = new Map();
   let totalSections = 0;
   let totalTerms = 0;
+  let statisticsConceptIndex = null;
+  let statisticsFormulaIndex = null;
+  let statConceptTooltip = null;
+  let statConceptTooltipTrigger = null;
 
   function currentChapterId() {
     const parts = (location.hash || "").replace(/^#/, "").split("?")[0].split("/").filter(Boolean);
@@ -693,6 +697,86 @@
 
   function getChapter(chapterId) {
     return chapterMap.get(chapterId) || null;
+  }
+
+  function statisticsConceptMap() {
+    if (!statisticsConceptIndex) {
+      statisticsConceptIndex = new Map();
+      (window.STATISTICS_CONCEPTS || []).forEach(function (concept) {
+        if (concept && concept.id) {
+          statisticsConceptIndex.set(concept.id, concept);
+        }
+      });
+    }
+    return statisticsConceptIndex;
+  }
+
+  function statisticsConceptById(conceptId) {
+    return statisticsConceptMap().get(conceptId) || null;
+  }
+
+  function statisticsFormulaById(formulaId) {
+    if (!statisticsFormulaIndex) {
+      statisticsFormulaIndex = new Map();
+      (window.STATISTICS_FORMULAS || []).forEach(function (formula) {
+        if (formula && formula.id) {
+          statisticsFormulaIndex.set(formula.id, formula);
+        }
+      });
+    }
+    return statisticsFormulaIndex.get(formulaId) || null;
+  }
+
+  function statisticsConceptsForChapter(chapterId) {
+    return (window.STATISTICS_CONCEPTS || []).filter(function (concept) {
+      return concept && concept.chapterId === chapterId;
+    }).sort(function (a, b) {
+      return (Number(a.sectionIndex) || 0) - (Number(b.sectionIndex) || 0) || String(a.title).localeCompare(String(b.title), "zh-Hant");
+    });
+  }
+
+  function statisticsQuestionLinks(questionId) {
+    const links = window.STAT_QUESTION_LINKS || {};
+    const list = links[questionId];
+    return Array.isArray(list) ? list : [];
+  }
+
+  function statisticsQuestionConceptRefs(questionId) {
+    return statisticsQuestionLinks(questionId).map(function (link) {
+      const concept = statisticsConceptById(link.conceptId);
+      if (!concept) return null;
+      return { concept: concept, role: link.role || "supporting" };
+    }).filter(Boolean);
+  }
+
+  function statisticsRoleLabel(role) {
+    if (role === "core") return "核心";
+    if (role === "extension") return "延伸";
+    return "輔助";
+  }
+
+  function statisticsQuestionsForChapter(chapterId) {
+    const conceptIds = new Set(statisticsConceptsForChapter(chapterId).map(function (concept) {
+      return concept.id;
+    }));
+    if (!conceptIds.size) return [];
+    const index = window.STAT_QUESTION_INDEX || {};
+    const entries = [];
+    Object.keys(index).forEach(function (questionId) {
+      const entry = index[questionId];
+      const refs = (entry && Array.isArray(entry.concepts) ? entry.concepts : []).filter(function (ref) {
+        return conceptIds.has(ref.conceptId);
+      });
+      if (refs.length) {
+        entries.push({ entry: entry, refs: refs });
+      }
+    });
+    return entries.sort(function (a, b) {
+      return (Number(a.entry.year) - Number(b.entry.year)) ||
+        (Number(a.entry.session) - Number(b.entry.session)) ||
+        (Number(a.entry.number) - Number(b.entry.number)) ||
+        String(a.entry.id).localeCompare(String(b.entry.id));
+    });
   }
 
   function loadProgress() {
@@ -3045,7 +3129,7 @@
     if (subject.id === "investment") {
       return short ? "重點" : "個重點";
     }
-    if (subject.id === "accounting") {
+    if (subject.id === "accounting" || subject.id === "statistics") {
       return short ? "單元" : "個單元";
     }
     return "節";
@@ -4307,7 +4391,7 @@
     return [
       '<a class="subject-card ' + escapeHtml(subject.colorClass) + '" href="#/subject/' + escapeHtml(subject.id) + '">',
       '  <div class="subject-card-top">',
-      '    <span class="subject-badge">考試科目</span>',
+      '    <span class="subject-badge">' + escapeHtml(subject.badge || "考試科目") + '</span>',
       "  </div>",
       "  <h2>" + escapeHtml(subject.name) + "</h2>",
       "  <p>" + renderInlineMath(subject.tagline) + "</p>",
@@ -6616,6 +6700,9 @@
   }
 
   function renderChapterExamStats(chapter, subject) {
+    if (subject.id === "statistics") {
+      return '<div class="chapter-exam-stats"><span class="chapter-exam-stat">共同基礎科目</span></div>';
+    }
     const choiceStats = practiceChapterStatsFor(chapter.id);
     const writtenStats = writtenChapterStatsFor(chapter.id);
     const choiceTotal = practiceSubjectQuestionCount(subject.id);
@@ -6676,6 +6763,9 @@
   }
 
   function renderChapterExamSourceBlock(chapter) {
+    if (chapter.subjectId === "statistics") {
+      return "";
+    }
     const choiceStats = practiceChapterStatsFor(chapter.id);
     const writtenStats = writtenChapterStatsFor(chapter.id);
     const choiceRate = practicePercentText(choiceStats.count, practiceSubjectQuestionCount(chapter.subjectId));
@@ -9900,6 +9990,88 @@
     ].join("");
   }
 
+  function renderStatConceptChip(concept, role) {
+    if (!concept) return "";
+    const roleLabel = role ? '<span class="stat-concept-chip-role">' + escapeHtml(statisticsRoleLabel(role)) + "</span>" : "";
+    return '<button type="button" class="stat-concept-chip" data-stat-concept="' + escapeHtml(concept.id) + '" aria-expanded="false" title="' + escapeHtml(concept.title) + '">' +
+      '<span class="stat-concept-chip-title">' + escapeHtml(concept.title) + "</span>" + roleLabel + "</button>";
+  }
+
+  function renderQuestionGroupStatistics(entry) {
+    const refs = statisticsQuestionConceptRefs(entry.question.id);
+    if (!refs.length) return "";
+    return [
+      '<section class="qg-stat-concepts">',
+      "  <h4>統計觀念</h4>",
+      '  <div class="stat-concept-chip-list">' + refs.map(function (ref) {
+        return renderStatConceptChip(ref.concept, ref.role);
+      }).join("") + "</div>",
+      "</section>"
+    ].join("");
+  }
+
+  function renderStatisticsReturnBar() {
+    const raw = (location.hash || "").split("?")[1] || "";
+    const from = new URLSearchParams(raw).get("from") || "";
+    if (!/^#\//.test(from)) return "";
+    return '<div class="stat-return-bar"><a class="btn btn-small" href="' + escapeHtml(from) + '">← 返回原題</a><span>讀完這個統計單元後，可直接回到原本的題目。</span></div>';
+  }
+
+  function renderStatisticsChapterLinks(chapter) {
+    const concepts = statisticsConceptsForChapter(chapter.id);
+    const questions = statisticsQuestionsForChapter(chapter.id);
+    const conceptCards = concepts.map(function (concept) {
+      return [
+        '<article class="stat-concept-card">',
+        '  <div class="stat-concept-card-head">' + renderStatConceptChip(concept, "") + "</div>",
+        "  <p>" + renderInlineMath(concept.shortDefinition) + "</p>",
+        concept.formulaIds && concept.formulaIds.length
+          ? (function () {
+              const formula = statisticsFormulaById(concept.formulaIds[0]);
+              return formula ? '<div class="stat-concept-card-formula">' + renderKatex(formula.latex, true) + "</div>" : "";
+            })()
+          : "",
+        "</article>"
+      ].join("");
+    }).join("");
+    const questionItems = questions.map(function (item) {
+      const entry = item.entry;
+      const subject = getSubject(entry.subject);
+      const subjectLabel = subject ? subject.name : entry.subject;
+      const roleText = item.refs.map(function (ref) {
+        const concept = statisticsConceptById(ref.conceptId);
+        return (concept ? concept.title : ref.conceptId) + "（" + statisticsRoleLabel(ref.role) + "）";
+      }).join("、");
+      return [
+        '<a class="stat-related-question" href="' + escapeHtml(entry.href) + '">',
+        '  <span class="stat-related-question-meta">' + escapeHtml(subjectLabel + " · " + entry.label + " · " + (entry.type === "written" ? "計算／申論" : "選擇")) + "</span>",
+        "  <strong>" + escapeHtml(String(entry.stem || "").slice(0, 110)) + (String(entry.stem || "").length > 110 ? "…" : "") + "</strong>",
+        '  <span class="stat-related-question-refs">' + escapeHtml(roleText) + "</span>",
+        "</a>"
+      ].join("");
+    }).join("");
+    return [
+      '<section class="stat-chapter-links" id="stat-chapter-links">',
+      '  <div class="stat-chapter-links-head">',
+      "    <div>",
+      '      <p class="eyebrow">知識連結</p>',
+      "      <h2>本章統計概念與相關考古題</h2>",
+      "    </div>",
+      '    <span class="stat-chapter-links-count">' + questions.length + " 題</span>",
+      "  </div>",
+      concepts.length
+        ? '  <div class="stat-concept-grid">' + conceptCards + "</div>"
+        : '  <p class="stat-empty-note">本章概念會隨課程建置逐步補齊。</p>',
+      '  <div class="stat-related-questions">',
+      "    <h3>相關考古題</h3>",
+      questions.length
+        ? '    <div class="stat-related-question-list">' + questionItems + "</div>"
+        : '    <p class="stat-empty-note">第一版先建立統計概念；本章的考古題關聯會在後續批次補上，且只收人工確認的題目。</p>',
+      "  </div>",
+      "</section>"
+    ].join("");
+  }
+
   function questionGroupBuildSearchEntries(state) {
     const entries = [];
     state.questionMap.forEach(function (entry) {
@@ -10014,7 +10186,9 @@
     const totalGroups = state.chapters.reduce(function (sum, item) { return sum + item.groups.length; }, 0) + state.special.length + state.other.length;
     const totalChoice = state.chapters.reduce(function (sum, item) { return sum + item.choiceCount; }, 0) + state.special.reduce(function (sum, group) { return sum + group.choice.length; }, 0) + state.other.reduce(function (sum, group) { return sum + group.choice.length; }, 0);
     const totalWritten = state.chapters.reduce(function (sum, item) { return sum + item.writtenCount; }, 0) + state.special.reduce(function (sum, group) { return sum + group.written.length; }, 0) + state.other.reduce(function (sum, group) { return sum + group.written.length; }, 0);
-    const tabs = (content.subjects || []).filter(Boolean).map(function (item) {
+    const tabs = (content.subjects || []).filter(function (item) {
+      return item && item.kind !== "foundation";
+    }).map(function (item) {
       const active = item.id === state.subjectId;
       return '<a class="qg-subject-tab' + (active ? " is-active" : "") + '" href="#/question-groups?subject=' + encodeURIComponent(item.id) + '"' + (active ? ' aria-current="page"' : "") + ">" + escapeHtml(questionGroupSubjectLabel(item)) + '<span>' + (totals[item.id] || 0) + " 題</span></a>";
     }).join("");
@@ -10246,6 +10420,7 @@
       explanation && explanation.summary ? '<div class="qg-explanation">' + renderInlineMath(explanation.summary) + "</div>" : "",
       options ? '<div class="qg-options">' + options + "</div>" : "",
       formulas.length ? '<section class="qg-formulas"><h4>應用到的公式</h4><div class="qg-formula-list">' + formulas.map(renderQuestionGroupFormula).join("") + "</div></section>" : "",
+      renderQuestionGroupStatistics(entry),
       renderQuestionGroupSource(entry),
       '<div class="qg-question-actions">' + reviewButtonHtml(reviewQuestionKey(question)) + "</div>",
       renderQuestionGroupClassify(entry)
@@ -10263,6 +10438,7 @@
       }).join("") + "</div>",
       formulas.length ? '<section class="qg-formulas"><h4>應用到的公式</h4><div class="qg-formula-list">' + formulas.map(renderQuestionGroupFormula).join("") + "</div></section>" : "",
       '<p class="qg-answer-note">' + escapeHtml(question.note || "本站參考解答（非官方）") + "</p>",
+      renderQuestionGroupStatistics(entry),
       renderQuestionGroupSource(entry),
       '<div class="qg-question-actions">' + reviewButtonHtml(reviewQuestionKey(question)) + "</div>",
       renderQuestionGroupClassify(entry)
@@ -10309,6 +10485,125 @@
     panel.innerHTML = entry.type === "choice" ? renderChoiceQuestionGroupBody(entry) : renderWrittenQuestionGroupBody(entry);
     panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     return true;
+  }
+
+  function renderStatConceptTooltipContent(concept) {
+    const formula = (concept.formulaIds || []).map(statisticsFormulaById).filter(Boolean)[0] || null;
+    const chapter = getChapter(concept.chapterId);
+    const variables = formula && Array.isArray(formula.variables) ? formula.variables.slice(0, 4) : [];
+    const from = encodeURIComponent(location.hash || "#/");
+    return [
+      '<div class="stat-concept-tooltip-head">',
+      '  <span class="stat-concept-tooltip-kicker">統計觀念</span>',
+      '  <button type="button" class="stat-concept-tooltip-close" data-stat-concept-close aria-label="關閉統計觀念">×</button>',
+      "</div>",
+      '<h2 id="stat-concept-tooltip-title">' + escapeHtml(concept.title) + "</h2>",
+      '<p class="stat-concept-tooltip-definition">' + renderInlineMath(concept.shortDefinition) + "</p>",
+      formula
+        ? '<div class="stat-concept-tooltip-formula">' + renderKatex(formula.latex, true) + "</div>"
+        : "",
+      variables.length
+        ? '<dl class="stat-concept-tooltip-vars">' + variables.map(function (variable) {
+            return "<div><dt>" + renderInlineMath(variable.symbol) + "</dt><dd>" + renderInlineMath(variable.meaning) + "</dd></div>";
+          }).join("") + "</dl>"
+        : "",
+      formula && formula.conditions
+        ? '<p class="stat-concept-tooltip-note"><strong>適用條件：</strong>' + renderInlineMath(formula.conditions) + "</p>"
+        : "",
+      concept.applications && concept.applications.length
+        ? '<p class="stat-concept-tooltip-note"><strong>應用：</strong>' + escapeHtml(concept.applications.slice(0, 2).map(function (item) { return item.description; }).join("；")) + "</p>"
+        : "",
+      chapter
+        ? '<a class="text-link stat-concept-tooltip-link" href="#/chapter/' + escapeHtml(chapter.id) + "?section=" + (Number(concept.sectionIndex) || 1) + "&from=" + from + '">完整知識單元 →</a>'
+        : "",
+      '<p class="stat-concept-tooltip-hint">按 Escape 或點擊外部關閉</p>'
+    ].join("");
+  }
+
+  function ensureStatConceptTooltip() {
+    if (statConceptTooltip) return statConceptTooltip;
+    statConceptTooltip = document.createElement("div");
+    statConceptTooltip.className = "stat-concept-tooltip";
+    statConceptTooltip.id = "stat-concept-tooltip";
+    statConceptTooltip.setAttribute("role", "dialog");
+    statConceptTooltip.setAttribute("aria-modal", "false");
+    statConceptTooltip.setAttribute("aria-labelledby", "stat-concept-tooltip-title");
+    statConceptTooltip.hidden = true;
+    document.body.appendChild(statConceptTooltip);
+    statConceptTooltip.addEventListener("click", function (event) {
+      if (event.target.closest("[data-stat-concept-close]")) {
+        closeStatConceptTooltip(true);
+        return;
+      }
+      if (event.target.closest(".stat-concept-tooltip-link")) {
+        closeStatConceptTooltip(false);
+      }
+    });
+    return statConceptTooltip;
+  }
+
+  function positionStatConceptTooltip(trigger) {
+    const tooltip = ensureStatConceptTooltip();
+    const mobile = window.innerWidth <= 780 || window.matchMedia("(max-width: 780px)").matches;
+    tooltip.classList.toggle("is-mobile", mobile);
+    if (mobile) {
+      tooltip.style.left = "";
+      tooltip.style.top = "";
+      tooltip.style.width = "";
+      return;
+    }
+    const rect = trigger.getBoundingClientRect();
+    const width = Math.min(360, window.innerWidth - 24);
+    let left = rect.left + rect.width / 2 - width / 2;
+    left = Math.max(12, Math.min(left, window.innerWidth - width - 12));
+    let top = rect.bottom + 10;
+    const height = tooltip.offsetHeight || 260;
+    if (top + height > window.innerHeight - 12) {
+      top = Math.max(12, rect.top - height - 10);
+    }
+    tooltip.style.left = left + "px";
+    tooltip.style.top = top + "px";
+    tooltip.style.width = width + "px";
+  }
+
+  function openStatConceptTooltip(trigger) {
+    const concept = statisticsConceptById(trigger.getAttribute("data-stat-concept") || "");
+    if (!concept) return;
+    if (statConceptTooltipTrigger && statConceptTooltipTrigger !== trigger) {
+      statConceptTooltipTrigger.setAttribute("aria-expanded", "false");
+    }
+    const tooltip = ensureStatConceptTooltip();
+    tooltip.innerHTML = renderStatConceptTooltipContent(concept);
+    tooltip.hidden = false;
+    tooltip.classList.add("is-open");
+    trigger.setAttribute("aria-expanded", "true");
+    statConceptTooltipTrigger = trigger;
+    positionStatConceptTooltip(trigger);
+  }
+
+  function closeStatConceptTooltip(restoreFocus) {
+    if (!statConceptTooltip || !statConceptTooltipTrigger) return;
+    const trigger = statConceptTooltipTrigger;
+    statConceptTooltip.hidden = true;
+    statConceptTooltip.classList.remove("is-open");
+    statConceptTooltip.innerHTML = "";
+    trigger.setAttribute("aria-expanded", "false");
+    statConceptTooltipTrigger = null;
+    if (restoreFocus) {
+      try {
+        trigger.focus({ preventScroll: true });
+      } catch (error) {
+        trigger.focus();
+      }
+    }
+  }
+
+  function toggleStatConceptTooltip(trigger) {
+    if (statConceptTooltip && !statConceptTooltip.hidden && statConceptTooltipTrigger === trigger) {
+      closeStatConceptTooltip(false);
+    } else {
+      openStatConceptTooltip(trigger);
+    }
   }
 
   function questionGroupUpdateClassifyGroups(panel) {
@@ -12693,8 +12988,11 @@
     const forecastCounts = forecastData.meta && forecastData.meta.counts ? forecastData.meta.counts : {};
     const forecastSeries = Number(forecastCounts.series) || (Array.isArray(forecastData.questions) ? forecastData.questions.length : 97);
     const forecastParts = Number(forecastCounts.parts) || 118;
+    const foundationSubjects = content.subjects.filter(function (subject) {
+      return subject.kind === "foundation";
+    });
     const securitiesSubjects = content.subjects.filter(function (subject) {
-      return String(subject.id).indexOf("futures-") !== 0;
+      return String(subject.id).indexOf("futures-") !== 0 && subject.kind !== "foundation";
     });
     const futuresSubjects = content.subjects.filter(function (subject) {
       return String(subject.id).indexOf("futures-") === 0;
@@ -12712,6 +13010,7 @@
       '          <a class="btn" href="#/subject/investment">前往投資學</a>',
       '          <a class="btn" href="#/subject/accounting">前往會計學</a>',
       '          <a class="btn" href="#/subject/law">前往證券法規</a>',
+      '          <a class="btn" href="#/subject/statistics">前往統計學</a>',
       '          <a class="btn" href="#/subject/futures-law">前往期貨三科</a>',
       "        </div>",
       "      </div>",
@@ -12736,6 +13035,20 @@
       '      <div class="stat"><strong>' + totalTerms + "</strong><span>名詞卡</span></div>",
       "    </div>",
       "  </section>",
+      foundationSubjects.length
+        ? [
+            '  <section class="home-section">',
+            '    <div class="section-heading">',
+            "      <div>",
+            '        <p class="eyebrow">共同基礎</p>',
+            "        <h2>統計學，先把投資與總經的數學語言補齊</h2>",
+            "        <p>從資料描述、機率、抽樣推論、相關與迴歸，到 VaR 與績效評估。統計學是第 8 個學習科目，也是投資學、總體經濟與風險管理共用的知識底層；讀完一個概念，可以直接連到相關考古題。</p>",
+            "      </div>",
+            "    </div>",
+            '    <div class="subject-grid">' + foundationSubjects.map(renderSubjectCard).join("") + "</div>",
+            "  </section>"
+          ].join("")
+        : "",
       '  <section class="home-section">',
       '    <div class="section-heading">',
       "      <div>",
@@ -13875,6 +14188,7 @@
       '      <button class="btn btn-small' + (done ? " is-done" : "") + '" type="button" data-complete-btn="' + escapeHtml(chapter.id) + '" aria-pressed="' + (done ? "true" : "false") + '">' + (done ? "✓ 已完成" : "標記本章完成") + "</button>",
       "    </div>",
       "  </header>",
+      subject.id === "statistics" ? renderStatisticsReturnBar() : "",
       '  <div class="chapter-layout">',
       '    <aside class="chapter-toc">',
       "      <h2>本章導覽</h2>",
@@ -13892,6 +14206,7 @@
         return renderSection(section, index, subject, chapter);
       }).join(""),
       renderChapterWrittenQuestions(chapter),
+      subject.id === "statistics" ? renderStatisticsChapterLinks(chapter) : "",
       renderChapterRefs(chapter),
       renderChapterNav(chapter),
       '      <div class="chapter-actions">',
@@ -13952,7 +14267,7 @@
       renderPageHead("操作指南", "使用說明", "這是一個純靜態的考試複習網站：沒有帳號、沒有廣告，完成進度只存在你的瀏覽器。"),
       '  <div class="prose">',
       "    <h2>這個網站是什麼</h2>",
-      "    <p>總體經濟學依《證券投資分析人員考試概要》的目錄整理；投資學依《投資學》目錄的 16 章整理；會計學依《會計學》目錄的 23 章整理；證券交易相關法規與實務依測驗範圍整理為 21 章、21 節。期貨三科依期貨交易分析人員測驗範圍各整理為 7 章。七個科目各自獨立，不互相混用章節。全站共 " + content.subjects.length + " 個科目、" + allChapters.length + " 章、" + totalSections + " 個學習單元。每個章節包含核心概念、名詞速查、考試重點、記憶句與關鍵公式。</p>",
+      "    <p>總體經濟學依《證券投資分析人員考試概要》的目錄整理；投資學依《投資學》目錄的 16 章整理；會計學依《會計學》目錄的 23 章整理；證券交易相關法規與實務依測驗範圍整理為 21 章、21 節。期貨三科依期貨交易分析人員測驗範圍各整理為 7 章。七個考試科目各自獨立，不互相混用章節；另設統計學共同基礎 12 章，作為投資學、總體經濟與風險管理的統計知識底層。全站共 " + content.subjects.length + " 個科目、" + allChapters.length + " 章、" + totalSections + " 個學習單元。每個章節包含核心概念、名詞速查、考試重點、記憶句與關鍵公式。</p>",
       "    <h2>怎麼使用</h2>",
       "    <ol>",
       "      <li>先從科目頁看章節地圖，確認章節的順序。</li>",
@@ -15751,6 +16066,7 @@
 
     window.addEventListener("hashchange", function () {
       closeFormulaDerivation();
+      closeStatConceptTooltip(false);
       const nextRoute = parseRoute();
       if (!(nextRoute.parts[0] === "past-exams" && nextRoute.parts[1] !== "written")) {
         pastFuzzyQuery = "";
@@ -15783,6 +16099,36 @@
         setTheme(button.getAttribute("data-theme-option"));
       });
     });
+
+    document.addEventListener("click", function (event) {
+      const chip = event.target.closest(".stat-concept-chip");
+      if (chip) {
+        event.preventDefault();
+        toggleStatConceptTooltip(chip);
+        return;
+      }
+      if (statConceptTooltip && !statConceptTooltip.hidden && !event.target.closest("#stat-concept-tooltip")) {
+        closeStatConceptTooltip(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && statConceptTooltip && !statConceptTooltip.hidden) {
+        closeStatConceptTooltip(true);
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      if (statConceptTooltip && !statConceptTooltip.hidden && statConceptTooltipTrigger) {
+        positionStatConceptTooltip(statConceptTooltipTrigger);
+      }
+    });
+
+    window.addEventListener("scroll", function () {
+      if (statConceptTooltip && !statConceptTooltip.hidden) {
+        closeStatConceptTooltip(false);
+      }
+    }, { passive: true });
 
     if (menuToggle) {
       menuToggle.addEventListener("click", toggleMobileMenu);

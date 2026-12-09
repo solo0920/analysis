@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant-TW" data-site-style="apple">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 11 章 時間序列基礎｜統計學｜分析師備考站</title>
+  <meta name="description" content="統計學 第 11 章 時間序列基礎：理解平穩性、趨勢、季節性、AR／MA／ARMA／ARIMA 與單根，並知道時間序列為何不能直接套用獨立樣本假設。 含名詞、考試重點、公式與考古題。">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="author" content="分析師備考站">
+  <meta name="theme-color" content="#f5f5f7">
+  <link rel="canonical" href="https://analysis.ragdemo.win/chapters/statistics-11/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="分析師備考站">
+  <meta property="og:title" content="第 11 章 時間序列基礎｜統計學｜分析師備考站">
+  <meta property="og:description" content="統計學 第 11 章 時間序列基礎：理解平穩性、趨勢、季節性、AR／MA／ARMA／ARIMA 與單根，並知道時間序列為何不能直接套用獨立樣本假設。 含名詞、考試重點、公式與考古題。">
+  <meta property="og:url" content="https://analysis.ragdemo.win/chapters/statistics-11/">
+  <meta property="og:image" content="https://analysis.ragdemo.win/assets/og-cover.jpg">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="分析師備考站：證券投資分析人員考試備考">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="第 11 章 時間序列基礎｜統計學｜分析師備考站">
+  <meta name="twitter:description" content="統計學 第 11 章 時間序列基礎：理解平穩性、趨勢、季節性、AR／MA／ARMA／ARIMA 與單根，並知道時間序列為何不能直接套用獨立樣本假設。 含名詞、考試重點、公式與考古題。">
+  <meta name="twitter:image" content="https://analysis.ragdemo.win/assets/og-cover.jpg">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("analyst-theme");
+        var siteStyle = localStorage.getItem("analyst-site-style") || localStorage.getItem("analyst-pele-style");
+        var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+        document.documentElement.dataset.siteStyle = siteStyle || "apple";
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.siteStyle = "apple";
+      }
+    })();
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://analysis.ragdemo.win/chapters/statistics-11/#webpage",
+      "url": "https://analysis.ragdemo.win/chapters/statistics-11/",
+      "name": "第 11 章 時間序列基礎｜統計學｜分析師備考站",
+      "description": "統計學 第 11 章 時間序列基礎：理解平穩性、趨勢、季節性、AR／MA／ARMA／ARIMA 與單根，並知道時間序列為何不能直接套用獨立樣本假設。 含名詞、考試重點、公式與考古題。",
+      "inLanguage": "zh-Hant-TW"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://analysis.ragdemo.win/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "統計學",
+          "item": "https://analysis.ragdemo.win/subjects/statistics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "第 11 章 時間序列基礎",
+          "item": "https://analysis.ragdemo.win/chapters/statistics-11/"
+        }
+      ]
+    },
+    {
+      "@type": "LearningResource",
+      "@id": "https://analysis.ragdemo.win/chapters/statistics-11/#resource",
+      "name": "第 11 章 時間序列基礎",
+      "description": "統計學 第 11 章 時間序列基礎：理解平穩性、趨勢、季節性、AR／MA／ARMA／ARIMA 與單根，並知道時間序列為何不能直接套用獨立樣本假設。 含名詞、考試重點、公式與考古題。",
+      "url": "https://analysis.ragdemo.win/chapters/statistics-11/",
+      "inLanguage": "zh-Hant-TW",
+      "isAccessibleForFree": true,
+      "learningResourceType": "章節備考筆記",
+      "educationalLevel": "證券投資分析人員考試",
+      "provider": {
+        "@type": "EducationalOrganization",
+        "name": "分析師備考站",
+        "url": "https://analysis.ragdemo.win/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://analysis.ragdemo.win/chapters/statistics-11/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "這章主要內容是什麼？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "理解平穩性、趨勢、季節性、AR／MA／ARMA／ARIMA 與單根，並知道時間序列為何不能直接套用獨立樣本假設。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "這章有考古題嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "統計學本身沒有官方考古題；互動版會把已人工確認的投資學、總體經濟、風險管理與衍生性商品考古題連到本章統計概念。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "公式與名詞要到哪裡看？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "本頁先列名詞與考試重點；完整公式、圖表與逐選項解析請進入互動版章節頁。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<header class="landing-header">
+  <div class="landing-header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-mark" aria-hidden="true">析</span>
+      <span class="brand-text"><strong>分析師備考站</strong><small>證券投資分析人員備考</small></span>
+    </a>
+<nav class="landing-nav" aria-label="主要導覽">  <a href="../../index.html">首頁</a>  <a href="../../subjects/statistics/">統計學</a>  <a href="../../subjects/macro/">總體經濟學</a>  <a href="../../subjects/investment/">投資學</a>  <a href="../../subjects/accounting/">會計學</a>  <a href="../../subjects/law/">證券法規</a>  <a href="../../subjects/futures-law/">期貨法規</a>  <a href="../../subjects/futures-risk/">風險管理</a>  <a href="../../subjects/futures-derivatives/">期貨選擇權</a>  <a href="../../chapters/">章節索引</a>  <a href="../../past-exams/">考古題</a>  <a href="../../index.html#/question-groups">題組解析</a></nav>
+  </div>
+</header>
+<main class="page landing-page">
+<nav class="subject-quick-nav" aria-label="快速切換章節">  <div class="subject-quick-nav-list">    <a class="subject-quick-nav-home" href="../../index.html#/subject/statistics">統計學首頁</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-01" data-tooltip="第 1 章 統計學概論與資料類型" aria-label="第 1 章 統計學概論與資料類型">01</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-02" data-tooltip="第 2 章 敘述統計與報酬率" aria-label="第 2 章 敘述統計與報酬率">02</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-03" data-tooltip="第 3 章 機率與期望值" aria-label="第 3 章 機率與期望值">03</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-04" data-tooltip="第 4 章 常見機率分配與常態分配" aria-label="第 4 章 常見機率分配與常態分配">04</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-05" data-tooltip="第 5 章 抽樣、中央極限定理與標準誤" aria-label="第 5 章 抽樣、中央極限定理與標準誤">05</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-06" data-tooltip="第 6 章 估計與信賴區間" aria-label="第 6 章 估計與信賴區間">06</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-07" data-tooltip="第 7 章 假設檢定與母體比較" aria-label="第 7 章 假設檢定與母體比較">07</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-08" data-tooltip="第 8 章 共變異數與相關係數" aria-label="第 8 章 共變異數與相關係數">08</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-09" data-tooltip="第 9 章 簡單線性迴歸與 CAPM" aria-label="第 9 章 簡單線性迴歸與 CAPM">09</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-10" data-tooltip="第 10 章 多元迴歸與模型診斷" aria-label="第 10 章 多元迴歸與模型診斷">10</a><a class="subject-quick-nav-num is-active" href="../../index.html#/chapter/statistics-11" data-tooltip="第 11 章 時間序列基礎" aria-label="第 11 章 時間序列基礎" aria-current="page">11</a><a class="subject-quick-nav-num" href="../../index.html#/chapter/statistics-12" data-tooltip="第 12 章 風險衡量、績效評估與模擬" aria-label="第 12 章 風險衡量、績效評估與模擬">12</a>  </div></nav><section class="landing-hero">  <h1>時間序列基礎</h1>  <p class="lede">理解平穩性、趨勢、季節性、AR／MA／ARMA／ARIMA 與單根，並知道時間序列為何不能直接套用獨立樣本假設。</p>  <div class="landing-stats">    <div><strong>1</strong><span>節</span></div>    <div><strong>13</strong><span>名詞</span></div>    <div><strong>1</strong><span>公式</span></div>    <div><strong>共同基礎</strong><span>科目定位</span></div>  </div>  <div class="landing-actions">    <a class="btn btn-primary" href="../../index.html#/chapter/statistics-11">進入互動版章節 →</a>    <a class="btn" href="../../subjects/statistics/">回科目總覽</a>  </div></section><section class="landing-section">  <h2>本章導讀</h2>  <div class="landing-chapter-list"><article class="landing-chapter">  <div class="landing-chapter-head"><span>第 1 節</span><h3>平穩性、AR／MA 與單根</h3></div>  <p>時間序列資料依時間順序排列，相鄰觀察值常相關，因此不能直接把每個觀察值當成獨立樣本。平穩性（stationarity）是時間序列統計性質不隨時間改變的性質；若平均數、變異數與自相關結構隨時間漂移，稱為非平穩。趨勢、季節性與結構性改變都會造成非平穩。</p>  <div class="landing-chapter-meta"><span>13 個名詞</span><a href="../../index.html#/chapter/statistics-11?section=1">閱讀本節 →</a></div></article></div></section><section class="landing-section">  <h2>名詞速查</h2>  <div class="landing-term-grid"><div class="landing-term"><strong>時間序列（Time Series）</strong><p>同一對象依時間順序排列的觀察值。</p></div><div class="landing-term"><strong>平穩性（Stationarity）</strong><p>平均數、變異數與自相關結構不隨時間改變。</p></div><div class="landing-term"><strong>趨勢（Trend）</strong><p>資料長期上升或下降的方向。</p></div><div class="landing-term"><strong>季節性（Seasonality）</strong><p>固定週期重複的變動，例如每月或每季。</p></div><div class="landing-term"><strong>自我相關（Autocorrelation）</strong><p>同一序列不同時間點的相關。</p></div><div class="landing-term"><strong>AR 模型（Autoregressive）</strong><p>用過去值解釋現在值；AR(p) 使用 p 期落後。</p></div><div class="landing-term"><strong>MA 模型（Moving Average）</strong><p>用過去誤差解釋現在值；MA(q) 使用 q 期落後誤差。</p></div><div class="landing-term"><strong>ARMA 模型</strong><p>AR 與 MA 的組合。</p></div><div class="landing-term"><strong>ARIMA 模型</strong><p>先差分使序列平穩，再配適 ARMA；ARIMA(p,d,q)。</p></div><div class="landing-term"><strong>單根（Unit Root）</strong><p>非平穩的一種形式，衝擊有永久效果。</p></div><div class="landing-term"><strong>ADF 檢定</strong><p>常用單根檢定；虛無假設通常為有單根。</p></div><div class="landing-term"><strong>白噪聲（White Noise）</strong><p>平均數 0、變異數固定、無自我相關的誤差序列。</p></div><div class="landing-term"><strong>結構性改變（Structural Break）</strong><p>序列的參數或關係在某時點發生改變。</p></div></div></section><section class="landing-section">  <h2>考試重點</h2>  <ul class="landing-list"><li>時間序列的觀察值通常不獨立，不能直接套用獨立樣本的標準誤。</li><li>平穩性是 ARMA 建模的前提；非平穩可先差分或去除趨勢。</li><li>AR 用過去值、MA 用過去誤差；ARIMA 多了差分。</li><li>單根檢定的虛無假設通常是「有單根」，拒絕才支持平穩。</li><li>模型配適不等於預測力；要看樣本外表現與殘差診斷。</li></ul></section><section class="landing-section">  <h2>本章公式</h2>  <ul class="landing-formula-list"><li><span class="landing-formula-text"><span class="inline-math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>t</mi></msub><mo>=</mo><mi>c</mi><mo>+</mo><msub><mi>ϕ</mi><mn>1</mn></msub><msub><mi>Y</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>ϵ</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">Y_t=c+\phi_1Y_{t-1}+\epsilon_t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9028em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal">ϕ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">ϵ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></span></li></ul>  <p class="landing-note">公式在互動版以 KaTeX 排版；實際計算請確認變數定義、單位與適用條件。</p></section><section class="landing-section">  <h2>統計知識連結</h2>  <p class="landing-note">統計學是共同基礎科目，沒有官方考古題。互動版章節頁會列出本章統計概念，以及已人工確認的相關投資學、總體經濟、風險管理與衍生性商品題目；題目只引用，不複製或改寫原有題庫。</p>  <div class="landing-actions"><a class="btn btn-primary" href="../../index.html#/chapter/statistics-11">看本章知識連結 →</a><a class="btn" href="../../subjects/statistics/">回統計學</a></div></section><section class="landing-section">  <h2>常見問題</h2>  <div class="home-faq"><details>  <summary>這章主要內容是什麼？</summary>  <p>理解平穩性、趨勢、季節性、AR／MA／ARMA／ARIMA 與單根，並知道時間序列為何不能直接套用獨立樣本假設。</p></details><details>  <summary>這章有考古題嗎？</summary>  <p>統計學本身沒有官方考古題；互動版會把已人工確認的投資學、總體經濟、風險管理與衍生性商品考古題連到本章統計概念。</p></details><details>  <summary>公式與名詞要到哪裡看？</summary>  <p>本頁先列名詞與考試重點；完整公式、圖表與逐選項解析請進入互動版章節頁。</p></details>  </div></section><nav class="landing-pager" aria-label="章節導覽"><a href="../statistics-10/">← 上一章：多元迴歸與模型診斷</a><a href="../statistics-12/">下一章：風險衡量、績效評估與模擬 →</a></nav>
+</main>
+<footer class="landing-footer">  <div class="landing-footer-inner">    <p><strong>分析師備考站</strong> — 證券投資分析人員與期貨交易分析人員考試的靜態備考筆記與題庫；內容以臺灣官方與繁體中文公開資料整理。</p>    <nav class="landing-footer-links" aria-label="頁尾導覽">      <a href="../../index.html">首頁</a>      <a href="../../subjects/statistics/">統計學</a>      <a href="../../subjects/macro/">總體經濟學</a>      <a href="../../subjects/investment/">投資學</a>      <a href="../../subjects/accounting/">會計學</a>      <a href="../../subjects/law/">證券法規</a>      <a href="../../subjects/futures-law/">期貨法規</a>      <a href="../../subjects/futures-risk/">風險管理</a>      <a href="../../subjects/futures-derivatives/">期貨選擇權</a>      <a href="../../chapters/">章節索引</a>      <a href="../../past-exams/">考古題</a>      <a href="../../index.html#/question-groups">題組解析</a>      <a href="../../index.html#/sources">資料來源</a>      <a href="../../index.html#/lab/mermaid">Mermaid 圖表</a>    </nav>    <p class="landing-footer-copy">© 2026 分析師備考站 · 靜態網站，無追蹤、無廣告。內容僅供考試複習，不代表官方認證。</p>  </div></footer>
+<script src="../../assets/quick-nav-tooltip.js"></script>
+</body>
+</html>
