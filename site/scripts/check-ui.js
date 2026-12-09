@@ -150,6 +150,8 @@ const CONTENT_CHECKS = [
   { name: "statistics-empty-concept", path: "/#/chapter/statistics-08", selector: "#stat-chapter-links .stat-concept-question-count.is-empty", contains: "暫無直接考古題" },
   { name: "statistics-section-exams", path: "/#/chapter/statistics-09?section=1", selector: "#section-1 .stat-exam-links", contains: "本節相關考古題" },
   { name: "statistics-empty-section-exams", path: "/#/chapter/statistics-08?section=2", selector: "#section-2 .stat-exam-links.is-empty", contains: "目前考古題沒有直接對應這個學習重點" },
+  { name: "investment-section-exams", path: "/#/chapter/investment-05?section=1", selector: "#section-1 .stat-exam-links", contains: "本節相關考古題" },
+  { name: "law-article-exams", path: "/#/chapter/law-01", selector: ".law-article-practice .stat-exam-links", contains: "相關考古題" },
   { name: "chapter-quick-nav-statistics", path: "/#/chapter/statistics-02", selector: ".subject-quick-nav", contains: "統計學首頁", quickNums: 12, quickActive: "02", quickHomeActive: false, quickFormula: true, quickFormulaActive: false },
   { name: "investment-04-formula-stack", path: "/#/chapter/investment-04?section=2", selector: "#section-2 .section-subsection .formula-stack", contains: "E(Rp)", minFbox: 3 },
   { name: "investment-04-cal", path: "/#/chapter/investment-04?section=4", selector: "#section-4", contains: "資本配置線", minKatex: 40, minFbox: 4 },
@@ -408,7 +410,7 @@ async function checkFuturesChapterScope(send, events, args) {
     const chapter = await evaluate(send, `(() => ({
       totals: Array.from(document.querySelectorAll("#chapter-exam-sources .chapter-exam-total")).map((node) => ({ href: node.getAttribute("href"), text: node.textContent.trim() })),
       note: document.querySelector("#chapter-exam-sources .chapter-exam-note") ? document.querySelector("#chapter-exam-sources .chapter-exam-note").textContent.trim() : "",
-      related: document.querySelectorAll("#section-1 [data-law-open], #section-1 .law-article-questions").length,
+      related: document.querySelectorAll("#section-1 [data-law-open], #section-1 .law-article-questions, #section-1 .stat-exam-links").length,
       overflow: document.documentElement.scrollWidth - window.innerWidth
     }))()`);
     const problems = [];
@@ -2554,11 +2556,13 @@ async function checkStatisticsLinks(send, events, args) {
       const preview = document.querySelector("#stat-exam-preview:not([hidden])");
       return {
         text: preview ? preview.textContent : "",
-        options: preview ? preview.querySelectorAll(".qg-preview-option").length : 0
+        options: preview ? preview.querySelectorAll(".qg-preview-option").length : 0,
+        correct: preview ? preview.querySelectorAll(".qg-preview-option.is-correct").length : 0
       };
     })()`);
     if (!examPreviewReady) problems.push("statistics exam hover preview missing");
     if (examPreviewState.options < 3) problems.push("statistics exam preview options " + examPreviewState.options);
+    if (examPreviewState.correct < 1) problems.push("statistics exam preview correct option missing");
     const examOpened = await evaluate(send, `(() => {
       const chip = document.querySelector(".stat-exam-chip:not(.is-written)");
       if (!chip) return false;

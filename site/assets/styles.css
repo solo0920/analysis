@@ -15344,6 +15344,16 @@ body.header-hidden .exam-search-sidebar {
   line-height: 1.6;
 }
 
+.law-article-practice {
+  margin-top: 10px;
+}
+
+.law-article-practice .stat-exam-links {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
 .stat-concept-card p {
   margin: 0;
   color: var(--ink-soft);

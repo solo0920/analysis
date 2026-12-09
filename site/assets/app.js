@@ -33,6 +33,7 @@
   const practiceSubjectMap = new Map();
   const practiceChapterStats = new Map();
   const practiceSectionQuestions = new Map();
+  const sectionExamEntryCache = new Map();
   const practiceSubjectQuestionTotals = new Map();
   const writtenChapterStats = new Map();
   const writtenSubjectQuestionTotals = new Map();
@@ -180,6 +181,7 @@
     practiceSubjectMap.clear();
     practiceChapterStats.clear();
     practiceSectionQuestions.clear();
+    sectionExamEntryCache.clear();
     practiceSubjectQuestionTotals.clear();
     writtenChapterStats.clear();
     writtenSubjectQuestionTotals.clear();
@@ -3750,39 +3752,13 @@
     return chapter ? formulas[chapter.id + "::" + section.title] || null : null;
   }
 
-  /* 題目卡元件：法規章節依條號排列，其他科目依節次排列，共用同一種收合與解答互動。 */
+  /* 學習重點結束後的考古題練習；法規章節仍由條號區塊呈現。 */
   function renderSectionQuestionBank(chapter, sectionIndex) {
     if (!chapter || chapter.subjectId === "law") {
       return "";
     }
-    const key = chapter.id + "#" + sectionIndex;
-    const seen = new Set();
-    const entries = [];
-    (practiceSectionQuestions.get(key) || []).forEach(function (question) {
-      if (seen.has(question.id)) return;
-      const refs = Array.isArray(question.sourceRefs) ? question.sourceRefs : [];
-      const primary = refs.find(function (ref) {
-        return ref.chapterId === chapter.id && ref.sectionIndex;
-      });
-      if (!primary || Number(primary.sectionIndex) !== Number(sectionIndex)) return;
-      seen.add(question.id);
-      entries.push({ question: question, kind: "choice", refs: [], showQuestionLink: false });
-    });
-    if (!entries.length) {
-      return "";
-    }
     const section = chapter.sections[Number(sectionIndex) - 1];
-    const context = section ? "本節：" + sectionDisplayTitle(section) : "";
-    entries.forEach(function (entry) {
-      entry.context = context;
-    });
-    sortLawQuestionEntries(entries);
-    return [
-      '<details class="law-article-questions">',
-      '  <summary class="law-article-question-head"><span>相關考古題</span><span>' + entries.length + " 題</span></summary>",
-      renderLawQuestionList(entries, chapter, { anchors: new Map() }),
-      "</details>"
-    ].join("");
+    return renderSectionExamLinks(chapter, section, sectionIndex);
   }
 
   function examSolutionFor(chapter, sectionIndex) {
@@ -4009,7 +3985,6 @@
     const stackFormulas = Boolean(subject && (subject.id === "macro" || subject.id === "investment" || subject.id === "statistics"));
     const formulaClass = stackFormulas ? "formula formula-katex formula-stack" : "formula formula-katex";
     const sectionHighlights = Array.isArray(section.highlights) ? section.highlights : [];
-    const statisticsExamMarkup = subject.id === "statistics" && chapter ? renderStatisticsSectionExamLinks(chapter, section, index + 1) : "";
     // 少數章節只需要單一比較表，不再輸出名詞速查、公式總表、解題方法與考古題。
     if (section.layout === "table-only") {
       const paragraphs = Array.isArray(section.body) ? section.body : [];
@@ -4022,7 +3997,7 @@
         }).join("") + "</div>",
         renderSectionTable(section.table),
         renderSectionDerivationLinks(chapter, section),
-        statisticsExamMarkup,
+        renderSectionQuestionBank(chapter, index + 1),
         "</section>"
       ].join("");
     }
@@ -4089,7 +4064,6 @@
       "  </div>",
       section.memory ? '  <div class="memory-card"><span class="memory-label">記憶</span><p>' + renderInlineMath(section.memory) + "</p></div>" : "",
       renderSectionQuestionBank(chapter, index + 1),
-      statisticsExamMarkup,
       "</section>"
     ].join("");
   }
@@ -10134,8 +10108,61 @@
       : String(entry.year) + " " + String(entry.session) + " " + String(entry.number);
   }
 
+  function sectionExamEntryFromQuestion(question, type) {
+    if (!question) return null;
+    const options = Array.isArray(question.options) ? question.options : [];
+    const written = type === "written" || Boolean(question.kind && !options.length);
+    return {
+      id: question.id,
+      type: written ? "written" : "choice",
+      kind: question.kind || "",
+      subject: question.subject,
+      year: question.year,
+      session: question.session,
+      number: question.number,
+      stem: question.stem,
+      options: options,
+      answer: Array.isArray(question.answer) ? question.answer : [],
+      explanation: null,
+      href: written
+        ? "#/past-exams/written?question=" + encodeURIComponent(question.id)
+        : "#/past-exams?question=" + encodeURIComponent(question.id)
+    };
+  }
+
+  function sectionExamEntryById(questionId) {
+    const cached = sectionExamEntryCache.get(questionId);
+    if (cached) return cached;
+    const statsEntry = statisticsExamQuestionIndex()[questionId];
+    if (statsEntry) return statsEntry;
+    const question = (Array.isArray(practiceQuestions) ? practiceQuestions : []).find(function (candidate) {
+      return candidate.id === questionId;
+    }) || (Array.isArray(writtenQuestions) ? writtenQuestions : []).find(function (candidate) {
+      return candidate.id === questionId;
+    });
+    return sectionExamEntryFromQuestion(question);
+  }
+
   function statisticsExamEntriesForSection(chapter, sectionIndex) {
     if (!chapter) return [];
+    if (chapter.subjectId !== "statistics") {
+      const key = chapter.id + "#" + sectionIndex;
+      const seen = new Set();
+      return (practiceSectionQuestions.get(key) || []).filter(function (question) {
+        if (!question || seen.has(question.id)) return false;
+        const refs = Array.isArray(question.sourceRefs) ? question.sourceRefs : [];
+        const primary = refs.find(function (ref) {
+          return ref.chapterId === chapter.id && ref.sectionIndex;
+        });
+        if (!primary || Number(primary.sectionIndex) !== Number(sectionIndex)) return false;
+        seen.add(question.id);
+        return true;
+      }).map(sectionExamEntryFromQuestion).sort(function (a, b) {
+        return Number(a.year) - Number(b.year) ||
+          Number(a.session) - Number(b.session) ||
+          Number(a.number) - Number(b.number);
+      });
+    }
     const conceptIds = new Set(statisticsConceptsForChapter(chapter.id).filter(function (concept) {
       return Number(concept.sectionIndex) === Number(sectionIndex);
     }).map(function (concept) {
@@ -10172,7 +10199,7 @@
       }).join("") + "</div>");
     } else {
       const answer = Array.isArray(entry.answer) ? entry.answer : [];
-      const explanation = entry.explanation || {};
+      const explanation = entry.explanation || pastExamExplanationFor(entry) || {};
       const options = (Array.isArray(entry.options) ? entry.options : []).map(function (text, index) {
         const letter = "ABCD"[index];
         const correct = answer.indexOf(letter) !== -1;
@@ -10191,19 +10218,35 @@
       lines.push('<div class="qg-answer-line"><strong>答案</strong> ' + escapeHtml(answer.join("、") || "—") + "</div>");
       if (explanation.summary) lines.push('<div class="qg-explanation">' + renderInlineMath(explanation.summary) + "</div>");
       if (options) lines.push('<div class="qg-options">' + options + "</div>");
+      if (!entry.explanation && !window.PAST_EXAM_EXPLANATIONS) {
+        lines.push('<p class="stat-exam-loading">正在載入逐選項分析…</p>');
+      }
     }
     lines.push('<div class="stat-exam-detail-footer"><a class="text-link" href="' + escapeHtml(entry.href) + '">在題庫中開啟題目 →</a></div>');
     return lines.join("");
   }
 
-  function renderStatisticsSectionExamLinks(chapter, section, sectionIndex) {
-    const entries = statisticsExamEntriesForSection(chapter, sectionIndex);
-    const panelId = "stat-exam-detail-" + chapter.id + "-" + sectionIndex;
+  function renderSectionExamLinks(chapter, section, sectionIndex, explicitEntries, options) {
+    const opts = options || {};
+    const entries = Array.isArray(explicitEntries) ? explicitEntries : statisticsExamEntriesForSection(chapter, sectionIndex);
+    entries.forEach(function (entry) {
+      if (entry && entry.id) sectionExamEntryCache.set(entry.id, entry);
+    });
+    if (!entries.length && !opts.showEmpty && chapter && chapter.subjectId !== "statistics") {
+      return "";
+    }
+    if (!chapter) {
+      return "";
+    }
+    const panelId = opts.panelId || ("stat-exam-detail-" + chapter.id + "-" + sectionIndex);
+    const title = opts.title || "本節相關考古題";
+    const sectionKey = opts.sectionKey || (chapter.id + "-" + sectionIndex);
+    const emptyText = opts.emptyText || "目前考古題沒有直接對應這個學習重點。";
     const countText = entries.length + " 題";
     return [
-      '<section class="stat-exam-links' + (entries.length ? "" : " is-empty") + '" data-stat-exam-section="' + escapeHtml(chapter.id + "-" + sectionIndex) + '">',
+      '<section class="stat-exam-links' + (entries.length ? "" : " is-empty") + '" data-stat-exam-section="' + escapeHtml(sectionKey) + '">',
       '  <div class="stat-exam-links-head">',
-      "    <h3>本節相關考古題</h3>",
+      "    <h3>" + escapeHtml(title) + "</h3>",
       '    <span class="stat-exam-count">' + countText + "</span>",
       "  </div>",
       entries.length
@@ -10216,7 +10259,7 @@
               "</button>"
             ].join("");
           }).join("") + "</div>"
-        : '  <p class="stat-exam-empty">目前考古題沒有直接對應這個學習重點。</p>',
+        : '  <p class="stat-exam-empty">' + escapeHtml(emptyText) + "</p>",
       entries.length ? '  <div class="stat-exam-detail qg-question-detail" id="' + escapeHtml(panelId) + '" hidden></div>' : "",
       "</section>"
     ].join("");
@@ -10276,7 +10319,7 @@
 
   function showStatisticsExamPreview(chip) {
     if (!chip || !document.body.contains(chip)) return;
-    const entry = statisticsExamQuestionIndex()[chip.getAttribute("data-stat-exam-question") || ""];
+    const entry = sectionExamEntryById(chip.getAttribute("data-stat-exam-question") || "");
     if (!entry) return;
     if (statisticsExamPreviewHideTimer) {
       window.clearTimeout(statisticsExamPreviewHideTimer);
@@ -10291,10 +10334,12 @@
       element.innerHTML = '<div class="qg-preview-title">' + escapeHtml(label + " · " + kind) + "</div>" + renderWrittenStem(entry);
     } else {
       const stem = String(entry.stem || "").replace(/\s+/g, " ").trim();
+      const answer = Array.isArray(entry.answer) ? entry.answer : [];
       const options = (entry.options || []).map(function (text, index) {
         const letter = "ABCD"[index];
         const optionText = String(text || "").replace(/\s+/g, " ").trim();
-        return '<span class="qg-preview-option"><span class="qg-preview-option-letter">' + letter + ".</span> " + escapeHtml(optionText.length > 90 ? optionText.slice(0, 90) + "…" : optionText) + "</span>";
+        const correct = answer.indexOf(letter) !== -1;
+        return '<span class="qg-preview-option' + (correct ? " is-correct" : "") + '"><span class="qg-preview-option-letter">' + letter + ".</span> " + escapeHtml(optionText.length > 90 ? optionText.slice(0, 90) + "…" : optionText) + "</span>";
       }).join("");
       element.innerHTML = [
         '<div class="qg-preview-title">' + escapeHtml(label + " · " + kind) + "</div>",
@@ -10319,7 +10364,7 @@
 
   function openStatisticsExamChip(chip, toggle) {
     if (!chip) return false;
-    const entry = statisticsExamQuestionIndex()[chip.getAttribute("data-stat-exam-question") || ""];
+    const entry = sectionExamEntryById(chip.getAttribute("data-stat-exam-question") || "");
     const block = chip.closest(".stat-exam-links");
     const panel = block ? block.querySelector(".stat-exam-detail") : null;
     if (!entry || !panel) return false;
@@ -10342,6 +10387,15 @@
     panel.hidden = false;
     panel.innerHTML = renderStatisticsExamDetail(entry);
     panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (entry.type === "choice" && !entry.explanation && !window.PAST_EXAM_EXPLANATIONS) {
+      ensurePastExamExplanations().then(function () {
+        if (!panel.hidden && chip.classList.contains("is-active")) {
+          panel.innerHTML = renderStatisticsExamDetail(entry);
+        }
+      }).catch(function () {
+        /* keep the answer and options even if the explanation bundle fails */
+      });
+    }
     return true;
   }
 
@@ -14381,10 +14435,13 @@
         '  <div class="law-article-no">' + escapeHtml(article.no) + "</div>",
         '  <div class="law-article-text">' + escapeHtml(article.text).replace(/\r?\n/g, "<br>") + "</div>",
         questions.length
-          ? '  <details class="law-article-questions">' +
-            '<summary class="law-article-question-head"><span>相關考古題</span><span>' + questions.length + " 題</span></summary>" +
-            renderLawQuestionList(questions, chapter, articleData) +
-            "</details>"
+          ? '  <div class="law-article-practice">' + renderSectionExamLinks(chapter, null, 0, questions.map(function (entry) {
+              return sectionExamEntryFromQuestion(entry.question, entry.kind);
+            }), {
+              panelId: "law-exam-" + String(chapter.id + "-" + sourceIndex + "-" + no).replace(/[^a-zA-Z0-9_-]/g, "-"),
+              sectionKey: chapter.id + "-law-" + sourceIndex + "-" + no,
+              title: "相關考古題"
+            }) + "</div>"
           : "",
         "</article>"
       ].join("");

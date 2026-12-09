@@ -8,7 +8,7 @@
 
 **Status**: Implemented
 
-**Input**: User description: 「`no-entry-animation` 寫入全站設計spec。」後續追加：「公式表格的分式字級寫入全站設計spec。」
+**Input**: User description: 「`no-entry-animation` 寫入全站設計spec。」後續追加：「公式表格的分式字級寫入全站設計spec。」「統計學考古題版面佈置方式寫入spec，其他科目沿用。」
 
 ## Purpose
 
@@ -93,6 +93,21 @@
 - **FR-015**：正文行內數學（`renderInlineMath()`、變數符號、解題敘述與名詞說明）MUST 維持 inline style，不得因本契約全部改成 display style。
 - **FR-016**：未來新增公式表格或公式卡時 MUST 共用 `formulaTableTex()`，不得在個別 renderer 複製 `\displaystyle`／`\dfrac` 轉換邏輯。
 
+## Learning-Point Past-Exam Practice
+
+### 8. 學習重點結束後的考古題練習
+
+統計學章節的每個學習重點 MUST 在內容結束後，立刻顯示「本節相關考古題」區塊；考古題不得只集中在整章最後。其他非條號制科目 MUST 沿用同一個元件，讓每個學習重點結束後都能直接練習考古題。
+
+- **FR-017**：考古題按鈕 MUST 比照題組解析的 chip 版面，以年份、場次、題號呈現；同一個學習重點的所有題目放在同一個 chip 列表。
+- **FR-018**：滑入按鈕約 100ms 後 MUST 顯示 tooltip，內容包含題幹與選項；選擇題的正確選項 MUST 以 `qg-preview-option.is-correct` 的綠色樣式標示。
+- **FR-019**：點擊按鈕 MUST 就地展開詳情，依序顯示題幹、答案、解題摘要與逐選項分析；計算／申論題 MUST 顯示完整參考解答。不得另開新頁或改變路由。
+- **FR-020**：每個學習重點只使用一個詳情面板；切換題目時 MUST 關閉其他題目的展開狀態。詳情中的「在題庫中開啟題目」可連回原題。
+- **FR-021**：章末 MUST 只保留概念總覽與各概念直接題數，不得再重複列出整章考古題清單。沒有直接題目的學習重點 MUST 顯示「目前考古題沒有直接對應這個學習重點」。
+- **FR-022**：統計學題目索引 MUST 只包含已關聯的 146 題，不得為此載入全部 7,168 題；選擇題索引需含選項、答案與逐選項解析，計算／申論題需含完整參考解答。
+- **FR-023**：法規章節以條號為學習單位，MUST 在每條條文後使用同一個考古題 chip 元件；其他科目以節次為學習單位。
+- **FR-024**：tooltip 與展開面板 MUST 在 390px、1280px、深淺主題下不造成頁面水平溢出，且 KaTeX 不得出現 `.katex-error`。
+
 ## Verification
 
 - **SC-001**：`check-ui.js` 的 `quick nav no-flicker` 與 `header nav no-flicker` MUST 驗證：切換後 `.page` 具有 `no-entry-animation`、第一個子元素 `animation-name === "none"`、`opacity === 1`、`scrollY === 0`，且無中間捲動影格。
@@ -104,6 +119,9 @@
 - **SC-007**：`check-ui.js` MUST 在 `macro-formulas`、`investment-chapter-formulas` 與 `statistics-formulas` 量測 `.formula-library-table .mfrac .mord` 對 `.katex` 的字級比值，且 MUST ≥ `0.9`。
 - **SC-008**：`check-ui.js` MUST 在 `#/investment/formulas` 的 `.option-formulas .mfrac` 量測同一比值，且 MUST ≥ `0.9`；1280px 淺色與 390px 深色皆須 0 `.katex-error`、0 頁面水平溢出。
 - **SC-009**：公式表格與公式卡在 390px 不得出現分式被固定高度裁切；必要時只能讓公式區水平捲動。
+- **SC-010**：`check-ui.js` MUST 在統計學章節驗證 hover 預覽、正確選項綠色標示、點擊展開答案與選項分析、章末不再有考古題清單。
+- **SC-011**：`check-ui.js` MUST 在 `investment-05` 與 `law-01` 驗證學習重點／條文後的「本節相關考古題」或「相關考古題」區塊存在。
+- **SC-012**：空白學習重點與空白章節 MUST 顯示暫無直接考古題提示，不得留下空白區塊。
 
 ## Out of Scope
 
@@ -114,6 +132,7 @@
 - 不把正文行內數學、變數符號與解題敘述全部改為 display style。
 - 不引入新的公式排版引擎；KaTeX 仍是唯一公式渲染器。
 - 不以固定列高或裁切方式控制公式表格高度。
+- 不改變考古題題庫、題目 ID、答案或計分；本規格只處理章節頁的呈現與索引。
 
 ## Assumptions
 
@@ -122,3 +141,5 @@
 - `formulaTableTex()` 是公式表格與公式卡分式轉換的單一來源。
 - `check-ui.js` 可在同一個 Chrome CDP page 中依序導覽 header 與快速章節導覽。
 - `check-ui.js` 以 computed style 量測 `.formula-library-table .mfrac .mord` 與 `.katex` 的字級比值。
+- 非統計科目的考古題來自 `practiceSectionQuestions`；統計學考古題來自 `STAT_QUESTION_INDEX` 的 146 題關聯索引。
+- 法規章節的考古題以條號區塊呈現，其餘科目以節次區塊呈現。
