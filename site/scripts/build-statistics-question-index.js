@@ -22,10 +22,13 @@ function load(files) {
 const window = load([
   "content-statistics-links.js",
   "content-past-exams.js",
-  "content-past-exams-written.js"
+  "content-past-exams-written.js",
+  "content-past-exams-explanations.js",
+  "content-futures-explanations.js"
 ]);
 
 const links = window.STAT_QUESTION_LINKS || {};
+const explanations = Object.assign({}, window.PAST_EXAM_EXPLANATIONS || {}, window.FUTURES_EXAM_EXPLANATIONS || {});
 const questions = new Map();
 (window.PAST_EXAMS.questions || []).forEach(function (question) {
   questions.set(question.id, Object.assign({}, question, { type: "choice" }));
@@ -46,6 +49,7 @@ Object.keys(links).sort().forEach(function (questionId) {
     return;
   }
   const refs = Array.isArray(links[questionId]) ? links[questionId] : [];
+  const explanation = question.type === "choice" ? explanations[questionId] : null;
   index[questionId] = {
     id: questionId,
     type: question.type,
@@ -56,6 +60,12 @@ Object.keys(links).sort().forEach(function (questionId) {
     number: question.number,
     label: String(question.year) + " " + String(question.session) + " " + String(question.number),
     stem: String(question.stem || "").replace(/\s+/g, " ").trim(),
+    options: Array.isArray(question.options) ? question.options : [],
+    answer: Array.isArray(question.answer) ? question.answer : [],
+    explanation: explanation ? {
+      summary: String(explanation.summary || ""),
+      options: explanation.options || {}
+    } : null,
     href: question.type === "written"
       ? "#/past-exams/written?question=" + encodeURIComponent(questionId)
       : "#/past-exams?question=" + encodeURIComponent(questionId),

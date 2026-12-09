@@ -148,6 +148,8 @@ const CONTENT_CHECKS = [
   { name: "statistics-formulas-quick-nav", path: "/#/statistics/formulas", selector: ".subject-quick-nav", contains: "統計學首頁", quickNums: 12, quickHomeActive: false, quickFormula: true, quickFormulaActive: true },
   { name: "subject-quick-nav-statistics", path: "/#/subject/statistics", selector: ".subject-quick-nav", contains: "統計學首頁", quickNums: 12, quickHomeActive: true, quickFormula: true, quickFormulaActive: false },
   { name: "statistics-empty-concept", path: "/#/chapter/statistics-08", selector: "#stat-chapter-links .stat-concept-question-count.is-empty", contains: "暫無直接考古題" },
+  { name: "statistics-section-exams", path: "/#/chapter/statistics-09?section=1", selector: "#section-1 .stat-exam-links", contains: "本節相關考古題" },
+  { name: "statistics-empty-section-exams", path: "/#/chapter/statistics-08?section=2", selector: "#section-2 .stat-exam-links.is-empty", contains: "目前考古題沒有直接對應這個學習重點" },
   { name: "chapter-quick-nav-statistics", path: "/#/chapter/statistics-02", selector: ".subject-quick-nav", contains: "統計學首頁", quickNums: 12, quickActive: "02", quickHomeActive: false, quickFormula: true, quickFormulaActive: false },
   { name: "investment-04-formula-stack", path: "/#/chapter/investment-04?section=2", selector: "#section-2 .section-subsection .formula-stack", contains: "E(Rp)", minFbox: 3 },
   { name: "investment-04-cal", path: "/#/chapter/investment-04?section=4", selector: "#section-4", contains: "資本配置線", minKatex: 40, minFbox: 4 },
@@ -2512,7 +2514,8 @@ async function checkStatisticsLinks(send, events, args) {
     await sleep(250);
     const chapterState = await evaluate(send, `(() => ({
       concepts: document.querySelectorAll(".stat-concept-card").length,
-      related: document.querySelectorAll(".stat-related-question").length,
+      related: document.querySelectorAll(".stat-exam-chip").length,
+      chapterEndList: document.querySelectorAll(".stat-related-questions").length,
       formula: document.querySelectorAll(".formula .katex").length,
       examBlock: Boolean(document.querySelector("#chapter-exam-sources")),
       returnHref: (document.querySelector(".stat-return-bar a") || {}).getAttribute ? document.querySelector(".stat-return-bar a").getAttribute("href") : "",
@@ -2522,11 +2525,61 @@ async function checkStatisticsLinks(send, events, args) {
     if (!returnReady) problems.push("statistics return bar missing");
     if (chapterState.concepts < 1) problems.push("statistics chapter concepts missing");
     if (chapterState.related < 1) problems.push("statistics chapter related questions missing");
+    if (chapterState.chapterEndList) problems.push("statistics questions still at chapter end");
     if (chapterState.formula < 1) problems.push("statistics chapter formula missing");
     if (chapterState.examBlock) problems.push("statistics chapter exam block should be hidden");
     if (chapterState.returnHref.indexOf("question-groups") === -1) problems.push("statistics return href " + chapterState.returnHref);
     if (chapterState.overflow > 1) problems.push("statistics chapter overflow " + chapterState.overflow);
     if (chapterState.katexErrors) problems.push("statistics chapter katex errors " + chapterState.katexErrors);
+
+    const examChipReady = await evaluate(send, `(() => {
+      const chip = document.querySelector(".stat-exam-chip:not(.is-written)");
+      if (!chip) return false;
+      document.documentElement.style.scrollBehavior = "auto";
+      const rect = chip.getBoundingClientRect();
+      window.scrollTo(0, rect.top + window.scrollY - window.innerHeight / 2);
+      return true;
+    })()`);
+    await sleep(250);
+    if (examChipReady) {
+      await evaluate(send, `(() => {
+        const chip = document.querySelector(".stat-exam-chip:not(.is-written)");
+        if (!chip) return false;
+        chip.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+        return true;
+      })()`);
+    }
+    const examPreviewReady = examChipReady && await waitFor(send, `Boolean(document.querySelector("#stat-exam-preview:not([hidden])"))`, 5000);
+    const examPreviewState = await evaluate(send, `(() => {
+      const preview = document.querySelector("#stat-exam-preview:not([hidden])");
+      return {
+        text: preview ? preview.textContent : "",
+        options: preview ? preview.querySelectorAll(".qg-preview-option").length : 0
+      };
+    })()`);
+    if (!examPreviewReady) problems.push("statistics exam hover preview missing");
+    if (examPreviewState.options < 3) problems.push("statistics exam preview options " + examPreviewState.options);
+    const examOpened = await evaluate(send, `(() => {
+      const chip = document.querySelector(".stat-exam-chip:not(.is-written)");
+      if (!chip) return false;
+      chip.click();
+      return true;
+    })()`);
+    const examDetailReady = examOpened && await waitFor(send, `Boolean(document.querySelector(".stat-exam-detail:not([hidden])"))`, 5000);
+    const examDetailState = await evaluate(send, `(() => {
+      const detail = document.querySelector(".stat-exam-detail:not([hidden])");
+      return {
+        answer: Boolean(detail && detail.querySelector(".qg-answer-line")),
+        options: detail ? detail.querySelectorAll(".qg-option").length : 0,
+        notes: detail ? detail.querySelectorAll(".qg-option-note").length : 0,
+        katexErrors: detail ? detail.querySelectorAll(".katex-error").length : 0
+      };
+    })()`);
+    if (!examDetailReady) problems.push("statistics exam detail missing");
+    if (!examDetailState.answer) problems.push("statistics exam answer missing");
+    if (examDetailState.options < 3) problems.push("statistics exam options " + examDetailState.options);
+    if (examDetailState.notes < 1) problems.push("statistics exam option notes missing");
+    if (examDetailState.katexErrors) problems.push("statistics exam detail katex errors " + examDetailState.katexErrors);
     await evaluate(send, `document.querySelector(".stat-return-bar a").click()`);
     const returned = await waitFor(send, `Boolean(document.querySelector('.qg-question-chip.is-active[data-qg-question="107Q1-investment-07"]'))`);
     if (!returned) problems.push("statistics return to question failed");

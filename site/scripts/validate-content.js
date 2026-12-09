@@ -2931,6 +2931,15 @@ statLinkIds.forEach(function (questionId) {
   if (!entry) return;
   check(entry.id === questionId && typeof entry.stem === "string" && entry.stem.trim().length > 0, "統計題目精簡索引內容錯誤：" + questionId);
   check(Array.isArray(entry.concepts) && entry.concepts.length === loaded.statQuestionLinks[questionId].length, "統計題目精簡索引概念數不一致：" + questionId);
+  check(entry.type === "choice" || entry.type === "written", "統計題目精簡索引類型錯誤：" + questionId);
+  check(Array.isArray(entry.options), "統計題目精簡索引缺少選項陣列：" + questionId);
+  check(Array.isArray(entry.answer) && entry.answer.length > 0, "統計題目精簡索引缺少答案：" + questionId);
+  if (entry.type === "written") {
+    check(Array.isArray(entry.options) && entry.options.length === 0, "統計申論題索引不應有選項：" + questionId);
+  } else {
+    check(Array.isArray(entry.options) && (entry.options.length === 3 || entry.options.length === 4), "統計選擇題索引選項數錯誤：" + questionId);
+    check(Array.isArray(entry.answer) && entry.answer.length <= 4, "統計選擇題索引答案數錯誤：" + questionId);
+  }
 });
 check(loaded.statisticsConcepts.length >= 37, "統計概念至少應有 37 個（目前 " + loaded.statisticsConcepts.length + " 個）");
 check(loaded.statisticsFormulas.length >= 60, "統計公式至少應有 60 條（目前 " + loaded.statisticsFormulas.length + " 條）");
