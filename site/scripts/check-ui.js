@@ -84,6 +84,7 @@ function urlFor(base, route) {
 
 const ROUTES = [
   { name: "home", path: "/#/", selector: ".hero", expect: null },
+  { name: "settings", path: "/#/", selector: "#settings-toggle", expect: 1 },
   { name: "subject", path: "/#/subject/macro", selector: ".subject-hero", expect: null },
   { name: "futures-law", path: "/#/subject/futures-law", selector: ".subject-hero", expect: null },
   { name: "futures-risk", path: "/#/subject/futures-risk", selector: ".subject-hero", expect: null },
@@ -2371,6 +2372,121 @@ async function checkHeaderNavNoFlicker(send, events, args) {
   return failed;
 }
 
+async function checkSettingsMenu(send, events, args) {
+  let failed = 0;
+  for (const viewport of [
+    { width: 1280, height: 1000, mobile: false },
+    { width: 390, height: 900, mobile: true }
+  ]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: viewport.width,
+      height: viewport.height,
+      deviceScaleFactor: 1,
+      mobile: viewport.mobile
+    });
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/") });
+    const ready = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector("#settings-toggle")) && Boolean(document.querySelector('[data-theme-option][aria-pressed="true"]'))`);
+    await sleep(250);
+    const original = await evaluate(send, `({
+      theme: document.documentElement.dataset.theme || "light",
+      style: document.documentElement.dataset.siteStyle || "apple"
+    })`);
+    const initial = await evaluate(send, `(() => {
+      const toggle = document.querySelector("#settings-toggle");
+      return {
+        oldTheme: Boolean(document.getElementById("theme-toggle")),
+        oldStyle: Boolean(document.getElementById("pele-style-toggle")),
+        gear: Boolean(toggle && toggle.querySelector(".settings-icon")),
+        controls: toggle ? toggle.getAttribute("aria-controls") : "",
+        expanded: toggle ? toggle.getAttribute("aria-expanded") : "",
+        hidden: (document.querySelector("#settings-menu") || {}).hidden,
+        themeOptions: document.querySelectorAll("[data-theme-option]").length,
+        styleOptions: document.querySelectorAll("[data-pele-style-option]").length
+      };
+    })()`);
+    const problems = [];
+    if (!ready) problems.push("settings button missing");
+    if (initial.oldTheme || initial.oldStyle) problems.push("old theme/style buttons still present");
+    if (!initial.gear) problems.push("gear icon missing");
+    if (initial.controls !== "settings-menu") problems.push("aria-controls " + initial.controls);
+    if (initial.expanded !== "false") problems.push("initial aria-expanded " + initial.expanded);
+    if (initial.hidden !== true) problems.push("settings menu initially visible");
+    if (initial.themeOptions !== 2) problems.push("theme options " + initial.themeOptions);
+    if (initial.styleOptions !== 20) problems.push("style options " + initial.styleOptions);
+    await evaluate(send, `document.querySelector("#settings-toggle").click()`);
+    await sleep(150);
+    const opened = await evaluate(send, `(() => {
+      const menu = document.querySelector("#settings-menu");
+      const toggle = document.querySelector("#settings-toggle");
+      const rect = menu ? menu.getBoundingClientRect() : null;
+      return {
+        hidden: menu ? menu.hidden : true,
+        expanded: toggle ? toggle.getAttribute("aria-expanded") : "",
+        rect: rect ? { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom } : null,
+        status: (document.querySelector("#settings-current-style") || {}).textContent || "",
+        activeTheme: (document.querySelector('[data-theme-option][aria-pressed="true"]') || {}).getAttribute ? document.querySelector('[data-theme-option][aria-pressed="true"]').getAttribute("data-theme-option") : ""
+      };
+    })()`);
+    if (opened.hidden) problems.push("settings menu did not open");
+    if (opened.expanded !== "true") problems.push("opened aria-expanded " + opened.expanded);
+    if (!opened.rect || opened.rect.left < -1 || opened.rect.right > viewport.width + 1) problems.push("settings menu offscreen");
+    if (opened.status.indexOf("目前風格") === -1) problems.push("style status missing");
+    if (opened.activeTheme !== original.theme) problems.push("active theme " + opened.activeTheme);
+    await evaluate(send, `document.querySelector('[data-theme-option="dark"]').click()`);
+    const darkReady = await waitFor(send, `document.documentElement.dataset.theme === "dark" && document.querySelector("#settings-menu").hidden`);
+    const darkState = await evaluate(send, `({
+      theme: document.documentElement.dataset.theme,
+      stored: localStorage.getItem("analyst-theme"),
+      light: document.querySelector('[data-theme-option="light"]').getAttribute("aria-pressed"),
+      dark: document.querySelector('[data-theme-option="dark"]').getAttribute("aria-pressed"),
+      expanded: document.querySelector("#settings-toggle").getAttribute("aria-expanded")
+    })`);
+    if (!darkReady) problems.push("dark theme did not apply or close menu");
+    if (darkState.theme !== "dark" || darkState.stored !== "dark") problems.push("dark theme storage " + darkState.stored);
+    if (darkState.light !== "false" || darkState.dark !== "true") problems.push("dark theme pressed states");
+    if (darkState.expanded !== "false") problems.push("dark theme aria-expanded " + darkState.expanded);
+    await evaluate(send, `document.querySelector("#settings-toggle").click()`);
+    await sleep(100);
+    await evaluate(send, `document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }))`);
+    await sleep(100);
+    const escaped = await evaluate(send, `({ hidden: document.querySelector("#settings-menu").hidden, expanded: document.querySelector("#settings-toggle").getAttribute("aria-expanded") })`);
+    if (!escaped.hidden || escaped.expanded !== "false") problems.push("Escape did not close settings menu");
+    await evaluate(send, `document.querySelector("#settings-toggle").click()`);
+    await sleep(100);
+    await evaluate(send, `document.querySelector('.brand').dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }))`);
+    await sleep(100);
+    const outside = await evaluate(send, `document.querySelector("#settings-menu").hidden`);
+    if (!outside) problems.push("outside click did not close settings menu");
+    await evaluate(send, `document.querySelector("#settings-toggle").click()`);
+    await sleep(100);
+    await evaluate(send, `document.querySelector('[data-pele-style-option="nvidia"]').click()`);
+    const styleReady = await waitFor(send, `document.documentElement.dataset.siteStyle === "nvidia" && document.querySelector("#settings-menu").hidden`);
+    const styleState = await evaluate(send, `({
+      style: document.documentElement.dataset.siteStyle,
+      stored: localStorage.getItem("analyst-site-style"),
+      status: (document.querySelector("#settings-current-style") || {}).textContent || "",
+      active: (document.querySelector('[data-pele-style-option][aria-pressed="true"]') || {}).getAttribute ? document.querySelector('[data-pele-style-option][aria-pressed="true"]').getAttribute("data-pele-style-option") : ""
+    })`);
+    if (!styleReady) problems.push("style did not apply or close menu");
+    if (styleState.style !== "nvidia" || styleState.stored !== "nvidia") problems.push("style storage " + styleState.stored);
+    if (styleState.status.indexOf("NVIDIA") === -1) problems.push("style status " + styleState.status);
+    if (styleState.active !== "nvidia") problems.push("active style " + styleState.active);
+    await evaluate(send, `document.querySelector("#settings-toggle").click()`);
+    await sleep(100);
+    await evaluate(send, `document.querySelector('[data-pele-style-option="${original.style}"]').click()`);
+    await waitFor(send, `document.documentElement.dataset.siteStyle === ${JSON.stringify(original.style)}`);
+    await evaluate(send, `(() => {
+      document.documentElement.dataset.theme = ${JSON.stringify(original.theme)};
+      try { localStorage.setItem("analyst-theme", ${JSON.stringify(original.theme)}); } catch (error) {}
+    })()`);
+    if (problems.length) failed += 1;
+    console.log((problems.length ? "FAIL" : "ok  ") + " settings menu " + viewport.width + "px" +
+      (problems.length ? " — " + problems.join("; ") : ""));
+  }
+  return failed;
+}
+
 async function checkQuickNavTooltip(send, events, args) {
   let failed = 0;
   for (const viewport of [
@@ -4004,6 +4120,9 @@ async function main() {
       failed += await checkMacroSpecialLayout(send, events, args);
       failed += await checkMacroSpecialNavigation(send, events, args);
     }
+    if (args.only.indexOf("settings") !== -1) {
+      failed += await checkSettingsMenu(send, events, args);
+    }
     const allResultScopes = [];
     if (args.only.indexOf("past-exams") !== -1 || args.only.indexOf("past-search") !== -1 || args.only.indexOf("past-exam") !== -1) {
       allResultScopes.push("past");
@@ -4558,6 +4677,9 @@ async function main() {
     failed += await checkHeaderFontScale(send, events, args);
     failed += await checkQuickNavTooltip(send, events, args);
     failed += await checkHoverTooltipDelay(send, events, args);
+  }
+  if (!args.only) {
+    failed += await checkSettingsMenu(send, events, args);
   }
 
   // 404 page only when testing a remote origin (local Python server has its own 404).

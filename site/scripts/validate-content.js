@@ -2788,7 +2788,8 @@ Object.keys(mermaidRelated).forEach(function (key) {
 const bootstrapSource = read("site/assets/bootstrap.js");
 check(bootstrapSource.indexOf("diagrams-mermaid.js") !== -1 && bootstrapSource.indexOf("diagrams-mermaid-static.js") !== -1 && bootstrapSource.indexOf("mermaid-lab.js") !== -1, "bootstrap 未載入 Mermaid 圖表資料或執行檔");
 const indexSource = read("site/index.html");
-check(indexSource.indexOf('id="pele-style-toggle"') !== -1 && indexSource.indexOf('id="pele-style-menu"') !== -1, "index.html 缺少右上角全站風格切換器");
+check(indexSource.indexOf('id="settings-toggle"') !== -1 && indexSource.indexOf('id="settings-menu"') !== -1, "index.html 缺少右上角設定選單");
+check(indexSource.indexOf('data-theme-option="light"') !== -1 && indexSource.indexOf('data-theme-option="dark"') !== -1, "index.html 設定選單缺少淺色／深色選項");
 check(indexSource.indexOf('data-site-style="apple"') !== -1 && indexSource.indexOf("analyst-site-style") !== -1, "index.html 缺少全站風格初始化或預設不是 Apple");
 const stylesSource = read("site/assets/styles.css");
 ["blueprint", "mono", "contrast", "forest", "ocean", "sunset", "sakura", "terminal", "lavender", "apple", "google", "microsoft", "amazon", "meta", "netflix", "nvidia", "tesla", "openai", "anthropic"].forEach(function (style) {
@@ -2798,6 +2799,7 @@ const styleOptionCount = (indexSource.match(/data-pele-style-option="/g) || []).
 check(styleOptionCount === 20, "全站風格選單應有 20 種（目前 " + styleOptionCount + " 種）");
 const labSource = read("site/assets/mermaid-lab.js");
 check(labSource.indexOf("data-site-style") !== -1 && labSource.indexOf("analyst-site-style") !== -1, "mermaid-lab.js 未同步全站風格");
+check(labSource.indexOf('getElementById("settings-menu")') !== -1 && labSource.indexOf('getElementById("settings-toggle")') !== -1, "mermaid-lab.js 未綁定設定選單");
 check(labSource.indexOf('const DEFAULT_STYLE = "apple"') !== -1, "mermaid-lab.js 預設風格不是 Apple");
 check(["apple", "google", "microsoft", "amazon", "meta", "netflix", "nvidia", "tesla", "openai", "anthropic"].every(function (style) {
   return labSource.indexOf(style + ": { label:") !== -1;

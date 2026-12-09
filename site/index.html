@@ -266,19 +266,33 @@
         <button class="icon-btn" id="search-open" type="button" aria-label="搜尋章節、名詞與考古題" aria-haspopup="dialog" aria-controls="search-overlay" aria-expanded="false" title="搜尋（按 /）">
           <span aria-hidden="true">⌕</span>
         </button>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切換深色模式" title="切換深色模式">
-          <span aria-hidden="true">◐</span>
-        </button>
-        <button class="icon-btn" id="pele-style-toggle" type="button" aria-label="切換全站風格" title="切換全站風格" aria-haspopup="true" aria-expanded="false" aria-controls="pele-style-menu">
-          <span aria-hidden="true">◈</span>
+        <button class="icon-btn settings-btn" id="settings-toggle" type="button" aria-label="設定" title="設定" aria-haspopup="true" aria-expanded="false" aria-controls="settings-menu">
+          <span aria-hidden="true">
+            <svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </span>
         </button>
         <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="main-nav">
           <span aria-hidden="true">☰</span>
         </button>
-        <div class="pele-style-menu" id="pele-style-menu" hidden>
+        <div class="pele-style-menu settings-menu" id="settings-menu" hidden>
           <div class="pele-style-menu-head">
-            <strong>全站風格</strong>
-            <span>同步套用網站 CSS 與 Pele 圖表</span>
+            <strong>設定</strong>
+            <span>外觀模式與全站風格</span>
+            <span class="settings-current" id="settings-current-style"></span>
+          </div>
+          <p class="pele-style-group-label">外觀模式</p>
+          <div class="settings-theme-options" role="group" aria-label="外觀模式">
+            <button type="button" data-theme-option="light" aria-pressed="false">
+              <span class="settings-theme-icon" aria-hidden="true">☀</span>
+              <span><strong>淺色</strong><small>明亮介面</small></span>
+            </button>
+            <button type="button" data-theme-option="dark" aria-pressed="false">
+              <span class="settings-theme-icon" aria-hidden="true">☾</span>
+              <span><strong>深色</strong><small>低光環境</small></span>
+            </button>
           </div>
           <p class="pele-style-group-label">經典風格</p>
           <div class="pele-style-options" role="group" aria-label="經典全站風格">
@@ -366,7 +380,7 @@
               <span><strong>Anthropic</strong><small>暖奶油、陶土色</small></span>
             </button>
           </div>
-          <p class="pele-style-menu-note">切換後會立即套用全站 CSS，並重新 render 已開啟的 Pele 圖表。科技品牌風格為公開網站視覺靈感整理，不代表官方。</p>
+          <p class="pele-style-menu-note">外觀模式與全站風格會立即套用；切換風格時也會重新 render 已開啟的 Pele 圖表。科技品牌風格為公開網站視覺靈感整理，不代表官方。</p>
         </div>
       </div>
     </div>

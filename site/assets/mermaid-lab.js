@@ -405,18 +405,16 @@
   }
 
   function updateMenuState() {
-    const menu = document.getElementById("pele-style-menu");
+    const menu = document.getElementById("settings-menu");
     if (!menu) return;
     menu.querySelectorAll("[data-pele-style-option]").forEach(function (button) {
       const active = button.getAttribute("data-pele-style-option") === currentStyle;
       button.setAttribute("aria-pressed", active ? "true" : "false");
       button.classList.toggle("is-active", active);
     });
-    const toggle = document.getElementById("pele-style-toggle");
-    if (toggle && STYLES[currentStyle]) {
-      const label = "切換全站風格（目前：" + STYLES[currentStyle].label + "）";
-      toggle.setAttribute("aria-label", label);
-      toggle.title = label;
+    const styleStatus = document.getElementById("settings-current-style");
+    if (styleStatus && STYLES[currentStyle]) {
+      styleStatus.textContent = "目前風格：" + STYLES[currentStyle].label;
     }
   }
 
@@ -438,15 +436,16 @@
   }
 
   function setMenuOpen(open) {
-    const menu = document.getElementById("pele-style-menu");
-    const toggle = document.getElementById("pele-style-toggle");
+    const menu = document.getElementById("settings-menu");
+    const toggle = document.getElementById("settings-toggle");
     if (!menu || !toggle) return;
     menuOpen = Boolean(open);
     menu.hidden = !menuOpen;
     toggle.setAttribute("aria-expanded", menuOpen ? "true" : "false");
     if (menuOpen) {
-      const active = menu.querySelector('[data-pele-style-option][aria-pressed="true"]') ||
-        menu.querySelector("[data-pele-style-option]");
+      const active = menu.querySelector('[data-theme-option][aria-pressed="true"]') ||
+        menu.querySelector('[data-pele-style-option][aria-pressed="true"]') ||
+        menu.querySelector("button");
       if (active) {
         active.focus();
       }
@@ -454,8 +453,8 @@
   }
 
   function bindStyleMenu() {
-    const menu = document.getElementById("pele-style-menu");
-    const toggle = document.getElementById("pele-style-toggle");
+    const menu = document.getElementById("settings-menu");
+    const toggle = document.getElementById("settings-toggle");
     if (!menu || !toggle) return;
 
     toggle.addEventListener("click", function (event) {
@@ -474,7 +473,7 @@
 
     document.addEventListener("click", function (event) {
       if (!menuOpen) return;
-      if (event.target.closest("#pele-style-menu") || event.target.closest("#pele-style-toggle")) {
+      if (event.target.closest("#settings-menu") || event.target.closest("#settings-toggle")) {
         return;
       }
       setMenuOpen(false);
@@ -482,6 +481,12 @@
 
     document.addEventListener("keydown", function (event) {
       if (event.key !== "Escape" || !menuOpen) return;
+      setMenuOpen(false);
+      toggle.focus();
+    });
+
+    document.addEventListener("settings-menu-close", function () {
+      if (!menuOpen) return;
       setMenuOpen(false);
       toggle.focus();
     });

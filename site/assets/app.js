@@ -44,7 +44,7 @@
   let lastHeaderInputWasKeyboard = false;
   let headerKeyboardFocus = false;
   const readingProgress = document.getElementById("reading-progress");
-  const themeToggle = document.getElementById("theme-toggle");
+  const themeOptions = document.querySelectorAll("[data-theme-option]");
   const menuToggle = document.getElementById("menu-toggle");
   const mainNav = document.getElementById("main-nav");
 
@@ -15521,25 +15521,28 @@
 
   /* ----------------------------- theme / menu ----------------------------- */
 
-  function updateThemeButton() {
-    if (!themeToggle) {
+  function updateThemeOptions() {
+    if (!themeOptions.length) {
       return;
     }
-    const dark = document.documentElement.dataset.theme === "dark";
-    themeToggle.innerHTML = '<span aria-hidden="true">' + (dark ? "☀" : "◐") + "</span>";
-    themeToggle.setAttribute("aria-label", dark ? "切換淺色模式" : "切換深色模式");
-    themeToggle.title = dark ? "切換淺色模式" : "切換深色模式";
+    const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    themeOptions.forEach(function (button) {
+      const active = button.getAttribute("data-theme-option") === current;
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+      button.classList.toggle("is-active", active);
+    });
   }
 
-  function toggleTheme() {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
+  function setTheme(next) {
+    const theme = next === "dark" ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
     try {
-      window.localStorage.setItem(THEME_KEY, next);
+      window.localStorage.setItem(THEME_KEY, theme);
     } catch (error) {
       /* ignore storage errors */
     }
-    updateThemeButton();
+    updateThemeOptions();
+    document.dispatchEvent(new CustomEvent("settings-menu-close"));
   }
 
   function closeMobileMenu() {
@@ -15775,9 +15778,11 @@
       }
     }, true);
 
-    if (themeToggle) {
-      themeToggle.addEventListener("click", toggleTheme);
-    }
+    themeOptions.forEach(function (button) {
+      button.addEventListener("click", function () {
+        setTheme(button.getAttribute("data-theme-option"));
+      });
+    });
 
     if (menuToggle) {
       menuToggle.addEventListener("click", toggleMobileMenu);
@@ -16167,7 +16172,7 @@
     bindEvents();
     bindQuestionGroupEvents();
     setupScrollRegionObservers();
-    updateThemeButton();
+    updateThemeOptions();
     initReview();
     render();
     updateReadingProgress();

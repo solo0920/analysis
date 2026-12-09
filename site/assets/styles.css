@@ -11194,6 +11194,74 @@ html.is-routing body {
   line-height: 1.55;
 }
 
+.settings-current:empty {
+  display: none;
+}
+
+.settings-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.settings-theme-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.settings-theme-options button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.settings-theme-options button:hover {
+  border-color: var(--line-strong);
+}
+
+.settings-theme-options button.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.settings-theme-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.settings-theme-options button span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.settings-theme-options button strong {
+  font-size: 0.8rem;
+}
+
+.settings-theme-options button small {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
 .pele-style-options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

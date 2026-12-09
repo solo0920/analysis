@@ -133,7 +133,7 @@ site/
     ├── diagrams-nobel.js       # 諾貝爾圖組的 17 張 SVG 模型圖
     ├── diagrams-mermaid.js     # 16 張 Mermaid 圖的來源與相關連結（建置產生）
     ├── diagrams-mermaid-static.js # 6 張新推導圖的靜態 SVG fallback（建置產生）
-    ├── mermaid-lab.js          # SVG／MMD 切換、Pele 延遲載入、全站風格與 .mmd 下載
+    ├── mermaid-lab.js          # SVG／MMD 切換、Pele 延遲載入、設定選單、全站風格與 .mmd 下載
     ├── vendor/pele-flow.min.js # 樹搖後的 Pele flowchart bundle（約 58 KB gzip）
     ├── vendor/pele-LICENSE.txt # Pele MIT 授權
     ├── vendor/minisearch.min.js # 第一次開啟搜尋時才載入的 MiniSearch（約 6 KB gzip）
@@ -251,7 +251,7 @@ not_found_handling = "404-page"
   - 6 張新推導圖：`macro-06#0-2` 總體模型地圖、`investment-05#1-2` CAPM／SML、`investment-07#2-2` 債券利率風險、`investment-09#0` 選擇權定價地圖、`investment-09#4-2` Black–Scholes 推導、`accounting-15#2` 杜邦三階段／五階段。
 - 原章節與模型總覽的既有圖仍以 SVG 為預設；切到「MMD」時才載入 Pele 並即時 render。新推導圖的 SVG 版是建置時產生的靜態 Pele SVG，MMD 版則是執行時 Pele 重排。
 - `.mmd` 母檔與 manifest 在 `site/diagrams/mermaid/`；修改後執行 `node site/scripts/build-mermaid-sources.js` 產生 `site/assets/diagrams-mermaid.js`。新推導圖的靜態 SVG 用 `node site/scripts/build-mermaid-static.mjs` 產生（需網路與 npm）。Pele bundle 可用 `node site/scripts/build-pele-bundle.mjs` 重建（需網路與 npm；網站執行時不需要 npm）。
-- 右上角 **◈** 是全站風格切換器：紙感、藍圖、極簡、高對比、森林、海洋、夕陽、櫻花、終端機、薰衣草，以及 Apple、Google、Microsoft、Amazon、Meta、Netflix、NVIDIA、Tesla、OpenAI、Anthropic 十種科技品牌靈感風格；**預設為 Apple**。切換時會設定 `data-site-style` 同步套用全站 CSS，並注入 `<style id="pele-style-runtime">`；destroy 既有 Pele 實例後重新 mount。選擇會存在 `localStorage` 的 `analyst-site-style`（舊鍵 `analyst-pele-style` 仍可讀取）。`styles.css` 內含其餘十九種非預設風格的 light／dark 變體；靜態落地頁也會在 `<head>` 讀取同一個鍵，導覽到靜態頁時仍維持風格。
+- 右上角 **⚙ 設定**（齒輪）按鈕集中兩個外觀功能：外觀模式可選淺色／深色，全站風格可選紙感、藍圖、極簡、高對比、森林、海洋、夕陽、櫻花、終端機、薰衣草，以及 Apple、Google、Microsoft、Amazon、Meta、Netflix、NVIDIA、Tesla、OpenAI、Anthropic 十種科技品牌靈感風格；**預設為 Apple**。設定選單以 `#settings-toggle`／`#settings-menu` 呈現，點選外部、按 Escape 或選擇項目後關閉，並將焦點移回設定按鈕；原本獨立的 `#theme-toggle` 與 `#pele-style-toggle` 已移除。切換風格時會設定 `data-site-style` 同步套用全站 CSS，並注入 `<style id="pele-style-runtime">`；destroy 既有 Pele 實例後重新 mount。外觀模式寫入 `localStorage` 的 `analyst-theme`，全站風格寫入 `analyst-site-style`（舊鍵 `analyst-pele-style` 仍可讀取）。`styles.css` 內含其餘十九種非預設風格的 light／dark 變體；靜態落地頁也會在 `<head>` 讀取同一個鍵，導覽到靜態頁時仍維持風格。
 - 31 張量化曲線圖、1 張 BS 公式概念圖與 1 張速查表以原生 SVG／表格呈現，並以 33 組「相關圖表」連到對應的 MMD 地圖或總覽（總體模型、CAPM／SML、債券風險、選擇權定價、BS 推導、會計循環）。
 - `investment-09#4-3` 是原生 SVG 的 BS 公式概念圖：以常態分配曲線、陰影與 callout 拆解 `S₀N(d₁)` 現貨項、`Ke^{-rT}N(d₂)` 履約成本項，以及 `N(−d₂)`／`N(−d₁)` 的賣權對應項；圖下另連到 `investment-bs-derivation` MMD 推導圖。
 - 公式顯示原則：SVG 內用原生 `<tspan>` 上標或 Unicode 上下標；頁面文字公式以 `\(...\)` 交 KaTeX 排版。全站可見文字掃描不含 raw `^` 或 LaTeX 反斜線。
@@ -404,7 +404,7 @@ node site/scripts/check-ui.js
 node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 ```
 
-`check-ui.js` 會檢查主要路由（首頁、科目、章節、考古題、題庫模糊搜尋、計算／申論題、申論題模糊搜尋、複習題、複習題模糊搜尋、考前猜題、題組解析、諾貝爾、模型總覽、總經時事、總經公式專區、投資公式專區）在 390／1280、深淺主題下的 selector、`.katex-error`、水平溢出與 console errors，並在兩個公式專區實測 21／42 個「推導」按鈕、點選開啟、步驟與結果、滾動時不得出現焦點外框、Escape／背景關閉、焦點返回、手機版對話框不溢出與 0 `.katex-error`；另檢查章節正文 Gordon 公式的「本節推導」chip、11 步無窮等比級數推導、先備公式卡片與返回、總體乘數推導引用均衡所得後可開啟再返回、`#/investment/formulas` 的比率／核心／選擇權公式按鈕與 `#/investment/technical` 的 EMA 推導，並以 17 個內容斷言核對 2026 NKPC、已修正的會計例題、泰勒法則、古典學派新章、investment-04／macro-01 的 boxed 公式堆疊，以及四科科目首頁與章節頁的快速章節按鈕數量／active 章號；另檢查搜尋範圍「全部／章節名詞／考古題」的結果類型與 `aria-pressed`，以「跨代利他」檢查小節正文索引與「跨代莉他」錯字模糊搜尋，並檢查點選後跳到 `section-2-sub-1`、標示 `mark.search-highlight` 且仍在視窗內；另以題庫模糊搜尋實測「存續期間」可得到 12 筆結果，並檢查選擇題與計算／申論題切換年度／科目時 `#main` 子節點、搜尋框、篩選列與列表節點不變、沒有 route loader；練習模式另檢查「顯示答案／下一題／上一題」按鈕順序與下一題前進；選擇題另檢查 sidebar 題目列表、搜尋、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換、只有年度／科目兩列、無次別與精確篩選、115 年 252 題；計算／申論題另檢查未搜尋 645 題 sidebar、搜尋結果 sidebar、右側題卡、預設展開參考解答、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換與清除後恢復、只有年度／科目兩列、無次別與精確篩選；複習題另檢查「目前清單／全題庫」搜尋範圍、預設目前清單、全題庫加入一題後可在目前清單搜尋到、移除後恢復；另以「利率」實測選擇題 sidebar 52 筆、計算／申論題 sidebar 95 筆全部顯示，狀態「共 N 筆」等於實際題目數；並檢查兩頁「熱門題型排行」按鈕、題型 chips 依題數遞減、含利率／外匯／通膨、點選利率後清單數等於 chip 題數、全部題型恢復與收起後清除；題組解析另檢查七科「專有」章節的外層標題、內層題組名稱、位於第 1 章之前、題數上下限、抽樣題目存在與 console errors。
+`check-ui.js` 會檢查主要路由（首頁、科目、章節、考古題、題庫模糊搜尋、計算／申論題、申論題模糊搜尋、複習題、複習題模糊搜尋、考前猜題、題組解析、諾貝爾、模型總覽、總經時事、總經公式專區、投資公式專區）在 390／1280、深淺主題下的 selector、`.katex-error`、水平溢出與 console errors，並在兩個公式專區實測 21／42 個「推導」按鈕、點選開啟、步驟與結果、滾動時不得出現焦點外框、Escape／背景關閉、焦點返回、手機版對話框不溢出與 0 `.katex-error`；另檢查章節正文 Gordon 公式的「本節推導」chip、11 步無窮等比級數推導、先備公式卡片與返回、總體乘數推導引用均衡所得後可開啟再返回、`#/investment/formulas` 的比率／核心／選擇權公式按鈕與 `#/investment/technical` 的 EMA 推導，並以 17 個內容斷言核對 2026 NKPC、已修正的會計例題、泰勒法則、古典學派新章、investment-04／macro-01 的 boxed 公式堆疊，以及四科科目首頁與章節頁的快速章節按鈕數量／active 章號；另檢查搜尋範圍「全部／章節名詞／考古題」的結果類型與 `aria-pressed`，以「跨代利他」檢查小節正文索引與「跨代莉他」錯字模糊搜尋，並檢查點選後跳到 `section-2-sub-1`、標示 `mark.search-highlight` 且仍在視窗內；另以題庫模糊搜尋實測「存續期間」可得到 12 筆結果，並檢查選擇題與計算／申論題切換年度／科目時 `#main` 子節點、搜尋框、篩選列與列表節點不變、沒有 route loader；練習模式另檢查「顯示答案／下一題／上一題」按鈕順序與下一題前進；選擇題另檢查 sidebar 題目列表、搜尋、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換、只有年度／科目兩列、無次別與精確篩選、115 年 252 題；計算／申論題另檢查未搜尋 645 題 sidebar、搜尋結果 sidebar、右側題卡、預設展開參考解答、無 `<small>` metadata、鍵盤 ArrowUp／ArrowDown 切換、點選切換與清除後恢復、只有年度／科目兩列、無次別與精確篩選；複習題另檢查「目前清單／全題庫」搜尋範圍、預設目前清單、全題庫加入一題後可在目前清單搜尋到、移除後恢復；另以「利率」實測選擇題 sidebar 52 筆、計算／申論題 sidebar 95 筆全部顯示，狀態「共 N 筆」等於實際題目數；並檢查兩頁「熱門題型排行」按鈕、題型 chips 依題數遞減、含利率／外匯／通膨、點選利率後清單數等於 chip 題數、全部題型恢復與收起後清除；題組解析另檢查七科「專有」章節的外層標題、內層題組名稱、位於第 1 章之前、題數上下限、抽樣題目存在與 console errors；右上角設定齒輪另檢查舊主題／風格按鈕已移除、淺色／深色選項、20 種全站風格、開關與 aria 狀態、Escape／外部點擊關閉、選擇後套用與焦點返回。
 
 可用 `--only <route>` 只跑指定路由與其互動檢查，例如 `node site/scripts/check-ui.js --only written-exams`；其他路由的內容、搜尋、申論題 smoke test 不會執行。完整 60 組只在路由／全域版面變更時跑。分級與指令見 [`documents/qa-playbook.md`](../documents/qa-playbook.md)；測試範圍規範見 [`specs/004-targeted-testing/spec.md`](../specs/004-targeted-testing/spec.md)。`--base` 指向正式站時另檢查 404 頁。`check-ui.js` 不在 `verify.sh` 內（GitHub Actions runner 不保證有 Chrome），屬部署前手動檢查；部署後改用 `check-live.sh`。
 
@@ -436,7 +436,7 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 - 全站中文以臺灣繁體中文為準；英文只保留得主姓名、專有名詞、公式符號、縮寫與技術名稱。內容異動後以 `s2t` 字元掃描或人工複查確認沒有新增簡體字。
 - 跨模型初審結果記錄在 `documents/content_review_checklist.md` 與 `documents/reviews/`；模型只作輔助，官方公告與正式教材仍是最終依據。
 
-目前 `validate-content.js` 執行 374,406 項檢查，失敗數為 0（含七個科目章節界線、網站內容不得再出現「第 X 篇」、投資學比例公式綁定、66 條投資學核心公式與 50 種技術分析指標的欄位、優先級、章節連結與 KaTeX 實編譯、129 個 KaTeX 公式綁定與 9,846 個行內公式／264 個區塊公式實編譯、69 筆公式推導與 7 條先備公式的引用／別名／KaTeX 檢查、效率市場比較表欄列結構、32 張總體既有章節圖、15 張投資學既有教學圖、8 張會計學教學圖與 6 張 Mermaid 推導圖、學派演進圖的模型／諾貝爾綁定、法規全文資料綁定、7,168 題選擇題（證券 3,710 題、期貨 3,458 題逐選項解析）、645 題計算／申論題與題意檢核、107–115 年章節解題（343 節次、601 例題）、15 個總經時事（12 個主題含 26 條公式；20 則 TOP 20 摘要整合、8 大主題、5 題申論）與參考資料、97 題組／118 個部分單一題庫（74 個題組對應主題公式）、21 組多部分題組、39 條整合公式、2 組敏感度分析、13 個章節進階補給、14 個法規深度補給與 15 張法規速讀卡、125 個章節出處分布與繁體中文守門檢查）。
+目前 `validate-content.js` 執行 374,408 項檢查，失敗數為 0（含七個科目章節界線、網站內容不得再出現「第 X 篇」、投資學比例公式綁定、66 條投資學核心公式與 50 種技術分析指標的欄位、優先級、章節連結與 KaTeX 實編譯、129 個 KaTeX 公式綁定與 9,846 個行內公式／264 個區塊公式實編譯、69 筆公式推導與 7 條先備公式的引用／別名／KaTeX 檢查、效率市場比較表欄列結構、32 張總體既有章節圖、15 張投資學既有教學圖、8 張會計學教學圖與 6 張 Mermaid 推導圖、學派演進圖的模型／諾貝爾綁定、法規全文資料綁定、7,168 題選擇題（證券 3,710 題、期貨 3,458 題逐選項解析）、645 題計算／申論題與題意檢核、107–115 年章節解題（343 節次、601 例題）、15 個總經時事（12 個主題含 26 條公式；20 則 TOP 20 摘要整合、8 大主題、5 題申論）與參考資料、97 題組／118 個部分單一題庫（74 個題組對應主題公式）、21 組多部分題組、39 條整合公式、2 組敏感度分析、13 個章節進階補給、14 個法規深度補給與 15 張法規速讀卡、125 個章節出處分布與繁體中文守門檢查）。
 
 諾貝爾年表的年份與得主另以 `site/scripts/verify-nobel-api.js` 對照官方 API；2026-10-20 執行結果為 58 屆、0 筆不一致。此檢查需要網路，不列入離線驗證；2025、2026 屆公式已對照官方科學背景，2019–2020 屆公式與學說方向、2021 LATE 公式與 2022–2024 學說方向亦已核對（2019、2020 網站公式為概念式），2019–2026 代表原始論文書目已核對；2019–2026 每年至少一篇代表論文完成全文抽查（2026 為 Hall；Woodford 2003 專書未逐條）；其餘屆公式、全文、學說摘述與模型圖仍待原始文獻逐條核對。
 
@@ -900,6 +900,8 @@ node site/scripts/check-ui.js --base https://analysis.ragdemo.win
 2026-12-09 題組解析選擇題 tooltip 加入正確答案顏色：滑入選擇題小按鈕時，tooltip 顯示題幹、選項與正確選項；正確選項只以綠色文字標示，不另加「答案」文字或背景，維持原本簡潔版型。1280／390、深淺主題實測正確選項顏色與其他選項不同，0 console errors、0 `.katex-error`、0 頁面水平溢出；驗證器 374,406 項、失敗 0，`check-ui.js` 108 個 route/viewport/theme 檢查通過。
 
 2026-12-09 題組解析把總體經濟學的置頂特殊題組推廣到其餘六科：每科第 1 章之前新增一個「專有」章節，只收具名學派、理論、人物、準則、制度、協定與事件題，排除一般計算與模型應用題。總體沿用「學派、代表人物與國際貨幣事件／專有學派名詞及代表人物事件」（46 題）、投資學「理論、人物與市場重要概念／專有名詞、理論與代表人物」（32 題）、會計學「準則、制度與重要事件／專有名詞、準則與重要事件」（20 題）、證券法規與期貨法規「制度、修法與重要事件／專有名詞、制度與重要事件」（16、17 題）、風險管理「模型、協定與代表人物事件／專有名詞、模型與代表人物」（24 題）、期貨衍生性商品「理論、模型與代表人物事件／專有名詞、理論與代表人物」（32 題）。投資學、會計學與兩科法規以「具名關鍵字＋概念題問法－計算題」自動判別；風險管理與期貨衍生性商品因模型關鍵字會吸入大量計算題，改用 curated 題目 ID。搜尋章節文字與手動「調整分組」的章節／題組下拉都改讀該科專有名稱。1280／390、深淺主題實測七科特殊章節位置、標題、題組名稱、題數、抽樣題目與展開正常，0 console errors、0 `.katex-error`、0 頁面水平溢出；驗證器 374,406 項、失敗 0，`check-ui.js` 108 個 route/viewport/theme 檢查通過。
+
+2026-12-09 Header 右上角新增齒輪「設定」按鈕，把原本獨立的淺色／深色切換（`#theme-toggle` **◐**）與全站風格切換（`#pele-style-toggle` **◈**）合併為 `#settings-toggle`／`#settings-menu`：設定選單上方是「外觀模式」淺色／深色兩個選項，下方保留 20 種全站風格；選擇後立即套用並關閉選單，焦點回到齒輪按鈕；點選外部、按 Escape 也會關閉。外觀模式寫入 `analyst-theme`，全站風格寫入 `analyst-site-style`（舊鍵 `analyst-pele-style` 仍可讀），選單另顯示目前風格。舊的兩個按鈕與 ID 已移除。1280／390、深淺主題實測齒輪圖示、選單開關、aria 狀態、淺色／深色、NVIDIA 風格、Escape／外部點擊、焦點返回、選單不超出視窗與 0 console errors；驗證器 374,408 項、失敗 0，`check-ui.js` 新增設定選單回歸檢查，112 個 route/viewport/theme 檢查通過。
 
 ## 更新流程
 
