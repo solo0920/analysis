@@ -3833,13 +3833,9 @@
       return "";
     }
     const strategies = Array.isArray(solution.strategies) ? solution.strategies : [];
-    const examples = (Array.isArray(solution.examples) ? solution.examples : []).filter(function (example) {
-      return examQuestionMap.has(example.questionId);
-    });
-    if (!solution.focus && !strategies.length && !examples.length) {
+    if (!solution.focus && !strategies.length) {
       return "";
     }
-    const section = chapter.sections[Number(sectionIndex) - 1];
     return [
       '<div class="section-solutions">',
       '  <div class="subheading">解題方法</div>',
@@ -3849,12 +3845,29 @@
             return "<li>" + renderWrittenAnswer(step) + "</li>";
           }).join("") + "</ol>"
         : "",
-      examples.length
-        ? '  <div class="subheading">考古題解題</div><div class="law-question-list">' + examples.map(function (example, index) {
-            return renderSolutionExample(example, index, chapter, section);
-          }).join("") + "</div>"
-        : "",
       "</div>"
+    ].join("");
+  }
+
+  function renderSectionSolutionExamples(chapter, sectionIndex) {
+    const solution = examSolutionFor(chapter, sectionIndex);
+    if (!solution) {
+      return "";
+    }
+    const examples = (Array.isArray(solution.examples) ? solution.examples : []).filter(function (example) {
+      return examQuestionMap.has(example.questionId);
+    });
+    if (!examples.length) {
+      return "";
+    }
+    const section = chapter.sections[Number(sectionIndex) - 1];
+    return [
+      '<details class="section-solutions section-solution-examples">',
+      '  <summary class="subheading">進階解題範例 <span>' + examples.length + " 題</span></summary>",
+      '  <div class="law-question-list">' + examples.map(function (example, index) {
+        return renderSolutionExample(example, index, chapter, section);
+      }).join("") + "</div>",
+      "</details>"
     ].join("");
   }
 
@@ -4056,6 +4069,7 @@
         : "",
       renderSectionDerivationLinks(chapter, section),
       renderSectionSolutions(chapter, index + 1),
+      renderSectionQuestionBank(chapter, index + 1),
       '  <div class="exam-box">',
       "    <h3>考試重點</h3>",
       "    <ul>" + section.points.map(function (point) {
@@ -4063,7 +4077,7 @@
       }).join("") + "</ul>",
       "  </div>",
       section.memory ? '  <div class="memory-card"><span class="memory-label">記憶</span><p>' + renderInlineMath(section.memory) + "</p></div>" : "",
-      renderSectionQuestionBank(chapter, index + 1),
+      renderSectionSolutionExamples(chapter, index + 1),
       "</section>"
     ].join("");
   }
