@@ -149,6 +149,12 @@ const CONTENT_CHECKS = [
   { name: "subject-quick-nav-statistics", path: "/#/subject/statistics", selector: ".subject-quick-nav", contains: "統計學首頁", quickNums: 12, quickHomeActive: true, quickFormula: true, quickFormulaActive: false },
   { name: "statistics-empty-concept", path: "/#/chapter/statistics-08", selector: "#stat-chapter-links .stat-concept-question-count.is-empty", contains: "暫無直接考古題" },
   { name: "statistics-07-bootstrap", path: "/#/chapter/statistics-07?section=3", selector: "#section-3", contains: "拔靴法" },
+  { name: "statistics-07-katex-spacing", path: "/#/chapter/statistics-07", selector: ".chapter-content", contains: "統計" },
+  { name: "statistics-08-katex-spacing", path: "/#/chapter/statistics-08", selector: ".chapter-content", contains: "統計" },
+  { name: "statistics-09-katex-spacing", path: "/#/chapter/statistics-09", selector: ".chapter-content", contains: "統計" },
+  { name: "statistics-10-katex-spacing", path: "/#/chapter/statistics-10", selector: ".chapter-content", contains: "統計" },
+  { name: "statistics-11-katex-spacing", path: "/#/chapter/statistics-11", selector: ".chapter-content", contains: "統計" },
+  { name: "statistics-12-katex-spacing", path: "/#/chapter/statistics-12", selector: ".chapter-content", contains: "統計" },
   { name: "statistics-section-exams", path: "/#/chapter/statistics-09?section=1", selector: "#section-1 .stat-exam-links", contains: "本節相關考古題" },
   { name: "statistics-empty-section-exams", path: "/#/chapter/statistics-08?section=2", selector: "#section-2 .stat-exam-links.is-empty", contains: "目前考古題沒有直接對應這個學習重點" },
   { name: "investment-section-exams", path: "/#/chapter/investment-05?section=1", selector: "#section-1 .stat-exam-links", contains: "本節相關考古題" },
@@ -185,6 +191,7 @@ function checkPage(send, events, route, selector, expectedCount) {
       selector: Boolean(target),
       count: document.querySelectorAll(${JSON.stringify(selector)}).length,
       katexErrors: document.querySelectorAll(".katex-error").length,
+      katexSpacingLeaks: Array.from(document.querySelectorAll(".katex-html, .katex-fallback")).filter((node) => /\\[\\s*\\d+(?:\\.\\d+)?pt\\s*\\]/.test(node.textContent)).length,
       chapterEyebrow: document.querySelectorAll(".chapter-head .eyebrow").length,
       overflow: document.documentElement.scrollWidth - window.innerWidth,
       paddingTop: page ? getComputedStyle(page).paddingTop : "",
@@ -4203,6 +4210,7 @@ async function main() {
         if (!ready || !state.selector) problems.push("selector missing");
         if (state.expectedCount !== null && state.count !== state.expectedCount) problems.push("count " + state.count + " != " + state.expectedCount);
         if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
+        if (state.katexSpacingLeaks) problems.push("katex spacing leak " + state.katexSpacingLeaks);
         if (route.name === "chapter" && state.chapterEyebrow) problems.push("chapter eyebrow " + state.chapterEyebrow);
         if (state.overflow > 1) problems.push("overflow " + state.overflow);
         if (state.paddingTop !== "0px" || state.paddingBottom !== "0px") problems.push("page padding " + state.paddingTop + " / " + state.paddingBottom);
@@ -4448,6 +4456,7 @@ async function main() {
       quickAria: document.querySelectorAll(${JSON.stringify(check.selector + " .subject-quick-nav-num[aria-label]")}).length,
       breadcrumb: Boolean(document.querySelector(".breadcrumb")),
       katexErrors: document.querySelectorAll(".katex-error").length,
+      katexSpacingLeaks: Array.from(document.querySelectorAll(".katex-html, .katex-fallback")).filter((node) => /\\[\\s*\\d+(?:\\.\\d+)?pt\\s*\\]/.test(node.textContent)).length,
       overflow: document.documentElement.scrollWidth - window.innerWidth
     })`);
     const problems = [];
@@ -4470,6 +4479,7 @@ async function main() {
     if (check.quickNums && state.quickAria !== check.quickNums) problems.push("quick nav aria-label count " + state.quickAria + " != " + check.quickNums);
     if (check.quickNums && state.breadcrumb) problems.push("breadcrumb still present");
     if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
+    if (state.katexSpacingLeaks) problems.push("katex spacing leak " + state.katexSpacingLeaks);
     if (state.overflow > 1) problems.push("overflow " + state.overflow);
     if (problems.length) failed += 1;
     console.log((problems.length ? "FAIL" : "ok  ") + " content " + check.name + (problems.length ? " — " + problems.join("; ") : ""));

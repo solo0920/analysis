@@ -532,8 +532,14 @@
       if (character === "\\") {
         if (source.startsWith("\\\\", index) && braceDepth === 0 && environmentDepth === 0) {
           parts.push(source.slice(start, index));
-          start = index + 2;
           index += 2;
+          /* 吃掉換行後的選用間距，例如 \\[8pt]；否則 [8pt] 會留在下一行，
+             被包進 \boxed{} 後直接顯示在公式中。 */
+          const lineSpacing = source.slice(index).match(/^\[[^\]]*\]/);
+          if (lineSpacing) {
+            index += lineSpacing[0].length;
+          }
+          start = index;
           continue;
         }
         if (source.startsWith("\\qquad", index) && braceDepth === 0 && environmentDepth === 0) {
