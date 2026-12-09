@@ -595,7 +595,7 @@ function subjectQuickNav(subject, slug, activeChapterId) {
   const specialLink = slug === "macro"
     ? '<a class="subject-quick-nav-num" href="' + rootHref(2, "#/macro/special") + '" data-tooltip="第 15 章 總體經濟特殊情形圖解（補充）" aria-label="第 15 章 總體經濟特殊情形圖解（補充）">15</a>'
     : "";
-  const formulaHref = slug === "macro" ? "#/macro/formulas" : slug === "investment" ? "#/investment/chapter-formulas" : "";
+  const formulaHref = slug === "macro" ? "#/macro/formulas" : slug === "investment" ? "#/investment/chapter-formulas" : slug === "statistics" ? "#/statistics/formulas" : "";
   const formulaLabel = subject.name + "公式專區";
   const formulaLink = formulaHref
     ? '<a class="subject-quick-nav-formula" href="' + rootHref(2, formulaHref) + '" data-tooltip="' + escapeHtml(formulaLabel) + '" aria-label="' + escapeHtml(formulaLabel) + '">公式專區</a>'

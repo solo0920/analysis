@@ -4709,6 +4709,53 @@
     return library && Array.isArray(library.chapters) ? library : { meta: {}, chapters: [] };
   }
 
+  function statisticsChapterFormulaLibrary() {
+    const subject = getSubject("statistics");
+    if (!subject) {
+      return { meta: {}, chapters: [] };
+    }
+    const concepts = statisticsConceptMap();
+    const groups = new Map();
+    subject.chapters.forEach(function (chapter) {
+      groups.set(chapter.id, {
+        id: chapter.id,
+        title: chapter.title,
+        order: Number(chapter.number) || 0,
+        entries: []
+      });
+    });
+    (Array.isArray(window.STATISTICS_FORMULAS) ? window.STATISTICS_FORMULAS : []).forEach(function (formula) {
+      const concept = concepts.get(formula && formula.conceptId);
+      if (!concept) {
+        return;
+      }
+      const chapter = getChapter(concept.chapterId);
+      const section = chapter && chapter.sections[Number(concept.sectionIndex) - 1];
+      const group = chapter ? groups.get(chapter.id) : null;
+      if (!group || !section || !formula.id || !formula.latex) {
+        return;
+      }
+      group.entries.push({
+        id: formula.id,
+        name: formula.name,
+        latex: formula.latex,
+        note: formula.conditions || formula.assumptions || "",
+        sectionTitle: section.title
+      });
+    });
+    return {
+      meta: {
+        title: "統計學公式專區",
+        note: "依統計學章節順序排列；重複公式只保留第一次出現，實際計算請確認變數定義、單位與適用條件。"
+      },
+      chapters: subject.chapters.map(function (chapter) {
+        return groups.get(chapter.id);
+      }).filter(function (group) {
+        return group && group.entries.length;
+      })
+    };
+  }
+
   function formulaDerivationLibrary() {
     const library = window.FORMULA_DERIVATIONS;
     return library && typeof library === "object" ? library : {};
@@ -5235,6 +5282,26 @@
     });
   }
 
+  function renderStatisticsFormulasPage() {
+    return renderChapterFormulaPage({
+      subjectId: "statistics",
+      pageClass: "subject-statistics statistics-formula-page",
+      library: statisticsChapterFormulaLibrary(),
+      idPrefix: "statistics-formula-chapter-",
+      sectionId: "statistics-formulas",
+      eyebrow: "統計學 · 公式專區",
+      title: "統計學公式專區",
+      description: function (total) {
+        return "依統計學 12 章與 37 個學習重點順序整理各章使用的公式，共 " + total + " 條；重複公式只保留第一次出現，每條都可連回所屬章節與學習重點。";
+      },
+      sectionEyebrow: "依章節排序",
+      sectionTitle: "第 1–12 章統計公式",
+      sectionNote: "公式以 KaTeX 排版；同一公式若在不同章節重複出現，只保留第一次出現的章節。統計學目前沒有公式推導資料，點擊章節連結可回到完整說明。",
+      actions: '<a class="btn" href="#/subject/statistics">← 回統計學</a>',
+      tocHref: "#/statistics/formulas"
+    });
+  }
+
   let formulaDerivationModal = null;
   let formulaDerivationReturnFocus = null;
   let formulaDerivationCurrentId = "";
@@ -5582,6 +5649,20 @@
       '    <p class="eyebrow">投資學 · 技術分析</p>',
       '    <strong>技術分析 50 指標</strong>',
       '    <span>趨勢、動能、波動率與通道、成交量與資金流、支撐壓力與複合指標，共 ' + technicalCount + " 種，已整理成獨立頁面。</span>",
+      '  </div>',
+      '  <span class="subject-written-cta-arrow">查看 →</span>',
+      '</a>'
+    ].join("");
+  }
+
+  function renderStatisticsFormulasCard() {
+    const count = chapterFormulaCount(statisticsChapterFormulaLibrary());
+    return [
+      '<a class="subject-written-cta" href="#/statistics/formulas">',
+      '  <div>',
+      '    <p class="eyebrow">統計學 · 公式專區</p>',
+      '    <strong>統計學公式專區</strong>',
+      '    <span>依 12 章、37 個學習重點整理 ' + count + " 條公式，涵蓋敘述統計、機率、抽樣、迴歸、時間序列、VaR 與績效指標，並可連回所屬章節。</span>",
       '  </div>',
       '  <span class="subject-written-cta-arrow">查看 →</span>',
       '</a>'
@@ -13200,7 +13281,9 @@
       ? "#/macro/formulas"
       : subject.id === "investment"
         ? "#/investment/chapter-formulas"
-        : "";
+        : subject.id === "statistics"
+          ? "#/statistics/formulas"
+          : "";
     const formulaLabel = subject.name + "公式專區";
     const formulaLink = formulaHref
       ? '<a class="subject-quick-nav-formula' + (formulaActive ? " is-active" : "") + '" href="' + formulaHref + '" data-tooltip="' + escapeHtml(formulaLabel) + '" aria-label="' + escapeHtml(formulaLabel) + '"' + (formulaActive ? ' aria-current="page"' : "") + ">公式專區</a>"
@@ -13440,6 +13523,7 @@
       subject.id === "macro" ? renderMacroExamDistribution() : "",
       subject.id === "investment" ? renderInvestmentFormulasCard() : "",
       subject.id === "investment" ? renderInvestmentTechnicalCard() : "",
+      subject.id === "statistics" ? renderStatisticsFormulasCard() : "",
       subject.id === "accounting" ? '<div class="notice"><strong>IFRS 版本查核：</strong>2026 年考試仍請以金管會當年度認可之 IFRS 正體中文版為準。IASB 發布之 IFRS 18「財務報表之表達與揭露」自 2027-01-01 起適用；金管會規劃臺灣公開發行公司於 117 會計年度（2028 年）接軌，符合條件者可於認可後提前適用。IFRS 19 自 2027-01-01 起適用，屬符合條件子公司之減少揭露選項。本章節以現行教材與 IFRS 9／15／16／10 等為主，考前請再核對 <a href="https://www.sfb.gov.tw/ch/home.jsp?id=931&amp;parentpath=0%2C2%2C929" target="_blank" rel="noopener noreferrer">金管會 IFRS 推動情形</a>。</div>' : "",
       '  <div class="subject-parts">' + partMarkup + "</div>",
       subject.note
@@ -14438,6 +14522,9 @@
     if (parts[0] === "macro" && parts[1] === "formulas") {
       return "總體經濟學公式專區：依第 1–14 章順序整理 " + chapterFormulaCount(macroFormulaLibrary()) + " 條公式，重複公式只保留第一次出現，並可連回所屬章節。";
     }
+    if (parts[0] === "statistics" && parts[1] === "formulas") {
+      return "統計學公式專區：依 12 章、37 個學習重點順序整理 " + chapterFormulaCount(statisticsChapterFormulaLibrary()) + " 條公式，重複公式只保留第一次出現，並可連回所屬章節。";
+    }
     if (parts[0] === "subject" && getSubject(parts[1])) {
       const subject = getSubject(parts[1]);
       return subject.name + "：" + subject.chapters.length + " 章、" + subjectSections(subject) + " 個學習單元；名詞、考試重點、公式與考古題。";
@@ -14747,6 +14834,9 @@
     } else if (route.parts[0] === "macro" && route.parts[1] === "formulas") {
       html = renderMacroFormulasPage();
       title = "總體經濟學公式專區｜" + examBrand;
+    } else if (route.parts[0] === "statistics" && route.parts[1] === "formulas") {
+      html = renderStatisticsFormulasPage();
+      title = "統計學公式專區｜" + examBrand;
     } else if (route.parts[0] === "subject" && getSubject(route.parts[1])) {
       const subject = getSubject(route.parts[1]);
       html = renderSubject(subject);
@@ -15647,6 +15737,7 @@
         '<a class="search-result" href="#/macro/special"><span class="result-type">圖解</span><span><strong>總體經濟特殊情形圖解</strong><small>' + (Array.isArray(window.MACRO_SPECIAL_CASES) ? window.MACRO_SPECIAL_CASES.length : 21) + ' 張特殊情形圖、' + (Array.isArray(window.MACRO_SPECIAL_GROUPS) ? window.MACRO_SPECIAL_GROUPS.length : 15) + ' 個模型組別與對照總表</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/macro/formulas"><span class="result-type">公式</span><span><strong>總體經濟學公式專區</strong><small>依第 1–14 章順序整理 ' + chapterFormulaCount(macroFormulaLibrary()) + ' 條公式，重複公式只保留第一次出現</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/investment/chapter-formulas"><span class="result-type">公式</span><span><strong>投資學公式專區</strong><small>依投資學章節順序整理 ' + chapterFormulaCount(investmentChapterFormulaLibrary()) + ' 條公式，重複公式只保留第一次出現</small></span><span class="result-arrow">→</span></a>',
+        '<a class="search-result" href="#/statistics/formulas"><span class="result-type">公式</span><span><strong>統計學公式專區</strong><small>依 12 章、37 個學習重點整理 ' + chapterFormulaCount(statisticsChapterFormulaLibrary()) + ' 條公式，重複公式只保留第一次出現</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/subject/investment"><span class="result-type">科目</span><span><strong>投資學</strong><small>金融體系、利率與各類金融工具</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/subject/accounting"><span class="result-type">科目</span><span><strong>會計學</strong><small>現金與存貨、金融資產、報表分析與資本預算</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/past-exams"><span class="result-type">題庫</span><span><strong>考古題練習庫</strong><small>105–115 年證券與期貨選擇題；進入後可用題幹關鍵字搜尋</small></span><span class="result-arrow">→</span></a>',

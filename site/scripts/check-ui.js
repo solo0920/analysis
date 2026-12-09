@@ -89,6 +89,7 @@ const ROUTES = [
   { name: "statistics", path: "/#/subject/statistics", selector: ".subject-hero", expect: null },
   { name: "statistics-chapter", path: "/#/chapter/statistics-02", selector: "#section-1", expect: 1 },
   { name: "statistics-concepts", path: "/#/chapter/statistics-09", selector: ".stat-chapter-links", expect: 1 },
+  { name: "statistics-formulas", path: "/#/statistics/formulas", selector: "#statistics-formulas", expect: 1 },
   { name: "futures-law", path: "/#/subject/futures-law", selector: ".subject-hero", expect: null },
   { name: "futures-risk", path: "/#/subject/futures-risk", selector: ".subject-hero", expect: null },
   { name: "futures-derivatives", path: "/#/subject/futures-derivatives", selector: ".subject-hero", expect: null },
@@ -143,6 +144,10 @@ const CONTENT_CHECKS = [
   { name: "macro-formulas-quick-nav", path: "/#/macro/formulas", selector: ".subject-quick-nav", contains: "總體經濟學首頁", quickNums: 15, quickHomeActive: false, quickFormula: true, quickFormulaActive: true },
   { name: "investment-chapter-formulas-page", path: "/#/investment/chapter-formulas", selector: "#investment-chapter-formulas", contains: "投資學公式專區", minKatex: 80 },
   { name: "investment-chapter-formulas-quick-nav", path: "/#/investment/chapter-formulas", selector: ".subject-quick-nav", contains: "投資學首頁", quickNums: 16, quickHomeActive: false, quickFormula: true, quickFormulaActive: true },
+  { name: "statistics-formulas-page", path: "/#/statistics/formulas", selector: "#statistics-formulas", contains: "統計學公式專區", minKatex: 80 },
+  { name: "statistics-formulas-quick-nav", path: "/#/statistics/formulas", selector: ".subject-quick-nav", contains: "統計學首頁", quickNums: 12, quickHomeActive: false, quickFormula: true, quickFormulaActive: true },
+  { name: "subject-quick-nav-statistics", path: "/#/subject/statistics", selector: ".subject-quick-nav", contains: "統計學首頁", quickNums: 12, quickHomeActive: true, quickFormula: true, quickFormulaActive: false },
+  { name: "chapter-quick-nav-statistics", path: "/#/chapter/statistics-02", selector: ".subject-quick-nav", contains: "統計學首頁", quickNums: 12, quickActive: "02", quickHomeActive: false, quickFormula: true, quickFormulaActive: false },
   { name: "investment-04-formula-stack", path: "/#/chapter/investment-04?section=2", selector: "#section-2 .section-subsection .formula-stack", contains: "E(Rp)", minFbox: 3 },
   { name: "investment-04-cal", path: "/#/chapter/investment-04?section=4", selector: "#section-4", contains: "資本配置線", minKatex: 40, minFbox: 4 },
   { name: "investment-04-cml", path: "/#/chapter/investment-04?section=5", selector: "#section-5", contains: "資本市場線", minKatex: 40, minFbox: 4 },
@@ -2375,6 +2380,62 @@ async function checkHeaderNavNoFlicker(send, events, args) {
   return failed;
 }
 
+async function checkStatisticsFormulaPage(send, events, args) {
+  let failed = 0;
+  for (const viewport of [
+    { width: 1280, height: 1000, mobile: false, theme: "light" },
+    { width: 390, height: 900, mobile: true, theme: "dark" }
+  ]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: viewport.width,
+      height: viewport.height,
+      deviceScaleFactor: 1,
+      mobile: viewport.mobile
+    });
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/statistics/formulas") });
+    const ready = await waitFor(send, `Boolean(document.querySelector("#statistics-formulas .formula-library-table tbody tr"))`);
+    await evaluate(send, `document.documentElement.setAttribute("data-theme", ${JSON.stringify(viewport.theme)})`);
+    await sleep(250);
+    const state = await evaluate(send, `(() => {
+      const page = document.querySelector("#statistics-formulas");
+      const rows = Array.from(document.querySelectorAll("#statistics-formulas .formula-library-table tbody tr"));
+      const links = rows.map((row) => {
+        const link = row.querySelector('td[data-label="出處"] a');
+        return link ? link.getAttribute("href") || "" : "";
+      });
+      return {
+        toc: document.querySelectorAll(".macro-formula-toc-link").length,
+        groups: document.querySelectorAll("#statistics-formulas .formula-library-group").length,
+        rows: rows.length,
+        sectionLinks: links.filter((href) => href.indexOf("#/chapter/statistics-") === 0 && href.indexOf("?section=") !== -1).length,
+        title: page ? page.textContent.includes("第 1–12 章統計公式") : false,
+        quickFormulaActive: Boolean(document.querySelector(".subject-quick-nav-formula.is-active")),
+        formulaHref: (document.querySelector(".subject-quick-nav-formula") || {}).getAttribute ? document.querySelector(".subject-quick-nav-formula").getAttribute("href") : "",
+        katex: document.querySelectorAll("#statistics-formulas .formula-library-table .katex").length,
+        katexErrors: document.querySelectorAll(".katex-error").length,
+        overflow: document.documentElement.scrollWidth - window.innerWidth
+      };
+    })()`);
+    const problems = [];
+    if (!ready) problems.push("formula page not ready");
+    if (state.toc !== 12) problems.push("toc " + state.toc);
+    if (state.groups !== 12) problems.push("groups " + state.groups);
+    if (state.rows !== 88) problems.push("formula rows " + state.rows);
+    if (state.sectionLinks !== 88) problems.push("section links " + state.sectionLinks);
+    if (!state.title) problems.push("section heading missing");
+    if (!state.quickFormulaActive) problems.push("formula quick nav not active");
+    if (state.formulaHref !== "#/statistics/formulas") problems.push("formula quick nav href " + state.formulaHref);
+    if (state.katex < 88) problems.push("formula katex " + state.katex);
+    if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
+    if (state.overflow > 1) problems.push("overflow " + state.overflow);
+    if (problems.length) failed += 1;
+    console.log((problems.length ? "FAIL" : "ok  ") + " statistics formulas " + viewport.width + "px" +
+      (problems.length ? " — " + problems.join("; ") : ""));
+  }
+  return failed;
+}
+
 async function checkStatisticsLinks(send, events, args) {
   let failed = 0;
   for (const viewport of [
@@ -4221,6 +4282,9 @@ async function main() {
     }
     if (args.only.indexOf("statistics") !== -1) {
       failed += await checkStatisticsLinks(send, events, args);
+    }
+    if (args.only.indexOf("statistics") !== -1 || args.only.indexOf("statistics-formulas") !== -1) {
+      failed += await checkStatisticsFormulaPage(send, events, args);
     }
     const allResultScopes = [];
     if (args.only.indexOf("past-exams") !== -1 || args.only.indexOf("past-search") !== -1 || args.only.indexOf("past-exam") !== -1) {
