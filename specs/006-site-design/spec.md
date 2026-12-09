@@ -4,9 +4,11 @@
 
 **Created**: 2026-11-29
 
+**Updated**: 2026-12-09
+
 **Status**: Implemented
 
-**Input**: User description: 「`no-entry-animation` 寫入全站設計spec。」
+**Input**: User description: 「`no-entry-animation` 寫入全站設計spec。」後續追加：「公式表格的分式字級寫入全站設計spec。」
 
 ## Purpose
 
@@ -78,6 +80,19 @@
 - 平滑捲動只用於 in-page 錨點與 `data-scroll-to`；路由切換一律使用 instant scroll。
 - 不得新增自動輪播、無限循環動畫或超過 420ms 的進場動畫。
 
+## Formula Typography Contract
+
+### 7. 公式表格與公式卡的分式字級
+
+公式表格與公式卡中的分式 MUST 以 display style 呈現，不得因行內排版把分子、分母縮成約 0.7 倍字級。此契約只約束「公式展示區」，不改變正文行內數學。
+
+- **FR-011**：公式表格與選擇權公式卡的公式 MUST 加上 `\displaystyle`；`\frac`／`\tfrac` MUST 轉為 `\dfrac`，包含 `cases` 等環境內的分式。
+- **FR-012**：分式分子與分母的 computed font-size MUST 大於等於同一公式主字母字級的 `0.9` 倍；不得只放大外層公式而讓分式維持 text style。
+- **FR-013**：轉換 MUST 由 `site/assets/app.js` 的 `formulaTableTex()` 單一實作，並套用於 `renderChapterFormulaMath()`、`ratioFormulaMarkup()` 與 `renderOptionFormulaList()`；涵蓋總體／投資／統計章節公式專區、比率表、核心公式表、技術指標與選擇權公式卡。
+- **FR-014**：表格列高 MUST 由公式內容自動撐開，不得以固定高度、`overflow: hidden` 或負 margin 裁切分式；390px 卡片版可在公式區水平捲動，但頁面本身 MUST NOT 水平溢出。
+- **FR-015**：正文行內數學（`renderInlineMath()`、變數符號、解題敘述與名詞說明）MUST 維持 inline style，不得因本契約全部改成 display style。
+- **FR-016**：未來新增公式表格或公式卡時 MUST 共用 `formulaTableTex()`，不得在個別 renderer 複製 `\displaystyle`／`\dfrac` 轉換邏輯。
+
 ## Verification
 
 - **SC-001**：`check-ui.js` 的 `quick nav no-flicker` 與 `header nav no-flicker` MUST 驗證：切換後 `.page` 具有 `no-entry-animation`、第一個子元素 `animation-name === "none"`、`opacity === 1`、`scrollY === 0`，且無中間捲動影格。
@@ -86,6 +101,9 @@
 - **SC-004**：`prefers-reduced-motion: reduce` 下不得出現大於 0.01ms 的動畫或平滑捲動。
 - **SC-005**：新增頁面若使用 `.page`，不須額外實作 `no-entry-animation`；路由連結會自動套用共用契約。
 - **SC-006**：若未來新增其他 `no-*` 狀態 class，MUST 在本規格登記其用途、作用範圍與測試方式。
+- **SC-007**：`check-ui.js` MUST 在 `macro-formulas`、`investment-chapter-formulas` 與 `statistics-formulas` 量測 `.formula-library-table .mfrac .mord` 對 `.katex` 的字級比值，且 MUST ≥ `0.9`。
+- **SC-008**：`check-ui.js` MUST 在 `#/investment/formulas` 的 `.option-formulas .mfrac` 量測同一比值，且 MUST ≥ `0.9`；1280px 淺色與 390px 深色皆須 0 `.katex-error`、0 頁面水平溢出。
+- **SC-009**：公式表格與公式卡在 390px 不得出現分式被固定高度裁切；必要時只能讓公式區水平捲動。
 
 ## Out of Scope
 
@@ -93,9 +111,14 @@
 - 不把 `no-entry-animation` 套用到靜態頁或非路由互動。
 - 不移除 `rise-in` 預設動畫，也不改變 420ms 時間，除非另立規格。
 - 不新增 JavaScript 動畫框架或第三方 motion library。
+- 不把正文行內數學、變數符號與解題敘述全部改為 display style。
+- 不引入新的公式排版引擎；KaTeX 仍是唯一公式渲染器。
+- 不以固定列高或裁切方式控制公式表格高度。
 
 ## Assumptions
 
 - `.page > *` 的 `rise-in` 定義在 `site/assets/styles.css`。
 - `render()` 與路由點擊攔截集中在 `site/assets/app.js`。
+- `formulaTableTex()` 是公式表格與公式卡分式轉換的單一來源。
 - `check-ui.js` 可在同一個 Chrome CDP page 中依序導覽 header 與快速章節導覽。
+- `check-ui.js` 以 computed style 量測 `.formula-library-table .mfrac .mord` 與 `.katex` 的字級比值。
