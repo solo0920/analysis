@@ -2917,7 +2917,7 @@ statLinkIds.forEach(function (questionId) {
 });
 check(loaded.statisticsConcepts.length >= 37, "統計概念至少應有 37 個（目前 " + loaded.statisticsConcepts.length + " 個）");
 check(loaded.statisticsFormulas.length >= 60, "統計公式至少應有 60 條（目前 " + loaded.statisticsFormulas.length + " 條）");
-check(statLinkIds.length >= 30, "統計題目關聯第一版至少應有 30 題（目前 " + statLinkIds.length + " 題）");
+check(statLinkIds.length >= 140, "統計題目關聯至少應有 140 題（目前 " + statLinkIds.length + " 題）");
 
 console.log("科目：" + content.subjects.length);
 console.log("章節：" + allChapters.length + "（統計學 " + statistics.chapters.length + "、總體經濟學 " + macro.chapters.length + "、投資學 " + investment.chapters.length + "、會計學 " + accounting.chapters.length + "、證券法規 " + law.chapters.length + "、期貨三科 " + (futuresLaw.chapters.length + futuresRisk.chapters.length + futuresDerivatives.chapters.length) + "）");
