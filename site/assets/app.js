@@ -3993,7 +3993,7 @@
     const sectionId = "section-" + (index + 1);
     const focus = isFocusSection(subject, section);
     const kicker = focus ? "學習重點 " : "";
-    const stackFormulas = Boolean(subject && (subject.id === "macro" || subject.id === "investment"));
+    const stackFormulas = Boolean(subject && (subject.id === "macro" || subject.id === "investment" || subject.id === "statistics"));
     const formulaClass = stackFormulas ? "formula formula-katex formula-stack" : "formula formula-katex";
     const sectionHighlights = Array.isArray(section.highlights) ? section.highlights : [];
     // 少數章節只需要單一比較表，不再輸出名詞速查、公式總表、解題方法與考古題。

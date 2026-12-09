@@ -342,7 +342,7 @@ const lawSections = law.chapters.reduce(function (sum, chapter) { return sum + c
 const futuresLawSections = futuresLaw.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
 const futuresRiskSections = futuresRisk.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
 const futuresDerivativesSections = futuresDerivatives.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
-check(statistics.parts.length === 5 && statistics.chapters.length === 12 && statisticsSections === 12, "統計學應為 5 階段、12 章、12 個核心單元");
+check(statistics.parts.length === 5 && statistics.chapters.length === 12 && statisticsSections === 37, "統計學應為 5 階段、12 章、37 個學習重點");
 check(futuresLaw.parts.length === 3 && futuresLaw.chapters.length === 20 && futuresLawSections === 20, "期貨法規與自律規範應為 3 Part、20 章、20 個學習單元");
 check(futuresRisk.parts.length === 3 && futuresRisk.chapters.length === 13 && futuresRiskSections === 13, "衍生性商品之風險管理應為 3 Part、13 章、13 個學習單元");
 check(futuresDerivatives.parts.length === 3 && futuresDerivatives.chapters.length === 18 && futuresDerivativesSections === 18, "期貨、選擇權與其他衍生性商品應為 3 Part、18 章、18 個學習單元");
@@ -2906,13 +2906,18 @@ statLinkIds.forEach(function (questionId) {
   check(entry.id === questionId && typeof entry.stem === "string" && entry.stem.trim().length > 0, "統計題目精簡索引內容錯誤：" + questionId);
   check(Array.isArray(entry.concepts) && entry.concepts.length === loaded.statQuestionLinks[questionId].length, "統計題目精簡索引概念數不一致：" + questionId);
 });
-check(loaded.statisticsConcepts.length >= 25, "統計概念第一版至少應有 25 個（目前 " + loaded.statisticsConcepts.length + " 個）");
-check(loaded.statisticsFormulas.length >= 20, "統計公式第一版至少應有 20 條（目前 " + loaded.statisticsFormulas.length + " 條）");
+check(loaded.statisticsConcepts.length >= 37, "統計概念至少應有 37 個（目前 " + loaded.statisticsConcepts.length + " 個）");
+check(loaded.statisticsFormulas.length >= 60, "統計公式至少應有 60 條（目前 " + loaded.statisticsFormulas.length + " 條）");
 check(statLinkIds.length >= 30, "統計題目關聯第一版至少應有 30 題（目前 " + statLinkIds.length + " 題）");
 
 console.log("科目：" + content.subjects.length);
 console.log("章節：" + allChapters.length + "（統計學 " + statistics.chapters.length + "、總體經濟學 " + macro.chapters.length + "、投資學 " + investment.chapters.length + "、會計學 " + accounting.chapters.length + "、證券法規 " + law.chapters.length + "、期貨三科 " + (futuresLaw.chapters.length + futuresRisk.chapters.length + futuresDerivatives.chapters.length) + "）");
 console.log("學習單元：" + totalSections + "（統計學 " + statisticsSections + " 個單元、總體經濟學 " + macroSections + " 節、投資學 " + investmentSections + " 個重點、會計學 " + accountingSections + " 個單元、證券法規 " + lawSections + " 節、期貨三科 " + (futuresLawSections + futuresRiskSections + futuresDerivativesSections) + " 節）");
+const statTerms = statistics.chapters.reduce(function (sum, chapter) {
+  return sum + chapter.sections.reduce(function (sectionSum, section) {
+    return sectionSum + (Array.isArray(section.terms) ? section.terms.length : 0);
+  }, 0);
+}, 0);
 console.log("名詞卡：" + totalTerms);
 console.log("章節圖：" + totalMacroDiagrams + "（總體經濟學；含 1 張教學流程圖、1 張 NFIA 觀念圖與 1 張 MMD 模型地圖）");
 console.log("教學圖：" + (totalInvestmentDiagrams + totalAccountingDiagrams) + "（投資學 " + totalInvestmentDiagrams + "、會計學 " + totalAccountingDiagrams + "）");
@@ -2945,4 +2950,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log("驗證通過：統計學（12 章、12 個核心單元、158 張名詞卡、" + loaded.statisticsConcepts.length + " 個概念、" + loaded.statisticsFormulas.length + " 條公式、" + statLinkIds.length + " 題關聯）、總體經濟學（14 章、61 節）、投資學（16 章、69 個重點）、會計學（23 章、65 個單元）、證券法規（21 章、52 節、1,507 條官方全文）、期貨三科（51 章、51 節、812 條官方全文）、" + totalChapterDiagrams + " 張章節教學圖（總體 " + totalMacroDiagrams + "、投資 " + totalInvestmentDiagrams + "、會計 " + totalAccountingDiagrams + "；含 " + mermaidNewEntries.length + " 張 Mermaid 新推導圖）、" + formulaSections.length + " 個 KaTeX 公式、諾貝爾年表（1969–2026），以及 105–115 年證券四科與期貨三科 7,168 題考古題練習庫結構一致。");
+console.log("驗證通過：統計學（12 章、" + statisticsSections + " 個學習重點、" + statTerms + " 張名詞卡、" + loaded.statisticsConcepts.length + " 個概念、" + loaded.statisticsFormulas.length + " 條公式、" + statLinkIds.length + " 題關聯）、總體經濟學（14 章、61 節）、投資學（16 章、69 個重點）、會計學（23 章、65 個單元）、證券法規（21 章、52 節、1,507 條官方全文）、期貨三科（51 章、51 節、812 條官方全文）、" + totalChapterDiagrams + " 張章節教學圖（總體 " + totalMacroDiagrams + "、投資 " + totalInvestmentDiagrams + "、會計 " + totalAccountingDiagrams + "；含 " + mermaidNewEntries.length + " 張 Mermaid 新推導圖）、" + formulaSections.length + " 個 KaTeX 公式、諾貝爾年表（1969–2026），以及 105–115 年證券四科與期貨三科 7,168 題考古題練習庫結構一致。");

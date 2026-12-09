@@ -630,7 +630,7 @@ function subjectPage(subject, slug) {
   const faqs = [
     {
       question: "這一科包含幾章？",
-      answer: subject.name + "共 " + statsForSubject.chapters + " 章、" + statsForSubject.sections + " 個學習單元。"
+      answer: subject.name + "共 " + statsForSubject.chapters + " 章、" + statsForSubject.sections + (isStatistics ? " 個學習重點。" : " 個學習單元。")
     },
     {
       question: "有考古題可以練習嗎？",
@@ -679,7 +679,7 @@ function subjectPage(subject, slug) {
     '  <p class="lede">' + escapeHtml(description) + "</p>",
     '  <div class="landing-stats">',
     "    <div><strong>" + statsForSubject.chapters + "</strong><span>章</span></div>",
-    "    <div><strong>" + statsForSubject.sections + "</strong><span>學習單元</span></div>",
+    "    <div><strong>" + statsForSubject.sections + "</strong><span>" + (isStatistics ? "學習重點" : "學習單元") + "</span></div>",
     "    <div><strong>" + formatNumber(statsForSubject.terms) + "</strong><span>名詞卡</span></div>",
     "    <div><strong>" + (isStatistics ? (subject.parts || []).length : formatNumber(questions)) + "</strong><span>" + (isStatistics ? "階段" : "選擇題") + "</span></div>",
     "  </div>",
@@ -711,7 +711,7 @@ function subjectPage(subject, slug) {
     html: pageHtml({
       depth: 2,
       title: subject.name + "｜" + (isStatistics ? "共同基礎科目" : (isFutures ? "期貨交易分析人員考試" : "證券投資分析人員考試")) + "備考筆記｜分析師備考站",
-      description: subject.name + "：" + tagline + " 共 " + statsForSubject.chapters + " 章、" + statsForSubject.sections + " 個學習單元；含名詞、考試重點、公式與相關考古題。",
+      description: subject.name + "：" + tagline + " 共 " + statsForSubject.chapters + " 章、" + statsForSubject.sections + (isStatistics ? " 個學習重點" : " 個學習單元") + "；含名詞、考試重點、公式與相關考古題。",
       canonical: canonical,
       label: subject.name,
       body: body,
@@ -1062,7 +1062,7 @@ function chapterPage(subject, slug, chapter, index) {
     "  <h1>" + escapeHtml(cleanText(chapter.title)) + "</h1>",
     '  <p class="lede">' + escapeHtml(summary) + "</p>",
     '  <div class="landing-stats">',
-    "    <div><strong>" + sections.length + "</strong><span>節</span></div>",
+    "    <div><strong>" + sections.length + "</strong><span>" + (isStatistics ? "學習重點" : "節") + "</span></div>",
     "    <div><strong>" + terms.length + "</strong><span>名詞</span></div>",
     isStatistics
       ? "    <div><strong>" + formulas.length + "</strong><span>公式</span></div>"

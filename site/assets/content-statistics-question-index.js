@@ -13,11 +13,11 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=107Q1-investment-07",
     "concepts": [
       {
-        "conceptId": "stat-09-02",
+        "conceptId": "stat-09-03",
         "role": "core"
       },
       {
-        "conceptId": "stat-08-03",
+        "conceptId": "stat-05-03",
         "role": "supporting"
       }
     ]
@@ -35,11 +35,11 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=107Q1-investment-14",
     "concepts": [
       {
-        "conceptId": "stat-12-02",
+        "conceptId": "stat-12-03",
         "role": "core"
       },
       {
-        "conceptId": "stat-02-03",
+        "conceptId": "stat-02-02",
         "role": "supporting"
       }
     ]
@@ -57,7 +57,11 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=107Q2-investment-05",
     "concepts": [
       {
-        "conceptId": "stat-04-01",
+        "conceptId": "stat-06-03",
+        "role": "core"
+      },
+      {
+        "conceptId": "stat-06-02",
         "role": "supporting"
       }
     ]
@@ -75,11 +79,11 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=107Q3-investment-17",
     "concepts": [
       {
-        "conceptId": "stat-08-03",
+        "conceptId": "stat-10-03",
         "role": "core"
       },
       {
-        "conceptId": "stat-10-01",
+        "conceptId": "stat-05-03",
         "role": "supporting"
       }
     ]
@@ -97,11 +101,11 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=107Q3-investment-18",
     "concepts": [
       {
-        "conceptId": "stat-10-01",
+        "conceptId": "stat-10-03",
         "role": "core"
       },
       {
-        "conceptId": "stat-09-02",
+        "conceptId": "stat-09-03",
         "role": "supporting"
       }
     ]
@@ -119,11 +123,11 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=108Q2-investment-25",
     "concepts": [
       {
-        "conceptId": "stat-12-02",
+        "conceptId": "stat-12-03",
         "role": "core"
       },
       {
-        "conceptId": "stat-09-02",
+        "conceptId": "stat-09-03",
         "role": "supporting"
       }
     ]
@@ -141,11 +145,11 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=108Q3-investment-21",
     "concepts": [
       {
-        "conceptId": "stat-08-03",
+        "conceptId": "stat-05-03",
         "role": "core"
       },
       {
-        "conceptId": "stat-08-02",
+        "conceptId": "stat-05-02",
         "role": "supporting"
       }
     ]
@@ -163,11 +167,11 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=108Q3-investment-22",
     "concepts": [
       {
-        "conceptId": "stat-08-03",
+        "conceptId": "stat-05-03",
         "role": "core"
       },
       {
-        "conceptId": "stat-09-02",
+        "conceptId": "stat-09-03",
         "role": "supporting"
       }
     ]
@@ -185,8 +189,12 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=108Q3-investment-23",
     "concepts": [
       {
-        "conceptId": "stat-09-02",
+        "conceptId": "stat-09-03",
         "role": "core"
+      },
+      {
+        "conceptId": "stat-05-03",
+        "role": "supporting"
       }
     ]
   },
@@ -203,11 +211,11 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=108Q3-investment-24",
     "concepts": [
       {
-        "conceptId": "stat-10-01",
+        "conceptId": "stat-10-03",
         "role": "core"
       },
       {
-        "conceptId": "stat-09-01",
+        "conceptId": "stat-09-03",
         "role": "supporting"
       }
     ]
@@ -225,11 +233,11 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=108Q4-investment-27",
     "concepts": [
       {
-        "conceptId": "stat-12-02",
+        "conceptId": "stat-12-03",
         "role": "core"
       },
       {
-        "conceptId": "stat-09-02",
+        "conceptId": "stat-09-03",
         "role": "supporting"
       }
     ]
@@ -247,11 +255,11 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=109Q1-investment-20",
     "concepts": [
       {
-        "conceptId": "stat-10-01",
+        "conceptId": "stat-10-03",
         "role": "core"
       },
       {
-        "conceptId": "stat-09-01",
+        "conceptId": "stat-09-03",
         "role": "supporting"
       }
     ]
@@ -269,11 +277,11 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=109Q1-investment-35",
     "concepts": [
       {
-        "conceptId": "stat-12-02",
+        "conceptId": "stat-12-03",
         "role": "core"
       },
       {
-        "conceptId": "stat-09-02",
+        "conceptId": "stat-09-03",
         "role": "supporting"
       }
     ]
@@ -291,11 +299,11 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=109Q2-investment-16",
     "concepts": [
       {
-        "conceptId": "stat-12-02",
+        "conceptId": "stat-12-03",
         "role": "core"
       },
       {
-        "conceptId": "stat-02-03",
+        "conceptId": "stat-05-03",
         "role": "supporting"
       }
     ]
@@ -313,11 +321,11 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=109Q3-investment-13",
     "concepts": [
       {
-        "conceptId": "stat-09-01",
+        "conceptId": "stat-09-03",
         "role": "core"
       },
       {
-        "conceptId": "stat-09-02",
+        "conceptId": "stat-09-01",
         "role": "supporting"
       }
     ]
@@ -335,11 +343,11 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=110Q2-investment-26",
     "concepts": [
       {
-        "conceptId": "stat-12-02",
+        "conceptId": "stat-12-03",
         "role": "core"
       },
       {
-        "conceptId": "stat-02-03",
+        "conceptId": "stat-05-03",
         "role": "supporting"
       }
     ]
@@ -357,7 +365,7 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=112Q3-macro-10",
     "concepts": [
       {
-        "conceptId": "stat-02-02",
+        "conceptId": "stat-03-03",
         "role": "core"
       }
     ]
@@ -375,8 +383,8 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=112Q3-macro-26",
     "concepts": [
       {
-        "conceptId": "stat-08-02",
-        "role": "supporting"
+        "conceptId": "stat-05-02",
+        "role": "core"
       }
     ]
   },
@@ -393,7 +401,7 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=115Q1-macro-28",
     "concepts": [
       {
-        "conceptId": "stat-02-02",
+        "conceptId": "stat-03-03",
         "role": "core"
       }
     ]
@@ -433,11 +441,11 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=futures-105Q3-futures-risk-11",
     "concepts": [
       {
-        "conceptId": "stat-12-01",
+        "conceptId": "stat-05-03",
         "role": "core"
       },
       {
-        "conceptId": "stat-08-03",
+        "conceptId": "stat-12-01",
         "role": "supporting"
       }
     ]
@@ -455,8 +463,12 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=futures-105Q3-futures-risk-21",
     "concepts": [
       {
-        "conceptId": "stat-12-03",
+        "conceptId": "stat-12-01",
         "role": "core"
+      },
+      {
+        "conceptId": "stat-07-04",
+        "role": "supporting"
       }
     ]
   },
@@ -473,8 +485,12 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=futures-105Q3-futures-risk-22",
     "concepts": [
       {
-        "conceptId": "stat-12-01",
+        "conceptId": "stat-12-02",
         "role": "core"
+      },
+      {
+        "conceptId": "stat-12-01",
+        "role": "supporting"
       }
     ]
   },
@@ -491,11 +507,11 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=futures-105Q4-futures-risk-20",
     "concepts": [
       {
-        "conceptId": "stat-04-02",
+        "conceptId": "stat-12-02",
         "role": "core"
       },
       {
-        "conceptId": "stat-12-01",
+        "conceptId": "stat-07-02",
         "role": "supporting"
       }
     ]
@@ -515,6 +531,10 @@ window.STAT_QUESTION_INDEX = {
       {
         "conceptId": "stat-12-01",
         "role": "core"
+      },
+      {
+        "conceptId": "stat-12-02",
+        "role": "supporting"
       }
     ]
   },
@@ -531,8 +551,12 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=futures-106Q1-futures-derivatives-25",
     "concepts": [
       {
-        "conceptId": "stat-04-01",
+        "conceptId": "stat-06-03",
         "role": "core"
+      },
+      {
+        "conceptId": "stat-06-02",
+        "role": "supporting"
       }
     ]
   },
@@ -549,11 +573,11 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=futures-106Q2-futures-risk-31",
     "concepts": [
       {
-        "conceptId": "stat-12-01",
+        "conceptId": "stat-05-03",
         "role": "core"
       },
       {
-        "conceptId": "stat-08-03",
+        "conceptId": "stat-12-01",
         "role": "supporting"
       }
     ]
@@ -571,7 +595,11 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=futures-107Q3-futures-derivatives-27",
     "concepts": [
       {
-        "conceptId": "stat-04-01",
+        "conceptId": "stat-06-03",
+        "role": "core"
+      },
+      {
+        "conceptId": "stat-12-01",
         "role": "supporting"
       }
     ]
@@ -589,11 +617,11 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=futures-109Q2-futures-derivatives-09",
     "concepts": [
       {
-        "conceptId": "stat-11-01",
-        "role": "supporting"
+        "conceptId": "stat-11-02",
+        "role": "core"
       },
       {
-        "conceptId": "stat-04-02",
+        "conceptId": "stat-11-01",
         "role": "supporting"
       }
     ]
@@ -611,8 +639,12 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=futures-112Q2-futures-derivatives-08",
     "concepts": [
       {
-        "conceptId": "stat-04-01",
+        "conceptId": "stat-06-03",
         "role": "core"
+      },
+      {
+        "conceptId": "stat-06-02",
+        "role": "supporting"
       }
     ]
   },
@@ -630,6 +662,10 @@ window.STAT_QUESTION_INDEX = {
     "concepts": [
       {
         "conceptId": "stat-12-01",
+        "role": "core"
+      },
+      {
+        "conceptId": "stat-06-02",
         "role": "supporting"
       }
     ]
@@ -669,8 +705,12 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=futures-113Q1-futures-derivatives-05",
     "concepts": [
       {
-        "conceptId": "stat-04-01",
+        "conceptId": "stat-06-03",
         "role": "core"
+      },
+      {
+        "conceptId": "stat-06-02",
+        "role": "supporting"
       }
     ]
   },
@@ -687,8 +727,12 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=futures-115Q2-futures-derivatives-26",
     "concepts": [
       {
-        "conceptId": "stat-04-01",
+        "conceptId": "stat-06-03",
         "role": "core"
+      },
+      {
+        "conceptId": "stat-06-02",
+        "role": "supporting"
       }
     ]
   },
@@ -705,11 +749,11 @@ window.STAT_QUESTION_INDEX = {
     "href": "#/past-exams?question=futures-115Q2-futures-risk-15",
     "concepts": [
       {
-        "conceptId": "stat-12-01",
+        "conceptId": "stat-12-02",
         "role": "core"
       },
       {
-        "conceptId": "stat-12-03",
+        "conceptId": "stat-12-01",
         "role": "supporting"
       }
     ]
