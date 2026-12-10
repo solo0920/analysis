@@ -2534,6 +2534,63 @@ async function checkStatisticsTerms(send, events, args) {
     if (formulaTipState.overflow > 1) problems.push("formula Z tooltip overflow " + formulaTipState.overflow);
     if (formulaTipState.katexErrors) problems.push("formula Z tooltip katex errors " + formulaTipState.katexErrors);
 
+    const pValueMarkerState = await evaluate(send, `(() => {
+      const formula = document.querySelector("#section-1-sub-2 .formula[data-formula-section]");
+      const vars = formula ? Array.from(formula.querySelectorAll("[data-formula-var]")) : [];
+      const suffix = vars.find((element) => element.textContent.replace(/[\s\u200b]/g, "") === "-value");
+      const probability = vars.find((element) => element.textContent.trim() === "P");
+      return { suffix: Boolean(suffix), suffixKey: suffix ? suffix.getAttribute("data-formula-var") : "", probability: Boolean(probability) };
+    })()`);
+    if (!pValueMarkerState.suffix || pValueMarkerState.suffixKey.indexOf("p-value") === -1) problems.push("formula p-value token missing");
+    if (!pValueMarkerState.probability) problems.push("formula probability token missing");
+
+    if (pValueMarkerState.suffix) {
+      const suffixScrolled = await evaluate(send, `(() => {
+        const formula = document.querySelector("#section-1-sub-2 .formula[data-formula-section]");
+        const suffix = Array.from(formula.querySelectorAll("[data-formula-var]")).find((element) => element.textContent.replace(/[\s\u200b]/g, "") === "-value");
+        if (!suffix) return false;
+        document.documentElement.style.scrollBehavior = "auto";
+        suffix.scrollIntoView({ block: "center" });
+        return true;
+      })()`);
+      await sleep(300);
+      const suffixHovered = suffixScrolled && await evaluate(send, `(() => {
+        const formula = document.querySelector("#section-1-sub-2 .formula[data-formula-section]");
+        const suffix = Array.from(formula.querySelectorAll("[data-formula-var]")).find((element) => element.textContent.replace(/[\s\u200b]/g, "") === "-value");
+        if (!suffix) return false;
+        suffix.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, pointerType: "mouse" }));
+        return true;
+      })()`);
+      const suffixTipReady = suffixHovered && await waitFor(send, `Boolean(document.querySelector("#term-tooltip:not([hidden])"))`, 3000);
+      const suffixTip = await evaluate(send, `(() => {
+        const tip = document.querySelector("#term-tooltip:not([hidden])");
+        return tip ? tip.textContent.replace(/\s+/g, " ").trim() : "";
+      })()`);
+      if (!suffixTipReady || suffixTip.indexOf("p 值") === -1) problems.push("formula p-value tooltip " + suffixTip);
+    }
+
+    const previewStarted = await evaluate(send, `(() => {
+      const chip = document.querySelector(".stat-exam-chip");
+      if (!chip) return false;
+      chip.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+      return true;
+    })()`);
+    await sleep(180);
+    const previewShown = previewStarted && await evaluate(send, `Boolean(document.querySelector("#stat-exam-preview:not([hidden])"))`);
+    const previewHidden = await evaluate(send, `(() => {
+      const formula = document.querySelector("#section-1 .formula[data-formula-section]");
+      if (!formula) return false;
+      formula.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+      return true;
+    })()`);
+    await sleep(60);
+    const previewState = await evaluate(send, `(() => {
+      const preview = document.querySelector("#stat-exam-preview");
+      return { hidden: preview ? preview.hidden : true, text: preview ? preview.textContent.trim() : "" };
+    })()`);
+    if (!previewShown) problems.push("exam preview did not show");
+    if (!previewHidden || !previewState.hidden) problems.push("exam preview did not hide over formula");
+
     if (!viewport.mobile) {
       events.length = 0;
       await send("Page.navigate", { url: urlFor(args.base, "/#/chapter/statistics-08?section=3&target=section-3-term-8") });

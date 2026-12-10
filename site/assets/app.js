@@ -3506,7 +3506,9 @@
 
   const STAT_FORMULA_SECTION_VARIABLES = {
     "statistics-08::1": {
-      "z_{obs}": { english: "observed z", meaning: "觀察到的 z 值；由樣本計算出的檢定統計量" }
+      "z_{obs}": { english: "observed z", meaning: "觀察到的 z 值；由樣本計算出的檢定統計量" },
+      "p\\text{-value}": { english: "p-value", meaning: "p 值；在虛無假設下看到至少這麼極端結果的機率。" },
+      "P": { english: "probability", meaning: "機率（probability）。" }
     }
   };
 
@@ -3618,6 +3620,24 @@
         entry.key = chapter.id + "::" + sectionIndex + "::" + text;
         glossary.byKey.set(entry.key, entry);
       });
+      const pValueEntry = entries.get("p-value");
+      if (pValueEntry) {
+        formulaElement.querySelectorAll(".katex-html .mord").forEach(function (parent) {
+          const children = Array.from(parent.children);
+          const p = children.find(function (child) {
+            return normalizeStatisticsFormulaSymbol(child.textContent) === "p" && /mathnormal/.test(child.className);
+          });
+          const suffix = children.find(function (child) {
+            return normalizeStatisticsFormulaSymbol(child.textContent) === "-value";
+          });
+          if (!p || !suffix) return;
+          [p, suffix].forEach(function (element) {
+            element.classList.add("formula-var");
+            element.setAttribute("data-formula-var", pValueEntry.key);
+            element.tabIndex = 0;
+          });
+        });
+      }
       formulaElement.querySelectorAll(".katex-html *").forEach(function (element) {
         if (element.closest("[data-formula-var]")) return;
         if (element.closest(".katex-mathml") || element.tagName.toLowerCase() === "svg" || element.closest("svg")) return;
@@ -10882,6 +10902,10 @@
   }
 
   function scheduleStatisticsExamPreviewHide() {
+    if (statisticsExamPreviewTimer) {
+      window.clearTimeout(statisticsExamPreviewTimer);
+      statisticsExamPreviewTimer = null;
+    }
     if (statisticsExamPreviewHideTimer) {
       window.clearTimeout(statisticsExamPreviewHideTimer);
     }
@@ -10990,6 +11014,13 @@
       const related = event.relatedTarget;
       if (related && related.closest && (related.closest(".stat-exam-chip") === chip || related.closest(".stat-exam-preview"))) return;
       scheduleStatisticsExamPreviewHide();
+    });
+
+    document.addEventListener("mouseover", function (event) {
+      if (!statisticsExamPreviewElement || statisticsExamPreviewElement.hidden) return;
+      const target = event.target;
+      if (target && target.closest && (target.closest(".stat-exam-chip") || target.closest("#stat-exam-preview"))) return;
+      hideStatisticsExamPreview();
     });
 
     document.addEventListener("scroll", function (event) {
