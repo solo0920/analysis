@@ -3501,6 +3501,9 @@
     t: { english: "t statistic", meaning: "t 檢定統計量" },
     F: { english: "F statistic", meaning: "F 檢定統計量" },
     p: { meaning: "p 值；在虛無假設下看到至少這麼極端結果的機率" },
+    O: { meaning: "觀察次數（observed frequency）" },
+    E: { meaning: "期望次數（expected frequency）" },
+    N: { meaning: "母體大小或總樣本數" },
     H_0: { meaning: "虛無假設（H0）" },
     "\\alpha": { meaning: "顯著水準（α）" }
   };
@@ -3510,6 +3513,9 @@
       "z_{obs}": { english: "observed z", meaning: "觀察到的 z 值；由樣本計算出的檢定統計量" },
       "p\\text{-value}": { english: "p-value", meaning: "p 值；在虛無假設下看到至少這麼極端結果的機率。" },
       "P": { english: "probability", meaning: "機率（probability）。" }
+    },
+    "statistics-09::1": {
+      "E(Y\\mid X)": { meaning: "在 X 條件下的期望值。" }
     }
   };
 
@@ -3609,11 +3615,126 @@
     return entries;
   }
 
+  let statisticsGlobalSymbolIndex = null;
+
+  function statisticsGlobalFormulaSymbolEntries() {
+    if (statisticsGlobalSymbolIndex) return statisticsGlobalSymbolIndex;
+    const entries = new Map();
+    function add(symbol, item) {
+      splitFormulaSymbolList(symbol).forEach(function (part) {
+        const text = statisticsFormulaSymbolText(part);
+        if (!text || entries.has(text)) return;
+        entries.set(text, {
+          key: "statistics-global::" + text,
+          symbol: part,
+          meaning: item.meaning || "",
+          english: item.english || "",
+          context: item.context || "",
+          isFormula: true
+        });
+      });
+    }
+    (Array.isArray(window.STATISTICS_FORMULAS) ? window.STATISTICS_FORMULAS : []).forEach(function (formula) {
+      (formula.variables || []).forEach(function (variable) {
+        add(variable.symbol, { meaning: variable.meaning, context: formula.name });
+      });
+    });
+    const supplements = {
+      "P_0": { meaning: "基期價格" },
+      "Q_0": { meaning: "基期數量" },
+      "Q_t": { meaning: "第 t 期數量" },
+      "L_t": { meaning: "Laspeyres 物價指數" },
+      "F_t": { meaning: "Fisher 物價指數" },
+      "R_t": { meaning: "對數報酬率" },
+      "Real_t": { meaning: "實質值" },
+      "Nominal_t": { meaning: "名目值" },
+      "Deflator_t": { meaning: "物價指數" },
+      "g_t": { meaning: "第 t 期成長率" },
+      "X_T": { meaning: "期末水準值" },
+      "X_0": { meaning: "期初水準值" },
+      "\\beta_0": { meaning: "迴歸截距" },
+      "\\beta_1": { meaning: "迴歸斜率" },
+      "\\beta_2": { meaning: "第二個迴歸係數" },
+      "\\beta_3": { meaning: "第三個迴歸係數" },
+      "D_i": { meaning: "虛擬變數" },
+      "e_i": { meaning: "殘差" },
+      "CF_t": { meaning: "第 t 期現金流量" },
+      "s_t": { meaning: "第 t 期即期利率" },
+      "Power": { meaning: "檢定力（power）" },
+      "S": { meaning: "偏態統計量（skewness）" },
+      "K": { meaning: "峰態統計量（kurtosis）" }
+    };
+    Object.keys(supplements).forEach(function (symbol) {
+      add(symbol, supplements[symbol]);
+    });
+    statisticsGlobalSymbolIndex = entries;
+    return entries;
+  }
+
+  function statisticsChapterSymbolEntries(chapter) {
+    const entries = new Map();
+    function add(symbol, item) {
+      splitFormulaSymbolList(symbol).forEach(function (part) {
+        const text = statisticsFormulaSymbolText(part);
+        if (!text || entries.has(text)) return;
+        entries.set(text, {
+          key: chapter.id + "::chapter::" + text,
+          symbol: part,
+          meaning: item.meaning || "",
+          english: item.english || "",
+          context: item.context || "",
+          isFormula: true
+        });
+      });
+    }
+    statisticsConceptsForChapter(chapter.id).forEach(function (concept) {
+      (concept.formulaIds || []).forEach(function (formulaId) {
+        const formula = statisticsFormulaById(formulaId);
+        if (!formula) return;
+        (formula.variables || []).forEach(function (variable) {
+          add(variable.symbol, { meaning: variable.meaning, context: formula.name });
+        });
+      });
+    });
+    statisticsGlobalFormulaSymbolEntries().forEach(function (entry, text) {
+      if (/^[A-Za-z]$/.test(text)) return;
+      if (!entries.has(text)) {
+        entries.set(text, Object.assign({}, entry, { annotationRequired: true }));
+      }
+    });
+    if (statisticsTermGlossary) {
+      statisticsTermGlossary.byKey.forEach(function (term, key) {
+        if (!/[A-Za-z]/.test(key)) return;
+        const text = normalizeStatisticsFormulaSymbol(key);
+        if (!text || entries.has(text)) return;
+        entries.set(text, {
+          key: chapter.id + "::term::" + text,
+          symbol: key,
+          meaning: term.definition || term.chinese || term.name || "",
+          english: term.english || "",
+          context: "名詞定義",
+          isFormula: true
+        });
+      });
+    }
+    Object.keys(STAT_FORMULA_COMMON_VARIABLES).forEach(function (symbol) {
+      add(symbol, STAT_FORMULA_COMMON_VARIABLES[symbol]);
+    });
+    return entries;
+  }
+
+  function statisticsAnnotationHasSymbol(tex, symbol) {
+    if (!tex || !symbol) return false;
+    const escaped = symbol.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp("(?<![A-Za-z])" + escaped + "(?![A-Za-z])").test(tex);
+  }
+
   function decorateStatisticsFormulaVariables(root, chapter) {
     const glossary = { byKey: new Map() };
     const groupGlossary = { byKey: new Map() };
     statisticsFormulaVariableGlossary = glossary;
     statisticsFormulaGroupGlossary = groupGlossary;
+    const chapterEntries = statisticsChapterSymbolEntries(chapter);
     let formulaIndex = 0;
     root.querySelectorAll(".formula[data-formula-section]").forEach(function (formulaElement) {
       formulaIndex += 1;
@@ -3625,6 +3746,8 @@
         entry.key = chapter.id + "::" + sectionIndex + "::" + text;
         glossary.byKey.set(entry.key, entry);
       });
+      const annotation = formulaElement.querySelector("annotation");
+      const annotationTex = annotation ? annotation.textContent || "" : "";
       const matched = new Map();
       function addMatched(entry) {
         if (entry && !matched.has(entry.key)) {
@@ -3659,11 +3782,43 @@
         element.setAttribute("data-formula-var", entry.key);
         addMatched(entry);
       });
+      formulaElement.querySelectorAll(".katex-html *").forEach(function (element) {
+        if (element.closest("[data-formula-var]")) return;
+        if (element.closest(".katex-mathml") || element.tagName.toLowerCase() === "svg" || element.closest("svg")) return;
+        const text = normalizeStatisticsFormulaSymbol(element.textContent);
+        const entry = chapterEntries.get(text);
+        if (!entry) return;
+        if (entry.annotationRequired && annotationTex.indexOf(entry.symbol) === -1) return;
+        if (/^[A-Za-z]$/.test(entry.symbol) && !statisticsAnnotationHasSymbol(annotationTex, entry.symbol)) return;
+        element.classList.add("formula-var");
+        element.setAttribute("data-formula-var", entry.key);
+        glossary.byKey.set(entry.key, entry);
+        addMatched(entry);
+      });
+      if (annotationTex) {
+        chapterEntries.forEach(function (entry) {
+          if (/^[A-Za-z][A-Za-z0-9]{1,}$/.test(entry.symbol) && statisticsAnnotationHasSymbol(annotationTex, entry.symbol)) {
+            addMatched(entry);
+            return;
+          }
+          if (entry.symbol.length > 1 && annotationTex.indexOf(entry.symbol) !== -1) {
+            addMatched(entry);
+          }
+        });
+      }
       if (!matched.size) return;
       const groupKey = chapter.id + "::" + sectionIndex + "::formula-" + formulaIndex;
+      const parameters = [];
+      const seenSymbols = new Set();
+      matched.forEach(function (entry) {
+        const symbolText = normalizeStatisticsFormulaSymbol(statisticsFormulaSymbolText(entry.symbol)) || entry.key;
+        if (seenSymbols.has(symbolText)) return;
+        seenSymbols.add(symbolText);
+        parameters.push(entry);
+      });
       groupGlossary.byKey.set(groupKey, {
         isFormulaGroup: true,
-        parameters: Array.from(matched.values()),
+        parameters: parameters,
         context: (chapter.sections[sectionIndex - 1] && sectionDisplayTitle(chapter.sections[sectionIndex - 1])) || ""
       });
       formulaElement.classList.add("formula-tooltip-target");
@@ -3697,7 +3852,8 @@
         '<div class="term-tooltip-title">本公式使用的參數</div>',
         entry.context ? '<div class="term-tooltip-zh">' + escapeHtml(entry.context) + "</div>" : "",
         '<dl class="term-tooltip-vars">' + entry.parameters.map(function (parameter) {
-          return '<div><dt>' + renderKatex(parameter.symbol, false) + (parameter.english ? ' <span class="term-tooltip-english">' + escapeHtml(parameter.english) + "</span>" : "") + "</dt><dd>" + renderInlineMath(parameter.meaning) + "</dd></div>";
+          const parameterText = normalizeStatisticsFormulaSymbol(statisticsFormulaSymbolText(parameter.symbol)) || parameter.symbol;
+          return '<div data-formula-parameter="' + escapeHtml(parameterText) + '" data-formula-parameter-key="' + escapeHtml(parameter.key || "") + '"><dt>' + renderKatex(parameter.symbol, false) + (parameter.english ? ' <span class="term-tooltip-english">' + escapeHtml(parameter.english) + "</span>" : "") + "</dt><dd>" + renderInlineMath(parameter.meaning) + "</dd></div>";
         }).join("") + "</dl>"
       ].join("");
     }

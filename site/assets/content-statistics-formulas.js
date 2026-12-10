@@ -1006,9 +1006,17 @@ window.STATISTICS_FORMULAS = [
       {
         "symbol": "\\sigma^2",
         "meaning": "母體變異數"
+      },
+      {
+        "symbol": "O",
+        "meaning": "觀察次數（observed frequency）"
+      },
+      {
+        "symbol": "E",
+        "meaning": "期望次數（expected frequency）"
       }
     ],
-    "conditions": "常態母體下，樣本變異數的抽樣分配。",
+    "conditions": "常態母體下，樣本變異數的抽樣分配；類別資料另用 O、E 計算適合度或獨立性。",
     "assumptions": "母體需近似常態；非常態時檢定不穩健。",
     "commonMistakes": [
       "把卡方檢定用於明顯非常態的母體變異數推論。"

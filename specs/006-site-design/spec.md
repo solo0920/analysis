@@ -117,7 +117,7 @@
 統計學章節的「名詞速查」MUST 以 `<details>` 呈現並預設收合，summary 顯示名詞數量；名詞在該節內容第一次出現時 MUST 使用與名詞卡名稱相同的強調色。公式區塊的參數符號 MUST 可獨立取得定義，不改變 KaTeX 排版。
 
 - **FR-027**：統計學章節的「名詞速查」MUST 預設收合；名詞在該節內容第一次出現時 MUST 使用與名詞卡 `dt` 相同的強調色。滑入、聚焦或點擊名詞 MUST 顯示 tooltip，內容包含縮寫、英文全名、中文名與定義；行動裝置可點擊開啟，Escape 或點擊外部關閉。tooltip MUST 在 390px／1280px 不造成水平溢出。搜尋深連結到名詞時 MUST 自動展開名詞速查並捲到該名詞卡。
-- **FR-028**：統計學章節的公式區塊 MUST 在滑入、聚焦或點擊時，以單一 tooltip 列出該公式實際使用到的所有參數；每一列 MUST 顯示符號、英文全名（若有）與中文意義／定義。不得要求使用者精準命中微小的單一符號。變數定義 MUST 優先採用該節公式庫的 `variables`；常見符號僅在沒有更特定定義時作為 fallback，不得以通用定義覆蓋公式專屬定義。公式工具列 MUST 能從整個公式區塊接收滑鼠命中；裝飾性的 fbox／stretchy 線條不得攔截 pointer events。
+- **FR-028**：統計學章節的公式區塊 MUST 在滑入、聚焦或點擊時，以單一 tooltip 列出該公式實際使用到的所有參數；每一列 MUST 顯示符號、英文全名（若有）與中文意義／定義。不得要求使用者精準命中微小的單一符號。變數定義 MUST 優先採用該節公式庫的 `variables`；常見符號僅在沒有更特定定義時作為 fallback，不得以通用定義覆蓋公式專屬定義。同一 KEY FORMULA 含多個公式時，MUST 取所有公式參數的聯集並依符號去重，每個參數只出現一次。公式工具列 MUST 能從整個公式區塊接收滑鼠命中；裝飾性的 fbox／stretchy 線條不得攔截 pointer events。
 - **FR-029**：名詞與公式符號 tooltip MUST 共用同一個 tooltip 元件與約 100ms hover 延遲，不得新增第三方 tooltip library；公式符號標記 MUST 只加在 KaTeX 的 `.katex-html` 顯示層，不得修改 MathML 或公式 TeX。其他科目在完成檢視前 MUST 維持原本展開式名詞速查，且不套用公式符號 tooltip。
 
 ## Verification

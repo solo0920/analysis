@@ -2615,6 +2615,39 @@ async function checkStatisticsTerms(send, events, args) {
       })()`);
       if (!deepReady) problems.push("term deep link did not open disclosure");
       if (!deepInView || deepState.text.indexOf("MSB") === -1) problems.push("term deep link target " + deepState.text);
+
+      const coverageChecks = [
+        { label: "chi-square", chapter: "statistics-07", section: 2, needle: "(O-E)", expected: ["O", "E", "σ2", "n", "s2"] },
+        { label: "anova", chapter: "statistics-08", section: 3, needle: "SSB", expected: ["MSB", "MSW", "SSB", "SSW", "N", "k", "F"] },
+        { label: "regression", chapter: "statistics-09", section: 2, needle: "SST=SSR+SSE", expected: ["SST", "SSR", "SSE"] }
+      ];
+      for (const coverage of coverageChecks) {
+        events.length = 0;
+        await send("Page.navigate", { url: urlFor(args.base, "/#/chapter/" + coverage.chapter + "?section=" + coverage.section) });
+        const formulaReady = await waitFor(send, `Boolean(Array.from(document.querySelectorAll(".formula[data-formula-tooltip]")).find((element) => ((element.querySelector("annotation") || {}).textContent || "").includes(${JSON.stringify(coverage.needle)})))`, 4000);
+        await sleep(200);
+        const scrolled = formulaReady && await evaluate(send, `(() => {
+          const formula = Array.from(document.querySelectorAll(".formula[data-formula-tooltip]")).find((element) => ((element.querySelector("annotation") || {}).textContent || "").includes(${JSON.stringify(coverage.needle)}));
+          if (!formula) return false;
+          document.documentElement.style.scrollBehavior = "auto";
+          formula.scrollIntoView({ block: "center" });
+          return true;
+        })()`);
+        await sleep(300);
+        const hovered = scrolled && await evaluate(send, `(() => {
+          const formula = Array.from(document.querySelectorAll(".formula[data-formula-tooltip]")).find((element) => ((element.querySelector("annotation") || {}).textContent || "").includes(${JSON.stringify(coverage.needle)}));
+          if (!formula) return false;
+          formula.click();
+          return true;
+        })()`);
+        const tipReady = hovered && await waitFor(send, `Boolean(document.querySelector("#term-tooltip:not([hidden]) [data-formula-parameter]"))`, 3000);
+        const parameters = await evaluate(send, `(() => {
+          const tip = document.querySelector("#term-tooltip:not([hidden])");
+          return tip ? Array.from(tip.querySelectorAll("[data-formula-parameter]")).map((element) => element.getAttribute("data-formula-parameter")) : [];
+        })()`);
+        const missing = coverage.expected.filter((symbol) => parameters.indexOf(symbol) === -1);
+        if (!tipReady || missing.length) problems.push("formula coverage " + coverage.label + " missing " + missing.join(",") + " rows " + parameters.join(","));
+      }
     }
 
     if (problems.length) failed += 1;
