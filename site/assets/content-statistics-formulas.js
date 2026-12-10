@@ -3741,11 +3741,15 @@ window.STATISTICS_FORMULAS = [
   {
     "id": "stat-formula-normal-es",
     "name": "常態 Expected Shortfall",
-    "latex": "ES_\\alpha=\\frac{\\sigma\\phi(z_\\alpha)}{1-\\alpha}\\quad(\\mu=0)",
+    "latex": "ES_\\alpha=\\mu+\\frac{\\sigma\\phi(z_\\alpha)}{1-\\alpha},\\quad z_\\alpha=\\Phi^{-1}(\\alpha)",
     "variables": [
       {
+        "symbol": "\\mu",
+        "meaning": "損失平均數"
+      },
+      {
         "symbol": "\\sigma",
-        "meaning": "報酬標準差"
+        "meaning": "損失標準差"
       },
       {
         "symbol": "\\phi",
@@ -3753,10 +3757,10 @@ window.STATISTICS_FORMULAS = [
       },
       {
         "symbol": "z_\\alpha",
-        "meaning": "標準常態分位數"
+        "meaning": "右尾分位數 Φ⁻¹(α)"
       }
     ],
-    "conditions": "常態報酬且平均數為 0。",
+    "conditions": "損失 L~N(μ,σ²)，zα=Φ⁻¹(α) 為右尾分位數。",
     "assumptions": "報酬常態、波動度穩定。",
     "commonMistakes": [
       "把 VaR 當成 ES；ES 是超過 VaR 的平均損失。"

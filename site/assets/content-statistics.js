@@ -4439,9 +4439,9 @@ window.STATISTICS_SUBJECT = {
               "body": [
                 "ES 定義為 \\(ES_\\alpha=E[L\\mid L>VaR_\\alpha]\\)，也可寫成 \\(ES_\\alpha=\\frac{1}{1-\\alpha}\\int_\\alpha^1 VaR_u\\,du\\)。它是尾端損失的平均，不是單一分位數。",
                 "ES 對尾端形狀敏感，能反映極端損失的嚴重程度。若分配是常態，ES 有封閉解；若分配厚尾，ES 通常比 VaR 大很多。風險管理常同時報告 VaR 與 ES。",
-                "若報酬為常態、平均數為 0，Expected Shortfall 有封閉解：\\(ES_\\alpha=\\frac{\\sigma\\phi(z_\\alpha)}{1-\\alpha}\\)，其中 \\(\\phi\\) 是標準常態密度、\\(z_\\alpha\\) 是對應分位數。"
+                "若損失 \\(L\\sim N(\\mu,\\sigma^2)\\)，Expected Shortfall 的封閉解為 \\(ES_\\alpha=\\mu+\\frac{\\sigma\\phi(z_\\alpha)}{1-\\alpha}\\)，其中 \\(\\phi\\) 是標準常態密度、\\(z_\\alpha=\\Phi^{-1}(\\alpha)\\) 是對應信賴水準的右尾分位數。若 \\(\\mu=0\\)，才簡化成 \\(\\frac{\\sigma\\phi(z_\\alpha)}{1-\\alpha}\\)。"
               ],
-              "formula": "ES_\\alpha=E[L\\mid L>VaR_\\alpha]\\\\[8pt]ES_\\alpha=\\frac{\\sigma\\phi(z_\\alpha)}{1-\\alpha}\\quad(\\text{常態、}\\mu=0)"
+              "formula": "ES_\\alpha=E[L\\mid L>VaR_\\alpha]\\\\[8pt]ES_\\alpha=\\mu+\\frac{\\sigma\\phi(z_\\alpha)}{1-\\alpha},\\quad z_\\alpha=\\Phi^{-1}(\\alpha)"
             },
             {
               "title": "二、時間平方根法則",
@@ -4512,7 +4512,7 @@ window.STATISTICS_SUBJECT = {
             ],
             [
               "常態 ES（Normal ES）",
-              "常態假設下 ES=σφ(zα)/(1−α)，σ 為標準差、φ 為標準常態密度。"
+              "損失 L 為常態、平均數 μ、標準差 σ 時，ES=μ+σφ(zα)/(1−α)，\\(z_\\alpha=\\Phi^{-1}(\\alpha)\\)。"
             ]
           ],
           "points": [
