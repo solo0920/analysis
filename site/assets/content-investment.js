@@ -1112,7 +1112,7 @@ window.INVESTMENT_SUBJECT = {
             "核心觀念是：股票報酬率的波動，來自市場因素與個股本身因素兩個部分。將報酬率方程式兩邊同時減去期望值，可得 \\(R_i-E(R_i)=\\beta_i[R_M-E(R_M)]+\\epsilon_i\\)，也就是「個股報酬偏差＝β × 市場報酬偏差＋殘差」。",
             "對兩邊取變異數，總風險 \\(\\sigma_i^2\\) 可拆成市場風險、殘差風險與共變異數項；在單因子模型假設 \\(\\operatorname{Cov}(R_M,\\epsilon_i)=0\\) 下，共變異數項為 0，得到 \\(\\sigma_i^2=\\beta_i^2\\sigma_M^2+\\sigma_{\\epsilon i}^2\\)。",
             "把同樣的分解套用到投資組合，可進一步看出非系統風險如何隨證券數增加而被分散；以下推導組合殘差 \\(\\epsilon_p\\) 的變異數。",
-            "更進一步，兩資產報酬的共變異數也只來自共同因子；以下推導 \\(\\operatorname{Cov}(R_A,R_B)\\)，並說明 F 為市場報酬時，\\(\\operatorname{Cov}(R_X,R_Y)=\\beta_X\\beta_Y\\sigma_m^2+0+0+0\\) 的情況。"
+            "更進一步，兩資產報酬的共變異數也只來自共同因子；以下推導 \\(\\operatorname{Cov}(R_A,R_B)\\)，並說明 F 為市場報酬時的共變異數。"
           ],
           subsections: [
             {
@@ -1214,7 +1214,7 @@ window.INVESTMENT_SUBJECT = {
                 "若以 X、Y 表示兩資產、共同因子為市場報酬 \\(R_m\\)，則可寫成 \\(\\operatorname{Cov}(R_X,R_Y)=\\beta_X\\beta_Y\\sigma_m^2+0+0+0\\)；三個 0 分別來自 \\(\\operatorname{Cov}(R_m,\\epsilon_Y)\\)、\\(\\operatorname{Cov}(\\epsilon_X,R_m)\\) 與 \\(\\operatorname{Cov}(\\epsilon_X,\\epsilon_Y)\\)。",
                 "代入假設，後三項都為 0，只剩 \\(\\beta_A\\beta_B\\sigma_F^2\\)：\\(\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\sigma_F^2\\)。兩資產的共變動完全來自對共同因子的敏感度。"
               ],
-              formula: "\\begin{gathered}\\boxed{R_A=\\alpha_A+\\beta_AF+\\epsilon_A}\\\\[8pt]\\boxed{R_B=\\alpha_B+\\beta_BF+\\epsilon_B}\\\\[8pt]\\boxed{\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\operatorname{Cov}(F,F)}\\\\[8pt]\\boxed{\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\sigma_F^2}\\\\[8pt]\\boxed{\\operatorname{Cov}(R_X,R_Y)=\\beta_X\\beta_Y\\sigma_m^2+0+0+0}\\end{gathered}"
+              formula: "\\begin{gathered}\\boxed{R_A=\\alpha_A+\\beta_AF+\\epsilon_A}\\\\[8pt]\\boxed{R_B=\\alpha_B+\\beta_BF+\\epsilon_B}\\\\[8pt]\\boxed{\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\operatorname{Cov}(F,F)}\\\\[8pt]\\boxed{\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\sigma_F^2}\\end{gathered}"
             },
             {
               title: "九、單因子模型的共變異數與相關係數",

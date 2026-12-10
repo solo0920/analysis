@@ -186,8 +186,8 @@ window.INVESTMENT_CHAPTER_FORMULA_LIBRARY = {
         {
           id: "investment-05.correlation",
           name: "單因子模型共變異數與相關係數",
-          latex: String.raw`\begin{gathered}\operatorname{Cov}(R_X,R_Y)=\beta_X\beta_Y\sigma_m^2+0+0+0\\\operatorname{Cov}(R_i,R_j)=\beta_i\beta_j\sigma_M^2\\\rho_{ij}=\frac{\beta_i\beta_j\sigma_M^2}{\sigma_i\sigma_j}\end{gathered}`,
-          note: "假設 Cov(ε_i,ε_j)=0，兩資產的共變動完全來自市場因子；展開式 Cov(R_X,R_Y)=β_Xβ_Yσ_m²+0+0+0，分子用市場變異數 σ_m²，分母是兩資產的總標準差 σ_iσ_j。",
+          latex: String.raw`\begin{gathered}\operatorname{Cov}(R_i,R_j)=\beta_i\beta_j\sigma_M^2\\\rho_{ij}=\frac{\beta_i\beta_j\sigma_M^2}{\sigma_i\sigma_j}\end{gathered}`,
+          note: "假設 Cov(ε_i,ε_j)=0，兩資產的共變動完全來自市場因子；零項展開見第 5 章學習重點 5 的推導，分子用市場變異數 σ_m²，分母是兩資產的總標準差 σ_iσ_j。",
           sectionTitle: "學習重點 5：總風險分解（單因子模型）"
         },
         {

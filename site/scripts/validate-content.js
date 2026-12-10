@@ -2967,7 +2967,15 @@ check(statCrossLinks.some(function (entry) { return entry.chapter === "statistic
 const investmentCapm = investment.chapters.find(function (chapter) { return chapter.id === "investment-05"; });
 const investmentSingleFactor = investmentCapm && investmentCapm.sections[4];
 check(Boolean(investmentSingleFactor), "投資學第 5 章缺少單因子模型學習重點");
-check(Boolean(investmentSingleFactor && JSON.stringify(investmentSingleFactor).indexOf("0+0+0") !== -1), "投資學單因子模型共變異數缺少 +0+0+0 展開式");
+check(Boolean(investmentSingleFactor && JSON.stringify(investmentSingleFactor).indexOf("0+0+0") !== -1), "投資學單因子模型共變異數缺少 +0+0+0 推導");
+const investmentSingleFactorFormulaText = JSON.stringify((investmentSingleFactor && Array.isArray(investmentSingleFactor.subsections) ? investmentSingleFactor.subsections : []).map(function (sub) { return sub.formula || ""; }));
+check(investmentSingleFactorFormulaText.indexOf("0+0+0") === -1, "投資學正式公式方塊不應包含 +0+0+0");
+const investmentCovFormulaEntry = investmentFormulaChapters.reduce(function (found, group) {
+  if (found) return found;
+  return (Array.isArray(group.entries) ? group.entries : []).find(function (entry) { return entry.id === "investment-05.correlation"; }) || null;
+}, null);
+check(Boolean(investmentCovFormulaEntry), "投資學公式庫缺少單因子模型共變異數條目");
+check(Boolean(investmentCovFormulaEntry && investmentCovFormulaEntry.latex.indexOf("0+0+0") === -1), "投資學公式庫不應包含 +0+0+0");
 
 const statExercises = loaded.statisticsExercises || [];
 const statExerciseIds = new Set();
