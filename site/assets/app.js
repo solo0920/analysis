@@ -61,6 +61,7 @@
   let statConceptTooltipTrigger = null;
   let statisticsTermGlossary = null;
   let statisticsFormulaVariableGlossary = null;
+  let statisticsFormulaGroupGlossary = null;
   let termTooltip = null;
   let termTooltipTrigger = null;
   let termTooltipTimer = 0;
@@ -3610,8 +3611,12 @@
 
   function decorateStatisticsFormulaVariables(root, chapter) {
     const glossary = { byKey: new Map() };
+    const groupGlossary = { byKey: new Map() };
     statisticsFormulaVariableGlossary = glossary;
+    statisticsFormulaGroupGlossary = groupGlossary;
+    let formulaIndex = 0;
     root.querySelectorAll(".formula[data-formula-section]").forEach(function (formulaElement) {
+      formulaIndex += 1;
       const sectionIndex = Number(formulaElement.getAttribute("data-formula-section"));
       if (!sectionIndex) return;
       const entries = statisticsFormulaVariableEntries(chapter, sectionIndex);
@@ -3620,6 +3625,12 @@
         entry.key = chapter.id + "::" + sectionIndex + "::" + text;
         glossary.byKey.set(entry.key, entry);
       });
+      const matched = new Map();
+      function addMatched(entry) {
+        if (entry && !matched.has(entry.key)) {
+          matched.set(entry.key, entry);
+        }
+      }
       const pValueEntry = entries.get("p-value");
       if (pValueEntry) {
         formulaElement.querySelectorAll(".katex-html .mord").forEach(function (parent) {
@@ -3631,10 +3642,10 @@
             return normalizeStatisticsFormulaSymbol(child.textContent) === "-value";
           });
           if (!p || !suffix) return;
+          addMatched(pValueEntry);
           [p, suffix].forEach(function (element) {
             element.classList.add("formula-var");
             element.setAttribute("data-formula-var", pValueEntry.key);
-            element.tabIndex = 0;
           });
         });
       }
@@ -3646,13 +3657,27 @@
         if (!entry) return;
         element.classList.add("formula-var");
         element.setAttribute("data-formula-var", entry.key);
-        element.tabIndex = 0;
+        addMatched(entry);
       });
+      if (!matched.size) return;
+      const groupKey = chapter.id + "::" + sectionIndex + "::formula-" + formulaIndex;
+      groupGlossary.byKey.set(groupKey, {
+        isFormulaGroup: true,
+        parameters: Array.from(matched.values()),
+        context: (chapter.sections[sectionIndex - 1] && sectionDisplayTitle(chapter.sections[sectionIndex - 1])) || ""
+      });
+      formulaElement.classList.add("formula-tooltip-target");
+      formulaElement.setAttribute("data-formula-tooltip", groupKey);
+      formulaElement.tabIndex = 0;
     });
   }
 
   function statisticsTermEntryFor(trigger) {
     if (!trigger) return null;
+    const groupKey = trigger.getAttribute("data-formula-tooltip");
+    if (groupKey && statisticsFormulaGroupGlossary) {
+      return statisticsFormulaGroupGlossary.byKey.get(groupKey) || null;
+    }
     const formulaKey = trigger.getAttribute("data-formula-var");
     if (formulaKey && statisticsFormulaVariableGlossary) {
       return statisticsFormulaVariableGlossary.byKey.get(formulaKey) || null;
@@ -3666,6 +3691,16 @@
   }
 
   function renderTermTooltipContent(entry) {
+    if (entry.isFormulaGroup) {
+      return [
+        '<div class="term-tooltip-kicker">公式參數</div>',
+        '<div class="term-tooltip-title">本公式使用的參數</div>',
+        entry.context ? '<div class="term-tooltip-zh">' + escapeHtml(entry.context) + "</div>" : "",
+        '<dl class="term-tooltip-vars">' + entry.parameters.map(function (parameter) {
+          return '<div><dt>' + renderKatex(parameter.symbol, false) + (parameter.english ? ' <span class="term-tooltip-english">' + escapeHtml(parameter.english) + "</span>" : "") + "</dt><dd>" + renderInlineMath(parameter.meaning) + "</dd></div>";
+        }).join("") + "</dl>"
+      ].join("");
+    }
     if (entry.isFormula) {
       return [
         '<div class="term-tooltip-kicker">公式符號</div>',
@@ -3751,7 +3786,10 @@
 
   function termTooltipTriggerFrom(event) {
     const target = event.target && event.target.closest ? event.target : null;
-    return target ? target.closest(".term-ref[data-term-key], .term-card dt[data-term-id], [data-formula-var]") : null;
+    if (!target) return null;
+    const formula = target.closest("[data-formula-tooltip]");
+    if (formula) return formula;
+    return target.closest(".term-ref[data-term-key], .term-card dt[data-term-id]");
   }
 
   document.addEventListener("pointerover", function (event) {

@@ -2488,12 +2488,15 @@ async function checkStatisticsTerms(send, events, args) {
         count: vars.length,
         z: Boolean(z),
         zKey: z ? z.getAttribute("data-formula-var") : "",
+        groupKey: formula ? formula.getAttribute("data-formula-tooltip") : "",
+        groupTab: formula ? formula.tabIndex : -1,
         overflow: document.documentElement.scrollWidth - window.innerWidth,
         katexErrors: document.querySelectorAll(".katex-error").length
       };
     })()`);
     if (!formulaReady) problems.push("formula variable markers missing");
     if (formulaState.count < 4 || !formulaState.z || formulaState.zKey.indexOf("::Z") === -1) problems.push("formula Z variable missing");
+    if (!formulaState.groupKey || formulaState.groupTab !== 0) problems.push("formula group tooltip target missing");
     if (formulaState.overflow > 1) problems.push("formula vars overflow " + formulaState.overflow);
     if (formulaState.katexErrors) problems.push("formula vars katex errors " + formulaState.katexErrors);
 
@@ -2516,10 +2519,9 @@ async function checkStatisticsTerms(send, events, args) {
     })()`);
     if (zHitState && !zHitState.inside) problems.push("formula Z blocked by overlay: " + zHitState.hit);
     const zHovered = zScrolled && await evaluate(send, `(() => {
-      const vars = Array.from(document.querySelectorAll("#section-1 .formula[data-formula-section] [data-formula-var]"));
-      const z = vars.find((element) => element.textContent.trim() === "Z");
-      if (!z) return false;
-      z.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, pointerType: "mouse" }));
+      const formula = document.querySelector("#section-1 .formula[data-formula-section]");
+      if (!formula) return false;
+      formula.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, pointerType: "mouse" }));
       return true;
     })()`);
     const formulaTipReady = zHovered && await waitFor(send, `Boolean(document.querySelector("#term-tooltip:not([hidden])"))`, 3000);
@@ -2538,7 +2540,7 @@ async function checkStatisticsTerms(send, events, args) {
       };
     })()`);
     if (!formulaTipReady) problems.push("formula Z tooltip did not open");
-    if (formulaTipState.text.indexOf("Z statistic") === -1 || formulaTipState.text.indexOf("標準化檢定統計量") === -1) problems.push("formula Z tooltip text: " + formulaTipState.text);
+    if (formulaTipState.text.indexOf("本公式使用的參數") === -1 || formulaTipState.text.indexOf("Z statistic") === -1 || formulaTipState.text.indexOf("標準化檢定統計量") === -1 || formulaTipState.text.indexOf("樣本平均數") === -1) problems.push("formula group tooltip text: " + formulaTipState.text);
     if (formulaTipState.left < -1 || formulaTipState.right > viewport.width + 1 || formulaTipState.top < -1 || formulaTipState.bottom > viewport.height + 1) problems.push("formula Z tooltip offscreen");
     if (formulaTipState.overflow > 1) problems.push("formula Z tooltip overflow " + formulaTipState.overflow);
     if (formulaTipState.katexErrors) problems.push("formula Z tooltip katex errors " + formulaTipState.katexErrors);
@@ -2554,28 +2556,26 @@ async function checkStatisticsTerms(send, events, args) {
     if (!pValueMarkerState.probability) problems.push("formula probability token missing");
 
     if (pValueMarkerState.suffix) {
-      const suffixScrolled = await evaluate(send, `(() => {
+      const groupScrolled = await evaluate(send, `(() => {
         const formula = document.querySelector("#section-1-sub-2 .formula[data-formula-section]");
-        const suffix = Array.from(formula.querySelectorAll("[data-formula-var]")).find((element) => element.textContent.replace(/[\s\u200b]/g, "") === "-value");
-        if (!suffix) return false;
+        if (!formula) return false;
         document.documentElement.style.scrollBehavior = "auto";
-        suffix.scrollIntoView({ block: "center" });
+        formula.scrollIntoView({ block: "center" });
         return true;
       })()`);
       await sleep(300);
-      const suffixHovered = suffixScrolled && await evaluate(send, `(() => {
+      const groupHovered = groupScrolled && await evaluate(send, `(() => {
         const formula = document.querySelector("#section-1-sub-2 .formula[data-formula-section]");
-        const suffix = Array.from(formula.querySelectorAll("[data-formula-var]")).find((element) => element.textContent.replace(/[\s\u200b]/g, "") === "-value");
-        if (!suffix) return false;
-        suffix.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, pointerType: "mouse" }));
+        if (!formula) return false;
+        formula.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, pointerType: "mouse" }));
         return true;
       })()`);
-      const suffixTipReady = suffixHovered && await waitFor(send, `Boolean(document.querySelector("#term-tooltip:not([hidden])"))`, 3000);
-      const suffixTip = await evaluate(send, `(() => {
+      const groupTipReady = groupHovered && await waitFor(send, `Boolean(document.querySelector("#term-tooltip:not([hidden])"))`, 3000);
+      const groupTip = await evaluate(send, `(() => {
         const tip = document.querySelector("#term-tooltip:not([hidden])");
         return tip ? tip.textContent.replace(/\s+/g, " ").trim() : "";
       })()`);
-      if (!suffixTipReady || suffixTip.indexOf("p 值") === -1) problems.push("formula p-value tooltip " + suffixTip);
+      if (!groupTipReady || groupTip.indexOf("p 值") === -1 || groupTip.indexOf("機率") === -1 || groupTip.indexOf("本公式使用的參數") === -1) problems.push("formula group p-value tooltip " + groupTip);
     }
 
     const previewStarted = await evaluate(send, `(() => {
@@ -4393,11 +4393,15 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   const connection = await connect(args.cdp);
   const { ws, send, events } = connection;
+  const runStarted = Date.now();
   await send("Page.enable");
   await send("Runtime.enable");
   await send("Log.enable");
   await send("Network.enable");
-  await send("Network.setCacheDisabled", { cacheDisabled: true });
+  /* 每次執行先清一次快取以確保載入最新 manifest；之後允許快取子資源，
+     避免 128 個 route/viewport/theme 檢查反覆下載 app.js、CSS 與內容 bundle。 */
+  await send("Network.clearBrowserCache");
+  await send("Network.setCacheDisabled", { cacheDisabled: false });
 
   const viewports = args.quick
     ? [{ width: 1280, height: 1000, mobile: false, theme: "light" }]
@@ -4655,7 +4659,7 @@ async function main() {
       console.error("UI checks failed: " + failed);
       process.exit(1);
     }
-    console.log("UI checks passed: " + results.length + " route/viewport/theme checks");
+    console.log("UI checks passed: " + results.length + " route/viewport/theme checks in " + ((Date.now() - runStarted) / 1000).toFixed(1) + "s");
     return;
   }
 
@@ -5214,7 +5218,7 @@ async function main() {
     console.error("UI checks failed: " + failed);
     process.exit(1);
   }
-  console.log("UI checks passed: " + results.length + " route/viewport/theme checks");
+  console.log("UI checks passed: " + results.length + " route/viewport/theme checks in " + ((Date.now() - runStarted) / 1000).toFixed(1) + "s");
 }
 
 main().catch((error) => {
