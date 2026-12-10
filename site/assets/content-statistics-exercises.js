@@ -3203,5 +3203,2022 @@ window.STATISTICS_EXERCISES = [
       "三因子",
       "迴歸"
     ]
+  },
+  {
+    "id": "stat-ex-population-mean",
+    "formulaId": "stat-formula-population-mean",
+    "conceptId": "stat-01-01",
+    "title": "母體平均數",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "某班共有 4 位學生，成績為 10、12、14、16。母體平均數為多少？",
+    "given": [
+      "N=4",
+      "X=(10,12,14,16)"
+    ],
+    "answer": "母體平均數 = 13",
+    "answerTex": "\\mu=\\frac{10+12+14+16}{4}=13",
+    "steps": [
+      {
+        "title": "加總母體觀察值",
+        "body": "四個成績合計 52。",
+        "latex": "\\sum X_i=52"
+      },
+      {
+        "title": "除以母體大小",
+        "body": "52 除以 4。",
+        "latex": "\\mu=\\frac{52}{4}=13"
+      }
+    ],
+    "commonMistakes": "把樣本平均數誤寫成母體平均數；母體平均數的分母是 N，不是 n−1。",
+    "tags": [
+      "母體平均數",
+      "參數"
+    ]
+  },
+  {
+    "id": "stat-ex-weighted-mean",
+    "formulaId": "stat-formula-weighted-mean",
+    "conceptId": "stat-02-01",
+    "title": "加權平均數",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "投資組合 60% 配置在報酬 10% 的資產、40% 配置在報酬 20% 的資產。組合報酬為多少？",
+    "given": [
+      "w_1=0.6,\\ x_1=10\\%",
+      "w_2=0.4,\\ x_2=20\\%"
+    ],
+    "answer": "加權平均 = 14%",
+    "answerTex": "\\bar{x}_w=0.6(10\\%)+0.4(20\\%)=14\\%",
+    "steps": [
+      {
+        "title": "逐項乘權重",
+        "body": "兩項貢獻分別為 6% 與 8%。",
+        "latex": "0.6(10\\%)=6\\%,\\quad0.4(20\\%)=8\\%"
+      },
+      {
+        "title": "加總",
+        "body": "6% 加 8%。",
+        "latex": "\\bar{x}_w=14\\%"
+      }
+    ],
+    "commonMistakes": "忘記權重必須加總為 1，或把 60、40 直接當成 60% 與 40% 後又除以 100。",
+    "tags": [
+      "加權平均",
+      "投資組合"
+    ]
+  },
+  {
+    "id": "stat-ex-median",
+    "formulaId": "stat-formula-median",
+    "conceptId": "stat-02-01",
+    "title": "中位數",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "資料為 3、9、1、7、5。中位數為多少？",
+    "given": [
+      "X=(3,9,1,7,5)",
+      "n=5"
+    ],
+    "answer": "中位數 = 5",
+    "answerTex": "\\mathrm{Median}=5",
+    "steps": [
+      {
+        "title": "先排序",
+        "body": "由小到大為 1、3、5、7、9。",
+        "latex": "(1,3,5,7,9)"
+      },
+      {
+        "title": "取中間位置",
+        "body": "5 個數的中間是第 3 個。",
+        "latex": "x_{(3)}=5"
+      }
+    ],
+    "commonMistakes": "沒有先排序就直接取中間位置；中位數必須依大小排序後再找。",
+    "tags": [
+      "中位數",
+      "穩健統計量"
+    ]
+  },
+  {
+    "id": "stat-ex-sample-standard-deviation",
+    "formulaId": "stat-formula-sample-standard-deviation",
+    "conceptId": "stat-02-02",
+    "title": "樣本標準差",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "樣本資料為 2、4、6、8。樣本標準差為多少？",
+    "given": [
+      "X=(2,4,6,8)",
+      "n=4"
+    ],
+    "answer": "樣本標準差 ≈ 2.58",
+    "answerTex": "s=\\sqrt{\\frac{20}{3}}\\approx2.58",
+    "steps": [
+      {
+        "title": "先算樣本變異數",
+        "body": "平均 5，離差平方和 20，除以 n−1=3。",
+        "latex": "s^2=\\frac{20}{3}\\approx6.67"
+      },
+      {
+        "title": "開根號",
+        "body": "6.67 的平方根約 2.58。",
+        "latex": "s=\\sqrt{6.67}\\approx2.58"
+      }
+    ],
+    "commonMistakes": "把標準差和標準誤混為一談；標準差描述資料離散，標準誤描述統計量的抽樣變動。",
+    "tags": [
+      "樣本標準差",
+      "離散程度"
+    ]
+  },
+  {
+    "id": "stat-ex-simple-return",
+    "formulaId": "stat-formula-simple-return",
+    "conceptId": "stat-02-03",
+    "title": "簡單報酬率",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "某股票由 100 元上漲到 110 元。簡單報酬率為多少？",
+    "given": [
+      "P_{t-1}=100",
+      "P_t=110"
+    ],
+    "answer": "簡單報酬率 = 10%",
+    "answerTex": "r_t=\\frac{110-100}{100}=10\\%",
+    "steps": [
+      {
+        "title": "計算價格變動",
+        "body": "110 減 100 等於 10。",
+        "latex": "110-100=10"
+      },
+      {
+        "title": "除以期初價格",
+        "body": "10 除以 100。",
+        "latex": "r_t=\\frac{10}{100}=10\\%"
+      }
+    ],
+    "commonMistakes": "把期末價格除以期初價格 1.10 當成 110% 報酬；簡單報酬應先減去期初價格。",
+    "tags": [
+      "簡單報酬",
+      "單期"
+    ]
+  },
+  {
+    "id": "stat-ex-log-return",
+    "formulaId": "stat-formula-log-return",
+    "conceptId": "stat-02-03",
+    "title": "對數報酬率",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "某股票由 100 元上漲到 110 元。對數報酬率約為多少？",
+    "given": [
+      "P_{t-1}=100",
+      "P_t=110"
+    ],
+    "answer": "對數報酬 ≈ 9.53%",
+    "answerTex": "R_t=\\ln(1.10)\\approx9.53\\%",
+    "steps": [
+      {
+        "title": "計算價格比",
+        "body": "110 除以 100 等於 1.10。",
+        "latex": "\\frac{P_t}{P_{t-1}}=1.10"
+      },
+      {
+        "title": "取自然對數",
+        "body": "ln 1.10 約 0.09531。",
+        "latex": "R_t=\\ln1.10\\approx9.53\\%"
+      }
+    ],
+    "commonMistakes": "把對數報酬 9.53% 直接當成簡單報酬 10%；兩者在報酬小時接近，但定義不同。",
+    "tags": [
+      "對數報酬",
+      "複利"
+    ]
+  },
+  {
+    "id": "stat-ex-cagr",
+    "formulaId": "stat-formula-cagr",
+    "conceptId": "stat-02-03",
+    "title": "CAGR",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "投資期初 100 萬元，5 年後成長為 200 萬元。CAGR 約為多少？",
+    "given": [
+      "V_0=100",
+      "V_n=200",
+      "n=5"
+    ],
+    "answer": "CAGR ≈ 14.87%",
+    "answerTex": "CAGR=\\left(\\frac{200}{100}\\right)^{1/5}-1\\approx14.87\\%",
+    "steps": [
+      {
+        "title": "計算期末期初比",
+        "body": "200 除以 100 等於 2。",
+        "latex": "\\frac{V_n}{V_0}=2"
+      },
+      {
+        "title": "開五次方減 1",
+        "body": "2 的五次方根約 1.1487。",
+        "latex": "CAGR=2^{1/5}-1\\approx14.87\\%"
+      }
+    ],
+    "commonMistakes": "把 CAGR 當成每一年實際報酬率；它只代表期初到期末的幾何平均成長速度。",
+    "tags": [
+      "CAGR",
+      "幾何平均"
+    ]
+  },
+  {
+    "id": "stat-ex-skewness",
+    "formulaId": "stat-formula-skewness",
+    "conceptId": "stat-02-03",
+    "title": "偏態係數",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "已知隨機變數的三階中央動差為 27，標準差為 3。偏態係數為多少？",
+    "given": [
+      "E[(X-\\mu)^3]=27",
+      "\\sigma=3"
+    ],
+    "answer": "偏態 = 1.0，右偏",
+    "answerTex": "S=\\frac{27}{3^3}=1.0",
+    "steps": [
+      {
+        "title": "計算標準差三次方",
+        "body": "3 的三次方等於 27。",
+        "latex": "\\sigma^3=27"
+      },
+      {
+        "title": "三階動差除以 σ 三次方",
+        "body": "27 除以 27。",
+        "latex": "S=\\frac{27}{27}=1.0"
+      }
+    ],
+    "commonMistakes": "把偏態方向與平均數高低混為一談；正偏態代表右尾較長。",
+    "tags": [
+      "偏態",
+      "右偏"
+    ]
+  },
+  {
+    "id": "stat-ex-kurtosis",
+    "formulaId": "stat-formula-kurtosis",
+    "conceptId": "stat-02-03",
+    "title": "超額峰態",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "已知四階中央動差為 243，標準差為 3。超額峰態為多少？",
+    "given": [
+      "E[(X-\\mu)^4]=243",
+      "\\sigma=3"
+    ],
+    "answer": "超額峰態 = 0",
+    "answerTex": "K=\\frac{243}{3^4}-3=0",
+    "steps": [
+      {
+        "title": "計算 σ 四次方",
+        "body": "3 的四次方等於 81。",
+        "latex": "\\sigma^4=81"
+      },
+      {
+        "title": "算原始峰態再減 3",
+        "body": "243 除以 81 等於 3，減 3 等於 0。",
+        "latex": "K=\\frac{243}{81}-3=0"
+      }
+    ],
+    "commonMistakes": "把峰態當成波動度；峰態描述尾部與峰值形狀，不是變異數。",
+    "tags": [
+      "峰態",
+      "常態分配"
+    ]
+  },
+  {
+    "id": "stat-ex-chebyshev",
+    "formulaId": "stat-formula-chebyshev",
+    "conceptId": "stat-02-02",
+    "title": "Chebyshev 不等式",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "以 Chebyshev 不等式估計，資料落在平均數加減 2 個標準差之外的機率上限為多少？",
+    "given": [
+      "k=2"
+    ],
+    "answer": "上限 25%；區間內至少 75%",
+    "answerTex": "P(|X-\\mu|\\ge2\\sigma)\\le\\frac{1}{2^2}=25\\%",
+    "steps": [
+      {
+        "title": "套用不等式",
+        "body": "k 等於 2。",
+        "latex": "P(|X-\\mu|\\ge k\\sigma)\\le\\frac{1}{k^2}"
+      },
+      {
+        "title": "計算上限",
+        "body": "1 除以 4 等於 25%。",
+        "latex": "\\frac{1}{2^2}=25\\%"
+      }
+    ],
+    "commonMistakes": "把 Chebyshev 的保守上界當成常態分配的精確機率；常態下 ±2σ 的機率約 95%，但 Chebyshev 只保證至少 75%。",
+    "tags": [
+      "Chebyshev",
+      "機率上界"
+    ]
+  },
+  {
+    "id": "stat-ex-vol-annualized",
+    "formulaId": "stat-formula-vol-annualized",
+    "conceptId": "stat-02-02",
+    "title": "年化波動度",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "日報酬標準差為 1.5%，一年以 252 個交易日計算。年化波動度約為多少？",
+    "given": [
+      "\\sigma_{\\text{daily}}=1.5\\%",
+      "252\\text{ 個交易日}"
+    ],
+    "answer": "年化波動度 ≈ 23.81%",
+    "answerTex": "\\sigma_{\\text{annual}}=1.5\\%\\times\\sqrt{252}\\approx23.81\\%",
+    "steps": [
+      {
+        "title": "計算根號 252",
+        "body": "根號 252 約 15.8745。",
+        "latex": "\\sqrt{252}\\approx15.8745"
+      },
+      {
+        "title": "乘上日波動度",
+        "body": "1.5% 乘 15.8745。",
+        "latex": "1.5\\%\\times15.8745\\approx23.81\\%"
+      }
+    ],
+    "commonMistakes": "把日波動度直接乘 252；在獨立同分布假設下應乘根號 252。",
+    "tags": [
+      "年化波動度",
+      "平方根法則"
+    ]
+  },
+  {
+    "id": "stat-ex-laspeyres",
+    "formulaId": "stat-formula-laspeyres",
+    "conceptId": "stat-03-01",
+    "title": "Laspeyres 物價指數",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "基期價格 10、20，當期價格 12、22；基期數量 5、3。Laspeyres 指數為多少？",
+    "given": [
+      "P_0=(10,20),\\ P_t=(12,22)",
+      "Q_0=(5,3)"
+    ],
+    "answer": "Laspeyres = 114.55",
+    "answerTex": "L_t=\\frac{12(5)+22(3)}{10(5)+20(3)}\\times100=114.55",
+    "steps": [
+      {
+        "title": "計算基期籃子成本",
+        "body": "60 加 60 等於 110。",
+        "latex": "\\sum P_0Q_0=10(5)+20(3)=110"
+      },
+      {
+        "title": "以當期價格重估基期籃子",
+        "body": "60 加 66 等於 126。",
+        "latex": "\\sum P_tQ_0=12(5)+22(3)=126"
+      },
+      {
+        "title": "相除乘 100",
+        "body": "126 除以 110。",
+        "latex": "L_t=\\frac{126}{110}\\times100=114.55"
+      }
+    ],
+    "commonMistakes": "把 Laspeyres 與 Paasche 的權重期間顛倒；Laspeyres 固定基期數量。",
+    "tags": [
+      "Laspeyres",
+      "物價指數"
+    ]
+  },
+  {
+    "id": "stat-ex-paasche",
+    "formulaId": "stat-formula-paasche",
+    "conceptId": "stat-03-01",
+    "title": "Paasche 物價指數",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "基期價格 10、20，當期價格 12、22；當期數量 4、4。Paasche 指數為多少？",
+    "given": [
+      "P_0=(10,20),\\ P_t=(12,22)",
+      "Q_t=(4,4)"
+    ],
+    "answer": "Paasche = 113.33",
+    "answerTex": "P_t=\\frac{12(4)+22(4)}{10(4)+20(4)}\\times100=113.33",
+    "steps": [
+      {
+        "title": "以當期價格計算當期籃子",
+        "body": "48 加 88 等於 136。",
+        "latex": "\\sum P_tQ_t=12(4)+22(4)=136"
+      },
+      {
+        "title": "以基期價格計算當期籃子",
+        "body": "40 加 80 等於 120。",
+        "latex": "\\sum P_0Q_t=10(4)+20(4)=120"
+      },
+      {
+        "title": "相除乘 100",
+        "body": "136 除以 120。",
+        "latex": "P_t=\\frac{136}{120}\\times100=113.33"
+      }
+    ],
+    "commonMistakes": "忽略 Paasche 使用當期數量，或把分子分母的價格期間顛倒。",
+    "tags": [
+      "Paasche",
+      "物價指數"
+    ]
+  },
+  {
+    "id": "stat-ex-gdp-deflator",
+    "formulaId": "stat-formula-gdp-deflator",
+    "conceptId": "stat-03-02",
+    "title": "GDP 平減指數",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "某年名目 GDP 為 1,100 億元，實質 GDP 為 1,000 億元。GDP 平減指數為多少？",
+    "given": [
+      "\\text{Nominal GDP}=1{,}100",
+      "\\text{Real GDP}=1{,}000"
+    ],
+    "answer": "平減指數 = 110",
+    "answerTex": "\\text{Deflator}=\\frac{1{,}100}{1{,}000}\\times100=110",
+    "steps": [
+      {
+        "title": "名目除以實質",
+        "body": "1,100 除以 1,000 等於 1.1。",
+        "latex": "\\frac{1{,}100}{1{,}000}=1.1"
+      },
+      {
+        "title": "乘 100",
+        "body": "1.1 乘 100。",
+        "latex": "1.1\\times100=110"
+      }
+    ],
+    "commonMistakes": "把 GDP 平減指數與 CPI 混用；兩者的商品籃子與涵蓋範圍不同。",
+    "tags": [
+      "GDP 平減指數",
+      "物價"
+    ]
+  },
+  {
+    "id": "stat-ex-real-value",
+    "formulaId": "stat-formula-real-value",
+    "conceptId": "stat-03-02",
+    "title": "名目轉實質",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "某名目金額為 1,100 億元，物價指數為 110。以基期價格計算的實質金額為多少？",
+    "given": [
+      "\\text{Nominal}=1{,}100",
+      "\\text{Deflator}=110"
+    ],
+    "answer": "實質金額 = 1,000 億元",
+    "answerTex": "\\text{Real}=\\frac{1{,}100}{110/100}=1{,}000",
+    "steps": [
+      {
+        "title": "把指數轉成比例",
+        "body": "110 除以 100 等於 1.10。",
+        "latex": "\\frac{110}{100}=1.10"
+      },
+      {
+        "title": "名目除以物價比例",
+        "body": "1,100 除以 1.10。",
+        "latex": "\\frac{1{,}100}{1.10}=1{,}000"
+      }
+    ],
+    "commonMistakes": "忘記把指數除以 100，直接用 1,100 除以 110 得到 10。",
+    "tags": [
+      "實質值",
+      "物價指數"
+    ]
+  },
+  {
+    "id": "stat-ex-fisher-equation",
+    "formulaId": "stat-formula-fisher-equation",
+    "conceptId": "stat-03-02",
+    "title": "Fisher 方程式",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "名目利率 8%，通貨膨脹率 3%。實質利率的精確值與近似值各為多少？",
+    "given": [
+      "i=8\\%",
+      "\\pi=3\\%"
+    ],
+    "answer": "精確值 4.85%；近似值 5%",
+    "answerTex": "1+r=\\frac{1.08}{1.03}\\Rightarrow r\\approx4.85\\%,\\quad r\\approx i-\\pi=5\\%",
+    "steps": [
+      {
+        "title": "精確式",
+        "body": "1 加名目利率除以 1 加通膨率。",
+        "latex": "1+r=\\frac{1.08}{1.03}\\approx1.04854"
+      },
+      {
+        "title": "近似式",
+        "body": "名目利率減通膨率。",
+        "latex": "r\\approx8\\%-3\\%=5\\%"
+      }
+    ],
+    "commonMistakes": "高通膨時仍只用 r≈i−π；通膨越高，近似誤差越大。",
+    "tags": [
+      "Fisher 方程式",
+      "實質利率"
+    ]
+  },
+  {
+    "id": "stat-ex-growth-rate",
+    "formulaId": "stat-formula-growth-rate",
+    "conceptId": "stat-03-03",
+    "title": "成長率",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "某變數由 200 成長到 220。成長率為多少？",
+    "given": [
+      "X_{t-1}=200",
+      "X_t=220"
+    ],
+    "answer": "成長率 = 10%",
+    "answerTex": "g_t=\\frac{220-200}{200}\\times100\\%=10\\%",
+    "steps": [
+      {
+        "title": "計算變動量",
+        "body": "220 減 200 等於 20。",
+        "latex": "220-200=20"
+      },
+      {
+        "title": "除以前期水準",
+        "body": "20 除以 200。",
+        "latex": "g_t=\\frac{20}{200}=10\\%"
+      }
+    ],
+    "commonMistakes": "把水準值高低當成成長率；成長率是相對變動比例。",
+    "tags": [
+      "成長率",
+      "年增率"
+    ]
+  },
+  {
+    "id": "stat-ex-rule-of-72",
+    "formulaId": "stat-formula-rule-of-72",
+    "conceptId": "stat-03-03",
+    "title": "72 法則",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "某投資年成長率 8%。以 72 法則估算資產翻倍所需年數。",
+    "given": [
+      "g=8\\%"
+    ],
+    "answer": "約 9 年",
+    "answerTex": "T_{\\text{double}}\\approx\\frac{72}{8}=9",
+    "steps": [
+      {
+        "title": "套用 72 法則",
+        "body": "72 除以年成長率的百分數。",
+        "latex": "T_{\\text{double}}\\approx\\frac{72}{g\\%}"
+      },
+      {
+        "title": "代入數值",
+        "body": "72 除以 8。",
+        "latex": "T_{\\text{double}}\\approx9\\text{ 年}"
+      }
+    ],
+    "commonMistakes": "把年成長率 8% 用 0.08 代入分母，得到 900 年；72 法則分母用百分數 8。",
+    "tags": [
+      "72 法則",
+      "複利"
+    ]
+  },
+  {
+    "id": "stat-ex-quarterly-annualized",
+    "formulaId": "stat-formula-quarterly-annualized",
+    "conceptId": "stat-03-03",
+    "title": "季增率年化",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "某變數季增率為 2%。以複利方式年化，年成長率為多少？",
+    "given": [
+      "g_Q=2\\%"
+    ],
+    "answer": "年化成長率 ≈ 8.24%",
+    "answerTex": "g_{\\text{annual}}=(1.02)^4-1\\approx8.24\\%",
+    "steps": [
+      {
+        "title": "套用季增率年化",
+        "body": "1 加季增率後開四次方。",
+        "latex": "g_{\\text{annual}}=(1+g_Q)^4-1"
+      },
+      {
+        "title": "代入數值",
+        "body": "1.02 的四次方約 1.08243。",
+        "latex": "(1.02)^4-1\\approx8.24\\%"
+      }
+    ],
+    "commonMistakes": "把季增率直接乘 4 得到 8%，忽略複利效果。",
+    "tags": [
+      "季增率",
+      "年化"
+    ]
+  },
+  {
+    "id": "stat-ex-addition-rule",
+    "formulaId": "stat-formula-addition-rule",
+    "conceptId": "stat-04-01",
+    "title": "機率加法法則",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "P(A)=0.5、P(B)=0.4、P(A∩B)=0.2。P(A∪B) 為多少？",
+    "given": [
+      "P(A)=0.5,\\ P(B)=0.4",
+      "P(A\\cap B)=0.2"
+    ],
+    "answer": "P(A∪B) = 0.7",
+    "answerTex": "P(A\\cup B)=0.5+0.4-0.2=0.7",
+    "steps": [
+      {
+        "title": "套用加法法則",
+        "body": "兩事件機率相加後減去交集。",
+        "latex": "P(A\\cup B)=P(A)+P(B)-P(A\\cap B)"
+      },
+      {
+        "title": "代入數值",
+        "body": "0.5 加 0.4 減 0.2。",
+        "latex": "P(A\\cup B)=0.7"
+      }
+    ],
+    "commonMistakes": "把獨立與互斥混為一談；互斥事件不可能同時發生，交集為 0。",
+    "tags": [
+      "加法法則",
+      "聯集"
+    ]
+  },
+  {
+    "id": "stat-ex-market-cap-index",
+    "formulaId": "stat-formula-market-cap-index",
+    "conceptId": "stat-03-04",
+    "title": "市值加權股價指數",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "基期兩檔股票價格 10、20，股數 100、50；當期價格 12、18，股數不變。基期指數 100，市值加權指數為多少？",
+    "given": [
+      "P_0=(10,20),\\ Q_0=(100,50)",
+      "P_t=(12,18),\\ Q_t=(100,50)",
+      "I_0=100"
+    ],
+    "answer": "指數 = 105",
+    "answerTex": "I_t=\\frac{12(100)+18(50)}{10(100)+20(50)}\\times100=105",
+    "steps": [
+      {
+        "title": "計算基期市值",
+        "body": "1,000 加 1,000 等於 2,000。",
+        "latex": "\\sum P_0Q_0=2{,}000"
+      },
+      {
+        "title": "計算當期市值",
+        "body": "1,200 加 900 等於 2,100。",
+        "latex": "\\sum P_tQ_t=2{,}100"
+      },
+      {
+        "title": "相除乘基期指數",
+        "body": "2,100 除以 2,000 乘 100。",
+        "latex": "I_t=\\frac{2{,}100}{2{,}000}\\times100=105"
+      }
+    ],
+    "commonMistakes": "把市值加權與價格加權混用；市值加權必須乘上股數。",
+    "tags": [
+      "市值加權",
+      "股價指數"
+    ]
+  },
+  {
+    "id": "stat-ex-price-weighted-index",
+    "formulaId": "stat-formula-price-weighted-index",
+    "conceptId": "stat-03-04",
+    "title": "價格加權股價指數",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "基期兩檔股票價格 10、20；當期價格 12、18。基期指數 100，價格加權指數為多少？",
+    "given": [
+      "P_0=(10,20)",
+      "P_t=(12,18)",
+      "I_0=100"
+    ],
+    "answer": "指數 = 100",
+    "answerTex": "I_t=\\frac{12+18}{10+20}\\times100=100",
+    "steps": [
+      {
+        "title": "計算基期價格和",
+        "body": "10 加 20 等於 30。",
+        "latex": "\\sum P_0=30"
+      },
+      {
+        "title": "計算當期價格和",
+        "body": "12 加 18 等於 30。",
+        "latex": "\\sum P_t=30"
+      },
+      {
+        "title": "相除乘基期指數",
+        "body": "30 除以 30 乘 100。",
+        "latex": "I_t=\\frac{30}{30}\\times100=100"
+      }
+    ],
+    "commonMistakes": "股票分割後未調整除數，導致價格加權指數跳動；價格加權指數需維持連續性。",
+    "tags": [
+      "價格加權",
+      "股價指數"
+    ]
+  },
+  {
+    "id": "stat-ex-index-divisor",
+    "formulaId": "stat-formula-index-divisor",
+    "conceptId": "stat-03-04",
+    "title": "指數除數調整",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "某價格加權指數原除數 2.0；成分股分割前價格和 60，分割後價格和 30。新除數為多少？",
+    "given": [
+      "Divisor_{old}=2.0",
+      "\\sum P_{before}=60,\\ \\sum P_{after}=30"
+    ],
+    "answer": "新除數 = 1.0",
+    "answerTex": "Divisor_{new}=2.0\\times\\frac{30}{60}=1.0",
+    "steps": [
+      {
+        "title": "套用除數調整",
+        "body": "舊除數乘事件後價格和除以事件前價格和。",
+        "latex": "Divisor_{new}=Divisor_{old}\\times\\frac{\\sum P_{after}}{\\sum P_{before}}"
+      },
+      {
+        "title": "代入數值",
+        "body": "2.0 乘 30/60。",
+        "latex": "Divisor_{new}=2.0\\times0.5=1.0"
+      }
+    ],
+    "commonMistakes": "把除數當成經濟指標，或事件後忘記調整；不調整會讓指數因分割而瞬間腰斬。",
+    "tags": [
+      "指數除數",
+      "價格事件"
+    ]
+  },
+  {
+    "id": "stat-ex-total-return-index",
+    "formulaId": "stat-formula-total-return-index",
+    "conceptId": "stat-03-04",
+    "title": "總報酬指數報酬",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "總報酬指數由 200 上升到 210。總報酬率為多少？",
+    "given": [
+      "I_{t-1}^{TR}=200",
+      "I_t^{TR}=210"
+    ],
+    "answer": "總報酬率 = 5%",
+    "answerTex": "R_t^{TR}=\\frac{210-200}{200}=5\\%",
+    "steps": [
+      {
+        "title": "計算指數變動",
+        "body": "210 減 200 等於 10。",
+        "latex": "210-200=10"
+      },
+      {
+        "title": "除以前期指數",
+        "body": "10 除以 200。",
+        "latex": "R_t^{TR}=\\frac{10}{200}=5\\%"
+      }
+    ],
+    "commonMistakes": "用價格指數報酬與總報酬基金比較；總報酬指數已含股利再投資。",
+    "tags": [
+      "總報酬指數",
+      "股利"
+    ]
+  },
+  {
+    "id": "stat-ex-scenario-variance",
+    "formulaId": "stat-formula-scenario-variance",
+    "conceptId": "stat-04-03",
+    "title": "情境變異數",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "三情境：景氣擴張機率 0.3、報酬 20%；正常機率 0.5、報酬 8%；衰退機率 0.2、報酬 −10%。報酬變異數與標準差為多少？",
+    "given": [
+      "p=(0.3,0.5,0.2)",
+      "R=(20\\%,8\\%,-10\\%)"
+    ],
+    "answer": "變異數 108（%²）；標準差 10.39%",
+    "answerTex": "\\sigma^2=108,\\quad\\sigma\\approx10.39\\%",
+    "steps": [
+      {
+        "title": "計算期望報酬",
+        "body": "0.3×20% 加 0.5×8% 加 0.2×(−10%) 等於 8%。",
+        "latex": "E(R)=6\\%+4\\%-2\\%=8\\%"
+      },
+      {
+        "title": "計算加權平方離差",
+        "body": "離差為 12、0、−18，平方後加權。",
+        "latex": "\\sigma^2=0.3(12)^2+0.5(0)^2+0.2(-18)^2=108"
+      },
+      {
+        "title": "開根號",
+        "body": "108 的平方根約 10.39%。",
+        "latex": "\\sigma=\\sqrt{108}\\approx10.39\\%"
+      }
+    ],
+    "commonMistakes": "情境機率未加總為 1，或忘記把離差平方；變異數的單位是百分比平方。",
+    "tags": [
+      "情境變異數",
+      "期望報酬"
+    ]
+  },
+  {
+    "id": "stat-ex-expected-loss",
+    "formulaId": "stat-formula-expected-loss",
+    "conceptId": "stat-04-03",
+    "title": "信用期望損失",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "某債權違約機率 2%，違約損失率 40%，違約暴險額 500 萬元。期望損失為多少？",
+    "given": [
+      "PD=2\\%",
+      "LGD=40\\%",
+      "EAD=500\\text{ 萬元}"
+    ],
+    "answer": "期望損失 = 4 萬元",
+    "answerTex": "EL=0.02\\times0.40\\times500=4\\text{ 萬元}",
+    "steps": [
+      {
+        "title": "套用期望損失",
+        "body": "違約機率乘違約損失率乘暴險額。",
+        "latex": "EL=PD\\times LGD\\times EAD"
+      },
+      {
+        "title": "代入數值",
+        "body": "0.02 乘 0.4 乘 500。",
+        "latex": "EL=4\\text{ 萬元}"
+      }
+    ],
+    "commonMistakes": "把期望損失當成最大損失；尾端風險需另用 VaR 或 ES 衡量。",
+    "tags": [
+      "期望損失",
+      "信用風險"
+    ]
+  },
+  {
+    "id": "stat-ex-sample-covariance",
+    "formulaId": "stat-formula-sample-covariance",
+    "conceptId": "stat-05-01",
+    "title": "樣本共變異數",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "成對樣本為 (1,2)、(2,4)、(3,8)。樣本共變異數為多少？",
+    "given": [
+      "x=(1,2,3),\\ y=(2,4,8)",
+      "n=3"
+    ],
+    "answer": "樣本共變異數 = 3.0",
+    "answerTex": "s_{XY}=\\frac{6}{3-1}=3.0",
+    "steps": [
+      {
+        "title": "計算平均數",
+        "body": "x 平均 2，y 平均 14/3。",
+        "latex": "\\bar x=2,\\quad\\bar y=\\frac{14}{3}"
+      },
+      {
+        "title": "計算交叉離差和",
+        "body": "三組交叉離差合計 6。",
+        "latex": "\\sum(x_i-\\bar x)(y_i-\\bar y)=6"
+      },
+      {
+        "title": "除以 n−1",
+        "body": "6 除以 2。",
+        "latex": "s_{XY}=\\frac{6}{2}=3.0"
+      }
+    ],
+    "commonMistakes": "分母誤用 n=3 得到 2；樣本共變異數使用 n−1。",
+    "tags": [
+      "樣本共變異數",
+      "成對資料"
+    ]
+  },
+  {
+    "id": "stat-ex-portfolio-return",
+    "formulaId": "stat-formula-portfolio-return",
+    "conceptId": "stat-05-03",
+    "title": "投資組合報酬",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "A、B 權重 60%、40%，報酬率 10%、20%。投資組合報酬率為多少？",
+    "given": [
+      "w_A=0.6,\\ R_A=10\\%",
+      "w_B=0.4,\\ R_B=20\\%"
+    ],
+    "answer": "組合報酬 = 14%",
+    "answerTex": "R_p=0.6(10\\%)+0.4(20\\%)=14\\%",
+    "steps": [
+      {
+        "title": "加權各資產報酬",
+        "body": "A 貢獻 6%，B 貢獻 8%。",
+        "latex": "0.6(10\\%)=6\\%,\\quad0.4(20\\%)=8\\%"
+      },
+      {
+        "title": "加總",
+        "body": "6% 加 8%。",
+        "latex": "R_p=14\\%"
+      }
+    ],
+    "commonMistakes": "權重未加總為 1，或忽略再平衡時點；組合報酬是加權平均。",
+    "tags": [
+      "投資組合",
+      "加權報酬"
+    ]
+  },
+  {
+    "id": "stat-ex-portfolio-variance",
+    "formulaId": "stat-formula-portfolio-variance",
+    "conceptId": "stat-05-03",
+    "title": "投資組合變異數",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "A、B 權重各 50%，標準差 20%、10%，相關係數 0.2。組合變異數與標準差為多少？",
+    "given": [
+      "w_A=w_B=0.5",
+      "\\sigma_A=0.20,\\ \\sigma_B=0.10",
+      "\\rho=0.2"
+    ],
+    "answer": "變異數 0.0145；標準差 12.04%",
+    "answerTex": "\\sigma_p^2=0.0145,\\quad\\sigma_p\\approx12.04\\%",
+    "steps": [
+      {
+        "title": "代入兩資產變異數",
+        "body": "兩個加權變異數與交叉項。",
+        "latex": "\\sigma_p^2=(0.5)^2(0.2)^2+(0.5)^2(0.1)^2+2(0.5)(0.5)(0.2)(0.2)(0.1)"
+      },
+      {
+        "title": "整理變異數",
+        "body": "0.01 加 0.0025 加 0.002。",
+        "latex": "\\sigma_p^2=0.0145"
+      },
+      {
+        "title": "開根號",
+        "body": "標準差約 12.04%。",
+        "latex": "\\sigma_p=\\sqrt{0.0145}\\approx12.04\\%"
+      }
+    ],
+    "commonMistakes": "只加總個別變異數，忽略共變異數交叉項；分散效果來自相關性低於 1。",
+    "tags": [
+      "組合變異數",
+      "共變異數"
+    ]
+  },
+  {
+    "id": "stat-ex-perfect-hedge-weight",
+    "formulaId": "stat-formula-perfect-hedge-weight",
+    "conceptId": "stat-05-04",
+    "title": "完全避險組合權重",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "A、B 標準差 20%、10%，相關係數 −1。完全避險組合的權重為多少？",
+    "given": [
+      "\\sigma_A=0.20,\\ \\sigma_B=0.10",
+      "\\rho=-1"
+    ],
+    "answer": "wA = 33.33%；wB = 66.67%",
+    "answerTex": "w_A=\\frac{0.10}{0.20+0.10}=33.33\\%,\\quad w_B=66.67\\%",
+    "steps": [
+      {
+        "title": "套用 ρ=−1 的完全避險權重",
+        "body": "A 的權重為 B 標準差除以兩標準差和。",
+        "latex": "w_A=\\frac{\\sigma_B}{\\sigma_A+\\sigma_B}"
+      },
+      {
+        "title": "代入數值",
+        "body": "0.10 除以 0.30。",
+        "latex": "w_A=\\frac{0.10}{0.30}=33.33\\%"
+      },
+      {
+        "title": "計算 B 權重",
+        "body": "1 減 33.33%。",
+        "latex": "w_B=66.67\\%"
+      }
+    ],
+    "commonMistakes": "把權重公式顛倒成 σA/(σA+σB)，或以為 ρ=−1 一定需要放空；本題權重都在 0 與 1 之間。",
+    "tags": [
+      "完全避險",
+      "相關係數"
+    ]
+  },
+  {
+    "id": "stat-ex-equal-weight-variance",
+    "formulaId": "stat-formula-equal-weight-variance",
+    "conceptId": "stat-05-04",
+    "title": "等權重組合變異數",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "10 個資產等權重，平均變異數 0.04，平均共變異數 0.01。組合變異數與標準差為多少？",
+    "given": [
+      "n=10",
+      "\\bar{\\sigma}^2=0.04,\\ \\bar{\\sigma}_{ij}=0.01"
+    ],
+    "answer": "變異數 0.013；標準差 11.40%",
+    "answerTex": "\\sigma_p^2=\\frac{1}{10}(0.04)+\\frac{9}{10}(0.01)=0.013",
+    "steps": [
+      {
+        "title": "套用等權重公式",
+        "body": "平均變異數乘 1/n，平均共變異數乘 1−1/n。",
+        "latex": "\\sigma_p^2=\\frac{1}{n}\\bar{\\sigma}^2+\\left(1-\\frac{1}{n}\\right)\\bar{\\sigma}_{ij}"
+      },
+      {
+        "title": "代入數值",
+        "body": "0.004 加 0.009。",
+        "latex": "\\sigma_p^2=0.004+0.009=0.013"
+      },
+      {
+        "title": "開根號",
+        "body": "標準差約 11.40%。",
+        "latex": "\\sigma_p=\\sqrt{0.013}\\approx11.40\\%"
+      }
+    ],
+    "commonMistakes": "以為資產數 n 越大組合風險一定降到 0；極限是平均共變異數，不是 0。",
+    "tags": [
+      "等權重",
+      "分散極限"
+    ]
+  },
+  {
+    "id": "stat-ex-correlation-t",
+    "formulaId": "stat-formula-correlation-t",
+    "conceptId": "stat-05-02",
+    "title": "相關係數 t 檢定",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "樣本相關係數 0.5，樣本數 18。檢定母體相關係數為 0 的 t 統計量約為多少？",
+    "given": [
+      "r=0.5",
+      "n=18"
+    ],
+    "answer": "t ≈ 2.31，df=16",
+    "answerTex": "t=0.5\\sqrt{\\frac{16}{1-0.25}}\\approx2.31",
+    "steps": [
+      {
+        "title": "套用相關係數 t",
+        "body": "自由度為 n−2=16。",
+        "latex": "t=r\\sqrt{\\frac{n-2}{1-r^2}}"
+      },
+      {
+        "title": "代入數值",
+        "body": "0.5 乘根號 16/0.75。",
+        "latex": "t=0.5\\sqrt{21.333}\\approx2.31"
+      }
+    ],
+    "commonMistakes": "把相關顯著解讀成因果關係，或自由度用 n−1；相關係數檢定自由度是 n−2。",
+    "tags": [
+      "相關係數",
+      "t 檢定"
+    ]
+  },
+  {
+    "id": "stat-ex-normal-density",
+    "formulaId": "stat-formula-normal-density",
+    "conceptId": "stat-06-02",
+    "title": "常態分配密度",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "標準常態分配在 x=0 的密度值為多少？",
+    "given": [
+      "\\mu=0,\\ \\sigma=1",
+      "x=0"
+    ],
+    "answer": "密度 ≈ 0.3989",
+    "answerTex": "f(0)=\\frac{1}{\\sqrt{2\\pi}}\\approx0.3989",
+    "steps": [
+      {
+        "title": "代入常態密度",
+        "body": "標準常態在 0 的指數項為 1。",
+        "latex": "f(0)=\\frac{1}{1\\sqrt{2\\pi}}e^0"
+      },
+      {
+        "title": "計算數值",
+        "body": "1 除以根號 2π。",
+        "latex": "f(0)\\approx0.3989"
+      }
+    ],
+    "commonMistakes": "把密度值 0.3989 當成單點機率；連續分配單點機率為 0。",
+    "tags": [
+      "常態密度",
+      "機率密度"
+    ]
+  },
+  {
+    "id": "stat-ex-uniform-mean-var",
+    "formulaId": "stat-formula-uniform-mean-var",
+    "conceptId": "stat-06-03",
+    "title": "均勻分配的平均與變異數",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "X 服從 U(2,8)。平均數、變異數與標準差為多少？",
+    "given": [
+      "a=2,\\ b=8"
+    ],
+    "answer": "平均 5；變異數 3；標準差 1.732",
+    "answerTex": "E(X)=5,\\quad\\operatorname{Var}(X)=3,\\quad\\sigma\\approx1.732",
+    "steps": [
+      {
+        "title": "計算平均數",
+        "body": "上下界相加除以 2。",
+        "latex": "E(X)=\\frac{2+8}{2}=5"
+      },
+      {
+        "title": "計算變異數",
+        "body": "區間長度平方除以 12。",
+        "latex": "\\operatorname{Var}(X)=\\frac{(8-2)^2}{12}=3"
+      },
+      {
+        "title": "開根號",
+        "body": "標準差約 1.732。",
+        "latex": "\\sigma=\\sqrt3\\approx1.732"
+      }
+    ],
+    "commonMistakes": "把平均數寫成 (a−b)/2，或把變異數寫成 (b−a)/12；變異數分母是 12，且長度要平方。",
+    "tags": [
+      "均勻分配",
+      "平均數",
+      "變異數"
+    ]
+  },
+  {
+    "id": "stat-ex-exponential",
+    "formulaId": "stat-formula-exponential",
+    "conceptId": "stat-06-03",
+    "title": "指數分配",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "某事件平均每小時發生 0.25 次。等待時間的平均值與超過 4 小時的機率為多少？",
+    "given": [
+      "\\lambda=0.25",
+      "t=4"
+    ],
+    "answer": "平均等待 4 小時；P(T>4)≈36.79%",
+    "answerTex": "E(T)=\\frac{1}{0.25}=4,\\quad P(T>4)=e^{-1}\\approx36.79\\%",
+    "steps": [
+      {
+        "title": "計算平均等待時間",
+        "body": "平均率 λ 的倒數。",
+        "latex": "E(T)=\\frac{1}{\\lambda}=4"
+      },
+      {
+        "title": "計算尾端機率",
+        "body": "指數分配的存活函數為 e 的負 λt。",
+        "latex": "P(T>4)=e^{-0.25\\times4}=e^{-1}\\approx36.79\\%"
+      }
+    ],
+    "commonMistakes": "把 λ=0.25 當成平均等待時間；平均等待時間是 1/λ=4 小時。",
+    "tags": [
+      "指數分配",
+      "等待時間"
+    ]
+  },
+  {
+    "id": "stat-ex-wiener-process",
+    "formulaId": "stat-formula-wiener-process",
+    "conceptId": "stat-06-03",
+    "title": "Wiener 過程的變異數",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "標準 Wiener 過程 W 從 0 開始。W5 的變異數與標準差為多少？",
+    "given": [
+      "W_0=0",
+      "t=5"
+    ],
+    "answer": "變異數 5；標準差 2.236",
+    "answerTex": "\\operatorname{Var}(W_5)=5,\\quad\\sigma=\\sqrt5\\approx2.236",
+    "steps": [
+      {
+        "title": "套用 Wiener 變異數",
+        "body": "變異數等於時間長度。",
+        "latex": "\\operatorname{Var}(W_t)=t"
+      },
+      {
+        "title": "代入 t=5",
+        "body": "變異數 5，標準差根號 5。",
+        "latex": "\\operatorname{Var}(W_5)=5,\\quad\\sigma\\approx2.236"
+      }
+    ],
+    "commonMistakes": "把 Wiener 過程當成可微的平滑函數，或把變異數算成 t²=25。",
+    "tags": [
+      "Wiener 過程",
+      "布朗運動"
+    ]
+  },
+  {
+    "id": "stat-ex-gbm",
+    "formulaId": "stat-formula-gbm",
+    "conceptId": "stat-06-03",
+    "title": "幾何布朗運動的價格",
+    "difficulty": "進階",
+    "type": "計算",
+    "prompt": "GBM 的 S0=100、μ=10%、σ=20%、t=1，Wiener 衝擊 W1=0.1。S1 約為多少？",
+    "given": [
+      "S_0=100,\\ \\mu=0.10,\\ \\sigma=0.20",
+      "t=1,\\ W_1=0.1"
+    ],
+    "answer": "S1 ≈ 110.52",
+    "answerTex": "S_1=100\\exp\\left[(0.10-0.02)(1)+0.20(0.1)\\right]\\approx110.52",
+    "steps": [
+      {
+        "title": "計算漂移與隨機項",
+        "body": "漂移扣掉 σ²/2 後為 0.08，隨機項為 0.02。",
+        "latex": "\\left(0.10-\\frac{0.20^2}{2}\\right)(1)+0.20(0.1)=0.08+0.02=0.10"
+      },
+      {
+        "title": "取指數乘初始價格",
+        "body": "100 乘 e 的 0.10 次方。",
+        "latex": "S_1=100e^{0.10}\\approx110.52"
+      }
+    ],
+    "commonMistakes": "把 μ=10% 直接當成期望算術報酬，忘記漂移項要扣 σ²/2。",
+    "tags": [
+      "GBM",
+      "資產價格"
+    ]
+  },
+  {
+    "id": "stat-ex-finite-population-se",
+    "formulaId": "stat-formula-finite-population-se",
+    "conceptId": "stat-07-01",
+    "title": "有限母體修正標準誤",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "母體 100 人，抽取 25 人，樣本標準差 10。樣本平均數的標準誤為多少？",
+    "given": [
+      "N=100,\\ n=25",
+      "s=10"
+    ],
+    "answer": "SE ≈ 1.74",
+    "answerTex": "\\mathrm{SE}=\\frac{10}{\\sqrt{25}}\\sqrt{\\frac{100-25}{100-1}}\\approx1.74",
+    "steps": [
+      {
+        "title": "計算一般標準誤",
+        "body": "10 除以根號 25 等於 2。",
+        "latex": "\\frac{s}{\\sqrt n}=\\frac{10}{5}=2"
+      },
+      {
+        "title": "乘有限母體修正",
+        "body": "修正因子為根號 75/99。",
+        "latex": "\\sqrt{\\frac{75}{99}}\\approx0.8704"
+      },
+      {
+        "title": "相乘",
+        "body": "2 乘 0.8704。",
+        "latex": "\\mathrm{SE}\\approx1.74"
+      }
+    ],
+    "commonMistakes": "抽樣比例很小時仍硬套修正因子；此時修正因子接近 1，可直接忽略。",
+    "tags": [
+      "有限母體",
+      "標準誤"
+    ]
+  },
+  {
+    "id": "stat-ex-clt",
+    "formulaId": "stat-formula-clt",
+    "conceptId": "stat-07-01",
+    "title": "中央極限定理",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "母體平均 50、標準差 12，抽取 36 個樣本。樣本平均數超過 53 的機率約為多少？",
+    "given": [
+      "\\mu=50,\\ \\sigma=12,\\ n=36",
+      "\\bar x=53"
+    ],
+    "answer": "機率 ≈ 6.68%",
+    "answerTex": "Z=\\frac{53-50}{12/\\sqrt{36}}=1.5,\\quad P(Z>1.5)\\approx6.68\\%",
+    "steps": [
+      {
+        "title": "計算標準誤",
+        "body": "12 除以根號 36 等於 2。",
+        "latex": "\\mathrm{SE}=\\frac{12}{6}=2"
+      },
+      {
+        "title": "標準化",
+        "body": "53 減 50 除以 2 等於 1.5。",
+        "latex": "Z=\\frac{3}{2}=1.5"
+      },
+      {
+        "title": "查右尾機率",
+        "body": "標準常態大於 1.5 的機率約 6.68%。",
+        "latex": "P(Z>1.5)\\approx6.68\\%"
+      }
+    ],
+    "commonMistakes": "以為原始母體會變成常態；CLT 說的是樣本平均數的抽樣分配近似常態。",
+    "tags": [
+      "中央極限定理",
+      "抽樣分配"
+    ]
+  },
+  {
+    "id": "stat-ex-t-statistic",
+    "formulaId": "stat-formula-t-statistic",
+    "conceptId": "stat-07-02",
+    "title": "t 統計量",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "樣本平均 52、虛無平均 50、樣本標準差 8、樣本數 16。t 統計量與自由度為多少？",
+    "given": [
+      "\\bar x=52,\\ \\mu=50",
+      "s=8,\\ n=16"
+    ],
+    "answer": "t = 1.00，df=15",
+    "answerTex": "t=\\frac{52-50}{8/\\sqrt{16}}=1.00,\\quad df=15",
+    "steps": [
+      {
+        "title": "計算標準誤",
+        "body": "8 除以根號 16 等於 2。",
+        "latex": "\\frac{s}{\\sqrt n}=\\frac{8}{4}=2"
+      },
+      {
+        "title": "計算 t",
+        "body": "平均數差 2 除以 2。",
+        "latex": "t=\\frac{2}{2}=1.00"
+      },
+      {
+        "title": "自由度",
+        "body": "n−1 等於 15。",
+        "latex": "df=15"
+      }
+    ],
+    "commonMistakes": "母體標準差已知卻仍用 t 分配；此時應使用 Z 檢定。",
+    "tags": [
+      "t 統計量",
+      "自由度"
+    ]
+  },
+  {
+    "id": "stat-ex-chi-square-distribution",
+    "formulaId": "stat-formula-chi-square",
+    "conceptId": "stat-07-02",
+    "title": "卡方統計量與自由度",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "常態母體抽取 16 個樣本，樣本變異數 10，母體變異數 5。卡方統計量與自由度為多少？",
+    "given": [
+      "n=16,\\ s^2=10,\\ \\sigma^2=5"
+    ],
+    "answer": "χ² = 30，df = 15",
+    "answerTex": "\\chi^2=\\frac{15\\times10}{5}=30,\\quad df=15",
+    "steps": [
+      {
+        "title": "套用卡方統計量",
+        "body": "n−1 乘樣本變異數除以母體變異數。",
+        "latex": "\\chi^2=\\frac{(n-1)s^2}{\\sigma^2}"
+      },
+      {
+        "title": "代入數值",
+        "body": "15 乘 10 除以 5。",
+        "latex": "\\chi^2=\\frac{150}{5}=30"
+      },
+      {
+        "title": "自由度",
+        "body": "自由度為 n−1=15。",
+        "latex": "df=15"
+      }
+    ],
+    "commonMistakes": "把卡方變異數檢定用於明顯非常態的母體，或自由度用 n=16。",
+    "tags": [
+      "卡方統計量",
+      "抽樣分配"
+    ]
+  },
+  {
+    "id": "stat-ex-f-statistic",
+    "formulaId": "stat-formula-f-statistic",
+    "conceptId": "stat-07-02",
+    "title": "F 統計量",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "兩組樣本變異數 25、16，母體變異數 20、16，樣本數皆 21。F 統計量與自由度為多少？",
+    "given": [
+      "s_1^2=25,\\ \\sigma_1^2=20",
+      "s_2^2=16,\\ \\sigma_2^2=16",
+      "n_1=n_2=21"
+    ],
+    "answer": "F = 1.25，df = (20,20)",
+    "answerTex": "F=\\frac{25/20}{16/16}=1.25,\\quad df=(20,20)",
+    "steps": [
+      {
+        "title": "標準化兩組樣本變異數",
+        "body": "第一組 25/20=1.25，第二組 16/16=1。",
+        "latex": "\\frac{s_1^2}{\\sigma_1^2}=1.25,\\quad\\frac{s_2^2}{\\sigma_2^2}=1"
+      },
+      {
+        "title": "相除",
+        "body": "1.25 除以 1。",
+        "latex": "F=1.25"
+      },
+      {
+        "title": "自由度",
+        "body": "兩組皆為 21−1=20。",
+        "latex": "df=(20,20)"
+      }
+    ],
+    "commonMistakes": "分子分母自由度顛倒，或把樣本變異數直接相除而沒有除以母體變異數。",
+    "tags": [
+      "F 統計量",
+      "變異數檢定"
+    ]
+  },
+  {
+    "id": "stat-ex-design-effect",
+    "formulaId": "stat-formula-design-effect",
+    "conceptId": "stat-07-01",
+    "title": "設計效果與有效樣本數",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "複雜抽樣的設計效果為 2.5，實際樣本數 500。有效樣本數為多少？",
+    "given": [
+      "\\mathrm{DEFF}=2.5",
+      "n=500"
+    ],
+    "answer": "有效樣本數 200",
+    "answerTex": "n_{\\text{eff}}=\\frac{500}{2.5}=200",
+    "steps": [
+      {
+        "title": "套用有效樣本數",
+        "body": "實際樣本數除以設計效果。",
+        "latex": "n_{\\text{eff}}=\\frac{n}{\\mathrm{DEFF}}"
+      },
+      {
+        "title": "代入數值",
+        "body": "500 除以 2.5。",
+        "latex": "n_{\\text{eff}}=200"
+      }
+    ],
+    "commonMistakes": "把 DEFF 當成無條件大於 1；分層設計的設計效果可能小於 1，有效樣本數反而增加。",
+    "tags": [
+      "設計效果",
+      "複雜抽樣"
+    ]
+  },
+  {
+    "id": "stat-ex-bootstrap-se",
+    "formulaId": "stat-formula-bootstrap-se",
+    "conceptId": "stat-07-06",
+    "title": "Bootstrap 標準誤",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "4 次 bootstrap 估計值為 10、12、14、16。Bootstrap 標準誤約為多少？",
+    "given": [
+      "\\hat\\theta^*=(10,12,14,16)",
+      "B=4"
+    ],
+    "answer": "Bootstrap SE ≈ 2.58",
+    "answerTex": "\\widehat{\\mathrm{SE}}_{\\text{boot}}=\\sqrt{\\frac{20}{3}}\\approx2.58",
+    "steps": [
+      {
+        "title": "計算 bootstrap 平均",
+        "body": "四個估計值平均 13。",
+        "latex": "\\bar{\\hat\\theta}^*=13"
+      },
+      {
+        "title": "計算離差平方和",
+        "body": "離差為 −3、−1、1、3，平方和 20。",
+        "latex": "\\sum(\\hat\\theta_b^*-13)^2=20"
+      },
+      {
+        "title": "除以 B−1 開根號",
+        "body": "20 除以 3 再開根號。",
+        "latex": "\\sqrt{\\frac{20}{3}}\\approx2.58"
+      }
+    ],
+    "commonMistakes": "把 bootstrap 標準誤當成原始資料標準差，或分母用 B 而不是 B−1。",
+    "tags": [
+      "Bootstrap",
+      "標準誤"
+    ]
+  },
+  {
+    "id": "stat-ex-bootstrap-percentile",
+    "formulaId": "stat-formula-bootstrap-percentile",
+    "conceptId": "stat-07-06",
+    "title": "Bootstrap 百分位數信賴區間",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "Bootstrap 分布的 2.5% 分位數為 1.8、97.5% 分位數為 2.6。95% 百分位數信賴區間為多少？",
+    "given": [
+      "q_{0.025}^*=1.8",
+      "q_{0.975}^*=2.6"
+    ],
+    "answer": "95% CI = [1.8, 2.6]",
+    "answerTex": "[q_{0.025}^*,\\ q_{0.975}^*]=[1.8,\\ 2.6]",
+    "steps": [
+      {
+        "title": "確認尾端機率",
+        "body": "95% 區間兩側各留 2.5%。",
+        "latex": "\\alpha/2=0.025,\\quad1-\\alpha/2=0.975"
+      },
+      {
+        "title": "取分位數",
+        "body": "直接取 bootstrap 分布的 2.5% 與 97.5% 分位數。",
+        "latex": "[1.8,\\ 2.6]"
+      }
+    ],
+    "commonMistakes": "取 5% 與 95% 分位數而不是 2.5% 與 97.5%，或假設百分位數區間一定對稱。",
+    "tags": [
+      "Bootstrap",
+      "百分位數",
+      "信賴區間"
+    ]
+  },
+  {
+    "id": "stat-ex-regression-line",
+    "formulaId": "stat-formula-regression-line",
+    "conceptId": "stat-09-01",
+    "title": "迴歸配適值",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "迴歸估計式為 yhat=2+1.5x。當 x=4 時，配適值為多少？",
+    "given": [
+      "\\hat y=2+1.5x",
+      "x=4"
+    ],
+    "answer": "yhat = 8.0",
+    "answerTex": "\\hat y=2+1.5(4)=8.0",
+    "steps": [
+      {
+        "title": "代入 x",
+        "body": "1.5 乘 4 等於 6。",
+        "latex": "1.5(4)=6"
+      },
+      {
+        "title": "加上截距",
+        "body": "2 加 6。",
+        "latex": "\\hat y=8.0"
+      }
+    ],
+    "commonMistakes": "把配適值當成真實值，忽略殘差；配適值只是迴歸線上的預測。",
+    "tags": [
+      "迴歸線",
+      "配適值"
+    ]
+  },
+  {
+    "id": "stat-ex-ols-intercept",
+    "formulaId": "stat-formula-ols-intercept",
+    "conceptId": "stat-09-01",
+    "title": "OLS 截距",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "Y 平均 10、X 平均 3、OLS 斜率 2。OLS 截距為多少？",
+    "given": [
+      "\\bar y=10,\\ \\bar x=3",
+      "\\hat\\beta_1=2"
+    ],
+    "answer": "截距 = 4",
+    "answerTex": "\\hat\\beta_0=10-2(3)=4",
+    "steps": [
+      {
+        "title": "套用截距公式",
+        "body": "迴歸線通過樣本平均點。",
+        "latex": "\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x"
+      },
+      {
+        "title": "代入數值",
+        "body": "10 減 6。",
+        "latex": "\\hat\\beta_0=4"
+      }
+    ],
+    "commonMistakes": "在沒有截距的模型中仍套用此式，或把公式寫成 ybar 加斜率乘 xbar。",
+    "tags": [
+      "OLS 截距",
+      "迴歸"
+    ]
+  },
+  {
+    "id": "stat-ex-beta-hat-se",
+    "formulaId": "stat-formula-beta-hat-se",
+    "conceptId": "stat-09-02",
+    "title": "斜率標準誤",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "殘差標準誤 2，X 的離差平方和 16。斜率標準誤為多少？",
+    "given": [
+      "s_e=2",
+      "\\sum(x_i-\\bar x)^2=16"
+    ],
+    "answer": "SE = 0.50",
+    "answerTex": "\\mathrm{SE}(\\hat\\beta_1)=\\frac{2}{\\sqrt{16}}=0.50",
+    "steps": [
+      {
+        "title": "套用斜率標準誤",
+        "body": "殘差標準誤除以 X 離差平方和的平方根。",
+        "latex": "\\mathrm{SE}(\\hat\\beta_1)=\\frac{s_e}{\\sqrt{\\sum(x_i-\\bar x)^2}}"
+      },
+      {
+        "title": "代入數值",
+        "body": "根號 16 等於 4。",
+        "latex": "\\mathrm{SE}=\\frac{2}{4}=0.50"
+      }
+    ],
+    "commonMistakes": "忽略異質變異，直接使用一般標準誤；若殘差變異不固定，應使用穩健標準誤。",
+    "tags": [
+      "斜率標準誤",
+      "迴歸推論"
+    ]
+  },
+  {
+    "id": "stat-ex-coefficient-t",
+    "formulaId": "stat-formula-coefficient-t",
+    "conceptId": "stat-09-02",
+    "title": "迴歸係數 t 檢定",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "斜率估計 1.5、虛無斜率 0、斜率標準誤 0.5，樣本數 18。t 統計量與自由度為多少？",
+    "given": [
+      "\\hat\\beta_1=1.5,\\ \\beta_{1,0}=0",
+      "\\mathrm{SE}(\\hat\\beta_1)=0.5,\\ n=18"
+    ],
+    "answer": "t = 3.00，df = 16",
+    "answerTex": "t=\\frac{1.5-0}{0.5}=3.00,\\quad df=16",
+    "steps": [
+      {
+        "title": "套用係數 t",
+        "body": "斜率差除以斜率標準誤。",
+        "latex": "t=\\frac{\\hat\\beta_1-\\beta_{1,0}}{\\mathrm{SE}(\\hat\\beta_1)}"
+      },
+      {
+        "title": "代入數值",
+        "body": "1.5 除以 0.5。",
+        "latex": "t=3.00"
+      },
+      {
+        "title": "自由度",
+        "body": "簡單迴歸自由度為 n−2=16。",
+        "latex": "df=16"
+      }
+    ],
+    "commonMistakes": "用常態臨界值取代小樣本 t 臨界值，或自由度用 n−1。",
+    "tags": [
+      "係數 t",
+      "迴歸檢定"
+    ]
+  },
+  {
+    "id": "stat-ex-coefficient-ci",
+    "formulaId": "stat-formula-coefficient-ci",
+    "conceptId": "stat-09-02",
+    "title": "迴歸係數信賴區間",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "斜率估計 1.5、標準誤 0.5，t 臨界值 2.12。95% 信賴區間為多少？",
+    "given": [
+      "\\hat\\beta_1=1.5",
+      "\\mathrm{SE}=0.5,\\ t_{0.025,16}=2.12"
+    ],
+    "answer": "95% CI = [0.44, 2.56]",
+    "answerTex": "1.5\\pm2.12(0.5)=[0.44,\\ 2.56]",
+    "steps": [
+      {
+        "title": "計算誤差範圍",
+        "body": "2.12 乘 0.5 等於 1.06。",
+        "latex": "2.12\\times0.5=1.06"
+      },
+      {
+        "title": "加減",
+        "body": "1.5 加減 1.06。",
+        "latex": "[0.44,\\ 2.56]"
+      }
+    ],
+    "commonMistakes": "區間含 0 仍宣稱斜率顯著；95% 區間含 0 時，雙尾 5% 檢定通常不拒絕。",
+    "tags": [
+      "係數信賴區間",
+      "迴歸"
+    ]
+  },
+  {
+    "id": "stat-ex-min-var-hedge-ratio",
+    "formulaId": "stat-formula-min-var-hedge-ratio",
+    "conceptId": "stat-09-04",
+    "title": "最小變異數避險比率",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "現貨與期貨相關係數 0.8，現貨標準差 20%、期貨標準差 10%。最小變異數避險比率為多少？",
+    "given": [
+      "\\rho=0.8",
+      "\\sigma_S=20\\%,\\ \\sigma_F=10\\%"
+    ],
+    "answer": "h* = 1.6",
+    "answerTex": "h^*=0.8\\times\\frac{0.20}{0.10}=1.6",
+    "steps": [
+      {
+        "title": "套用避險比率",
+        "body": "相關係數乘現貨標準差除以期貨標準差。",
+        "latex": "h^*=\\rho\\frac{\\sigma_S}{\\sigma_F}"
+      },
+      {
+        "title": "代入數值",
+        "body": "0.8 乘 2。",
+        "latex": "h^*=1.6"
+      }
+    ],
+    "commonMistakes": "把避險比率當成 1，忽略現貨與期貨波動差異；本題需要 1.6 單位期貨對 1 單位現貨。",
+    "tags": [
+      "避險比率",
+      "期貨"
+    ]
+  },
+  {
+    "id": "stat-ex-hedge-effectiveness",
+    "formulaId": "stat-formula-hedge-effectiveness",
+    "conceptId": "stat-09-04",
+    "title": "避險效果",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "現貨與期貨相關係數 0.8。採用最小變異數避險比率後，避險效果為多少？",
+    "given": [
+      "\\rho=0.8"
+    ],
+    "answer": "避險效果 = 64%",
+    "answerTex": "HE=\\rho^2=0.8^2=0.64",
+    "steps": [
+      {
+        "title": "套用避險效果",
+        "body": "最適避險比率下，避險效果等於相關係數平方。",
+        "latex": "HE=\\rho^2"
+      },
+      {
+        "title": "代入數值",
+        "body": "0.8 的平方。",
+        "latex": "HE=0.64=64\\%"
+      }
+    ],
+    "commonMistakes": "把避險效果當成相關係數 80%，或與避險損益混淆；避險效果是變異數下降比例。",
+    "tags": [
+      "避險效果",
+      "變異數"
+    ]
+  },
+  {
+    "id": "stat-ex-hedge-lots",
+    "formulaId": "stat-formula-hedge-lots",
+    "conceptId": "stat-09-04",
+    "title": "避險口數",
+    "difficulty": "進階",
+    "type": "計算",
+    "prompt": "現貨部位 10,000 單位、每口期貨 4,000 單位、最適避險比率 1.6；另有組合價值 1,000 萬元、Beta 1.2、期貨指數 20,000 點、每點 50 元。求兩種避險口數。",
+    "given": [
+      "h^*=1.6,\\ Q_A=10{,}000,\\ Q_F=4{,}000",
+      "\\beta=1.2,\\ V_A=10{,}000{,}000,\\ F=20{,}000,\\ m=50"
+    ],
+    "answer": "最小變異數避險 4 口；Beta 避險 12 口",
+    "answerTex": "N^*=\\frac{1.6(10{,}000)}{4{,}000}=4,\\quad N_\\beta=\\frac{1.2(10{,}000{,}000)}{20{,}000\\times50}=12",
+    "steps": [
+      {
+        "title": "最小變異數避險口數",
+        "body": "避險比率乘現貨部位除以每口契約數量。",
+        "latex": "N^*=\\frac{1.6\\times10{,}000}{4{,}000}=4"
+      },
+      {
+        "title": "Beta 避險口數",
+        "body": "Beta 乘組合價值除以期貨契約價值。",
+        "latex": "N_\\beta=\\frac{1.2\\times10{,}000{,}000}{20{,}000\\times50}=12"
+      }
+    ],
+    "commonMistakes": "忘記除以每口契約數量或每點乘數，導致口數放大 4,000 倍或 50 倍。",
+    "tags": [
+      "避險口數",
+      "Beta 避險"
+    ]
+  },
+  {
+    "id": "stat-ex-ar1",
+    "formulaId": "stat-formula-ar1",
+    "conceptId": "stat-11-02",
+    "title": "AR(1) 下一期值",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "AR(1) 模型 Yt=2+0.5Yt−1+εt，上一期 Y=10、本期衝擊 1。Yt 為多少？",
+    "given": [
+      "c=2,\\ \\phi=0.5",
+      "Y_{t-1}=10,\\ \\epsilon_t=1"
+    ],
+    "answer": "Yt = 8",
+    "answerTex": "Y_t=2+0.5(10)+1=8",
+    "steps": [
+      {
+        "title": "代入 AR(1)",
+        "body": "常數項加 AR 係數乘上一期值，再加衝擊。",
+        "latex": "Y_t=c+\\phi Y_{t-1}+\\epsilon_t"
+      },
+      {
+        "title": "計算",
+        "body": "2 加 5 加 1。",
+        "latex": "Y_t=8"
+      }
+    ],
+    "commonMistakes": "忽略單根檢定，直接對近單根序列做推論；|φ|<1 才是平穩 AR(1)。",
+    "tags": [
+      "AR(1)",
+      "時間序列"
+    ]
+  },
+  {
+    "id": "stat-ex-garch",
+    "formulaId": "stat-formula-garch",
+    "conceptId": "stat-11-03",
+    "title": "GARCH(1,1) 本期變異數",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "GARCH(1,1) 的 ω=0.000001、α=0.1、β=0.85，上一期衝擊平方 0.0004、上一期變異數 0.0002。本期變異數與波動度為多少？",
+    "given": [
+      "\\omega=0.000001,\\ \\alpha=0.1,\\ \\beta=0.85",
+      "\\epsilon_{t-1}^2=0.0004,\\ \\sigma_{t-1}^2=0.0002"
+    ],
+    "answer": "變異數 0.000211；波動度 1.45%",
+    "answerTex": "\\sigma_t^2=0.000001+0.1(0.0004)+0.85(0.0002)=0.000211",
+    "steps": [
+      {
+        "title": "套用 GARCH",
+        "body": "ω 加 α 乘衝擊平方，再加 β 乘前期變異數。",
+        "latex": "\\sigma_t^2=\\omega+\\alpha\\epsilon_{t-1}^2+\\beta\\sigma_{t-1}^2"
+      },
+      {
+        "title": "代入數值",
+        "body": "0.000001 加 0.00004 加 0.00017。",
+        "latex": "\\sigma_t^2=0.000211"
+      },
+      {
+        "title": "開根號",
+        "body": "波動度約 1.45%。",
+        "latex": "\\sigma_t=\\sqrt{0.000211}\\approx1.45\\%"
+      }
+    ],
+    "commonMistakes": "忽略結構變動，把歷史波動度持續外推；GARCH 只描述波動度叢聚，不會預測方向。",
+    "tags": [
+      "GARCH",
+      "波動度"
+    ]
+  },
+  {
+    "id": "stat-ex-information-ratio",
+    "formulaId": "stat-formula-information-ratio",
+    "conceptId": "stat-12-03",
+    "title": "資訊比率",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "投資組合相對基準的年化主動報酬 3%，追蹤誤差 4%。資訊比率為多少？",
+    "given": [
+      "E(R_p-R_b)=3\\%",
+      "\\sigma(R_p-R_b)=4\\%"
+    ],
+    "answer": "IR = 0.75",
+    "answerTex": "IR=\\frac{3\\%}{4\\%}=0.75",
+    "steps": [
+      {
+        "title": "套用資訊比率",
+        "body": "主動報酬除以追蹤誤差。",
+        "latex": "IR=\\frac{E(R_p-R_b)}{\\sigma(R_p-R_b)}"
+      },
+      {
+        "title": "代入數值",
+        "body": "3% 除以 4%。",
+        "latex": "IR=0.75"
+      }
+    ],
+    "commonMistakes": "把追蹤誤差與總標準差混用；資訊比率的分母是主動報酬的波動。",
+    "tags": [
+      "資訊比率",
+      "追蹤誤差"
+    ]
+  },
+  {
+    "id": "stat-ex-sortino",
+    "formulaId": "stat-formula-sortino",
+    "conceptId": "stat-12-03",
+    "title": "Sortino 指標",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "投資組合期望報酬 12%，無風險利率 2%，下行標準差 8%。Sortino 指標為多少？",
+    "given": [
+      "E(R_p)=12\\%,\\ R_f=2\\%",
+      "\\sigma_{\\text{down}}=8\\%"
+    ],
+    "answer": "Sortino = 1.25",
+    "answerTex": "\\text{Sortino}=\\frac{12\\%-2\\%}{8\\%}=1.25",
+    "steps": [
+      {
+        "title": "計算超額報酬",
+        "body": "12% 減 2% 等於 10%。",
+        "latex": "12\\%-2\\%=10\\%"
+      },
+      {
+        "title": "除以下行標準差",
+        "body": "10% 除以 8%。",
+        "latex": "\\text{Sortino}=1.25"
+      }
+    ],
+    "commonMistakes": "用總標準差取代下行標準差，失去 Sortino 只懲罰下行波動的意義。",
+    "tags": [
+      "Sortino",
+      "下行風險"
+    ]
+  },
+  {
+    "id": "stat-ex-max-drawdown",
+    "formulaId": "stat-formula-max-drawdown",
+    "conceptId": "stat-12-03",
+    "title": "最大回撤",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "某組合先從 100 上升到 120，之後跌到 90。最大回撤為多少？",
+    "given": [
+      "\\text{Peak}=120",
+      "P_t=90"
+    ],
+    "answer": "最大回撤 = 25%",
+    "answerTex": "MDD=\\frac{120-90}{120}=25\\%",
+    "steps": [
+      {
+        "title": "找高點與低點",
+        "body": "高點 120，低點 90。",
+        "latex": "\\text{Peak}=120,\\quad P_t=90"
+      },
+      {
+        "title": "計算跌幅",
+        "body": "跌幅除以高點。",
+        "latex": "MDD=\\frac{30}{120}=25\\%"
+      }
+    ],
+    "commonMistakes": "只看期末報酬，忽略期間內的巨大回撤；最大回撤是高峰到谷底的最大跌幅。",
+    "tags": [
+      "最大回撤",
+      "風險"
+    ]
+  },
+  {
+    "id": "stat-ex-backtest-rate",
+    "formulaId": "stat-formula-backtest-rate",
+    "conceptId": "stat-12-01",
+    "title": "VaR 回溯測試穿透率",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "250 個交易日中，95% VaR 發生 10 次穿透。實際穿透率與預期穿透次數為多少？",
+    "given": [
+      "T=250,\\ x=10",
+      "\\alpha=0.95"
+    ],
+    "answer": "實際穿透率 4%；預期 12.5 次",
+    "answerTex": "\\hat\\pi=\\frac{10}{250}=4\\%,\\quad E[x]=0.05(250)=12.5",
+    "steps": [
+      {
+        "title": "計算實際穿透率",
+        "body": "10 除以 250。",
+        "latex": "\\hat\\pi=0.04=4\\%"
+      },
+      {
+        "title": "計算預期次數",
+        "body": "尾端機率 5% 乘 250。",
+        "latex": "E[x]=(1-0.95)(250)=12.5"
+      }
+    ],
+    "commonMistakes": "只看穿透次數，不看穿透是否集中；次數正常仍可能有叢聚問題。",
+    "tags": [
+      "VaR 回溯測試",
+      "穿透率"
+    ]
+  },
+  {
+    "id": "stat-ex-tracking-error",
+    "formulaId": "stat-formula-tracking-error",
+    "conceptId": "stat-12-03",
+    "title": "追蹤誤差",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "三期主動報酬為 1%、3%、−2%。追蹤誤差（樣本標準差）約為多少？",
+    "given": [
+      "R_p-R_b=(1\\%,3\\%,-2\\%)",
+      "n=3"
+    ],
+    "answer": "追蹤誤差 ≈ 2.52%",
+    "answerTex": "TE=\\sqrt{\\frac{12.667}{2}}\\approx2.52\\%",
+    "steps": [
+      {
+        "title": "計算主動報酬平均",
+        "body": "合計 2%，平均 0.667%。",
+        "latex": "\\overline{R_p-R_b}=0.667\\%"
+      },
+      {
+        "title": "計算離差平方和",
+        "body": "離差為 0.333、2.333、−2.667，平方和約 12.667。",
+        "latex": "\\sum d_i^2\\approx12.667"
+      },
+      {
+        "title": "除以 n−1 開根號",
+        "body": "12.667 除以 2，再開根號。",
+        "latex": "TE=\\sqrt{6.333}\\approx2.52\\%"
+      }
+    ],
+    "commonMistakes": "把追蹤誤差與總標準差混用，或用平均絕對主動報酬取代標準差。",
+    "tags": [
+      "追蹤誤差",
+      "主動報酬"
+    ]
   }
 ];

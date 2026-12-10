@@ -139,7 +139,7 @@
 - **SC-013**：`check-ui.js` MUST 驗證統計學名詞速查預設收合、名詞顏色與名詞卡一致、MSB／MSW tooltip 含英文全名與中文定義、390px 不溢出，以及名詞深連結會自動展開名詞速查。
 - **SC-014**：`check-ui.js` MUST 驗證統計學公式區塊的單一 tooltip 含 `Z statistic`、「標準化檢定統計量」、`p 值`、`機率` 與多個參數列，且在 390px／1280px 不造成水平溢出或 `.katex-error`。
 - **SC-015**：`check-ui.js` MUST 逐一檢查統計學 12 章所有含 `.mfrac` 的章節公式與行內公式，排除上標／下標後，分子分母 computed font-size MUST ≥ 主公式的 `0.9` 倍；tooltip 參數主符號字級 MUST ≥ 15px，且 390px／1280px 無水平溢出或 `.katex-error`。
-- **SC-016**：`check-ui.js` MUST 驗證 `#/statistics/practice` 在 390px／1280px、深淺主題下可載入，頁面含「本站自編、非官方考古題」與第一題內容，92 題練習與答案 `<details>` 可展開，且無水平溢出或 `.katex-error`。
+- **SC-016**：`check-ui.js` MUST 驗證 `#/statistics/practice` 在 390px／1280px、深淺主題下可載入，頁面含「本站自編、非官方考古題」與第一題內容，152 題練習與答案 `<details>` 可展開，且無水平溢出或 `.katex-error`。
 
 ## Out of Scope
 
