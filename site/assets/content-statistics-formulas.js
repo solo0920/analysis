@@ -1247,7 +1247,7 @@ window.STATISTICS_FORMULAS = [
   {
     "id": "stat-formula-anova-f",
     "name": "ANOVA F 統計量",
-    "latex": "F=\\frac{MSB}{MSW}=\\frac{SSB/(k-1)}{SSW/(n-k)}",
+    "latex": "F=\\frac{MSB}{MSW}=\\frac{SSB/(k-1)}{SSW/(N-k)}",
     "variables": [
       {
         "symbol": "MSB",
@@ -1262,7 +1262,7 @@ window.STATISTICS_FORMULAS = [
         "meaning": "組數"
       },
       {
-        "symbol": "n",
+        "symbol": "N",
         "meaning": "總樣本數"
       },
       {
@@ -1272,10 +1272,6 @@ window.STATISTICS_FORMULAS = [
       {
         "symbol": "SSW",
         "meaning": "組內平方和"
-      },
-      {
-        "symbol": "N",
-        "meaning": "總樣本數"
       }
     ],
     "conditions": "比較 k 組平均數是否全相等。",
@@ -1647,11 +1643,11 @@ window.STATISTICS_FORMULAS = [
   {
     "id": "stat-formula-robust-se",
     "name": "穩健標準誤",
-    "latex": "\\widehat{\\mathrm{Var}}(\\hat{\\boldsymbol{\\beta}})=(\\mathbf{X}^{T}\\mathbf{X})^{-1}\\mathbf{X}^{T}\\hat{\\Omega}\\mathbf{X}(\\mathbf{X}^{T}\\mathbf{X})^{-1}",
+    "latex": "\\widehat{\\mathrm{Var}}(\\hat{\\boldsymbol{\\beta}})=(\\mathbf{X}^{T}\\mathbf{X})^{-1}\\mathbf{X}^{T}\\hat{\\Omega}_{\\text{HC}}\\mathbf{X}(\\mathbf{X}^{T}\\mathbf{X})^{-1}",
     "variables": [
       {
-        "symbol": "\\hat{\\Omega}",
-        "meaning": "誤差共變異數矩陣估計"
+        "symbol": "\\hat{\\Omega}_{\\text{HC}}",
+        "meaning": "White／HC 誤差共變異數矩陣"
       },
       {
         "symbol": "\\mathbf{X}",
@@ -2276,8 +2272,8 @@ window.STATISTICS_FORMULAS = [
         "meaning": "B 資產標準差"
       }
     ],
-    "conditions": "ρ=−1 且可放空。",
-    "assumptions": "無交易成本與借券限制。",
+    "conditions": "ρ=−1；權重介於 0 與 1，不需放空。",
+    "assumptions": "無交易成本；ρ=+1 才需要放空才能完全避險。",
     "commonMistakes": [
       "在 ρ≠−1 時仍宣稱可完全避險。"
     ],
@@ -2440,7 +2436,7 @@ window.STATISTICS_FORMULAS = [
   {
     "id": "stat-formula-jarque-bera",
     "name": "Jarque-Bera 常態性檢定",
-    "latex": "JB=\\frac{n}{6}\\left(S^2+\\frac{(K-3)^2}{4}\\right)\\sim\\chi^2_2",
+    "latex": "JB=\\frac{n}{6}\\left(S^2+\\frac{(K_{\\text{raw}}-3)^2}{4}\\right)\\sim\\chi^2_2",
     "variables": [
       {
         "symbol": "n",
@@ -2451,8 +2447,8 @@ window.STATISTICS_FORMULAS = [
         "meaning": "偏態"
       },
       {
-        "symbol": "K",
-        "meaning": "峰態"
+        "symbol": "K_{\\text{raw}}",
+        "meaning": "原始峰態（常態為 3）"
       }
     ],
     "conditions": "檢定資料是否近似常態。",
@@ -2822,11 +2818,11 @@ window.STATISTICS_FORMULAS = [
   {
     "id": "stat-formula-kupiec-pof",
     "name": "Kupiec POF 檢定",
-    "latex": "LR=-2\\ln\\frac{(1-p)^{T-x}p^x}{(1-\\hat\\pi)^{T-x}\\hat\\pi^x}\\sim\\chi^2_1",
+    "latex": "LR=-2\\ln\\frac{(1-p)^{T-x}p^x}{(1-\\hat\\pi)^{T-x}\\hat\\pi^x}\\sim\\chi^2_1,\\quad p=1-\\alpha",
     "variables": [
       {
         "symbol": "p",
-        "meaning": "預期失敗率"
+        "meaning": "預期失敗率（p=1−α）"
       },
       {
         "symbol": "T",
@@ -3267,19 +3263,27 @@ window.STATISTICS_FORMULAS = [
   },
   {
     "id": "stat-formula-wilcoxon-rank",
-    "name": "Wilcoxon／Mann-Whitney 秩和",
-    "latex": "W=\\sum_{i=1}^{n_1}R_i",
+    "name": "Wilcoxon 符號秩與 Mann-Whitney U",
+    "latex": "W_+=\\sum R_i^+\\\\[8pt]U=W-\\frac{n_1(n_1+1)}{2}",
     "variables": [
       {
-        "symbol": "R_i",
-        "meaning": "第 i 個觀察值的秩"
+        "symbol": "W_+",
+        "meaning": "Wilcoxon 正秩和"
+      },
+      {
+        "symbol": "W",
+        "meaning": "Mann-Whitney 第一組秩和"
       },
       {
         "symbol": "n_1",
         "meaning": "第一組樣本數"
+      },
+      {
+        "symbol": "U",
+        "meaning": "Mann-Whitney U 統計量"
       }
     ],
-    "conditions": "成對或兩獨立組的無母數檢定。",
+    "conditions": "Wilcoxon 用成對差值；Mann-Whitney 用兩獨立組。",
     "assumptions": "觀察值獨立，分布形狀相似。",
     "commonMistakes": [
       "把 Wilcoxon 符號秩檢定與 Mann-Whitney 檢定混用。"
@@ -3397,11 +3401,11 @@ window.STATISTICS_FORMULAS = [
   {
     "id": "stat-formula-newey-west",
     "name": "Newey-West HAC 標準誤",
-    "latex": "\\hat{\\operatorname{Var}}(\\hat\\beta)=(\\mathbf{X}^T\\mathbf{X})^{-1}\\hat\\Omega(\\mathbf{X}^T\\mathbf{X})^{-1}",
+    "latex": "\\hat{\\operatorname{Var}}(\\hat\\beta)=(\\mathbf{X}^T\\mathbf{X})^{-1}\\hat\\Omega_{\\text{HAC}}(\\mathbf{X}^T\\mathbf{X})^{-1}",
     "variables": [
       {
-        "symbol": "\\hat\\Omega",
-        "meaning": "HAC 共變異數矩陣"
+        "symbol": "\\hat\\Omega_{\\text{HAC}}",
+        "meaning": "Newey-West HAC 共變異數矩陣"
       },
       {
         "symbol": "\\mathbf{X}",
@@ -3472,7 +3476,7 @@ window.STATISTICS_FORMULAS = [
   {
     "id": "stat-formula-component-var",
     "name": "Component 與 Marginal VaR",
-    "latex": "MVaR_i=z_\\alpha\\frac{(\\Sigma w)_i}{\\sqrt{w^T\\Sigma w}},\\quad CVaR_i=w_iMVaR_i",
+    "latex": "MVaR_i=z_\\alpha\\frac{(\\Sigma w)_i}{\\sqrt{w^T\\Sigma w}},\\quad CompVaR_i=w_iMVaR_i",
     "variables": [
       {
         "symbol": "z_\\alpha",
@@ -3491,7 +3495,7 @@ window.STATISTICS_FORMULAS = [
         "meaning": "邊際 VaR"
       },
       {
-        "symbol": "CVaR_i",
+        "symbol": "CompVaR_i",
         "meaning": "成分 VaR"
       }
     ],
@@ -3588,6 +3592,176 @@ window.STATISTICS_FORMULAS = [
       "把 Copula 當成單一變數的分配。"
     ],
     "conceptId": "stat-06-05"
+  },
+  {
+    "id": "stat-formula-vol-annualized",
+    "name": "年化波動度",
+    "latex": "\\sigma_{\\text{annual}}=\\sigma_{\\text{daily}}\\sqrt{252}",
+    "variables": [
+      {
+        "symbol": "\\sigma_{\\text{daily}}",
+        "meaning": "日報酬標準差"
+      },
+      {
+        "symbol": "252",
+        "meaning": "一年交易日數"
+      }
+    ],
+    "conditions": "報酬獨立同分布且一年 252 個交易日。",
+    "assumptions": "無自我相關、無波動度叢聚。",
+    "commonMistakes": [
+      "在波動度叢聚或自我相關下仍直接乘 √252。"
+    ],
+    "conceptId": "stat-02-02"
+  },
+  {
+    "id": "stat-formula-correlation-t",
+    "name": "相關係數 t 檢定",
+    "latex": "t=r\\sqrt{\\frac{n-2}{1-r^2}}\\sim t_{n-2}",
+    "variables": [
+      {
+        "symbol": "r",
+        "meaning": "樣本相關係數"
+      },
+      {
+        "symbol": "n",
+        "meaning": "樣本數"
+      }
+    ],
+    "conditions": "檢定 H0:ρ=0。",
+    "assumptions": "雙變數近似常態、觀察值獨立。",
+    "commonMistakes": [
+      "把相關顯著解讀成因果關係。"
+    ],
+    "conceptId": "stat-05-02"
+  },
+  {
+    "id": "stat-formula-chi-square-independence",
+    "name": "卡方獨立性期望次數與自由度",
+    "latex": "E_{ij}=\\frac{R_iC_j}{n},\\quad df=(r-1)(c-1)",
+    "variables": [
+      {
+        "symbol": "R_i",
+        "meaning": "第 i 列合計"
+      },
+      {
+        "symbol": "C_j",
+        "meaning": "第 j 欄合計"
+      },
+      {
+        "symbol": "n",
+        "meaning": "總樣本數"
+      },
+      {
+        "symbol": "r,c",
+        "meaning": "列數與欄數"
+      }
+    ],
+    "conditions": "卡方獨立性檢定。",
+    "assumptions": "期望次數不能太小，觀察值獨立。",
+    "commonMistakes": [
+      "用觀察次數取代期望次數，或自由度算成 rc−1。"
+    ],
+    "conceptId": "stat-08-02"
+  },
+  {
+    "id": "stat-formula-hedge-lots",
+    "name": "避險口數",
+    "latex": "N^*=\\frac{h^*Q_A}{Q_F}\\\\[8pt]N_\\beta=\\frac{\\beta V_A}{F\\times m}",
+    "variables": [
+      {
+        "symbol": "h^*",
+        "meaning": "最小變異數避險比率"
+      },
+      {
+        "symbol": "Q_A",
+        "meaning": "現貨部位數量"
+      },
+      {
+        "symbol": "Q_F",
+        "meaning": "每口期貨契約數量"
+      },
+      {
+        "symbol": "\\beta",
+        "meaning": "組合 Beta"
+      },
+      {
+        "symbol": "V_A",
+        "meaning": "組合價值"
+      },
+      {
+        "symbol": "F",
+        "meaning": "期貨指數點數"
+      },
+      {
+        "symbol": "m",
+        "meaning": "每點乘數"
+      }
+    ],
+    "conditions": "把避險比率換算成契約口數。",
+    "assumptions": "契約規格與現貨單位一致；股指期貨用 Beta 避險。",
+    "commonMistakes": [
+      "忘記除以契約乘數或每口契約數量。"
+    ],
+    "conceptId": "stat-09-04"
+  },
+  {
+    "id": "stat-formula-fama-french",
+    "name": "Fama-French 三因子迴歸",
+    "latex": "R_i-R_f=\\alpha_i+\\beta_i(R_M-R_f)+s_iSMB+h_iHML+\\epsilon_i",
+    "variables": [
+      {
+        "symbol": "R_i-R_f",
+        "meaning": "資產超額報酬"
+      },
+      {
+        "symbol": "R_M-R_f",
+        "meaning": "市場超額報酬"
+      },
+      {
+        "symbol": "SMB",
+        "meaning": "規模因子"
+      },
+      {
+        "symbol": "HML",
+        "meaning": "價值因子"
+      },
+      {
+        "symbol": "s_i,h_i",
+        "meaning": "規模與價值因子曝險"
+      }
+    ],
+    "conditions": "以三因子解釋資產報酬。",
+    "assumptions": "因子報酬與殘差假設成立；係數顯著性用穩健標準誤。",
+    "commonMistakes": [
+      "把因子係數解讀成單一因果效果。"
+    ],
+    "conceptId": "stat-10-03"
+  },
+  {
+    "id": "stat-formula-normal-es",
+    "name": "常態 Expected Shortfall",
+    "latex": "ES_\\alpha=\\frac{\\sigma\\phi(z_\\alpha)}{1-\\alpha}\\quad(\\mu=0)",
+    "variables": [
+      {
+        "symbol": "\\sigma",
+        "meaning": "報酬標準差"
+      },
+      {
+        "symbol": "\\phi",
+        "meaning": "標準常態密度"
+      },
+      {
+        "symbol": "z_\\alpha",
+        "meaning": "標準常態分位數"
+      }
+    ],
+    "conditions": "常態報酬且平均數為 0。",
+    "assumptions": "報酬常態、波動度穩定。",
+    "commonMistakes": [
+      "把 VaR 當成 ES；ES 是超過 VaR 的平均損失。"
+    ],
+    "conceptId": "stat-12-02"
   }
 ];
 
@@ -3732,7 +3906,8 @@ window.STATISTICS_CONCEPTS = [
       "stat-formula-sample-variance",
       "stat-formula-sample-standard-deviation",
       "stat-formula-cv",
-      "stat-formula-chebyshev"
+      "stat-formula-chebyshev",
+      "stat-formula-vol-annualized"
     ],
     "relatedConceptIds": [
       "stat-02-01",
@@ -4047,7 +4222,8 @@ window.STATISTICS_CONCEPTS = [
     "title": "相關係數",
     "shortDefinition": "相關係數是標準化後的共變異數，介於 −1 與 1，衡量線性相關而非因果。",
     "formulaIds": [
-      "stat-formula-correlation"
+      "stat-formula-correlation",
+      "stat-formula-correlation-t"
     ],
     "relatedConceptIds": [
       "stat-05-01",
@@ -4401,7 +4577,8 @@ window.STATISTICS_CONCEPTS = [
       "stat-formula-paired-t",
       "stat-formula-chi-square-variance",
       "stat-formula-two-proportion",
-      "stat-formula-chi-square-goodness"
+      "stat-formula-chi-square-goodness",
+      "stat-formula-chi-square-independence"
     ],
     "relatedConceptIds": [
       "stat-08-01",
@@ -4655,7 +4832,8 @@ window.STATISTICS_CONCEPTS = [
       "stat-formula-cooks-distance",
       "stat-formula-reset",
       "stat-formula-chow",
-      "stat-formula-newey-west"
+      "stat-formula-newey-west",
+      "stat-formula-fama-french"
     ],
     "relatedConceptIds": [
       "stat-10-01",
@@ -4837,7 +5015,8 @@ window.STATISTICS_CONCEPTS = [
       "stat-formula-expected-shortfall",
       "stat-formula-es-integral",
       "stat-formula-sqrt-time",
-      "stat-formula-gpd"
+      "stat-formula-gpd",
+      "stat-formula-normal-es"
     ],
     "relatedConceptIds": [
       "stat-12-01",
@@ -4982,7 +5161,8 @@ window.STATISTICS_CONCEPTS = [
     "shortDefinition": "最小變異數避險比率 h*=Cov(ΔS,ΔF)/Var(ΔF)=ρσS/σF；最適比率下避險效果等於 ρ²。",
     "formulaIds": [
       "stat-formula-min-var-hedge-ratio",
-      "stat-formula-hedge-effectiveness"
+      "stat-formula-hedge-effectiveness",
+      "stat-formula-hedge-lots"
     ],
     "relatedConceptIds": [
       "stat-09-02",

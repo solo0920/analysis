@@ -2735,8 +2735,8 @@ async function checkStatisticsFormulaPage(send, events, args) {
     if (!ready) problems.push("formula page not ready");
     if (state.toc !== 12) problems.push("toc " + state.toc);
     if (state.groups !== 12) problems.push("groups " + state.groups);
-    if (state.rows !== 146) problems.push("formula rows " + state.rows);
-    if (state.sectionLinks !== 146) problems.push("section links " + state.sectionLinks);
+    if (state.rows !== 152) problems.push("formula rows " + state.rows);
+    if (state.sectionLinks !== 152) problems.push("section links " + state.sectionLinks);
     if (!state.title) problems.push("section heading missing");
     if (!state.quickFormulaActive) problems.push("formula quick nav not active");
     if (state.formulaHref !== "#/statistics/formulas") problems.push("formula quick nav href " + state.formulaHref);
