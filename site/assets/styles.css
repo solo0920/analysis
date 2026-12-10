@@ -3380,6 +3380,55 @@ a.landing-item:hover {
   line-height: 1.9;
 }
 
+.section-cross-links {
+  margin: 4px 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.section-cross-links-title {
+  margin: 0 0 6px;
+  color: var(--accent-ink);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.section-cross-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.section-cross-link:hover .section-cross-link-label,
+.section-cross-link:focus-visible .section-cross-link-label {
+  text-decoration: underline;
+}
+
+.section-cross-link-label {
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.section-cross-link-note {
+  flex: 1 1 260px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.section-cross-link-arrow {
+  color: var(--accent-ink);
+  font-weight: 800;
+}
+
 .text-highlight {
   padding: 0 4px;
   border-radius: 3px;

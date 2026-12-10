@@ -2950,6 +2950,25 @@ check(loaded.statisticsConcepts.length >= 45, "統計概念至少應有 45 個�
 check(loaded.statisticsFormulas.length >= 60, "統計公式至少應有 60 條（目前 " + loaded.statisticsFormulas.length + " 條）");
 check(statLinkIds.length >= 140, "統計題目關聯至少應有 140 題（目前 " + statLinkIds.length + " 題）");
 
+const statCrossLinks = [];
+statistics.chapters.forEach(function (chapter) {
+  chapter.sections.forEach(function (section) {
+    (Array.isArray(section.crossLinks) ? section.crossLinks : []).forEach(function (link) {
+      statCrossLinks.push({ chapter: chapter.id, section: section.title, link: link });
+    });
+  });
+});
+statCrossLinks.forEach(function (entry) {
+  check(Boolean(entry.link && typeof entry.link.href === "string" && /^#\/chapter\/[a-z0-9-]+\?section=\d+$/.test(entry.link.href)), "統計章節跨科連結 href 格式錯誤：" + entry.chapter + " → " + (entry.link && entry.link.href));
+  check(Boolean(entry.link && typeof entry.link.label === "string" && entry.link.label.trim().length > 0), "統計章節跨科連結缺少 label：" + entry.chapter);
+  check(Boolean(entry.link && typeof entry.link.note === "string" && entry.link.note.trim().length > 0), "統計章節跨科連結缺少 note：" + entry.chapter);
+});
+check(statCrossLinks.some(function (entry) { return entry.chapter === "statistics-05" && entry.link.href === "#/chapter/investment-05?section=5"; }), "統計學第 5 章缺少連到投資學第 5 章的跨科連結");
+const investmentCapm = investment.chapters.find(function (chapter) { return chapter.id === "investment-05"; });
+const investmentSingleFactor = investmentCapm && investmentCapm.sections[4];
+check(Boolean(investmentSingleFactor), "投資學第 5 章缺少單因子模型學習重點");
+check(Boolean(investmentSingleFactor && JSON.stringify(investmentSingleFactor).indexOf("0+0+0") !== -1), "投資學單因子模型共變異數缺少 +0+0+0 展開式");
+
 const statExercises = loaded.statisticsExercises || [];
 const statExerciseIds = new Set();
 const statExerciseFormulaIds = new Set();

@@ -158,6 +158,8 @@ const CONTENT_CHECKS = [
   { name: "statistics-coverage-content", path: "/#/subject/statistics", selector: "#stat-coverage", contains: "知識覆蓋率" },
   { name: "statistics-practice-content", path: "/#/statistics/practice", selector: ".statistics-practice-page", contains: "均方誤差" },
   { name: "statistics-practice-disclaimer", path: "/#/statistics/practice", selector: ".statistics-practice-page .notice", contains: "非官方考古題" },
+  { name: "statistics-05-investment-link", path: "/#/chapter/statistics-05?section=3", selector: "#section-3 .section-cross-links", contains: "投資學第 5 章" },
+  { name: "investment-05-covariance-expanded", path: "/#/chapter/investment-05?section=5", selector: "#section-5-sub-8", contains: "0+0+0" },
   { name: "statistics-07-noncentral", path: "/#/chapter/statistics-07?section=5", selector: "#section-5", contains: "非中央", minKatex: 8 },
   { name: "statistics-06-copula", path: "/#/chapter/statistics-06?section=5", selector: "#section-5", contains: "Copula", minKatex: 8 },
   { name: "statistics-07-bootstrap", path: "/#/chapter/statistics-07?section=6", selector: "#section-6", contains: "Bootstrap", minKatex: 8 },

@@ -4843,6 +4843,20 @@
     }).join("");
   }
 
+  function renderSectionCrossLinks(section) {
+    const links = Array.isArray(section && section.crossLinks) ? section.crossLinks : [];
+    if (!links.length) {
+      return "";
+    }
+    return '<div class="section-cross-links">' + [
+      '<p class="section-cross-links-title">跨科連結</p>',
+      links.map(function (link) {
+        const note = link.note ? '<span class="section-cross-link-note">' + renderInlineMath(link.note) + "</span>" : "";
+        return '<a class="section-cross-link" href="' + escapeHtml(link.href || "#") + '"><span class="section-cross-link-label">' + escapeHtml(link.label || "延伸閱讀") + '</span>' + note + '<span class="section-cross-link-arrow" aria-hidden="true">→</span></a>';
+      }).join("")
+    ].join("") + "</div>";
+  }
+
   function renderSectionSubsections(section, sectionIndex, stackFormulas, chapter) {
     const subsections = Array.isArray(section.subsections) ? section.subsections : [];
     if (!subsections.length) {
@@ -4936,6 +4950,7 @@
       '  <div class="section-body">' + section.body.map(function (paragraph) {
         return "<p>" + renderHighlightedInlineMath(paragraph, sectionHighlights) + "</p>";
       }).join("") + "</div>",
+      renderSectionCrossLinks(section),
       renderSectionTable(section.table),
       renderSectionSubsections(section, index + 1, stackFormulas, chapter),
       sectionDiagrams.map(renderDiagram).join(""),

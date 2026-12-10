@@ -1494,7 +1494,14 @@ window.STATISTICS_SUBJECT = {
           ],
           "memory": "組合報酬看加權、組合風險看共變異數；相關越低分散越強，系統風險不能分散。",
           "formula": "\\sigma_p^2=w_A^2\\sigma_A^2+w_B^2\\sigma_B^2+2w_Aw_B\\rho_{AB}\\sigma_A\\sigma_B",
-          "formulaNote": "兩資產組合變異數；相關係數小於 1 時，組合風險低於加權平均。"
+          "formulaNote": "兩資產組合變異數；相關係數小於 1 時，組合風險低於加權平均。",
+          "crossLinks": [
+            {
+              "label": "投資學第 5 章學習重點 5：單因子模型共變異數",
+              "href": "#/chapter/investment-05?section=5",
+              "note": "看完整推導、相關係數與數值例。"
+            }
+          ]
         },
         {
           "title": "學習重點 4：最小變異數組合與相關係數特例",

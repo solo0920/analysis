@@ -1119,11 +1119,18 @@ function chapterPage(subject, slug, chapter, index) {
       '  <p class="landing-subsection-note"><strong>' + escapeHtml(truncateText(cleanText(firstSub.title || ""), 80)) + '：</strong>' +
         escapeHtml(truncateText((firstSub.body || [])[0] || "", 180)) + "</p>"
     ].join("") : "";
+    const crossLinks = Array.isArray(section.crossLinks) ? section.crossLinks : [];
+    const crossNote = crossLinks.length
+      ? '  <p class="landing-note"><strong>跨科連結：</strong>' + crossLinks.map(function (link) {
+          return '<a class="text-link" href="' + rootHref(2, link.href || "#") + '">' + escapeHtml(link.label || "延伸閱讀") + "</a>";
+        }).join("、") + "</p>"
+      : "";
     return [
       '<article class="landing-chapter">',
       '  <div class="landing-chapter-head"><span>第 ' + (sectionIndex + 1) + ' 節</span><h3>' + escapeHtml(sectionTitleText(section.title)) + "</h3></div>",
       "  <p>" + escapeHtml(truncateText((section.body || [])[0] || "", 180)) + "</p>",
       subNote,
+      crossNote,
       '  <div class="landing-chapter-meta"><span>' + escapeHtml(metaLabel) + '</span><a href="' + rootHref(2, "#/chapter/" + chapter.id + "?section=" + (sectionIndex + 1)) + '">閱讀本節 →</a></div>',
       "</article>"
     ].join("");
