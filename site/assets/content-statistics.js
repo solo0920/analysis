@@ -2140,7 +2140,7 @@ window.STATISTICS_SUBJECT = {
             {
               "title": "四、Copula 與極端值理論",
               "body": [
-                "Copula 把各變數的邊際分配與相依結構分開建模。高斯 Copula 用多變量常態的相關矩陣描述相依，常用於投資組合與信用風險；但它對尾端相依的捕捉有限。",
+                "本小節 Copula 與 EVT 屬進階選讀；Copula 把各變數的邊際分配與相依結構分開建模。高斯 Copula 用多變量常態的相關矩陣描述相依，常用於投資組合與信用風險；但它對尾端相依的捕捉有限。",
                 "高斯 Copula 可寫成 \\(C(u_1,\\ldots,u_d)=\\Phi_\\Sigma(\\Phi^{-1}(u_1),\\ldots,\\Phi^{-1}(u_d))\\)。t Copula 的尾端相依較強，較適合極端市場。",
                 "極端值理論（EVT）則專門建模尾端；第 12 章會用 GPD／POT 估計極端損失。Copula 管「多變數如何一起動」，EVT 管「單一變數的尾部有多厚」，兩者可以搭配。GPD 的公式與應用見第 12 章。"
               ],
@@ -4335,7 +4335,7 @@ window.STATISTICS_SUBJECT = {
             {
               "title": "五、組合 VaR 的分解：Component 與 Marginal VaR",
               "body": [
-                "組合 VaR 可以拆成各資產的風險貢獻。邊際 VaR 為 \\(MVaR_i=z_\\alpha\\frac{(\\Sigma w)_i}{\\sqrt{w^T\\Sigma w}}\\)，Component VaR 為 \\(CompVaR_i=w_i MVaR_i\\)。",
+                "本小節組合 VaR 分解與 Christoffersen 檢定屬進階選讀；組合 VaR 可以拆成各資產的風險貢獻。邊際 VaR 為 \\(MVaR_i=z_\\alpha\\frac{(\\Sigma w)_i}{\\sqrt{w^T\\Sigma w}}\\)，Component VaR 為 \\(CompVaR_i=w_i MVaR_i\\)。",
                 "在常態假設下，各資產的 Component VaR 加總等於組合 VaR：\\(\\sum_i CompVaR_i=VaR_p\\)。這讓風險預算可以按資產或部門分配。",
                 "Component VaR 可為負值，表示該資產對組合風險有分散效果；不能直接把負貢獻當成「沒有風險」。"
               ],
@@ -4499,7 +4499,7 @@ window.STATISTICS_SUBJECT = {
               "大波動後容易接大波動，使平方根法則失真。"
             ],
             [
-              "CVaR",
+              "CVaR（Conditional VaR）",
               "條件風險值；與 ES 在連續分配下相同。"
             ],
             [
@@ -4560,7 +4560,7 @@ window.STATISTICS_SUBJECT = {
               "title": "三、Sortino、最大回撤與評估限制",
               "body": [
                 "Sortino 指標為 \\(\\frac{E(R_p)-R_f}{\\sigma_{down}}\\)，其中 \\(\\sigma_{down}\\) 是下行報酬的標準差。它只懲罰下行波動，較符合投資人對損失的厭惡。",
-                "最大回撤為 \\(MDD=\\max_t\\frac{\\text{Peak}_t-P_t}{\\text{Peak}_t}\\)，衡量從高峰到谷底的最大跌幅。績效評估還要考慮基準選擇、存活者偏誤、回填偏誤、交易成本與樣本期間；單一指標不能代表全部。"
+                "最大回撤為 \\(MDD=\\max_t\\frac{\\text{Peak}_t-P_t}{\\text{Peak}_t}\\)，衡量從高峰到谷底的最大跌幅。績效評估還要考慮基準選擇、倖存者偏誤、回填偏誤、交易成本與樣本期間；單一指標不能代表全部。"
               ],
               "formula": "Sortino=\\frac{E(R_p)-R_f}{\\sigma_{down}}\\\\[8pt]MDD=\\max_t\\frac{\\text{Peak}_t-P_t}{\\text{Peak}_t}"
             },

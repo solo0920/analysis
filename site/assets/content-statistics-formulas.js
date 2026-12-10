@@ -3853,7 +3853,7 @@ window.STATISTICS_CONCEPTS = [
       {
         "subject": "investment",
         "topic": "fund-survivorship",
-        "description": "基金研究中的存活者偏誤。"
+        "description": "基金研究中的倖存者偏誤。"
       }
     ],
     "tags": [
