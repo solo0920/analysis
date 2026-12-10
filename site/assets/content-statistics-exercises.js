@@ -2140,5 +2140,1068 @@ window.STATISTICS_EXERCISES = [
       "RMSE",
       "預測評估"
     ]
+  },
+  {
+    "id": "stat-ex-normal-es",
+    "formulaId": "stat-formula-normal-es",
+    "conceptId": "stat-12-02",
+    "title": "常態 Expected Shortfall",
+    "difficulty": "進階",
+    "type": "計算",
+    "prompt": "損失 L 服從常態分配，平均數 2 萬元、標準差 10 萬元。95% 信賴水準下，Expected Shortfall 約為多少？",
+    "given": [
+      "\\mu=2",
+      "\\sigma=10",
+      "\\alpha=0.95",
+      "z_{0.95}=1.645,\\ \\phi(1.645)=0.1031"
+    ],
+    "answer": "ES ≈ 22.63 萬元",
+    "answerTex": "ES_{0.95}=2+\\frac{10\\times0.1031}{0.05}\\approx22.63",
+    "steps": [
+      {
+        "title": "套用常態 ES",
+        "body": "常態損失的 ES 等於平均數加上標準差乘 phi(z) 再除以尾端機率。",
+        "latex": "ES_\\alpha=\\mu+\\frac{\\sigma\\phi(z_\\alpha)}{1-\\alpha}"
+      },
+      {
+        "title": "代入數值",
+        "body": "尾端機率為 5%，phi(1.645) 約 0.1031。",
+        "latex": "ES_{0.95}=2+\\frac{10\\times0.1031}{0.05}"
+      },
+      {
+        "title": "整理結果",
+        "body": "10 乘 0.1031 除以 0.05 約 20.63，再加上平均數 2。",
+        "latex": "ES_{0.95}\\approx2+20.63=22.63"
+      }
+    ],
+    "commonMistakes": "把 ES 當成 VaR，或忘記加回損失平均數 μ；ES 是超過 VaR 後的平均損失。",
+    "tags": [
+      "Expected Shortfall",
+      "常態分配",
+      "尾端風險"
+    ]
+  },
+  {
+    "id": "stat-ex-es-integral",
+    "formulaId": "stat-formula-es-integral",
+    "conceptId": "stat-12-02",
+    "title": "ES 的分位數積分",
+    "difficulty": "進階",
+    "type": "計算",
+    "prompt": "損失 L 服從 0 到 100 的均勻分配。以分位數積分計算 95% Expected Shortfall。",
+    "given": [
+      "L\\sim U(0,100)",
+      "VaR_u=100u",
+      "\\alpha=0.95"
+    ],
+    "answer": "ES = 97.5",
+    "answerTex": "ES_{0.95}=\\frac{1}{0.05}\\int_{0.95}^{1}100u\\,du=97.5",
+    "steps": [
+      {
+        "title": "寫出 VaR 與積分",
+        "body": "均勻分配的 u 分位數為 100u，ES 是尾端 VaR 的平均。",
+        "latex": "ES_{0.95}=\\frac{1}{0.05}\\int_{0.95}^{1}100u\\,du"
+      },
+      {
+        "title": "計算積分",
+        "body": "100u 的積分為 50u 平方，上限 1、下限 0.95。",
+        "latex": "\\int_{0.95}^{1}100u\\,du=50(1^2-0.95^2)=4.875"
+      },
+      {
+        "title": "除以尾端機率",
+        "body": "4.875 除以 0.05。",
+        "latex": "ES_{0.95}=\\frac{4.875}{0.05}=97.5"
+      }
+    ],
+    "commonMistakes": "只取 95% 分位數 95 當答案；ES 是尾端 5% 的平均，會高於 VaR。",
+    "tags": [
+      "Expected Shortfall",
+      "分位數積分",
+      "均勻分配"
+    ]
+  },
+  {
+    "id": "stat-ex-component-var",
+    "formulaId": "stat-formula-component-var",
+    "conceptId": "stat-12-01",
+    "title": "Component VaR 風險貢獻",
+    "difficulty": "進階",
+    "type": "計算",
+    "prompt": "組合價值 1,000 萬元，A、B 權重 60%、40%，標準差 20%、10%，相關係數 0.3。95% z=1.645，求 A、B 的 Component VaR。",
+    "given": [
+      "V_0=1{,}000",
+      "w_A=0.6,\\ w_B=0.4",
+      "\\sigma_A=0.20,\\ \\sigma_B=0.10,\\ \\rho=0.3"
+    ],
+    "answer": "CompVaR_A ≈ 189.7 萬元；CompVaR_B ≈ 36.4 萬元",
+    "answerTex": "CompVaR_A\\approx189.7,\\quad CompVaR_B\\approx36.4",
+    "steps": [
+      {
+        "title": "計算 Sigma 乘 w",
+        "body": "A 分量為 0.04×0.6+0.3×0.2×0.1×0.4=0.0264；B 分量為 0.3×0.2×0.1×0.6+0.01×0.4=0.0076。",
+        "latex": "(\\Sigma w)_A=0.0264,\\quad(\\Sigma w)_B=0.0076"
+      },
+      {
+        "title": "計算組合標準差",
+        "body": "w 轉置乘 Sigma 乘 w 等於 0.01888，開根號約 0.1374。",
+        "latex": "\\sigma_p=\\sqrt{0.01888}\\approx0.1374"
+      },
+      {
+        "title": "計算邊際與成分 VaR",
+        "body": "MVaR 為 z 乘 Sigma w 除以組合標準差；CompVaR 再乘權重與組合價值。",
+        "latex": "CompVaR_A=1.645\\times\\frac{0.0264}{0.1374}\\times0.6\\times1{,}000\\approx189.7"
+      },
+      {
+        "title": "計算 B 與加總",
+        "body": "B 約 36.4 萬元，兩者合計約 226.1 萬元，接近組合 VaR。",
+        "latex": "CompVaR_B=1.645\\times\\frac{0.0076}{0.1374}\\times0.4\\times1{,}000\\approx36.4"
+      }
+    ],
+    "commonMistakes": "把 Component VaR 當成個別資產的獨立 VaR；獨立 VaR 沒有考慮相關性，成分 VaR 則會加總成組合 VaR。",
+    "tags": [
+      "Component VaR",
+      "風險貢獻",
+      "投資組合"
+    ]
+  },
+  {
+    "id": "stat-ex-kupiec-pof",
+    "formulaId": "stat-formula-kupiec-pof",
+    "conceptId": "stat-12-01",
+    "title": "Kupiec POF 檢定",
+    "difficulty": "進階",
+    "type": "計算",
+    "prompt": "250 個交易日、95% VaR 模型發生 25 次穿透。以 Kupiec POF 檢定模型失敗率，LR 統計量約為多少？",
+    "given": [
+      "T=250,\\ x=25",
+      "p=1-0.95=0.05",
+      "\\hat\\pi=25/250=0.10"
+    ],
+    "answer": "LR ≈ 11.35，df=1，拒絕失敗率正確",
+    "answerTex": "LR=-2\\ln\\frac{0.95^{225}0.05^{25}}{0.90^{225}0.10^{25}}\\approx11.35",
+    "steps": [
+      {
+        "title": "計算受限模型對數概似",
+        "body": "預期失敗率 p=0.05，成功 225 次、失敗 25 次。",
+        "latex": "\\ln L_0=225\\ln0.95+25\\ln0.05\\approx-86.947"
+      },
+      {
+        "title": "計算不受限模型對數概似",
+        "body": "實際失敗率 0.10，成功 225 次、失敗 25 次。",
+        "latex": "\\ln L_1=225\\ln0.90+25\\ln0.10\\approx-81.271"
+      },
+      {
+        "title": "計算 LR",
+        "body": "負二倍對數概似比約 11.35，超過 χ²₁ 的 5% 臨界值 3.84。",
+        "latex": "LR=-2(-86.947+81.271)\\approx11.35"
+      }
+    ],
+    "commonMistakes": "把 p 設成 0.95 而不是 0.05，或自由度用 2；Kupiec POF 的自由度是 1。",
+    "tags": [
+      "Kupiec",
+      "VaR 回溯測試",
+      "穿透率"
+    ]
+  },
+  {
+    "id": "stat-ex-christoffersen",
+    "formulaId": "stat-formula-christoffersen",
+    "conceptId": "stat-12-01",
+    "title": "Christoffersen 獨立性檢定",
+    "difficulty": "進階",
+    "type": "計算",
+    "prompt": "VaR 穿透轉移次數為 n00=80、n01=5、n10=10、n11=15。Christoffersen 獨立性 LR 統計量約為多少？",
+    "given": [
+      "n_{00}=80,\\ n_{01}=5",
+      "n_{10}=10,\\ n_{11}=15"
+    ],
+    "answer": "LR_ind ≈ 32.63，df=1，拒絕穿透獨立",
+    "answerTex": "LR_{\\text{ind}}\\approx32.63",
+    "steps": [
+      {
+        "title": "計算整體與條件穿透率",
+        "body": "整體穿透率 20/110；前一期無穿透時 5/85；前一期有穿透時 15/25。",
+        "latex": "\\pi=\\frac{20}{110},\\quad\\pi_0=\\frac{5}{85},\\quad\\pi_1=\\frac{15}{25}"
+      },
+      {
+        "title": "代入獨立性 LR",
+        "body": "比較有轉移相依與無轉移相依的對數概似。",
+        "latex": "LR_{\\text{ind}}=-2\\ln\\frac{(1-\\pi)^{90}\\pi^{20}}{(1-\\pi_0)^{80}\\pi_0^5(1-\\pi_1)^{10}\\pi_1^{15}}"
+      },
+      {
+        "title": "計算結果",
+        "body": "LR 約 32.63，超過 χ²₁ 的 5% 臨界值，表示穿透有叢聚。",
+        "latex": "LR_{\\text{ind}}\\approx32.63"
+      }
+    ],
+    "commonMistakes": "只看 Kupiec 的總穿透次數，忽略穿透是否集中在少數期間；Christoffersen 專門檢查穿透獨立性。",
+    "tags": [
+      "Christoffersen",
+      "穿透叢聚",
+      "VaR 回溯測試"
+    ]
+  },
+  {
+    "id": "stat-ex-gpd",
+    "formulaId": "stat-formula-gpd",
+    "conceptId": "stat-12-02",
+    "title": "GPD／POT 的 VaR",
+    "difficulty": "進階",
+    "type": "計算",
+    "prompt": "POT 模型門檻 u=100，尾指數 xi=0.2、尺度參數 beta=50，總樣本 1,000、超過門檻 50 個。求 99% VaR。",
+    "given": [
+      "u=100,\\ \\xi=0.2,\\ \\beta=50",
+      "n=1{,}000,\\ N_u=50,\\ \\alpha=0.99"
+    ],
+    "answer": "VaR ≈ 194.9",
+    "answerTex": "VaR_{0.99}=100+\\frac{50}{0.2}\\left[\\left(\\frac{1{,}000}{50}(0.01)\\right)^{-0.2}-1\\right]\\approx194.9",
+    "steps": [
+      {
+        "title": "計算尾端超過比例",
+        "body": "超過門檻的機率為 N_u/n=0.05，99% 尾端機率為 0.01，兩者比值為 0.2。",
+        "latex": "\\frac{n}{N_u}(1-\\alpha)=20\\times0.01=0.2"
+      },
+      {
+        "title": "套用 GPD VaR",
+        "body": "門檻加上尺度除以尾指數，再乘上括號內的冪次調整。",
+        "latex": "VaR=100+\\frac{50}{0.2}\\left(0.2^{-0.2}-1\\right)"
+      },
+      {
+        "title": "計算結果",
+        "body": "0.2 的負 0.2 次方約 1.3797。",
+        "latex": "VaR\\approx100+250(0.3797)\\approx194.9"
+      }
+    ],
+    "commonMistakes": "把 1−α 與 α 顛倒，或門檻選得太低、超過門檻樣本不足，使 GPD 近似不成立。",
+    "tags": [
+      "GPD",
+      "POT",
+      "極端值理論"
+    ]
+  },
+  {
+    "id": "stat-ex-acf",
+    "formulaId": "stat-formula-acf",
+    "conceptId": "stat-11-01",
+    "title": "落後一期自相關",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "序列為 1、2、3、4。以樣本定義計算落後一期自相關 ρ1。",
+    "given": [
+      "Y=(1,2,3,4)",
+      "k=1"
+    ],
+    "answer": "ρ1 = 0.25",
+    "answerTex": "\\rho_1=\\frac{1.25}{5}=0.25",
+    "steps": [
+      {
+        "title": "計算平均與離差",
+        "body": "平均為 2.5，離差為 −1.5、−0.5、0.5、1.5。",
+        "latex": "\\bar Y=2.5"
+      },
+      {
+        "title": "計算落後一期交叉乘積",
+        "body": "相鄰離差乘積和為 1.25。",
+        "latex": "\\sum_{t=2}^{4}(Y_t-\\bar Y)(Y_{t-1}-\\bar Y)=1.25"
+      },
+      {
+        "title": "除以離差平方和",
+        "body": "離差平方和為 5。",
+        "latex": "\\rho_1=\\frac{1.25}{5}=0.25"
+      }
+    ],
+    "commonMistakes": "把 ACF 當成因果關係，或沒有先減去平均數就直接相關。",
+    "tags": [
+      "ACF",
+      "自相關",
+      "時間序列"
+    ]
+  },
+  {
+    "id": "stat-ex-random-walk",
+    "formulaId": "stat-formula-random-walk",
+    "conceptId": "stat-11-02",
+    "title": "隨機漫步的變異數",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "隨機漫步 Y_t=Y_{t-1}+ε_t，Y0=100，ε 的變異數為 4。求 Y10 的期望值與標準差。",
+    "given": [
+      "Y_0=100",
+      "\\operatorname{Var}(\\epsilon_t)=4",
+      "t=10"
+    ],
+    "answer": "E(Y10)=100；標準差 ≈ 6.32",
+    "answerTex": "E(Y_{10})=100,\\quad \\operatorname{Var}(Y_{10})=40,\\quad \\sigma\\approx6.32",
+    "steps": [
+      {
+        "title": "期望值",
+        "body": "衝擊期望值為 0，因此水準的期望值不變。",
+        "latex": "E(Y_{10})=Y_0=100"
+      },
+      {
+        "title": "變異數",
+        "body": "10 期獨立衝擊的變異數相加。",
+        "latex": "\\operatorname{Var}(Y_{10})=10\\times4=40"
+      },
+      {
+        "title": "標準差",
+        "body": "40 開根號約 6.32。",
+        "latex": "\\sigma=\\sqrt{40}\\approx6.32"
+      }
+    ],
+    "commonMistakes": "把隨機漫步當成平穩序列，誤以為變異數固定在 4；隨機漫步的變異數隨時間增加。",
+    "tags": [
+      "隨機漫步",
+      "單根",
+      "變異數"
+    ]
+  },
+  {
+    "id": "stat-ex-arima",
+    "formulaId": "stat-formula-arima",
+    "conceptId": "stat-11-02",
+    "title": "ARIMA 階數判斷",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "某序列需要差分一次才平穩，差分後適合 ARMA(1,1)。ARIMA 模型的 p、d、q 分別為多少？",
+    "given": [
+      "\\Delta Y_t\\sim\\text{ARMA}(1,1)",
+      "d=1"
+    ],
+    "answer": "ARIMA(1,1,1)",
+    "answerTex": "\\text{ARIMA}(p,d,q)=\\text{ARIMA}(1,1,1)",
+    "steps": [
+      {
+        "title": "確認差分次數",
+        "body": "需要差分一次才平穩，因此 d=1。",
+        "latex": "d=1"
+      },
+      {
+        "title": "讀取 ARMA 階數",
+        "body": "差分後為 ARMA(1,1)，所以 p=1、q=1。",
+        "latex": "p=1,\\quad q=1"
+      },
+      {
+        "title": "組合模型",
+        "body": "ARIMA 的階數依序為 p、d、q。",
+        "latex": "\\text{ARIMA}(1,1,1)"
+      }
+    ],
+    "commonMistakes": "把差分次數 d 當成 0，或差分兩次造成過度差分。",
+    "tags": [
+      "ARIMA",
+      "差分",
+      "平穩性"
+    ]
+  },
+  {
+    "id": "stat-ex-moving-average",
+    "formulaId": "stat-formula-moving-average",
+    "conceptId": "stat-11-03",
+    "title": "移動平均平滑",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "最近四期資料為 10、12、14、16。以 4 期移動平均計算最新一期 MA。",
+    "given": [
+      "Y=(10,12,14,16)",
+      "m=4"
+    ],
+    "answer": "MA = 13",
+    "answerTex": "MA_4=\\frac{10+12+14+16}{4}=13",
+    "steps": [
+      {
+        "title": "加總窗內資料",
+        "body": "四期合計 52。",
+        "latex": "10+12+14+16=52"
+      },
+      {
+        "title": "除以窗長",
+        "body": "52 除以 4。",
+        "latex": "MA_4=\\frac{52}{4}=13"
+      }
+    ],
+    "commonMistakes": "把移動平均當成預測模型，或忽略移動平均會落後約 m 期。",
+    "tags": [
+      "移動平均",
+      "平滑",
+      "時間序列"
+    ]
+  },
+  {
+    "id": "stat-ex-garch-forecast",
+    "formulaId": "stat-formula-garch-forecast",
+    "conceptId": "stat-11-03",
+    "title": "GARCH(1,1) 下一期預測",
+    "difficulty": "進階",
+    "type": "計算",
+    "prompt": "GARCH(1,1) 的 ω=0.000002、α=0.08、β=0.90，本期變異數 0.0004、本期衝擊平方 0.0009。求下一期變異數與長期變異數。",
+    "given": [
+      "\\omega=0.000002,\\ \\alpha=0.08,\\ \\beta=0.90",
+      "\\sigma_t^2=0.0004,\\ \\epsilon_t^2=0.0009"
+    ],
+    "answer": "下一期變異數 0.000434；長期變異數 0.0001",
+    "answerTex": "\\sigma_{t+1}^2=0.000434,\\quad \\sigma^2=\\frac{0.000002}{1-0.98}=0.0001",
+    "steps": [
+      {
+        "title": "套用下一期 GARCH",
+        "body": "ω 加 α 乘本期衝擊平方，再加 β 乘本期變異數。",
+        "latex": "\\sigma_{t+1}^2=0.000002+0.08(0.0009)+0.90(0.0004)"
+      },
+      {
+        "title": "計算下一期變異數",
+        "body": "三項合計 0.000434。",
+        "latex": "\\sigma_{t+1}^2=0.000434"
+      },
+      {
+        "title": "計算長期變異數",
+        "body": "ω 除以 1−α−β。",
+        "latex": "\\sigma^2=\\frac{0.000002}{0.02}=0.0001"
+      }
+    ],
+    "commonMistakes": "忽略 ω，或忘記長期變異數需要 α+β<1；本題 α+β=0.98。",
+    "tags": [
+      "GARCH",
+      "波動度預測",
+      "長期變異數"
+    ]
+  },
+  {
+    "id": "stat-ex-ewma",
+    "formulaId": "stat-formula-ewma",
+    "conceptId": "stat-11-03",
+    "title": "EWMA 波動度",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "EWMA 的 λ=0.94，上一期變異數 0.0004，上一期報酬 −3%。求本期變異數與波動度。",
+    "given": [
+      "\\lambda=0.94",
+      "\\sigma_{t-1}^2=0.0004",
+      "r_{t-1}=-0.03"
+    ],
+    "answer": "變異數 0.00043；波動度 ≈ 2.07%",
+    "answerTex": "\\sigma_t^2=0.94(0.0004)+0.06(0.0009)=0.00043",
+    "steps": [
+      {
+        "title": "套用 EWMA",
+        "body": "上一期變異數乘 λ，加上報酬平方乘 1−λ。",
+        "latex": "\\sigma_t^2=\\lambda\\sigma_{t-1}^2+(1-\\lambda)r_{t-1}^2"
+      },
+      {
+        "title": "代入數值",
+        "body": "0.94×0.0004 加 0.06×0.0009。",
+        "latex": "\\sigma_t^2=0.000376+0.000054=0.00043"
+      },
+      {
+        "title": "開根號",
+        "body": "波動度約 2.07%。",
+        "latex": "\\sigma_t=\\sqrt{0.00043}\\approx0.0207"
+      }
+    ],
+    "commonMistakes": "把 λ 乘在報酬平方而不是前期變異數，或把 EWMA 當成有長期平均的 GARCH。",
+    "tags": [
+      "EWMA",
+      "波動度",
+      "風險管理"
+    ]
+  },
+  {
+    "id": "stat-ex-cointegration",
+    "formulaId": "stat-formula-cointegration",
+    "conceptId": "stat-11-01",
+    "title": "共整合向量",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "y 與 x 均為 I(1)，且 y_t−0.8x_t 為 I(0)。共整合向量為何？",
+    "given": [
+      "y_t,x_t\\sim I(1)",
+      "y_t-0.8x_t\\sim I(0)"
+    ],
+    "answer": "共整合向量 (1, −0.8)",
+    "answerTex": "(1,\\ -0.8)",
+    "steps": [
+      {
+        "title": "定義共整合",
+        "body": "兩個 I(1) 序列的線性組合若為 I(0)，即存在共整合。",
+        "latex": "y_t-\\beta x_t\\sim I(0)"
+      },
+      {
+        "title": "讀出係數",
+        "body": "題目已給 y_t−0.8x_t 平穩，因此 y 的係數為 1、x 的係數為 −0.8。",
+        "latex": "(1,\\ -0.8)"
+      }
+    ],
+    "commonMistakes": "把高度相關的趨勢序列直接當成共整合；共整合要求殘差平穩，不是只看相關高低。",
+    "tags": [
+      "共整合",
+      "I(1)",
+      "時間序列"
+    ]
+  },
+  {
+    "id": "stat-ex-adjusted-r-squared",
+    "formulaId": "stat-formula-adjusted-r-squared",
+    "conceptId": "stat-10-02",
+    "title": "調整後 R 平方",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "多元迴歸 R 平方 0.80，樣本數 50，自變數 5 個。調整後 R 平方為多少？",
+    "given": [
+      "R^2=0.80",
+      "n=50,\\ k=5"
+    ],
+    "answer": "調整後 R 平方 ≈ 0.777",
+    "answerTex": "\\bar R^2=1-(1-0.80)\\frac{49}{44}\\approx0.777",
+    "steps": [
+      {
+        "title": "套用調整公式",
+        "body": "以 n−1 與 n−k−1 調整。",
+        "latex": "\\bar R^2=1-(1-R^2)\\frac{n-1}{n-k-1}"
+      },
+      {
+        "title": "代入數值",
+        "body": "1−0.80=0.20，乘 49/44。",
+        "latex": "\\bar R^2=1-0.20\\times\\frac{49}{44}\\approx0.777"
+      }
+    ],
+    "commonMistakes": "分母用 n−k 而不是 n−k−1，或把調整後 R 平方當成樣本外預測力的保證。",
+    "tags": [
+      "調整後 R 平方",
+      "模型比較"
+    ]
+  },
+  {
+    "id": "stat-ex-overall-f",
+    "formulaId": "stat-formula-overall-f",
+    "conceptId": "stat-10-02",
+    "title": "整體 F 檢定",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "SST=1,000、SSE=200，樣本數 50，自變數 5 個。整體 F 統計量為多少？",
+    "given": [
+      "SST=1{,}000,\\ SSE=200",
+      "n=50,\\ k=5"
+    ],
+    "answer": "F = 35.2",
+    "answerTex": "F=\\frac{(1{,}000-200)/5}{200/(50-5-1)}=35.2",
+    "steps": [
+      {
+        "title": "計算分子",
+        "body": "被解釋平方和 800 除以 5。",
+        "latex": "\\frac{SST-SSE}{k}=\\frac{800}{5}=160"
+      },
+      {
+        "title": "計算分母",
+        "body": "SSE 除以 n−k−1=44。",
+        "latex": "\\frac{SSE}{n-k-1}=\\frac{200}{44}\\approx4.545"
+      },
+      {
+        "title": "相除",
+        "body": "160 除以 4.545。",
+        "latex": "F=\\frac{160}{4.545}\\approx35.2"
+      }
+    ],
+    "commonMistakes": "分母自由度用 n−k，或整體 F 顯著就宣稱每個係數都顯著。",
+    "tags": [
+      "整體 F",
+      "迴歸",
+      "模型檢定"
+    ]
+  },
+  {
+    "id": "stat-ex-nested-f",
+    "formulaId": "stat-formula-nested-f",
+    "conceptId": "stat-10-02",
+    "title": "巢狀模型 F 檢定",
+    "difficulty": "進階",
+    "type": "計算",
+    "prompt": "受限模型 SSE=300、不受限模型 SSE=200；不受限模型有 5 個自變數，新增 2 個，樣本數 50。巢狀 F 為多少？",
+    "given": [
+      "SSE_R=300,\\ SSE_U=200",
+      "k_U-k_R=2,\\ n=50,\\ k_U=5"
+    ],
+    "answer": "F = 11.0",
+    "answerTex": "F=\\frac{(300-200)/2}{200/(50-5-1)}=11.0",
+    "steps": [
+      {
+        "title": "計算分子",
+        "body": "SSE 減少的 100 除以新增變數 2 個。",
+        "latex": "\\frac{SSE_R-SSE_U}{k_U-k_R}=\\frac{100}{2}=50"
+      },
+      {
+        "title": "計算分母",
+        "body": "不受限模型 SSE 除以 n−kU−1=44。",
+        "latex": "\\frac{SSE_U}{n-k_U-1}=\\frac{200}{44}\\approx4.545"
+      },
+      {
+        "title": "相除",
+        "body": "50 除以 4.545。",
+        "latex": "F=\\frac{50}{4.545}\\approx11.0"
+      }
+    ],
+    "commonMistakes": "對非巢狀模型使用巢狀 F，或分母自由度用 n−kU 而非 n−kU−1。",
+    "tags": [
+      "巢狀 F",
+      "模型比較",
+      "迴歸"
+    ]
+  },
+  {
+    "id": "stat-ex-aic-bic",
+    "formulaId": "stat-formula-aic-bic",
+    "conceptId": "stat-10-02",
+    "title": "AIC 與 BIC",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "樣本數 100、SSE=200、參數個數 5。AIC 與 BIC 約為多少？",
+    "given": [
+      "n=100,\\ SSE=200,\\ k=5"
+    ],
+    "answer": "AIC ≈ 79.31；BIC ≈ 92.34",
+    "answerTex": "AIC=100\\ln2+10\\approx79.31,\\quad BIC=100\\ln2+5\\ln100\\approx92.34",
+    "steps": [
+      {
+        "title": "計算共同項",
+        "body": "SSE/n=2，ln 2 約 0.6931。",
+        "latex": "n\\ln(SSE/n)=100\\ln2\\approx69.31"
+      },
+      {
+        "title": "計算 AIC",
+        "body": "加 2k=10。",
+        "latex": "AIC=69.31+10=79.31"
+      },
+      {
+        "title": "計算 BIC",
+        "body": "加 k ln n=5×4.6052=23.03。",
+        "latex": "BIC=69.31+23.03=92.34"
+      }
+    ],
+    "commonMistakes": "用不同樣本估計的 AIC／BIC 互相比較；模型選擇指標必須在相同樣本下比較。",
+    "tags": [
+      "AIC",
+      "BIC",
+      "模型選擇"
+    ]
+  },
+  {
+    "id": "stat-ex-vif",
+    "formulaId": "stat-formula-vif",
+    "conceptId": "stat-10-03",
+    "title": "變異數膨脹因子",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "某自變數對其他自變數迴歸的 R 平方為 0.80。其 VIF 為多少？",
+    "given": [
+      "R_j^2=0.80"
+    ],
+    "answer": "VIF = 5.0",
+    "answerTex": "VIF_j=\\frac{1}{1-0.80}=5.0",
+    "steps": [
+      {
+        "title": "套用 VIF",
+        "body": "VIF 等於 1 除以 1 減輔助迴歸 R 平方。",
+        "latex": "VIF_j=\\frac{1}{1-R_j^2}"
+      },
+      {
+        "title": "代入數值",
+        "body": "1 除以 0.20。",
+        "latex": "VIF_j=\\frac{1}{0.20}=5.0"
+      }
+    ],
+    "commonMistakes": "只看 VIF 就刪除理論上重要的變數；共線性處理要看模型目的與係數解釋。",
+    "tags": [
+      "VIF",
+      "共線性",
+      "迴歸診斷"
+    ]
+  },
+  {
+    "id": "stat-ex-robust-se",
+    "formulaId": "stat-formula-robust-se",
+    "conceptId": "stat-10-03",
+    "title": "穩健標準誤與 t 值",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "某係數估計 0.5，傳統標準誤 0.10，White 穩健標準誤 0.15。求兩種 t 統計量。",
+    "given": [
+      "\\hat\\beta=0.5",
+      "SE_{\\text{OLS}}=0.10,\\ SE_{\\text{HC}}=0.15"
+    ],
+    "answer": "傳統 t=5.00；穩健 t=3.33",
+    "answerTex": "t_{\\text{OLS}}=5.00,\\quad t_{\\text{HC}}=3.33",
+    "steps": [
+      {
+        "title": "傳統 t",
+        "body": "0.5 除以 0.10。",
+        "latex": "t=\\frac{0.5}{0.10}=5.00"
+      },
+      {
+        "title": "穩健 t",
+        "body": "0.5 除以 0.15。",
+        "latex": "t=\\frac{0.5}{0.15}=3.33"
+      }
+    ],
+    "commonMistakes": "使用穩健標準誤後就忽略模型設定錯誤；穩健標準誤只修正推論，不會修正遺漏變數或函數形式。",
+    "tags": [
+      "穩健標準誤",
+      "White",
+      "HC"
+    ]
+  },
+  {
+    "id": "stat-ex-apt",
+    "formulaId": "stat-formula-apt",
+    "conceptId": "stat-10-03",
+    "title": "多因子 APT 期望報酬",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "無風險利率 2%，因子 1 風險溢酬 5%、Beta 1.2；因子 2 風險溢酬 3%、Beta 0.8。APT 期望報酬為多少？",
+    "given": [
+      "R_f=2\\%",
+      "\\lambda_1=5\\%,\\ \\beta_1=1.2",
+      "\\lambda_2=3\\%,\\ \\beta_2=0.8"
+    ],
+    "answer": "E(Ri) = 10.4%",
+    "answerTex": "E(R_i)=2\\%+1.2(5\\%)+0.8(3\\%)=10.4\\%",
+    "steps": [
+      {
+        "title": "計算因子貢獻",
+        "body": "因子 1 貢獻 6%，因子 2 貢獻 2.4%。",
+        "latex": "1.2\\times5\\%=6\\%,\\quad 0.8\\times3\\%=2.4\\%"
+      },
+      {
+        "title": "加上無風險利率",
+        "body": "2% 加 6% 加 2.4%。",
+        "latex": "E(R_i)=2\\%+6\\%+2.4\\%=10.4\\%"
+      }
+    ],
+    "commonMistakes": "把因子報酬而不是風險溢酬代入，或重複加無風險利率。",
+    "tags": [
+      "APT",
+      "多因子",
+      "期望報酬"
+    ]
+  },
+  {
+    "id": "stat-ex-overall-f-r2",
+    "formulaId": "stat-formula-overall-f-r2",
+    "conceptId": "stat-10-02",
+    "title": "整體 F 的 R 平方形式",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "R 平方 0.60，樣本數 50，自變數 5 個。以 R 平方形式計算整體 F。",
+    "given": [
+      "R^2=0.60",
+      "n=50,\\ k=5"
+    ],
+    "answer": "F = 13.2",
+    "answerTex": "F=\\frac{0.60/5}{(1-0.60)/(50-5-1)}=13.2",
+    "steps": [
+      {
+        "title": "計算分子",
+        "body": "0.60 除以 5。",
+        "latex": "\\frac{0.60}{5}=0.12"
+      },
+      {
+        "title": "計算分母",
+        "body": "0.40 除以 44。",
+        "latex": "\\frac{0.40}{44}\\approx0.00909"
+      },
+      {
+        "title": "相除",
+        "body": "0.12 除以 0.00909。",
+        "latex": "F=\\frac{0.12}{0.00909}\\approx13.2"
+      }
+    ],
+    "commonMistakes": "分母自由度用 n−k，或把整體 F 顯著解讀為每個係數都顯著。",
+    "tags": [
+      "整體 F",
+      "R 平方",
+      "迴歸"
+    ]
+  },
+  {
+    "id": "stat-ex-breusch-pagan",
+    "formulaId": "stat-formula-breusch-pagan",
+    "conceptId": "stat-10-03",
+    "title": "Breusch-Pagan 異質變異檢定",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "樣本數 100，輔助迴歸 R 平方 0.08，自變數 5 個。Breusch-Pagan LM 統計量與自由度為多少？",
+    "given": [
+      "n=100,\\ R^2=0.08",
+      "k=5"
+    ],
+    "answer": "LM = 8.0，df = 5",
+    "answerTex": "LM=100\\times0.08=8.0,\\quad df=5",
+    "steps": [
+      {
+        "title": "套用 LM",
+        "body": "樣本數乘輔助迴歸 R 平方。",
+        "latex": "LM=nR^2"
+      },
+      {
+        "title": "代入數值",
+        "body": "100 乘 0.08。",
+        "latex": "LM=100\\times0.08=8.0"
+      },
+      {
+        "title": "自由度",
+        "body": "自由度等於自變數個數 5。",
+        "latex": "df=k=5"
+      }
+    ],
+    "commonMistakes": "把 LM 當成係數顯著性檢定，或自由度用 k−1。",
+    "tags": [
+      "Breusch-Pagan",
+      "異質變異",
+      "LM 檢定"
+    ]
+  },
+  {
+    "id": "stat-ex-white",
+    "formulaId": "stat-formula-white",
+    "conceptId": "stat-10-03",
+    "title": "White 異質變異檢定",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "樣本數 100，輔助迴歸 R 平方 0.12，自變數 3 個。White LM 統計量與自由度為多少？",
+    "given": [
+      "n=100,\\ R^2=0.12",
+      "k=3"
+    ],
+    "answer": "LM = 12.0，df = 9",
+    "answerTex": "LM=100\\times0.12=12.0,\\quad df=\\frac{3(3+3)}{2}=9",
+    "steps": [
+      {
+        "title": "計算 LM",
+        "body": "100 乘 0.12。",
+        "latex": "LM=nR^2=12.0"
+      },
+      {
+        "title": "計算自由度",
+        "body": "White 檢定自由度為 k(k+3)/2。",
+        "latex": "df=\\frac{3(3+3)}{2}=9"
+      }
+    ],
+    "commonMistakes": "自由度算成 k=3 或 k(k+1)/2=6；White 檢定的自由度是 k(k+3)/2。",
+    "tags": [
+      "White",
+      "異質變異",
+      "LM 檢定"
+    ]
+  },
+  {
+    "id": "stat-ex-durbin-watson",
+    "formulaId": "stat-formula-durbin-watson",
+    "conceptId": "stat-10-03",
+    "title": "Durbin-Watson 統計量",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "殘差序列為 1、−1、2、0。Durbin-Watson 統計量為多少？",
+    "given": [
+      "e=(1,-1,2,0)"
+    ],
+    "answer": "DW ≈ 2.83",
+    "answerTex": "DW=\\frac{17}{6}\\approx2.83",
+    "steps": [
+      {
+        "title": "計算相鄰殘差差平方和",
+        "body": "差值為 −2、3、−2，平方和 17。",
+        "latex": "\\sum(e_t-e_{t-1})^2=4+9+4=17"
+      },
+      {
+        "title": "計算殘差平方和",
+        "body": "1+1+4+0=6。",
+        "latex": "\\sum e_t^2=6"
+      },
+      {
+        "title": "相除",
+        "body": "17 除以 6 約 2.83。",
+        "latex": "DW=\\frac{17}{6}\\approx2.83"
+      }
+    ],
+    "commonMistakes": "把 DW 接近 0 當成無自我相關；DW 接近 2 才表示無一階自我相關，接近 0 是正相關、接近 4 是負相關。",
+    "tags": [
+      "Durbin-Watson",
+      "自我相關",
+      "迴歸診斷"
+    ]
+  },
+  {
+    "id": "stat-ex-cooks-distance",
+    "formulaId": "stat-formula-cooks-distance",
+    "conceptId": "stat-10-03",
+    "title": "Cook's distance 影響點",
+    "difficulty": "進階",
+    "type": "計算",
+    "prompt": "某觀察點的殘差 2、參數個數 3、殘差變異數 4、槓桿值 0.5。Cook's distance 為多少？",
+    "given": [
+      "e_i=2,\\ p=3,\\ s^2=4",
+      "h_i=0.5"
+    ],
+    "answer": "D_i ≈ 0.667",
+    "answerTex": "D_i=\\frac{2^2}{3\\times4}\\times\\frac{0.5}{(1-0.5)^2}\\approx0.667",
+    "steps": [
+      {
+        "title": "套用公式",
+        "body": "殘差平方除以 p 乘 s 平方，再乘槓桿調整項。",
+        "latex": "D_i=\\frac{e_i^2}{p s^2}\\frac{h_i}{(1-h_i)^2}"
+      },
+      {
+        "title": "代入數值",
+        "body": "第一項為 4/12，第二項為 0.5/0.25。",
+        "latex": "D_i=\\frac{4}{12}\\times\\frac{0.5}{0.25}"
+      },
+      {
+        "title": "計算結果",
+        "body": "0.3333 乘 2 約 0.667。",
+        "latex": "D_i\\approx0.667"
+      }
+    ],
+    "commonMistakes": "只看殘差大小，忽略高槓桿點；Cook's distance 同時考慮殘差與槓桿。",
+    "tags": [
+      "Cook's distance",
+      "影響點",
+      "槓桿值"
+    ]
+  },
+  {
+    "id": "stat-ex-reset",
+    "formulaId": "stat-formula-reset",
+    "conceptId": "stat-10-03",
+    "title": "RESET 設定錯誤檢定",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "RESET 檢定的 F=5.2，分子自由度 2、分母自由度 44，5% 臨界值 3.23。應如何解讀？",
+    "given": [
+      "F=5.2",
+      "df=(2,44)",
+      "F_{0.05}=3.23"
+    ],
+    "answer": "拒絕線性設定；考慮非線性項",
+    "answerTex": "F=5.2>3.23\\quad\\Rightarrow\\quad\\text{reject linear specification}",
+    "steps": [
+      {
+        "title": "比較臨界值",
+        "body": "5.2 大於 3.23，拒絕虛無假設。",
+        "latex": "5.2>3.23"
+      },
+      {
+        "title": "解讀",
+        "body": "線性函數形式可能設定錯誤，可加入平方項、交互作用或非線性模型。",
+        "latex": "\\text{reject }H_0:\\text{ linear specification}"
+      }
+    ],
+    "commonMistakes": "把 RESET 顯著直接解讀成某個特定非線性形式；它只表示線性設定不足。",
+    "tags": [
+      "RESET",
+      "設定錯誤",
+      "迴歸診斷"
+    ]
+  },
+  {
+    "id": "stat-ex-chow",
+    "formulaId": "stat-formula-chow",
+    "conceptId": "stat-10-03",
+    "title": "Chow 結構轉變檢定",
+    "difficulty": "進階",
+    "type": "計算",
+    "prompt": "合併模型 SSE=500，分期模型 SSE=300；自變數 2 個，總樣本 60。Chow F 統計量為多少？",
+    "given": [
+      "SSE_R=500,\\ SSE_U=300",
+      "k=2,\\ n=60"
+    ],
+    "answer": "F = 12.0，df=(3,54)",
+    "answerTex": "F=\\frac{(500-300)/(2+1)}{300/(60-2\\times2-2)}=12.0",
+    "steps": [
+      {
+        "title": "計算分子",
+        "body": "SSE 減少 200，除以 k+1=3 個限制。",
+        "latex": "\\frac{200}{3}\\approx66.67"
+      },
+      {
+        "title": "計算分母",
+        "body": "分母自由度為 n−2k−2=60−4−2=54。",
+        "latex": "\\frac{300}{54}\\approx5.556"
+      },
+      {
+        "title": "相除",
+        "body": "66.67 除以 5.556。",
+        "latex": "F=\\frac{66.67}{5.556}\\approx12.0"
+      }
+    ],
+    "commonMistakes": "分母自由度用 n−k−1，或在變異數不同、樣本重疊時直接使用 Chow 檢定。",
+    "tags": [
+      "Chow",
+      "結構轉變",
+      "迴歸"
+    ]
+  },
+  {
+    "id": "stat-ex-newey-west",
+    "formulaId": "stat-formula-newey-west",
+    "conceptId": "stat-10-03",
+    "title": "Newey-West HAC 標準誤",
+    "difficulty": "基礎",
+    "type": "計算",
+    "prompt": "某係數估計 0.6，傳統標準誤 0.08，Newey-West HAC 標準誤 0.12。求兩種 t 統計量。",
+    "given": [
+      "\\hat\\beta=0.6",
+      "SE_{\\text{OLS}}=0.08,\\ SE_{\\text{HAC}}=0.12"
+    ],
+    "answer": "傳統 t=7.5；HAC t=5.0",
+    "answerTex": "t_{\\text{OLS}}=7.5,\\quad t_{\\text{HAC}}=5.0",
+    "steps": [
+      {
+        "title": "傳統 t",
+        "body": "0.6 除以 0.08。",
+        "latex": "t=\\frac{0.6}{0.08}=7.5"
+      },
+      {
+        "title": "HAC t",
+        "body": "0.6 除以 0.12。",
+        "latex": "t=\\frac{0.6}{0.12}=5.0"
+      }
+    ],
+    "commonMistakes": "以為 HAC 會改變係數估計；HAC 只修正標準誤，係數本身不變。",
+    "tags": [
+      "Newey-West",
+      "HAC",
+      "穩健標準誤"
+    ]
+  },
+  {
+    "id": "stat-ex-fama-french",
+    "formulaId": "stat-formula-fama-french",
+    "conceptId": "stat-10-03",
+    "title": "Fama-French 三因子預測",
+    "difficulty": "進階",
+    "type": "計算",
+    "prompt": "Rf=2%，市場超額報酬 8%、SMB=3%、HML=4%；Beta=1.1、s=0.5、h=−0.2、Alpha=0.5%。求資產期望報酬。",
+    "given": [
+      "R_f=2\\%,\\ R_M-R_f=8\\%",
+      "SMB=3\\%,\\ HML=4\\%",
+      "\\beta=1.1,\\ s=0.5,\\ h=-0.2,\\ \\alpha=0.5\\%"
+    ],
+    "answer": "E(Ri) = 12.0%",
+    "answerTex": "E(R_i)-R_f=0.5\\%+1.1(8\\%)+0.5(3\\%)-0.2(4\\%)=10.0\\%",
+    "steps": [
+      {
+        "title": "計算因子貢獻",
+        "body": "市場 8.8%、規模 1.5%、價值 −0.8%。",
+        "latex": "1.1(8\\%)+0.5(3\\%)-0.2(4\\%)=8.8\\%+1.5\\%-0.8\\%=9.5\\%"
+      },
+      {
+        "title": "加上 Alpha 與無風險利率",
+        "body": "超額報酬 10.0%，再加 2%。",
+        "latex": "E(R_i)=2\\%+0.5\\%+9.5\\%=12.0\\%"
+      }
+    ],
+    "commonMistakes": "把因子係數解讀成單一因果效果，或忘記 Alpha 與無風險利率。",
+    "tags": [
+      "Fama-French",
+      "三因子",
+      "迴歸"
+    ]
   }
 ];
