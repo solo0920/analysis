@@ -586,9 +586,10 @@
     }).filter(Boolean);
   }
 
-  function boxedFormulaParts(parts) {
+  function boxedFormulaParts(parts, displayFractions) {
     const cleaned = parts.map(function (part) {
-      return part.replace(/[,\s]+$/, "").trim();
+      const value = part.replace(/[,\s]+$/, "").trim();
+      return displayFractions ? formulaTableTex(value) : value;
     }).filter(Boolean);
     if (!cleaned.length) {
       return "";
@@ -601,14 +602,14 @@
     }).join("\\\\[8pt]") + "\\end{gathered}";
   }
 
-  function boxedFormulaTex(tex) {
+  function boxedFormulaTex(tex, displayFractions) {
     const source = String(tex == null ? "" : tex).trim();
     if (!source || source.indexOf("\\boxed") !== -1) {
       return source;
     }
     const gathered = source.match(/^\\begin\{gathered\}([\s\S]*)\\end\{gathered\}$/);
     if (gathered) {
-      return boxedFormulaParts(splitTopLevelTex(gathered[1]));
+      return boxedFormulaParts(splitTopLevelTex(gathered[1]), displayFractions);
     }
     const aligned = source.match(/^\\begin\{aligned\}([\s\S]*)\\end\{aligned\}$/);
     if (aligned) {
@@ -621,9 +622,9 @@
           merged.push(line.replace(/&/g, " ").trim());
         }
       });
-      return boxedFormulaParts(merged);
+      return boxedFormulaParts(merged, displayFractions);
     }
-    return boxedFormulaParts(splitTopLevelTex(source));
+    return boxedFormulaParts(splitTopLevelTex(source), displayFractions);
   }
 
   function padNumber(value) {
@@ -3737,6 +3738,27 @@
     return new RegExp("(?<![A-Za-z])" + escaped + "(?![A-Za-z])").test(tex);
   }
 
+  function upgradeStatisticsInlineFractions(root) {
+    root.querySelectorAll(".chapter-content .katex").forEach(function (katex) {
+      if (katex.closest(".formula")) return;
+      if (!katex.querySelector(".mfrac")) return;
+      const annotation = katex.querySelector("annotation");
+      const tex = annotation ? annotation.textContent || "" : "";
+      if (!tex || !/\\frac|\\tfrac/.test(tex)) return;
+      const holder = katex.closest(".inline-math, .written-answer-math");
+      const html = renderKatex(formulaTableTex(tex), false);
+      if (holder) {
+        holder.innerHTML = html;
+        holder.classList.add("is-display-fraction");
+      } else {
+        const wrapper = document.createElement("span");
+        wrapper.className = "inline-math is-display-fraction";
+        wrapper.innerHTML = html;
+        katex.replaceWith(wrapper);
+      }
+    });
+  }
+
   function decorateStatisticsFormulaVariables(root, chapter) {
     const glossary = { byKey: new Map() };
     const groupGlossary = { byKey: new Map() };
@@ -3870,14 +3892,14 @@
         entry.context ? '<div class="term-tooltip-zh">' + escapeHtml(entry.context) + "</div>" : "",
         '<dl class="term-tooltip-vars">' + entry.parameters.map(function (parameter) {
           const parameterText = normalizeStatisticsFormulaSymbol(statisticsFormulaSymbolText(parameter.symbol)) || parameter.symbol;
-          return '<div data-formula-parameter="' + escapeHtml(parameterText) + '" data-formula-parameter-key="' + escapeHtml(parameter.key || "") + '"><dt>' + renderKatex(parameter.symbol, false) + (parameter.english ? ' <span class="term-tooltip-english">' + escapeHtml(parameter.english) + "</span>" : "") + "</dt><dd>" + renderInlineMath(parameter.meaning) + "</dd></div>";
+          return '<div data-formula-parameter="' + escapeHtml(parameterText) + '" data-formula-parameter-key="' + escapeHtml(parameter.key || "") + '"><dt>' + renderKatex(formulaTableTex(parameter.symbol), false) + (parameter.english ? ' <span class="term-tooltip-english">' + escapeHtml(parameter.english) + "</span>" : "") + "</dt><dd>" + renderInlineMath(parameter.meaning) + "</dd></div>";
         }).join("") + "</dl>"
       ].join("");
     }
     if (entry.isFormula) {
       return [
         '<div class="term-tooltip-kicker">公式符號</div>',
-        '<div class="term-tooltip-title formula-tooltip-symbol">' + renderKatex(entry.symbol, false) + (entry.english ? ' <span class="term-tooltip-english">' + escapeHtml(entry.english) + "</span>" : "") + "</div>",
+        '<div class="term-tooltip-title formula-tooltip-symbol">' + renderKatex(formulaTableTex(entry.symbol), false) + (entry.english ? ' <span class="term-tooltip-english">' + escapeHtml(entry.english) + "</span>" : "") + "</div>",
         entry.context ? '<div class="term-tooltip-zh">用於：' + escapeHtml(entry.context) + "</div>" : "",
         entry.meaning ? '<p class="term-tooltip-definition">' + renderInlineMath(entry.meaning) + "</p>" : ""
       ].join("");
@@ -4792,7 +4814,7 @@
           return "<p>" + renderHighlightedInlineMath(text, highlights) + "</p>";
         }).join("") + "</div>" : "",
         sub.table ? renderSectionTable(sub.table) : "",
-        sub.formula ? '  <div class="' + formulaClass + '" role="note" data-formula-section="' + sectionIndex + '">' + formulaBlockMarkup(renderKatex(stackFormulas ? boxedFormulaTex(sub.formula) : sub.formula, true), sub.formula, { sectionKey: formulaChipSectionKey(chapter, section) }) + "</div>" : "",
+        sub.formula ? '  <div class="' + formulaClass + '" role="note" data-formula-section="' + sectionIndex + '">' + formulaBlockMarkup(renderKatex(stackFormulas ? boxedFormulaTex(sub.formula, chapter && chapter.subjectId === "statistics") : sub.formula, true), sub.formula, { sectionKey: formulaChipSectionKey(chapter, section) }) + "</div>" : "",
         diagram ? renderDiagram(diagram) : "",
         "</section>"
       ].join("");
@@ -4850,7 +4872,7 @@
       const stackTex = formulaSource || (linkedRatio && linkedRatio.latex) || "";
       if (stackTex) {
         const stackNote = (formulaEntry && formulaEntry.note) || (linkedRatio && linkedRatio.note) || "";
-        formulaMarkup = '  <div class="' + formulaClass + '" role="note" data-formula-section="' + (index + 1) + '">' + formulaBlockMarkup(renderKatex(boxedFormulaTex(stackTex), true), stackTex, { chapter: chapter, section: section }) + (stackNote ? '<p class="formula-note">' + renderInlineMath(stackNote) + "</p>" : "") + "</div>";
+        formulaMarkup = '  <div class="' + formulaClass + '" role="note" data-formula-section="' + (index + 1) + '">' + formulaBlockMarkup(renderKatex(boxedFormulaTex(stackTex, subject.id === "statistics"), true), stackTex, { chapter: chapter, section: section }) + (stackNote ? '<p class="formula-note">' + renderInlineMath(stackNote) + "</p>" : "") + "</div>";
       }
     } else if (formulaTex) {
       formulaMarkup = '  <div class="formula formula-katex" role="note" data-formula-section="' + (index + 1) + '">' + formulaBlockMarkup(renderKatex(formulaTex, true), formulaTex, { chapter: chapter, section: section }) + (formulaEntry && formulaEntry.note ? '<p class="formula-note">' + renderInlineMath(formulaEntry.note) + "</p>" : "") + "</div>";
@@ -16065,6 +16087,7 @@
       if (termChapter && termChapter.subjectId === "statistics") {
         decorateStatisticsTerms(main, termChapter);
         decorateStatisticsFormulaVariables(main, termChapter);
+        upgradeStatisticsInlineFractions(main);
       }
     }
     if (suppressNextPageAnimation) {

@@ -148,7 +148,7 @@ const CONTENT_CHECKS = [
   { name: "statistics-formulas-quick-nav", path: "/#/statistics/formulas", selector: ".subject-quick-nav", contains: "統計學首頁", quickNums: 12, quickHomeActive: false, quickFormula: true, quickFormulaActive: true },
   { name: "subject-quick-nav-statistics", path: "/#/subject/statistics", selector: ".subject-quick-nav", contains: "統計學首頁", quickNums: 12, quickHomeActive: true, quickFormula: true, quickFormulaActive: false },
   { name: "statistics-empty-concept", path: "/#/chapter/statistics-08", selector: "#stat-chapter-links .stat-concept-question-count.is-empty", contains: "暫無直接考古題" },
-  { name: "statistics-07-bootstrap", path: "/#/chapter/statistics-07?section=3", selector: "#section-3", contains: "拔靴法" },
+  { name: "investment-07-bootstrap", path: "/#/chapter/investment-07?section=4", selector: "#section-4", contains: "拔靴法" },
   { name: "statistics-07-katex-spacing", path: "/#/chapter/statistics-07", selector: ".chapter-content", contains: "統計" },
   { name: "statistics-08-katex-spacing", path: "/#/chapter/statistics-08", selector: ".chapter-content", contains: "統計" },
   { name: "statistics-09-katex-spacing", path: "/#/chapter/statistics-09", selector: ".chapter-content", contains: "統計" },
@@ -2535,11 +2535,13 @@ async function checkStatisticsTerms(send, events, args) {
         right: rect ? rect.right : -1,
         top: rect ? rect.top : -1,
         bottom: rect ? rect.bottom : -1,
+        symbolFont: tip && tip.querySelector(".term-tooltip-vars dt .katex") ? parseFloat(getComputedStyle(tip.querySelector(".term-tooltip-vars dt .katex")).fontSize) : 0,
         overflow: document.documentElement.scrollWidth - window.innerWidth,
         katexErrors: document.querySelectorAll(".katex-error").length
       };
     })()`);
     if (!formulaTipReady) problems.push("formula Z tooltip did not open");
+    if (formulaTipState.symbolFont < 15) problems.push("formula tooltip symbol font " + formulaTipState.symbolFont);
     if (formulaTipState.text.indexOf("本公式使用的參數") === -1 || formulaTipState.text.indexOf("Z statistic") === -1 || formulaTipState.text.indexOf("標準化檢定統計量") === -1 || formulaTipState.text.indexOf("樣本平均數") === -1) problems.push("formula group tooltip text: " + formulaTipState.text);
     if (formulaTipState.left < -1 || formulaTipState.right > viewport.width + 1 || formulaTipState.top < -1 || formulaTipState.bottom > viewport.height + 1) problems.push("formula Z tooltip offscreen");
     if (formulaTipState.overflow > 1) problems.push("formula Z tooltip overflow " + formulaTipState.overflow);
@@ -2647,6 +2649,28 @@ async function checkStatisticsTerms(send, events, args) {
         })()`);
         const missing = coverage.expected.filter((symbol) => parameters.indexOf(symbol) === -1);
         if (!tipReady || missing.length) problems.push("formula coverage " + coverage.label + " missing " + missing.join(",") + " rows " + parameters.join(","));
+      }
+
+      for (let chapterNumber = 1; chapterNumber <= 12; chapterNumber += 1) {
+        events.length = 0;
+        const chapterId = "statistics-" + String(chapterNumber).padStart(2, "0");
+        await send("Page.navigate", { url: urlFor(args.base, "/#/chapter/" + chapterId) });
+        const ready = await waitFor(send, `Boolean(document.querySelector(".chapter-content"))`, 4000);
+        await sleep(150);
+        const fractionState = await evaluate(send, `(() => {
+          const values = [];
+          document.querySelectorAll(".chapter-content .katex").forEach((katex) => {
+            if (!katex.querySelector(".mfrac")) return;
+            const base = parseFloat(getComputedStyle(katex).fontSize) || 1;
+            const numerators = Array.from(katex.querySelectorAll(".mfrac .mord")).filter((node) => !node.closest(".msupsub") && !/mtight/.test(node.className));
+            if (!numerators.length) return;
+            values.push(Math.min.apply(null, numerators.map((node) => (parseFloat(getComputedStyle(node).fontSize) || 0) / base)));
+          });
+          return { min: values.length ? Math.min.apply(null, values) : 1, count: values.length, overflow: document.documentElement.scrollWidth - window.innerWidth, katexErrors: document.querySelectorAll(".katex-error").length };
+        })()`);
+        if (!ready || fractionState.min < 0.9 || fractionState.overflow > 1 || fractionState.katexErrors) {
+          problems.push("fraction sizes " + chapterId + " min " + fractionState.min + " overflow " + fractionState.overflow + " katex " + fractionState.katexErrors);
+        }
       }
     }
 

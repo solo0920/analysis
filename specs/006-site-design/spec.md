@@ -119,6 +119,7 @@
 - **FR-027**：統計學章節的「名詞速查」MUST 預設收合；名詞在該節內容第一次出現時 MUST 使用與名詞卡 `dt` 相同的強調色。滑入、聚焦或點擊名詞 MUST 顯示 tooltip，內容包含縮寫、英文全名、中文名與定義；行動裝置可點擊開啟，Escape 或點擊外部關閉。tooltip MUST 在 390px／1280px 不造成水平溢出。搜尋深連結到名詞時 MUST 自動展開名詞速查並捲到該名詞卡。
 - **FR-028**：統計學章節的公式區塊 MUST 在滑入、聚焦或點擊時，以單一 tooltip 列出該公式實際使用到的所有參數；每一列 MUST 顯示符號、英文全名（若有）與中文意義／定義。不得要求使用者精準命中微小的單一符號。變數定義 MUST 優先採用該節公式庫的 `variables`；常見符號僅在沒有更特定定義時作為 fallback，不得以通用定義覆蓋公式專屬定義。同一 KEY FORMULA 含多個公式時，MUST 取所有公式參數的聯集並依符號去重，每個參數只出現一次。公式工具列 MUST 能從整個公式區塊接收滑鼠命中；裝飾性的 fbox／stretchy 線條不得攔截 pointer events。
 - **FR-029**：名詞與公式符號 tooltip MUST 共用同一個 tooltip 元件與約 100ms hover 延遲，不得新增第三方 tooltip library；公式符號標記 MUST 只加在 KaTeX 的 `.katex-html` 顯示層，不得修改 MathML 或公式 TeX。其他科目在完成檢視前 MUST 維持原本展開式名詞速查，且不套用公式符號 tooltip。
+- **FR-030**：統計學所有顯示分數的公式（章節公式、行內公式與 tooltip 參數符號）MUST 使用 display style 或 `\dfrac` 呈現，分子與分母的 computed font-size MUST ≥ 同一公式主字級的 `0.9` 倍；上標與下標 MAY 依 KaTeX 正常比例縮小。行內分數 MUST 以 inline-block 撐高行距，不得與上下行文字重疊或造成頁面水平溢出。
 
 ## Verification
 
@@ -136,6 +137,7 @@
 - **SC-012**：空白學習重點與空白章節 MUST 顯示暫無直接考古題提示，不得留下空白區塊。
 - **SC-013**：`check-ui.js` MUST 驗證統計學名詞速查預設收合、名詞顏色與名詞卡一致、MSB／MSW tooltip 含英文全名與中文定義、390px 不溢出，以及名詞深連結會自動展開名詞速查。
 - **SC-014**：`check-ui.js` MUST 驗證統計學公式區塊的單一 tooltip 含 `Z statistic`、「標準化檢定統計量」、`p 值`、`機率` 與多個參數列，且在 390px／1280px 不造成水平溢出或 `.katex-error`。
+- **SC-015**：`check-ui.js` MUST 逐一檢查統計學 12 章所有含 `.mfrac` 的章節公式與行內公式，排除上標／下標後，分子分母 computed font-size MUST ≥ 主公式的 `0.9` 倍；tooltip 參數主符號字級 MUST ≥ 15px，且 390px／1280px 無水平溢出或 `.katex-error`。
 
 ## Out of Scope
 

@@ -266,6 +266,13 @@ window.INVESTMENT_CHAPTER_FORMULA_LIBRARY = {
           sectionTitle: "學習重點 4：利率期限結構"
         },
         {
+          id: "investment-07.bootstrap",
+          name: "拔靴法：即期利率折現",
+          latex: String.raw`P=\sum_{t=1}^{n}\frac{CF_t}{(1+s_t)^t}`,
+          note: "P 為債券市價、CF_t 為第 t 期現金流、s_t 為第 t 年期即期利率、n 為到期年限；由短期零息債券開始逐期反推即期利率。",
+          sectionTitle: "學習重點 4：利率期限結構"
+        },
+        {
           id: "investment-07::學習重點 5：利率水準的決定",
           name: "費雪方程式",
           latex: String.raw`i\approx r+\pi^e`,

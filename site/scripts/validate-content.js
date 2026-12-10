@@ -921,7 +921,7 @@ investmentFormulaChapters.forEach(function (group, groupIndex) {
     }
   });
 });
-check(investmentFormulaEntryCount === 91, "投資學公式專區應有 91 條公式（目前 " + investmentFormulaEntryCount + " 條）");
+check(investmentFormulaEntryCount === 92, "投資學公式專區應有 92 條公式（目前 " + investmentFormulaEntryCount + " 條）");
 check(investmentFormulaChapters.length === investment.chapters.length, "投資學公式專區應涵蓋全部章節");
 check(!katex || investmentFormulaCompiled === investmentFormulaEntryCount, "投資學公式應全部可編譯（目前 " + investmentFormulaCompiled + "/" + investmentFormulaEntryCount + "）");
 

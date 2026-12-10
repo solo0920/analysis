@@ -3479,6 +3479,14 @@ a.landing-item:hover {
   outline-offset: 2px;
 }
 
+.inline-math.is-display-fraction,
+.written-answer-math.is-display-fraction {
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1.5;
+  padding: 3px 0;
+}
+
 .term-tooltip {
   position: fixed;
   z-index: 360;
@@ -3544,28 +3552,31 @@ a.landing-item:hover {
 
 .term-tooltip-vars {
   display: grid;
-  gap: 7px;
-  margin: 8px 0 0;
+  gap: 11px;
+  margin: 10px 0 0;
 }
 
 .term-tooltip-vars > div {
   display: grid;
   grid-template-columns: minmax(48px, auto) minmax(0, 1fr);
-  gap: 8px;
-  align-items: baseline;
+  gap: 10px;
+  align-items: start;
 }
 
 .term-tooltip-vars dt {
   color: var(--accent);
+  font-size: 1rem;
   font-weight: 800;
+  line-height: 1.7;
   white-space: nowrap;
 }
 
 .term-tooltip-vars dd {
   margin: 0;
+  padding-top: 2px;
   color: var(--muted);
-  font-size: 0.78rem;
-  line-height: 1.55;
+  font-size: 0.82rem;
+  line-height: 1.7;
 }
 
 .exam-box {
