@@ -3718,7 +3718,15 @@
       });
     }
     Object.keys(STAT_FORMULA_COMMON_VARIABLES).forEach(function (symbol) {
-      add(symbol, STAT_FORMULA_COMMON_VARIABLES[symbol]);
+      const text = statisticsFormulaSymbolText(symbol);
+      if (!text || entries.has(text)) return;
+      let covered = false;
+      entries.forEach(function (entry, existingText) {
+        if (existingText.length > text.length && existingText.indexOf(text) !== -1) {
+          covered = true;
+        }
+      });
+      if (!covered) add(symbol, STAT_FORMULA_COMMON_VARIABLES[symbol]);
     });
     return entries;
   }
@@ -3816,9 +3824,18 @@
         seenSymbols.add(symbolText);
         parameters.push(entry);
       });
+      const filteredParameters = parameters.filter(function (parameter) {
+        const text = normalizeStatisticsFormulaSymbol(statisticsFormulaSymbolText(parameter.symbol)) || "";
+        if (text.length !== 1 || /^[A-Za-z]$/.test(text)) return true;
+        return !parameters.some(function (other) {
+          if (other === parameter) return false;
+          const otherText = normalizeStatisticsFormulaSymbol(statisticsFormulaSymbolText(other.symbol)) || "";
+          return otherText.length > 1 && otherText.indexOf(text) !== -1;
+        });
+      });
       groupGlossary.byKey.set(groupKey, {
         isFormulaGroup: true,
-        parameters: parameters,
+        parameters: filteredParameters,
         context: (chapter.sections[sectionIndex - 1] && sectionDisplayTitle(chapter.sections[sectionIndex - 1])) || ""
       });
       formulaElement.classList.add("formula-tooltip-target");
