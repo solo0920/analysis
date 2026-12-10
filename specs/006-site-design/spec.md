@@ -121,7 +121,7 @@
 - **FR-029**：名詞與公式符號 tooltip MUST 共用同一個 tooltip 元件與約 100ms hover 延遲，不得新增第三方 tooltip library；公式符號標記 MUST 只加在 KaTeX 的 `.katex-html` 顯示層，不得修改 MathML 或公式 TeX。其他科目在完成檢視前 MUST 維持原本展開式名詞速查，且不套用公式符號 tooltip。
 - **FR-030**：統計學所有顯示分數的公式（章節公式、行內公式與 tooltip 參數符號）MUST 使用 display style 或 `\dfrac` 呈現，分子與分母的 computed font-size MUST ≥ 同一公式主字級的 `0.9` 倍；上標與下標 MAY 依 KaTeX 正常比例縮小。行內分數 MUST 以 inline-block 撐高行距，不得與上下行文字重疊或造成頁面水平溢出。
 - **FR-031**：統計學 MUST 提供 `#/statistics/practice` 公式計算練習頁，練習資料存於 `window.STATISTICS_EXERCISES`，每題 MUST 有穩定的 `id`、`formulaId`、`conceptId`、已知條件、答案、至少兩個計算步驟與常見錯誤。練習 MUST 明確標示「本站自編、非官方考古題」，不得改寫或冒充 7,168 題選擇題與 645 題計算／申論題。練習預設只顯示題目與已知條件，答案與步驟 MUST 以 `<details>` 收合；頁面 MUST 在 390px／1280px、深淺主題下無水平溢出與 `.katex-error`。知識覆蓋率面板 MUST 顯示「公式有專屬計算練習」與「零官方題目公式已補練習」兩個指標，並可連到練習頁。
-- **FR-032**：統計學第 5 章 MUST 以 `section.crossLinks` 連到投資學第 5 章學習重點 5；連結 label、href 與 note MUST 完整，互動章節頁與靜態章節頁 MUST 同步渲染。投資學第 5 章學習重點 5 的推導 MUST 明列 \(\operatorname{Cov}(R_X,R_Y)=\beta_X\beta_Y\sigma_m^2+0+0+0\) 並說明三個 0 的來源；正式公式與公式庫 MUST 只保留 \(\operatorname{Cov}(R_i,R_j)=\beta_i\beta_j\sigma_M^2\)，不得把 \(+0+0+0\) 放進公式方塊或公式庫。
+- **FR-032**：統計學第 5 章 MUST 以 `section.crossLinks` 連到投資學第 5 章學習重點 5；連結 label、href 與 note MUST 完整，互動章節頁與靜態章節頁 MUST 同步渲染。投資學第 5 章學習重點 5 MUST 分成兩層：一般共同因子 \(F\) 的 \(\operatorname{Cov}(R_A,R_B)=\beta_A\beta_B\sigma_F^2\)，以及市場模型特例 \(F=R_m\) 的 \(\operatorname{Cov}(R_A,R_B)=\beta_A\beta_B\sigma_m^2\)。推導 MUST 明列 \(\beta_A\beta_B\sigma_F^2+0+0+0\) 並說明三個 0 的來源；正式公式方塊與公式庫 MUST 不得包含 \(+0+0+0\)。
 
 ## Verification
 
@@ -141,7 +141,7 @@
 - **SC-014**：`check-ui.js` MUST 驗證統計學公式區塊的單一 tooltip 含 `Z statistic`、「標準化檢定統計量」、`p 值`、`機率` 與多個參數列，且在 390px／1280px 不造成水平溢出或 `.katex-error`。
 - **SC-015**：`check-ui.js` MUST 逐一檢查統計學 12 章所有含 `.mfrac` 的章節公式與行內公式，排除上標／下標後，分子分母 computed font-size MUST ≥ 主公式的 `0.9` 倍；tooltip 參數主符號字級 MUST ≥ 15px，且 390px／1280px 無水平溢出或 `.katex-error`。
 - **SC-016**：`check-ui.js` MUST 驗證 `#/statistics/practice` 在 390px／1280px、深淺主題下可載入，頁面含「本站自編、非官方考古題」與第一題內容，152 題練習與答案 `<details>` 可展開，且無水平溢出或 `.katex-error`。
-- **SC-017**：`check-ui.js` MUST 驗證統計學第 5 章第 3 節含連到投資學第 5 章的 `.section-cross-links`，以及投資學第 5 章第 5 節第 8 小節的推導文字含 `0+0+0`，但正式公式方塊不含 `0+0+0`。
+- **SC-017**：`check-ui.js` MUST 驗證統計學第 5 章第 3 節含連到投資學第 5 章的 `.section-cross-links`，以及投資學第 5 章第 5 節第 8 小節的推導文字含 `0+0+0` 與「市場模型的特例」，但正式公式方塊不含 `0+0+0`。
 
 ## Out of Scope
 

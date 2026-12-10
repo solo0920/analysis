@@ -1112,7 +1112,7 @@ window.INVESTMENT_SUBJECT = {
             "核心觀念是：股票報酬率的波動，來自市場因素與個股本身因素兩個部分。將報酬率方程式兩邊同時減去期望值，可得 \\(R_i-E(R_i)=\\beta_i[R_M-E(R_M)]+\\epsilon_i\\)，也就是「個股報酬偏差＝β × 市場報酬偏差＋殘差」。",
             "對兩邊取變異數，總風險 \\(\\sigma_i^2\\) 可拆成市場風險、殘差風險與共變異數項；在單因子模型假設 \\(\\operatorname{Cov}(R_M,\\epsilon_i)=0\\) 下，共變異數項為 0，得到 \\(\\sigma_i^2=\\beta_i^2\\sigma_M^2+\\sigma_{\\epsilon i}^2\\)。",
             "把同樣的分解套用到投資組合，可進一步看出非系統風險如何隨證券數增加而被分散；以下推導組合殘差 \\(\\epsilon_p\\) 的變異數。",
-            "更進一步，兩資產報酬的共變異數也只來自共同因子；以下推導 \\(\\operatorname{Cov}(R_A,R_B)\\)，並說明 F 為市場報酬時的共變異數。"
+            "更進一步，兩資產報酬的共變異數也只來自共同因子；以下先以一般共同因子 F 推導，再說明 F=R_m 的市場模型特例。"
           ],
           subsections: [
             {
@@ -1211,10 +1211,11 @@ window.INVESTMENT_SUBJECT = {
                 "假設資產 A、B 的報酬由同一個共同因子 F 驅動：\\(R_A=\\alpha_A+\\beta_AF+\\epsilon_A\\)、\\(R_B=\\alpha_B+\\beta_BF+\\epsilon_B\\)。",
                 "基本假設：\\(E(\\epsilon_A)=E(\\epsilon_B)=0\\)、\\(\\operatorname{Cov}(F,\\epsilon_A)=\\operatorname{Cov}(F,\\epsilon_B)=0\\)、\\(\\operatorname{Cov}(\\epsilon_A,\\epsilon_B)=0\\)；\\(\\alpha_A,\\alpha_B,\\beta_A,\\beta_B\\) 為常數。",
                 "由共變異數定義，常數項不影響共變異數，故 \\(\\operatorname{Cov}(R_A,R_B)=\\operatorname{Cov}(\\beta_AF+\\epsilon_A,\\beta_BF+\\epsilon_B)\\)。利用雙線性展開：\\(=\\beta_A\\beta_B\\operatorname{Cov}(F,F)+\\beta_A\\operatorname{Cov}(F,\\epsilon_B)+\\beta_B\\operatorname{Cov}(\\epsilon_A,F)+\\operatorname{Cov}(\\epsilon_A,\\epsilon_B)\\)。",
-                "若以 X、Y 表示兩資產、共同因子為市場報酬 \\(R_m\\)，則可寫成 \\(\\operatorname{Cov}(R_X,R_Y)=\\beta_X\\beta_Y\\sigma_m^2+0+0+0\\)；三個 0 分別來自 \\(\\operatorname{Cov}(R_m,\\epsilon_Y)\\)、\\(\\operatorname{Cov}(\\epsilon_X,R_m)\\) 與 \\(\\operatorname{Cov}(\\epsilon_X,\\epsilon_Y)\\)。",
-                "代入假設，後三項都為 0，只剩 \\(\\beta_A\\beta_B\\sigma_F^2\\)：\\(\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\sigma_F^2\\)。兩資產的共變動完全來自對共同因子的敏感度。"
+                "代入假設，後三項都為 0，因此 \\(\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\sigma_F^2+0+0+0=\\beta_A\\beta_B\\sigma_F^2\\)。兩資產的共變動完全來自對共同因子的敏感度。",
+                "市場模型的特例：當共同因子 \\(F\\) 就是市場報酬率 \\(R_m\\) 時，\\(\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\sigma_m^2\\)。單因子模型不限定共同因子必須是市場；市場模型只是 \\(F=R_m\\) 的特例。",
+                "多因子模型則把單一共同因子 \\(F\\) 擴展為多個風險因子；這個層級差異有助於銜接後面的 APT。",
               ],
-              formula: "\\begin{gathered}\\boxed{R_A=\\alpha_A+\\beta_AF+\\epsilon_A}\\\\[8pt]\\boxed{R_B=\\alpha_B+\\beta_BF+\\epsilon_B}\\\\[8pt]\\boxed{\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\operatorname{Cov}(F,F)}\\\\[8pt]\\boxed{\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\sigma_F^2}\\end{gathered}"
+              formula: "\\begin{gathered}\\boxed{R_A=\\alpha_A+\\beta_AF+\\epsilon_A}\\\\[8pt]\\boxed{R_B=\\alpha_B+\\beta_BF+\\epsilon_B}\\\\[8pt]\\boxed{\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\operatorname{Cov}(F,F)}\\\\[8pt]\\boxed{\\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\sigma_F^2}\\\\[8pt]\\boxed{F=R_m\\ \\Rightarrow\\ \\operatorname{Cov}(R_A,R_B)=\\beta_A\\beta_B\\sigma_m^2}\\end{gathered}"
             },
             {
               title: "九、單因子模型的共變異數與相關係數",
