@@ -1,5 +1,5 @@
 /* 統計學 — 公式與概念知識庫
-   12 章、40 個學習重點；公式 ID 以語意命名，章節頁公式由 FORMULA_TEX 統一渲染；
+   12 章、43 個學習重點；公式 ID 以語意命名，章節頁公式由 FORMULA_TEX 統一渲染；
    STATISTICS_CONCEPTS 提供 tooltip、反向索引與跨學科應用。 */
 
 window.STATISTICS_FORMULAS = [
@@ -2872,6 +2872,302 @@ window.STATISTICS_FORMULAS = [
       "把追蹤誤差與總標準差混用。"
     ],
     "conceptId": "stat-12-03"
+  },
+  {
+    "id": "stat-formula-hypergeometric",
+    "name": "超幾何分配",
+    "latex": "P(X=k)=\\frac{\\binom{K}{k}\\binom{N-K}{n-k}}{\\binom{N}{n}}",
+    "variables": [
+      {
+        "symbol": "N",
+        "meaning": "母體總數"
+      },
+      {
+        "symbol": "K",
+        "meaning": "母體中具有特徵的個數"
+      },
+      {
+        "symbol": "n",
+        "meaning": "抽樣個數"
+      },
+      {
+        "symbol": "k",
+        "meaning": "抽到的特徵個數"
+      }
+    ],
+    "conditions": "有限母體、不放回抽樣。",
+    "assumptions": "母體有限，抽樣不放回。",
+    "commonMistakes": [
+      "把不放回抽樣誤用二項分配。"
+    ],
+    "conceptId": "stat-06-04"
+  },
+  {
+    "id": "stat-formula-geometric",
+    "name": "幾何分配",
+    "latex": "P(X=k)=(1-p)^{k-1}p",
+    "variables": [
+      {
+        "symbol": "p",
+        "meaning": "每次試驗成功機率"
+      },
+      {
+        "symbol": "k",
+        "meaning": "首次成功所需的試驗次數"
+      }
+    ],
+    "conditions": "獨立伯努利試驗中，首次成功的等待次數。",
+    "assumptions": "每次試驗獨立、成功機率固定。",
+    "commonMistakes": [
+      "把「試驗次數」與「失敗次數」的定義混用。"
+    ],
+    "conceptId": "stat-06-04"
+  },
+  {
+    "id": "stat-formula-negative-binomial",
+    "name": "負二項分配",
+    "latex": "P(X=k)=\\binom{k-1}{r-1}p^r(1-p)^{k-r}",
+    "variables": [
+      {
+        "symbol": "r",
+        "meaning": "目標成功次數"
+      },
+      {
+        "symbol": "p",
+        "meaning": "每次試驗成功機率"
+      },
+      {
+        "symbol": "k",
+        "meaning": "第 r 次成功所需的試驗次數"
+      }
+    ],
+    "conditions": "獨立伯努利試驗中，第 r 次成功的等待次數。",
+    "assumptions": "每次試驗獨立、成功機率固定。",
+    "commonMistakes": [
+      "把試驗次數公式與失敗次數公式混用。"
+    ],
+    "conceptId": "stat-06-04"
+  },
+  {
+    "id": "stat-formula-multinomial",
+    "name": "多項分配",
+    "latex": "P(N_1=n_1,\\ldots,N_k=n_k)=\\frac{n!}{n_1!\\cdots n_k!}p_1^{n_1}\\cdots p_k^{n_k}",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "試驗總次數"
+      },
+      {
+        "symbol": "n_i",
+        "meaning": "第 i 類次數"
+      },
+      {
+        "symbol": "p_i",
+        "meaning": "第 i 類機率"
+      }
+    ],
+    "conditions": "多類別計數的聯合分配。",
+    "assumptions": "各次試驗獨立、各類機率固定。",
+    "commonMistakes": [
+      "忘記 (sum n_i=n) 與 (sum p_i=1)。"
+    ],
+    "conceptId": "stat-06-04"
+  },
+  {
+    "id": "stat-formula-beta-binomial",
+    "name": "Beta-binomial 分配",
+    "latex": "P(X=k)=\\binom{n}{k}\\frac{B(k+\\alpha,n-k+\\beta)}{B(\\alpha,\\beta)}",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "試驗次數"
+      },
+      {
+        "symbol": "k",
+        "meaning": "成功次數"
+      },
+      {
+        "symbol": "\\alpha,\\beta",
+        "meaning": "Beta 先驗參數"
+      }
+    ],
+    "conditions": "成功機率本身不固定、資料有過度離散時。",
+    "assumptions": "成功機率服從 Beta(α,β)，給定 p 後服從二項分配。",
+    "commonMistakes": [
+      "把成功率當成固定常數，忽略過度離散。"
+    ],
+    "conceptId": "stat-06-04"
+  },
+  {
+    "id": "stat-formula-gamma",
+    "name": "Gamma 分配",
+    "latex": "f(x)=\\frac{x^{k-1}e^{-x/\\theta}}{\\theta^k\\Gamma(k)}",
+    "variables": [
+      {
+        "symbol": "k",
+        "meaning": "形狀參數"
+      },
+      {
+        "symbol": "\\theta",
+        "meaning": "尺度參數"
+      },
+      {
+        "symbol": "x",
+        "meaning": "正值觀察值"
+      }
+    ],
+    "conditions": "正值、右偏的連續資料；多個指數等待時間的推廣。",
+    "assumptions": "x>0，k>0、θ>0；注意 shape-scale 與 shape-rate 的差異。",
+    "commonMistakes": [
+      "把尺度參數 θ 與 rate 參數 β 混用。"
+    ],
+    "conceptId": "stat-06-05"
+  },
+  {
+    "id": "stat-formula-beta-distribution",
+    "name": "Beta 分配",
+    "latex": "f(x)=\\frac{x^{\\alpha-1}(1-x)^{\\beta-1}}{B(\\alpha,\\beta)}",
+    "variables": [
+      {
+        "symbol": "\\alpha,\\beta",
+        "meaning": "形狀參數"
+      },
+      {
+        "symbol": "x",
+        "meaning": "0 到 1 的比例"
+      }
+    ],
+    "conditions": "比例、機率、成功率與貝氏先驗。",
+    "assumptions": "0<x<1，α>0、β>0。",
+    "commonMistakes": [
+      "把 Beta 的參數當成平均數與變異數。"
+    ],
+    "conceptId": "stat-06-05"
+  },
+  {
+    "id": "stat-formula-weibull",
+    "name": "Weibull 分配",
+    "latex": "f(t)=\\frac{k}{\\lambda}\\left(\\frac{t}{\\lambda}\\right)^{k-1}e^{-(t/\\lambda)^k}",
+    "variables": [
+      {
+        "symbol": "k",
+        "meaning": "形狀參數"
+      },
+      {
+        "symbol": "\\lambda",
+        "meaning": "尺度參數"
+      },
+      {
+        "symbol": "t",
+        "meaning": "時間或壽命"
+      }
+    ],
+    "conditions": "壽命、可靠度與時間到故障。",
+    "assumptions": "t≥0，k>0、λ>0；k<1 風險遞減、k=1 固定、k>1 遞增。",
+    "commonMistakes": [
+      "把 Weibull 當成對稱分配，套用常態法則。"
+    ],
+    "conceptId": "stat-06-05"
+  },
+  {
+    "id": "stat-formula-cauchy",
+    "name": "Cauchy 分配",
+    "latex": "f(x)=\\frac{1}{\\pi s\\left[1+\\left(\\frac{x-\\mu}{s}\\right)^2\\right]}",
+    "variables": [
+      {
+        "symbol": "\\mu",
+        "meaning": "位置參數"
+      },
+      {
+        "symbol": "s",
+        "meaning": "尺度參數"
+      },
+      {
+        "symbol": "x",
+        "meaning": "觀察值"
+      }
+    ],
+    "conditions": "厚尾、對稱資料；t(1) 的特例。",
+    "assumptions": "平均數與變異數不存在。",
+    "commonMistakes": [
+      "用樣本平均與標準差描述 Cauchy 資料。"
+    ],
+    "conceptId": "stat-06-05"
+  },
+  {
+    "id": "stat-formula-pareto",
+    "name": "Pareto 分配",
+    "latex": "f(x)=\\frac{\\alpha x_m^\\alpha}{x^{\\alpha+1}}",
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "meaning": "尾指數"
+      },
+      {
+        "symbol": "x_m",
+        "meaning": "最小值"
+      },
+      {
+        "symbol": "x",
+        "meaning": "觀察值"
+      }
+    ],
+    "conditions": "極端損失、冪律與 80/20 法則。",
+    "assumptions": "x≥x_m，α>0；平均只在 α>1 存在，變異數只在 α>2 存在。",
+    "commonMistakes": [
+      "在 α≤2 時仍用樣本變異數估計風險。"
+    ],
+    "conceptId": "stat-06-05"
+  },
+  {
+    "id": "stat-formula-t-squared-f",
+    "name": "t 與 F 的關係",
+    "latex": "T_\\nu^2\\sim F_{1,\\nu}",
+    "variables": [
+      {
+        "symbol": "T_\\nu",
+        "meaning": "自由度 ν 的 t 統計量"
+      },
+      {
+        "symbol": "\\nu",
+        "meaning": "自由度"
+      }
+    ],
+    "conditions": "雙尾 t 檢定與單因子 F 檢定的等價關係。",
+    "assumptions": "t 分配與 F 分配皆由常態、卡方變數組成。",
+    "commonMistakes": [
+      "把 t 統計量直接當成 F 統計量，忽略平方。"
+    ],
+    "conceptId": "stat-07-05"
+  },
+  {
+    "id": "stat-formula-noncentrality",
+    "name": "非中心參數",
+    "latex": "\\lambda=\\frac{n(\\mu-\\mu_0)^2}{\\sigma^2}",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "樣本數"
+      },
+      {
+        "symbol": "\\mu",
+        "meaning": "真實母體平均數"
+      },
+      {
+        "symbol": "\\mu_0",
+        "meaning": "虛無假設平均數"
+      },
+      {
+        "symbol": "\\sigma^2",
+        "meaning": "母體變異數"
+      }
+    ],
+    "conditions": "單樣本平均數檢定的檢定力與樣本數計算。",
+    "assumptions": "母體常態或大樣本；效果大小與變異數已知。",
+    "commonMistakes": [
+      "把非中心參數當成檢定統計量本身。"
+    ],
+    "conceptId": "stat-07-05"
   }
 ];
 
@@ -4280,6 +4576,116 @@ window.STATISTICS_CONCEPTS = [
       "basis-risk",
       "cross-hedge"
     ]
+  },
+  {
+    "id": "stat-06-04",
+    "chapterId": "statistics-06",
+    "sectionIndex": 4,
+    "title": "其他離散分配：超幾何、幾何與負二項",
+    "shortDefinition": "超幾何處理有限母體不放回抽樣；幾何與負二項處理等待成功次數；多項與 Beta-binomial 處理多類別與過度離散。",
+    "formulaIds": [
+      "stat-formula-hypergeometric",
+      "stat-formula-geometric",
+      "stat-formula-negative-binomial",
+      "stat-formula-multinomial",
+      "stat-formula-beta-binomial"
+    ],
+    "relatedConceptIds": [
+      "stat-06-01",
+      "stat-06-03"
+    ],
+    "applications": [
+      {
+        "subject": "futures-risk",
+        "topic": "default-count",
+        "description": "有限母體抽樣與違約件數。"
+      },
+      {
+        "subject": "investment",
+        "topic": "sampling",
+        "description": "不放回抽樣與多類別計數。"
+      }
+    ],
+    "tags": [
+      "hypergeometric",
+      "geometric",
+      "negative-binomial",
+      "multinomial",
+      "beta-binomial"
+    ]
+  },
+  {
+    "id": "stat-06-05",
+    "chapterId": "statistics-06",
+    "sectionIndex": 5,
+    "title": "其他連續分配：Gamma、Beta、Weibull 與厚尾分配",
+    "shortDefinition": "Gamma 描述多個等待時間；Beta 描述 0 到 1 的比例；Weibull 描述壽命與可靠度；Cauchy、Pareto 描述厚尾與極端損失。",
+    "formulaIds": [
+      "stat-formula-gamma",
+      "stat-formula-beta-distribution",
+      "stat-formula-weibull",
+      "stat-formula-cauchy",
+      "stat-formula-pareto"
+    ],
+    "relatedConceptIds": [
+      "stat-06-03",
+      "stat-12-02"
+    ],
+    "applications": [
+      {
+        "subject": "futures-risk",
+        "topic": "tail-risk",
+        "description": "厚尾與極端損失模型。"
+      },
+      {
+        "subject": "investment",
+        "topic": "credit-risk",
+        "description": "違約時間、損失分布與比例資料。"
+      }
+    ],
+    "tags": [
+      "gamma",
+      "beta",
+      "weibull",
+      "cauchy",
+      "pareto",
+      "heavy-tail"
+    ]
+  },
+  {
+    "id": "stat-07-05",
+    "chapterId": "statistics-07",
+    "sectionIndex": 5,
+    "title": "抽樣分配關係、非中央分配與檢定選擇",
+    "shortDefinition": "t 平方為 F(1,ν)；F 是兩個卡方除以自由度比；H0 為假時用非中央分配，非中心參數越大檢定力越高。",
+    "formulaIds": [
+      "stat-formula-t-squared-f",
+      "stat-formula-noncentrality"
+    ],
+    "relatedConceptIds": [
+      "stat-07-02",
+      "stat-07-04",
+      "stat-08-03"
+    ],
+    "applications": [
+      {
+        "subject": "investment",
+        "topic": "hypothesis-testing",
+        "description": "選擇正確檢定與解讀檢定力。"
+      },
+      {
+        "subject": "futures-risk",
+        "topic": "model-validation",
+        "description": "檢定力與樣本數規劃。"
+      }
+    ],
+    "tags": [
+      "t-distribution",
+      "f-distribution",
+      "noncentral",
+      "power",
+      "degrees-of-freedom"
+    ]
   }
 ];
 
@@ -4424,5 +4830,17 @@ Object.assign(window.FORMULA_TEX, {
   "statistics-01::學習重點 1：統計學": {
     "tex": "\\mu=\\frac{1}{N}\\sum_{i=1}^{N}X_i",
     "note": "母體平均數；母體所有成員已知時使用。"
+  },
+  "statistics-06::學習重點 4：其他離散分配：超幾何、幾何與負二項": {
+    "tex": "P(X=k)=\\frac{\\binom{K}{k}\\binom{N-K}{n-k}}{\\binom{N}{n}}",
+    "note": "超幾何分配；有限母體、不放回抽樣下抽到 k 個特徵的機率。"
+  },
+  "statistics-06::學習重點 5：其他連續分配：Gamma、Beta、Weibull 與厚尾分配": {
+    "tex": "f(x)=\\frac{x^{k-1}e^{-x/\\theta}}{\\theta^k\\Gamma(k)}",
+    "note": "Gamma 分配（shape-scale）；k 為形狀參數、θ 為尺度參數。"
+  },
+  "statistics-07::學習重點 5：抽樣分配關係、非中央分配與檢定選擇": {
+    "tex": "T_\\nu^2\\sim F_{1,\\nu}",
+    "note": "t 分配與 F 分配的關係；雙尾 t 檢定的平方等於 F(1,ν)。"
   }
 });

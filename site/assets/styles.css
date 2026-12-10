@@ -814,6 +814,55 @@ a.landing-item:hover {
   line-height: 1.7;
 }
 
+.landing-table-wrap {
+  margin-top: 12px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.landing-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.landing-table caption {
+  padding: 12px 14px 10px;
+  color: var(--ink);
+  font-weight: 800;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.landing-table th,
+.landing-table td {
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.landing-table th {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 55%, var(--surface));
+  white-space: nowrap;
+}
+
+.landing-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.landing-table-wrap > .landing-note {
+  margin: 0;
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--line);
+}
+
 .landing-pager {
   display: flex;
   justify-content: space-between;

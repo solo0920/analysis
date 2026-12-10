@@ -965,6 +965,24 @@ function nobelPage() {
   };
 }
 
+function landingTableHtml(table) {
+  if (!table || !Array.isArray(table.columns) || !Array.isArray(table.rows)) {
+    return "";
+  }
+  return [
+    '<div class="landing-table-wrap">',
+    '<table class="landing-table">',
+    table.title ? '<caption>' + renderRichText(table.title) + '</caption>' : '',
+    '<thead><tr>' + table.columns.map(function (column) { return '<th scope="col">' + escapeHtml(column) + '</th>'; }).join('') + '</tr></thead>',
+    '<tbody>' + table.rows.map(function (row) {
+      return '<tr>' + (Array.isArray(row) ? row : []).map(function (cell) { return '<td>' + renderRichText(cell) + '</td>'; }).join('') + '</tr>';
+    }).join('') + '</tbody>',
+    '</table>',
+    table.note ? '<p class="landing-note">' + renderRichText(table.note) + '</p>' : '',
+    '</div>'
+  ].join('');
+}
+
 function chapterPage(subject, slug, chapter, index) {
   const isFutures = String(subject.id).indexOf("futures-") === 0;
   const isStatistics = subject.id === "statistics";
@@ -1101,6 +1119,12 @@ function chapterPage(subject, slug, chapter, index) {
     isStatistics ? "" : '    <a class="btn" href="' + staticHref(2, "chapters") + '">章節索引</a>',
     "  </div>",
     "</section>",
+    isStatistics && sections[0] && sections[0].table ? [
+      '<section class="landing-section">',
+      "  <h2>本章概要表</h2>",
+      landingTableHtml(sections[0].table),
+      "</section>"
+    ].join("") : "",
     '<section class="landing-section">',
     "  <h2>本章導讀</h2>",
     '  <div class="landing-chapter-list">' + sectionCards + "</div>",

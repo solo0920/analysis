@@ -149,6 +149,11 @@ const CONTENT_CHECKS = [
   { name: "subject-quick-nav-statistics", path: "/#/subject/statistics", selector: ".subject-quick-nav", contains: "統計學首頁", quickNums: 12, quickHomeActive: true, quickFormula: true, quickFormulaActive: false },
   { name: "statistics-empty-concept", path: "/#/chapter/statistics-08", selector: "#stat-chapter-links .stat-concept-question-count.is-empty", contains: "暫無直接考古題" },
   { name: "investment-07-bootstrap", path: "/#/chapter/investment-07?section=4", selector: "#section-4", contains: "拔靴法" },
+  { name: "statistics-06-overview", path: "/#/chapter/statistics-06?section=1", selector: "#section-1 .section-table", contains: "超幾何" },
+  { name: "statistics-06-other-discrete", path: "/#/chapter/statistics-06?section=4", selector: "#section-4", contains: "超幾何", minKatex: 10 },
+  { name: "statistics-06-other-continuous", path: "/#/chapter/statistics-06?section=5", selector: "#section-5", contains: "Weibull", minKatex: 10 },
+  { name: "statistics-07-overview", path: "/#/chapter/statistics-07?section=1", selector: "#section-1 .section-table", contains: "抽樣分配" },
+  { name: "statistics-07-noncentral", path: "/#/chapter/statistics-07?section=5", selector: "#section-5", contains: "非中央", minKatex: 8 },
   { name: "statistics-07-katex-spacing", path: "/#/chapter/statistics-07", selector: ".chapter-content", contains: "統計" },
   { name: "statistics-08-katex-spacing", path: "/#/chapter/statistics-08", selector: ".chapter-content", contains: "統計" },
   { name: "statistics-09-katex-spacing", path: "/#/chapter/statistics-09", selector: ".chapter-content", contains: "統計" },
@@ -2724,8 +2729,8 @@ async function checkStatisticsFormulaPage(send, events, args) {
     if (!ready) problems.push("formula page not ready");
     if (state.toc !== 12) problems.push("toc " + state.toc);
     if (state.groups !== 12) problems.push("groups " + state.groups);
-    if (state.rows !== 118) problems.push("formula rows " + state.rows);
-    if (state.sectionLinks !== 118) problems.push("section links " + state.sectionLinks);
+    if (state.rows !== 130) problems.push("formula rows " + state.rows);
+    if (state.sectionLinks !== 130) problems.push("section links " + state.sectionLinks);
     if (!state.title) problems.push("section heading missing");
     if (!state.quickFormulaActive) problems.push("formula quick nav not active");
     if (state.formulaHref !== "#/statistics/formulas") problems.push("formula quick nav href " + state.formulaHref);
