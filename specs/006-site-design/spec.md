@@ -109,7 +109,16 @@
 - **FR-024**：tooltip 與展開面板 MUST 在 390px、1280px、深淺主題下不造成頁面水平溢出，且 KaTeX 不得出現 `.katex-error`。
 - **FR-025**：原有「解題方法」與進階解題範例可保留為收合區塊，但不得作為考古題練習的主體；考古題練習 MUST 由 FR-017 的 chip 元件呈現。
 - **FR-026**：公式堆疊與換行 MUST 正確解析 `\\[8pt]`、`\\[6pt]` 等 TeX 間距參數，不得把 `[8pt]` 等字樣顯示在 `.katex-html` 或 fallback；公式內也不得使用 LaTeX 字級命令（`\\tiny`、`\\small`、`\\large` 等）改變字級。
-- **FR-027**：統計學章節的「名詞速查」MUST 預設收合；名詞在該節內容第一次出現時 MUST 使用與名詞卡相同的強調色，滑入、聚焦或點擊 MUST 顯示縮寫、英文全名、中文名與定義。其他科目在完成檢視前 MUST 維持原本展開式名詞速查。
+
+## Term Quick Reference and Formula Symbols
+
+### 9. 統計學名詞速查與公式符號
+
+統計學章節的「名詞速查」MUST 以 `<details>` 呈現並預設收合，summary 顯示名詞數量；名詞在該節內容第一次出現時 MUST 使用與名詞卡名稱相同的強調色。公式區塊的參數符號 MUST 可獨立取得定義，不改變 KaTeX 排版。
+
+- **FR-027**：統計學章節的「名詞速查」MUST 預設收合；名詞在該節內容第一次出現時 MUST 使用與名詞卡 `dt` 相同的強調色。滑入、聚焦或點擊名詞 MUST 顯示 tooltip，內容包含縮寫、英文全名、中文名與定義；行動裝置可點擊開啟，Escape 或點擊外部關閉。tooltip MUST 在 390px／1280px 不造成水平溢出。搜尋深連結到名詞時 MUST 自動展開名詞速查並捲到該名詞卡。
+- **FR-028**：統計學章節的公式區塊 MUST 為參數符號提供 tooltip；滑入、聚焦或點擊例如 `Z`、`p`、`H0`、`α` 等符號時，MUST 顯示符號、英文全名（若有）、中文意義與所屬公式或定義。變數定義 MUST 優先採用該節公式庫的 `variables`；常見符號僅在沒有更特定定義時作為 fallback，不得以通用定義覆蓋公式專屬定義。
+- **FR-029**：名詞與公式符號 tooltip MUST 共用同一個 tooltip 元件與約 100ms hover 延遲，不得新增第三方 tooltip library；公式符號標記 MUST 只加在 KaTeX 的 `.katex-html` 顯示層，不得修改 MathML 或公式 TeX。其他科目在完成檢視前 MUST 維持原本展開式名詞速查，且不套用公式符號 tooltip。
 
 ## Verification
 
@@ -125,6 +134,8 @@
 - **SC-010**：`check-ui.js` MUST 在統計學章節驗證 hover 預覽、正確選項綠色標示、點擊展開答案與選項分析、章末不再有考古題清單。
 - **SC-011**：`check-ui.js` MUST 在 `investment-05` 與 `law-01` 驗證學習重點／條文後的「本節相關考古題」或「相關考古題」區塊存在。
 - **SC-012**：空白學習重點與空白章節 MUST 顯示暫無直接考古題提示，不得留下空白區塊。
+- **SC-013**：`check-ui.js` MUST 驗證統計學名詞速查預設收合、名詞顏色與名詞卡一致、MSB／MSW tooltip 含英文全名與中文定義、390px 不溢出，以及名詞深連結會自動展開名詞速查。
+- **SC-014**：`check-ui.js` MUST 驗證統計學公式符號 `Z` 的 tooltip 含 `Z statistic` 與「標準化檢定統計量」，且在 390px／1280px 不造成水平溢出或 `.katex-error`。
 
 ## Out of Scope
 

@@ -60,6 +60,7 @@
   let statConceptTooltip = null;
   let statConceptTooltipTrigger = null;
   let statisticsTermGlossary = null;
+  let statisticsFormulaVariableGlossary = null;
   let termTooltip = null;
   let termTooltipTrigger = null;
   let termTooltipTimer = 0;
@@ -3493,8 +3494,150 @@
     });
   }
 
+  const STAT_FORMULA_COMMON_VARIABLES = {
+    Z: { english: "Z statistic", meaning: "標準化檢定統計量（Z 值）；表示樣本結果距離虛無假設多少個標準誤。" },
+    z: { english: "z value", meaning: "標準化值" },
+    t: { english: "t statistic", meaning: "t 檢定統計量" },
+    F: { english: "F statistic", meaning: "F 檢定統計量" },
+    p: { meaning: "p 值；在虛無假設下看到至少這麼極端結果的機率" },
+    H_0: { meaning: "虛無假設（H0）" },
+    "\\alpha": { meaning: "顯著水準（α）" }
+  };
+
+  const STAT_FORMULA_SECTION_VARIABLES = {
+    "statistics-08::1": {
+      "z_{obs}": { english: "observed z", meaning: "觀察到的 z 值；由樣本計算出的檢定統計量" }
+    }
+  };
+
+  const statisticsFormulaSymbolTextCache = new Map();
+
+  function splitFormulaSymbolList(symbol) {
+    const source = String(symbol == null ? "" : symbol);
+    const parts = [];
+    let start = 0;
+    let depth = 0;
+    for (let index = 0; index < source.length; index += 1) {
+      const character = source[index];
+      if (character === "\\") {
+        index += 1;
+        continue;
+      }
+      if (character === "{" || character === "(" || character === "[") {
+        depth += 1;
+      } else if (character === "}" || character === ")" || character === "]") {
+        depth = Math.max(0, depth - 1);
+      } else if (character === "," && depth === 0) {
+        parts.push(source.slice(start, index));
+        start = index + 1;
+      }
+    }
+    parts.push(source.slice(start));
+    return parts.map(function (part) {
+      return part.trim();
+    }).filter(Boolean);
+  }
+
+  function normalizeStatisticsFormulaSymbol(text) {
+    return String(text == null ? "" : text).replace(/[\s\u200b\u2061\u2062]/g, "");
+  }
+
+  function statisticsFormulaSymbolText(tex) {
+    const key = String(tex == null ? "" : tex);
+    if (statisticsFormulaSymbolTextCache.has(key)) {
+      return statisticsFormulaSymbolTextCache.get(key);
+    }
+    const holder = document.createElement("div");
+    holder.innerHTML = renderKatex(key, false);
+    const html = holder.querySelector(".katex-html");
+    const text = normalizeStatisticsFormulaSymbol(html ? html.textContent : key);
+    statisticsFormulaSymbolTextCache.set(key, text);
+    return text;
+  }
+
+  function statisticsFormulaVariableEntries(chapter, sectionIndex) {
+    const entries = new Map();
+    function add(symbol, item) {
+      splitFormulaSymbolList(symbol).forEach(function (part) {
+        const text = statisticsFormulaSymbolText(part);
+        if (!text) return;
+        entries.set(text, {
+          symbol: part,
+          meaning: item.meaning || "",
+          english: item.english || "",
+          context: item.context || "",
+          isFormula: true
+        });
+      });
+    }
+    const concept = statisticsConceptsForChapter(chapter.id).find(function (item) {
+      return Number(item.sectionIndex) === Number(sectionIndex);
+    });
+    ((concept && concept.formulaIds) || []).forEach(function (formulaId) {
+      const formula = statisticsFormulaById(formulaId);
+      if (!formula) return;
+      (formula.variables || []).forEach(function (variable) {
+        add(variable.symbol, { meaning: variable.meaning, context: formula.name });
+      });
+    });
+    const overrides = STAT_FORMULA_SECTION_VARIABLES[chapter.id + "::" + sectionIndex] || {};
+    Object.keys(overrides).forEach(function (symbol) {
+      add(symbol, overrides[symbol]);
+    });
+    Object.keys(STAT_FORMULA_COMMON_VARIABLES).forEach(function (symbol) {
+      const text = statisticsFormulaSymbolText(symbol);
+      if (!text || entries.has(text)) return;
+      let covered = false;
+      entries.forEach(function (entry, existingText) {
+        if (existingText.length > text.length && existingText.indexOf(text) !== -1) {
+          covered = true;
+        }
+      });
+      if (covered) return;
+      const item = STAT_FORMULA_COMMON_VARIABLES[symbol];
+      entries.set(text, {
+        symbol: symbol,
+        meaning: item.meaning,
+        english: item.english || "",
+        context: "統計公式",
+        isFormula: true
+      });
+    });
+    return entries;
+  }
+
+  function decorateStatisticsFormulaVariables(root, chapter) {
+    const glossary = { byKey: new Map() };
+    statisticsFormulaVariableGlossary = glossary;
+    root.querySelectorAll(".formula[data-formula-section]").forEach(function (formulaElement) {
+      const sectionIndex = Number(formulaElement.getAttribute("data-formula-section"));
+      if (!sectionIndex) return;
+      const entries = statisticsFormulaVariableEntries(chapter, sectionIndex);
+      if (!entries.size) return;
+      entries.forEach(function (entry, text) {
+        entry.key = chapter.id + "::" + sectionIndex + "::" + text;
+        glossary.byKey.set(entry.key, entry);
+      });
+      formulaElement.querySelectorAll(".katex-html *").forEach(function (element) {
+        if (element.closest("[data-formula-var]")) return;
+        if (element.closest(".katex-mathml") || element.tagName.toLowerCase() === "svg" || element.closest("svg")) return;
+        const text = normalizeStatisticsFormulaSymbol(element.textContent);
+        const entry = entries.get(text);
+        if (!entry) return;
+        element.classList.add("formula-var");
+        element.setAttribute("data-formula-var", entry.key);
+        element.tabIndex = 0;
+      });
+    });
+  }
+
   function statisticsTermEntryFor(trigger) {
-    if (!statisticsTermGlossary || !trigger) return null;
+    if (!trigger) return null;
+    const formulaKey = trigger.getAttribute("data-formula-var");
+    if (formulaKey && statisticsFormulaVariableGlossary) {
+      return statisticsFormulaVariableGlossary.byKey.get(formulaKey) || null;
+    }
+    if (!statisticsTermGlossary) return null;
     const termId = trigger.getAttribute("data-term-id");
     if (termId) {
       return statisticsTermGlossary.byTermId.get(termId) || null;
@@ -3503,6 +3646,14 @@
   }
 
   function renderTermTooltipContent(entry) {
+    if (entry.isFormula) {
+      return [
+        '<div class="term-tooltip-kicker">公式符號</div>',
+        '<div class="term-tooltip-title formula-tooltip-symbol">' + renderKatex(entry.symbol, false) + (entry.english ? ' <span class="term-tooltip-english">' + escapeHtml(entry.english) + "</span>" : "") + "</div>",
+        entry.context ? '<div class="term-tooltip-zh">用於：' + escapeHtml(entry.context) + "</div>" : "",
+        entry.meaning ? '<p class="term-tooltip-definition">' + renderInlineMath(entry.meaning) + "</p>" : ""
+      ].join("");
+    }
     const title = entry.abbr || entry.chinese || entry.name;
     const english = entry.english && entry.english !== title ? entry.english : "";
     const chinese = entry.chinese && entry.chinese !== title ? entry.chinese : "";
@@ -3580,7 +3731,7 @@
 
   function termTooltipTriggerFrom(event) {
     const target = event.target && event.target.closest ? event.target : null;
-    return target ? target.closest(".term-ref[data-term-key], .term-card dt[data-term-id]") : null;
+    return target ? target.closest(".term-ref[data-term-key], .term-card dt[data-term-id], [data-formula-var]") : null;
   }
 
   document.addEventListener("pointerover", function (event) {
@@ -4392,7 +4543,7 @@
           return "<p>" + renderHighlightedInlineMath(text, highlights) + "</p>";
         }).join("") + "</div>" : "",
         sub.table ? renderSectionTable(sub.table) : "",
-        sub.formula ? '  <div class="' + formulaClass + '" role="note">' + formulaBlockMarkup(renderKatex(stackFormulas ? boxedFormulaTex(sub.formula) : sub.formula, true), sub.formula, { sectionKey: formulaChipSectionKey(chapter, section) }) + "</div>" : "",
+        sub.formula ? '  <div class="' + formulaClass + '" role="note" data-formula-section="' + sectionIndex + '">' + formulaBlockMarkup(renderKatex(stackFormulas ? boxedFormulaTex(sub.formula) : sub.formula, true), sub.formula, { sectionKey: formulaChipSectionKey(chapter, section) }) + "</div>" : "",
         diagram ? renderDiagram(diagram) : "",
         "</section>"
       ].join("");
@@ -4450,12 +4601,12 @@
       const stackTex = formulaSource || (linkedRatio && linkedRatio.latex) || "";
       if (stackTex) {
         const stackNote = (formulaEntry && formulaEntry.note) || (linkedRatio && linkedRatio.note) || "";
-        formulaMarkup = '  <div class="' + formulaClass + '" role="note">' + formulaBlockMarkup(renderKatex(boxedFormulaTex(stackTex), true), stackTex, { chapter: chapter, section: section }) + (stackNote ? '<p class="formula-note">' + renderInlineMath(stackNote) + "</p>" : "") + "</div>";
+        formulaMarkup = '  <div class="' + formulaClass + '" role="note" data-formula-section="' + (index + 1) + '">' + formulaBlockMarkup(renderKatex(boxedFormulaTex(stackTex), true), stackTex, { chapter: chapter, section: section }) + (stackNote ? '<p class="formula-note">' + renderInlineMath(stackNote) + "</p>" : "") + "</div>";
       }
     } else if (formulaTex) {
-      formulaMarkup = '  <div class="formula formula-katex" role="note">' + formulaBlockMarkup(renderKatex(formulaTex, true), formulaTex, { chapter: chapter, section: section }) + (formulaEntry && formulaEntry.note ? '<p class="formula-note">' + renderInlineMath(formulaEntry.note) + "</p>" : "") + "</div>";
+      formulaMarkup = '  <div class="formula formula-katex" role="note" data-formula-section="' + (index + 1) + '">' + formulaBlockMarkup(renderKatex(formulaTex, true), formulaTex, { chapter: chapter, section: section }) + (formulaEntry && formulaEntry.note ? '<p class="formula-note">' + renderInlineMath(formulaEntry.note) + "</p>" : "") + "</div>";
     } else if (section.formula) {
-      formulaMarkup = '  <div class="formula" role="note">' + escapeHtml(section.formula) + "</div>";
+      formulaMarkup = '  <div class="formula" role="note" data-formula-section="' + (index + 1) + '">' + escapeHtml(section.formula) + "</div>";
     } else if (linkedRatio) {
       formulaMarkup = '  <div class="formula formula-math" role="note">' + ratioFormulaMarkup(linkedRatio) + "</div>";
     }
@@ -15653,6 +15804,7 @@
       const termChapter = getChapter(route.parts[1]);
       if (termChapter && termChapter.subjectId === "statistics") {
         decorateStatisticsTerms(main, termChapter);
+        decorateStatisticsFormulaVariables(main, termChapter);
       }
     }
     if (suppressNextPageAnimation) {

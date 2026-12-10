@@ -2417,7 +2417,7 @@ async function checkStatisticsTerms(send, events, args) {
       const msw = document.querySelector('#section-3 .term-ref[data-term-key="MSW"]');
       return {
         open: details ? details.open : null,
-        summary: details ? details.querySelector("summary").textContent.replace(/\s+/g, " ").trim() : "",
+        summary: details ? details.querySelector("summary").textContent.replace(/\\s+/g, " ").trim() : "",
         cards: document.querySelectorAll("#section-3 .term-card").length,
         msb: Boolean(msb),
         msw: Boolean(msw),
@@ -2451,7 +2451,7 @@ async function checkStatisticsTerms(send, events, args) {
       const tip = document.querySelector("#term-tooltip:not([hidden])");
       const rect = tip ? tip.getBoundingClientRect() : null;
       return {
-        text: tip ? tip.textContent.replace(/\s+/g, " ").trim() : "",
+        text: tip ? tip.textContent.replace(/\\s+/g, " ").trim() : "",
         left: rect ? rect.left : -1,
         right: rect ? rect.right : -1,
         top: rect ? rect.top : -1,
@@ -2476,6 +2476,64 @@ async function checkStatisticsTerms(send, events, args) {
     })()`);
     if (!opened || !openedState.cardsVisible) problems.push("term disclosure did not open");
 
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/chapter/statistics-08?section=1") });
+    const formulaReady = await waitFor(send, `Boolean(document.querySelector('#section-1 .formula[data-formula-section] [data-formula-var]'))`, 4000);
+    await sleep(200);
+    const formulaState = await evaluate(send, `(() => {
+      const formula = document.querySelector("#section-1 .formula[data-formula-section]");
+      const vars = formula ? Array.from(formula.querySelectorAll("[data-formula-var]")) : [];
+      const z = vars.find((element) => element.textContent.trim() === "Z");
+      return {
+        count: vars.length,
+        z: Boolean(z),
+        zKey: z ? z.getAttribute("data-formula-var") : "",
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+        katexErrors: document.querySelectorAll(".katex-error").length
+      };
+    })()`);
+    if (!formulaReady) problems.push("formula variable markers missing");
+    if (formulaState.count < 4 || !formulaState.z || formulaState.zKey.indexOf("::Z") === -1) problems.push("formula Z variable missing");
+    if (formulaState.overflow > 1) problems.push("formula vars overflow " + formulaState.overflow);
+    if (formulaState.katexErrors) problems.push("formula vars katex errors " + formulaState.katexErrors);
+
+    const zScrolled = await evaluate(send, `(() => {
+      const vars = Array.from(document.querySelectorAll("#section-1 .formula[data-formula-section] [data-formula-var]"));
+      const z = vars.find((element) => element.textContent.trim() === "Z");
+      if (!z) return false;
+      document.documentElement.style.scrollBehavior = "auto";
+      z.scrollIntoView({ block: "center" });
+      return true;
+    })()`);
+    await sleep(300);
+    const zHovered = zScrolled && await evaluate(send, `(() => {
+      const vars = Array.from(document.querySelectorAll("#section-1 .formula[data-formula-section] [data-formula-var]"));
+      const z = vars.find((element) => element.textContent.trim() === "Z");
+      if (!z) return false;
+      z.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, pointerType: "mouse" }));
+      return true;
+    })()`);
+    const formulaTipReady = zHovered && await waitFor(send, `Boolean(document.querySelector("#term-tooltip:not([hidden])"))`, 3000);
+    await sleep(150);
+    const formulaTipState = await evaluate(send, `(() => {
+      const tip = document.querySelector("#term-tooltip:not([hidden])");
+      const rect = tip ? tip.getBoundingClientRect() : null;
+      return {
+        text: tip ? tip.textContent.replace(/\\s+/g, " ").trim() : "",
+        left: rect ? rect.left : -1,
+        right: rect ? rect.right : -1,
+        top: rect ? rect.top : -1,
+        bottom: rect ? rect.bottom : -1,
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+        katexErrors: document.querySelectorAll(".katex-error").length
+      };
+    })()`);
+    if (!formulaTipReady) problems.push("formula Z tooltip did not open");
+    if (formulaTipState.text.indexOf("Z statistic") === -1 || formulaTipState.text.indexOf("標準化檢定統計量") === -1) problems.push("formula Z tooltip text: " + formulaTipState.text);
+    if (formulaTipState.left < -1 || formulaTipState.right > viewport.width + 1 || formulaTipState.top < -1 || formulaTipState.bottom > viewport.height + 1) problems.push("formula Z tooltip offscreen");
+    if (formulaTipState.overflow > 1) problems.push("formula Z tooltip overflow " + formulaTipState.overflow);
+    if (formulaTipState.katexErrors) problems.push("formula Z tooltip katex errors " + formulaTipState.katexErrors);
+
     if (!viewport.mobile) {
       events.length = 0;
       await send("Page.navigate", { url: urlFor(args.base, "/#/chapter/statistics-08?section=3&target=section-3-term-8") });
@@ -2487,7 +2545,7 @@ async function checkStatisticsTerms(send, events, args) {
       })()`, 4000);
       const deepState = await evaluate(send, `(() => {
         const term = document.querySelector("#section-3-term-8");
-        return { text: term ? term.textContent.replace(/\s+/g, " ").trim() : "" };
+        return { text: term ? term.textContent.replace(/\\s+/g, " ").trim() : "" };
       })()`);
       if (!deepReady) problems.push("term deep link did not open disclosure");
       if (!deepInView || deepState.text.indexOf("MSB") === -1) problems.push("term deep link target " + deepState.text);
