@@ -338,9 +338,11 @@
       return count + chapter.sections.length;
     }, 0);
     totalTerms = allChapters.reduce(function (count, chapter) {
-      return count + chapter.sections.reduce(function (sectionCount, section) {
-        return sectionCount + section.terms.length;
-      }, 0);
+      const keys = new Set();
+      chapter.sections.forEach(function (section) {
+        section.terms.forEach(function (term) { keys.add(term[0]); });
+      });
+      return count + keys.size;
     }, 0);
   }
 
@@ -3137,9 +3139,11 @@
 
   function subjectTerms(subject) {
     return subject.chapters.reduce(function (count, chapter) {
-      return count + chapter.sections.reduce(function (sectionCount, section) {
-        return sectionCount + section.terms.length;
-      }, 0);
+      const keys = new Set();
+      chapter.sections.forEach(function (section) {
+        section.terms.forEach(function (term) { keys.add(term[0]); });
+      });
+      return count + keys.size;
     }, 0);
   }
 

@@ -1303,7 +1303,11 @@ allChapters.forEach(function (chapter) {
 
 const totalSections = allChapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
 const totalTerms = allChapters.reduce(function (sum, chapter) {
-  return sum + chapter.sections.reduce(function (sectionSum, section) { return sectionSum + section.terms.length; }, 0);
+  const keys = new Set();
+  chapter.sections.forEach(function (section) {
+    section.terms.forEach(function (term) { keys.add(term[0]); });
+  });
+  return sum + keys.size;
 }, 0);
 
 const diagramKeys = Object.keys(diagrams);
@@ -2949,9 +2953,15 @@ console.log("科目：" + content.subjects.length);
 console.log("章節：" + allChapters.length + "（統計學 " + statistics.chapters.length + "、總體經濟學 " + macro.chapters.length + "、投資學 " + investment.chapters.length + "、會計學 " + accounting.chapters.length + "、證券法規 " + law.chapters.length + "、期貨三科 " + (futuresLaw.chapters.length + futuresRisk.chapters.length + futuresDerivatives.chapters.length) + "）");
 console.log("學習單元：" + totalSections + "（統計學 " + statisticsSections + " 個單元、總體經濟學 " + macroSections + " 節、投資學 " + investmentSections + " 個重點、會計學 " + accountingSections + " 個單元、證券法規 " + lawSections + " 節、期貨三科 " + (futuresLawSections + futuresRiskSections + futuresDerivativesSections) + " 節）");
 const statTerms = statistics.chapters.reduce(function (sum, chapter) {
-  return sum + chapter.sections.reduce(function (sectionSum, section) {
-    return sectionSum + (Array.isArray(section.terms) ? section.terms.length : 0);
-  }, 0);
+  const keys = new Set();
+  chapter.sections.forEach(function (section) {
+    (Array.isArray(section.terms) ? section.terms : []).forEach(function (term) {
+      if (Array.isArray(term) && term[0]) {
+        keys.add(term[0]);
+      }
+    });
+  });
+  return sum + keys.size;
 }, 0);
 console.log("名詞卡：" + totalTerms);
 console.log("章節圖：" + totalMacroDiagrams + "（總體經濟學；含 1 張教學流程圖、1 張 NFIA 觀念圖與 1 張 MMD 模型地圖）");

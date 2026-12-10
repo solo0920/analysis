@@ -351,10 +351,16 @@ function subjectStats(subject) {
   let sections = 0;
   let terms = 0;
   (subject.chapters || []).forEach(function (chapter) {
+    const keys = new Set();
     (chapter.sections || []).forEach(function (section) {
       sections += 1;
-      terms += Array.isArray(section.terms) ? section.terms.length : 0;
+      (Array.isArray(section.terms) ? section.terms : []).forEach(function (term) {
+        if (Array.isArray(term) && term[0]) {
+          keys.add(term[0]);
+        }
+      });
     });
+    terms += keys.size;
   });
   return { chapters: (subject.chapters || []).length, sections: sections, terms: terms };
 }
