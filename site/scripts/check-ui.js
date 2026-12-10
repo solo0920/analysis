@@ -2796,9 +2796,9 @@ async function checkStatisticsPractice(send, events, args) {
     })()`);
     const problems = [];
     if (!ready) problems.push("practice page not ready");
-    if (state.cards !== 28) problems.push("cards " + state.cards);
-    if (state.groups !== 4) problems.push("groups " + state.groups);
-    if (state.details !== 28) problems.push("details " + state.details);
+    if (state.cards !== 63) problems.push("cards " + state.cards);
+    if (state.groups !== 10) problems.push("groups " + state.groups);
+    if (state.details !== 63) problems.push("details " + state.details);
     if (!state.answerVisible || !state.hasAnswer || !state.hasSteps) problems.push("answer details not expandable");
     if (!state.notice) problems.push("non-official notice missing");
     if (state.katexErrors) problems.push("katex errors " + state.katexErrors);

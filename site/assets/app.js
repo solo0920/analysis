@@ -6220,7 +6220,7 @@
     return [
       '<div class="page subject-statistics statistics-practice-page">',
       subject ? renderSubjectQuickNav(subject, null, false, false) : "",
-      renderPageHead("統計學 · 計算練習", "統計學計算練習", "第一波以 28 條目前沒有直接官方考古題的公式為主，每題都有已知條件、答案、計算步驟與常見錯誤。"),
+      renderPageHead("統計學 · 計算練習", "統計學計算練習", "目前 " + total + " 題，對應 " + formulaCount + " 條公式，優先涵蓋高頻考點與目前沒有直接官方考古題的公式；每題都有已知條件、答案、計算步驟與常見錯誤。"),
       '  <div class="practice-summary">',
       "    <div><strong>" + total + "</strong><span>題計算練習</span></div>",
       "    <div><strong>" + formulaCount + "</strong><span>條公式</span></div>",

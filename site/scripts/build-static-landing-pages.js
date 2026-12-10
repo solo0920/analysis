@@ -641,7 +641,7 @@ function subjectPage(subject, slug) {
     {
       question: "有考古題可以練習嗎？",
       answer: isStatistics
-        ? "統計學是共同基礎科目，本身沒有官方考古題；互動版會把已人工確認的投資學、總體經濟、風險管理與衍生性商品考古題連到對應統計單元，另有 28 題本站自編公式計算練習，附答案與步驟。"
+        ? "統計學是共同基礎科目，本身沒有官方考古題；互動版會把已人工確認的投資學、總體經濟、風險管理與衍生性商品考古題連到對應統計單元，另有 63 題本站自編公式計算練習，附答案與步驟。"
         : "有。考古題練習庫收錄 " + yearRange + " 年 " + formatNumber(questions) + " 題" + subject.name + "選擇題" + (written ? "，並可搭配 " + formatNumber(written) + " 題計算／申論題" : "") + "。"
     },
     {
