@@ -3448,6 +3448,10 @@ a.landing-item:hover {
   border-radius: 2px;
 }
 
+.formula .katex-stretchy {
+  pointer-events: none;
+}
+
 .formula-var {
   cursor: help;
   border-radius: 2px;

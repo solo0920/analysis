@@ -3771,6 +3771,24 @@
     }
   });
 
+  /* pointer 事件在部分環境或 CDP 滑鼠移動時不一定會產生；
+     mouseover／mouseout 作為滑鼠的相容路徑，兩者共用同一個 tooltip。 */
+  document.addEventListener("mouseover", function (event) {
+    const trigger = termTooltipTriggerFrom(event);
+    if (!trigger) return;
+    scheduleTermTooltip(trigger);
+  });
+
+  document.addEventListener("mouseout", function (event) {
+    const trigger = termTooltipTriggerFrom(event);
+    if (!trigger) return;
+    const next = event.relatedTarget;
+    if (next && trigger.contains(next)) return;
+    if (trigger === termTooltipTrigger) {
+      closeTermTooltip();
+    }
+  });
+
   document.addEventListener("focusin", function (event) {
     const trigger = termTooltipTriggerFrom(event);
     if (!trigger) return;

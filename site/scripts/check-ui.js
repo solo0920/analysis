@@ -2506,6 +2506,15 @@ async function checkStatisticsTerms(send, events, args) {
       return true;
     })()`);
     await sleep(300);
+    const zHitState = zScrolled && await evaluate(send, `(() => {
+      const vars = Array.from(document.querySelectorAll("#section-1 .formula[data-formula-section] [data-formula-var]"));
+      const z = vars.find((element) => element.textContent.trim() === "Z");
+      if (!z) return { inside: false, hit: "missing" };
+      const rect = z.getBoundingClientRect();
+      const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      return { inside: Boolean(hit && (hit === z || z.contains(hit))), hit: hit ? String(hit.className || hit.tagName).slice(0, 80) : "none" };
+    })()`);
+    if (zHitState && !zHitState.inside) problems.push("formula Z blocked by overlay: " + zHitState.hit);
     const zHovered = zScrolled && await evaluate(send, `(() => {
       const vars = Array.from(document.querySelectorAll("#section-1 .formula[data-formula-section] [data-formula-var]"));
       const z = vars.find((element) => element.textContent.trim() === "Z");
