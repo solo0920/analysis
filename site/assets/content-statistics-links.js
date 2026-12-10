@@ -1,6 +1,6 @@
 /* 統計學 — 考古題關聯索引
    僅收錄人工確認的高信心題目；role 使用 core／supporting／extension。
-   2026-12-09 擴充至 146 題，以題幹明確使用統計方法或計算者為主，
+   2026-12-10 擴充至 155 題，以題幹明確使用統計方法或計算者為主，
    涵蓋抽樣、敘述統計、物價指數、機率、共變異數、常見分配、CAPM、
    時間序列、VaR／ES 與風險調整績效；未涵蓋的學習重點代表該次考試沒有直接題目。
    location 先保留題目層級，後續可細分到選項、解析或計算步驟。 */
@@ -1247,6 +1247,60 @@ window.STAT_QUESTION_LINKS = {
     },
     {
       "conceptId": "stat-12-01",
+      "role": "core"
+    }
+  ],
+  "107Q2-investment-15": [
+    {
+      "conceptId": "stat-03-04",
+      "role": "supporting"
+    }
+  ],
+  "107Q2-investment-27": [
+    {
+      "conceptId": "stat-03-04",
+      "role": "supporting"
+    }
+  ],
+  "110Q3-investment-16": [
+    {
+      "conceptId": "stat-05-04",
+      "role": "supporting"
+    }
+  ],
+  "110Q3-investment-19": [
+    {
+      "conceptId": "stat-05-04",
+      "role": "core"
+    }
+  ],
+  "108Q1-investment-22": [
+    {
+      "conceptId": "stat-09-04",
+      "role": "core"
+    }
+  ],
+  "futures-105Q2-futures-derivatives-31": [
+    {
+      "conceptId": "stat-09-04",
+      "role": "core"
+    }
+  ],
+  "futures-106Q1-futures-risk-21": [
+    {
+      "conceptId": "stat-07-06",
+      "role": "core"
+    }
+  ],
+  "futures-107Q3-futures-risk-17": [
+    {
+      "conceptId": "stat-07-06",
+      "role": "core"
+    }
+  ],
+  "futures-114Q1-futures-risk-33": [
+    {
+      "conceptId": "stat-07-06",
       "role": "core"
     }
   ]

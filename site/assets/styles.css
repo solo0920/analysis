@@ -814,6 +814,16 @@ a.landing-item:hover {
   line-height: 1.7;
 }
 
+.landing-note summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.landing-note ul {
+  margin: 8px 0 0;
+  padding-left: 1.2em;
+}
+
 .landing-table-wrap {
   margin-top: 12px;
   overflow-x: auto;
@@ -15504,6 +15514,72 @@ body.header-hidden .exam-search-sidebar {
   color: var(--muted);
   font-size: 0.72rem;
   line-height: 1.55;
+}
+
+.stat-coverage {
+  margin: 18px 0 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.stat-coverage-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.stat-coverage-grid > div {
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.stat-coverage-grid strong {
+  display: block;
+  color: var(--accent-ink);
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.stat-coverage-grid span {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.stat-coverage-missing {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.stat-coverage-missing summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.stat-coverage-missing ul {
+  margin: 8px 0 0;
+  padding-left: 1.2em;
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  .stat-coverage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 430px) {
+  .stat-coverage-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .stat-exam-links {

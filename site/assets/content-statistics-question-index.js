@@ -316,6 +316,42 @@ window.STAT_QUESTION_INDEX = {
       }
     ]
   },
+  "107Q2-investment-15": {
+    "id": "107Q2-investment-15",
+    "type": "choice",
+    "kind": "",
+    "subject": "investment",
+    "year": 107,
+    "session": 2,
+    "number": 15,
+    "label": "107 2 15",
+    "stem": "有關元大臺灣 50ETF 之敘述如下： I、一年配息 1 次。 II、其標的是根據臺灣證券交易所上市且市值前 50 名的股票編製而成的市值加權股價指數。 III、透過實物申購與買回的機制，使市價貼近淨值。 IV、臺灣 50 指數已成為期交所指數期貨與選擇權的標的。試問上述敘述中正確者為？",
+    "options": [
+      "I、II、III、IV",
+      "僅 II、III、IV",
+      "僅 I、II、III",
+      "僅 II、III"
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "臺灣50 ETF 追蹤臺灣50指數，成分為上市市值前50大，實物申購買回使市價貼近淨值；配息頻率與期交所標的敘述不正確，故僅 II、III。",
+      "options": {
+        "A": "錯誤；I、IV 不正確。",
+        "B": "錯誤；I 與 IV 均不成立。",
+        "C": "錯誤；I、IV 不正確。",
+        "D": "正確；僅 II、III 正確。"
+      }
+    },
+    "href": "#/past-exams?question=107Q2-investment-15",
+    "concepts": [
+      {
+        "conceptId": "stat-03-04",
+        "role": "supporting"
+      }
+    ]
+  },
   "107Q2-investment-17": {
     "id": "107Q2-investment-17",
     "type": "choice",
@@ -353,6 +389,42 @@ window.STAT_QUESTION_INDEX = {
       {
         "conceptId": "stat-04-03",
         "role": "core"
+      }
+    ]
+  },
+  "107Q2-investment-27": {
+    "id": "107Q2-investment-27",
+    "type": "choice",
+    "kind": "",
+    "subject": "investment",
+    "year": 107,
+    "session": 2,
+    "number": 27,
+    "label": "107 2 27",
+    "stem": "費城半導體指數設立於 1993 年 12 月 1 日，為全球半導體業景氣主要指標之一。請問下列敘述何者不正確？",
+    "options": [
+      "指數的計算方式和臺股相同，均採取「市值加權平均」的計算方法",
+      "費城半導體指數成份股包括了「設備廠商」 、 「晶片製造廠商」及「IC 設計公司」等，台積電的 ADR 也在此指數中",
+      "旺宏(2337)、台積電(2330)、華邦電(2344)均為臺灣半導體產業",
+      "費城半導體指數與臺股指數走勢有高度相關"
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "費城半導體指數採修正市值加權，與臺股市值加權不同；其餘成分股與臺股相關性敘述正確，故 A 不正確。",
+      "options": {
+        "A": "錯誤；費半非單純市值加權，與臺股不同。",
+        "B": "正確敘述；成分含設備、製造、IC 設計與台積電 ADR。",
+        "C": "正確敘述；三者均屬臺灣半導體產業。",
+        "D": "正確敘述；費半與臺股指數高度相關。"
+      }
+    },
+    "href": "#/past-exams?question=107Q2-investment-27",
+    "concepts": [
+      {
+        "conceptId": "stat-03-04",
+        "role": "supporting"
       }
     ]
   },
@@ -804,6 +876,42 @@ window.STAT_QUESTION_INDEX = {
     "concepts": [
       {
         "conceptId": "stat-09-03",
+        "role": "core"
+      }
+    ]
+  },
+  "108Q1-investment-22": {
+    "id": "108Q1-investment-22",
+    "type": "choice",
+    "kind": "",
+    "subject": "investment",
+    "year": 108,
+    "session": 1,
+    "number": 22,
+    "label": "108 1 22",
+    "stem": "有一臺股投資組合一億元，其對發行量加權股價指數之Beta 係數為 1.2，若臺股股價指數大期指目前為10,000 點，試問應放空幾口才可以達到完全避險之效果？（四捨五入）",
+    "options": [
+      "50",
+      "60",
+      "100",
+      "42"
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "避險口數=1.2×100,000,000/(10,000×200)=60 口（四捨五入）。",
+      "options": {
+        "A": "50 口未乘 Beta 或契約規模估計錯誤。",
+        "B": "60 口為完全避險所需放空口數。",
+        "C": "100 口高估避險需求。",
+        "D": "42 口計算或四捨五入錯誤。"
+      }
+    },
+    "href": "#/past-exams?question=108Q1-investment-22",
+    "concepts": [
+      {
+        "conceptId": "stat-09-04",
         "role": "core"
       }
     ]
@@ -1905,6 +2013,78 @@ window.STAT_QUESTION_INDEX = {
       },
       {
         "conceptId": "stat-12-03",
+        "role": "core"
+      }
+    ]
+  },
+  "110Q3-investment-16": {
+    "id": "110Q3-investment-16",
+    "type": "choice",
+    "kind": "",
+    "subject": "investment",
+    "year": 110,
+    "session": 3,
+    "number": 16,
+    "label": "110 3 16",
+    "stem": "若畫出連結無風險資產利率水準(例如：國庫券利率)以及通過最小變異數投資組合(minimum variance portfolio)之資本配置線(capital allocation line)，則關於連結國庫券利率水準與該最小變異數投資組合的資本配置線之「斜率」 ，下列敘述何者正確？ I. 又稱為：資訊比率值(Information ratio) II. 又稱為：該最小變異數投資組合的報酬波動比(return variance ratio) III. 又稱為：簡森衡量值(Jensen’s measure) IV. 又稱為：夏普衡量值(Sharpe’s measure) V. 又稱為：崔納衡量值(Treynor’s measure)",
+    "options": [
+      "III、V",
+      "III",
+      "I、III",
+      "II、IV"
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "資本配置線斜率即夏普比率，衡量每單位總風險超額報酬。",
+      "options": {
+        "A": "錯誤：Jensen 與 Treynor 非 CAL 斜率。",
+        "B": "錯誤：Jensen 非 CAL 斜率。",
+        "C": "錯誤：資訊比率與 Jensen 非此斜率。",
+        "D": "II 與 IV 為此斜率稱呼。"
+      }
+    },
+    "href": "#/past-exams?question=110Q3-investment-16",
+    "concepts": [
+      {
+        "conceptId": "stat-05-04",
+        "role": "supporting"
+      }
+    ]
+  },
+  "110Q3-investment-19": {
+    "id": "110Q3-investment-19",
+    "type": "choice",
+    "kind": "",
+    "subject": "investment",
+    "year": 110,
+    "session": 3,
+    "number": 19,
+    "label": "110 3 19",
+    "stem": "已知證券甲與證券乙為兩個完全負相關的風險性證券(risky securities)，其中證券甲的預期報酬率為 10%，標準差為16%；證券乙的預期報酬率為8%，標準差為12%。請問：若將這兩種證券形成一個無風險投資組合(risk-free portfolio)，則證券甲與證券乙在「全區最小變異投資組合 (global minimum variance portfolio)」之權重(weights)分別為多少？",
+    "options": [
+      "0.50；0.50",
+      "0.57；0.43",
+      "0.43；0.57",
+      "0.76；0.24"
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "完全負相關時 σA wA=σB wB，解得權重約0.43與0.57。",
+      "options": {
+        "A": "錯誤：未滿足風險抵銷條件。",
+        "B": "錯誤：權重分配錯誤。",
+        "C": "權重約0.43與0.57。",
+        "D": "錯誤：權重分配錯誤。"
+      }
+    },
+    "href": "#/past-exams?question=110Q3-investment-19",
+    "concepts": [
+      {
+        "conceptId": "stat-05-04",
         "role": "core"
       }
     ]
@@ -3084,6 +3264,42 @@ window.STAT_QUESTION_INDEX = {
       }
     ]
   },
+  "futures-105Q2-futures-derivatives-31": {
+    "id": "futures-105Q2-futures-derivatives-31",
+    "type": "choice",
+    "kind": "",
+    "subject": "futures-derivatives",
+    "year": 105,
+    "session": 2,
+    "number": 31,
+    "label": "105 2 31",
+    "stem": "假設某投資組合資產之現貨價格與其相對應的期貨價格間的相關係數為 0.75，而期貨價格標準差為 0.36，現貨價格標準差為 0.49，請問該投資組合最小風險避險比率最接近下列何項？",
+    "options": [
+      "1.815",
+      "1.021",
+      "0.875",
+      "0.551"
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "本題考「使用期貨的避險策略」。掌握多頭／空頭避險、最小變異避險比率、基差風險、交叉避險與避險調整。 官方答案為 B。",
+      "options": {
+        "A": "不正確。A「1.815」與官方答案 B 不符；此選項的數值不是依題意與公式計算出的結果。 依「使用期貨的避險策略」，正確結論應以「1.021」為準。",
+        "B": "正確。B「1.021」符合「使用期貨的避險策略」的判斷；避險比率要考慮相關係數、波動率與契約乘數。 官方答案包含 B。",
+        "C": "不正確。C「0.875」與官方答案 B 不符；此選項的數值不是依題意與公式計算出的結果。 依「使用期貨的避險策略」，正確結論應以「1.021」為準。",
+        "D": "不正確。D「0.551」與官方答案 B 不符；此選項的數值不是依題意與公式計算出的結果。 依「使用期貨的避險策略」，正確結論應以「1.021」為準。"
+      }
+    },
+    "href": "#/past-exams?question=futures-105Q2-futures-derivatives-31",
+    "concepts": [
+      {
+        "conceptId": "stat-09-04",
+        "role": "core"
+      }
+    ]
+  },
   "futures-105Q2-futures-derivatives-32": {
     "id": "futures-105Q2-futures-derivatives-32",
     "type": "choice",
@@ -3732,6 +3948,42 @@ window.STAT_QUESTION_INDEX = {
       }
     ]
   },
+  "futures-106Q1-futures-risk-21": {
+    "id": "futures-106Q1-futures-risk-21",
+    "type": "choice",
+    "kind": "",
+    "subject": "futures-risk",
+    "year": 106,
+    "session": 1,
+    "number": 21,
+    "label": "106 1 21",
+    "stem": "當可以用以分析的數據甚少時，以下何種方法是可以考慮應用的？",
+    "options": [
+      "OLS",
+      "Bootstrap",
+      "MLE",
+      "GARCH"
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "本題考「風險概論」。建立風險、不確定性、風險暴露、損失機率與損失幅度的基本觀念，以及風險管理流程。 官方答案為 B。",
+      "options": {
+        "A": "不正確。A「OLS」與官方答案 B 不符；此選項混淆了主體、條件或效果，與本題的判斷不符。 依「風險概論」，正確結論應以「Bootstrap」為準。",
+        "B": "正確。B「Bootstrap」符合「風險概論」的判斷；風險管理不是消除風險，而是控制風險並取得報酬。 官方答案包含 B。",
+        "C": "不正確。C「MLE」與官方答案 B 不符；此選項混淆了主體、條件或效果，與本題的判斷不符。 依「風險概論」，正確結論應以「Bootstrap」為準。",
+        "D": "不正確。D「GARCH」與官方答案 B 不符；此選項混淆了主體、條件或效果，與本題的判斷不符。 依「風險概論」，正確結論應以「Bootstrap」為準。"
+      }
+    },
+    "href": "#/past-exams?question=futures-106Q1-futures-risk-21",
+    "concepts": [
+      {
+        "conceptId": "stat-07-06",
+        "role": "core"
+      }
+    ]
+  },
   "futures-106Q1-futures-risk-31": {
     "id": "futures-106Q1-futures-risk-31",
     "type": "choice",
@@ -3961,6 +4213,42 @@ window.STAT_QUESTION_INDEX = {
       {
         "conceptId": "stat-12-01",
         "role": "supporting"
+      }
+    ]
+  },
+  "futures-107Q3-futures-risk-17": {
+    "id": "futures-107Q3-futures-risk-17",
+    "type": "choice",
+    "kind": "",
+    "subject": "futures-risk",
+    "year": 107,
+    "session": 3,
+    "number": 17,
+    "label": "107 3 17",
+    "stem": "何種方法可以將小樣本的歷史資料擴充為較大樣本的資料，以估算資產的風險值？",
+    "options": [
+      "情境分析",
+      "拔靴複製法",
+      "回溯測試",
+      "Copula"
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "本題考「風險值」。掌握 VaR 的定義、參數、期間與信賴水準轉換、限制與 Expected Shortfall。 官方答案為 B。",
+      "options": {
+        "A": "不正確。A「情境分析」與官方答案 B 不符；此選項混淆了主體、條件或效果，與本題的判斷不符。 依「風險值」，正確結論應以「拔靴複製法」為準。",
+        "B": "正確。B「拔靴複製法」符合「風險值」的判斷；VaR 參數：信賴水準、持有期間、期間轉換。 官方答案包含 B。",
+        "C": "不正確。C「回溯測試」與官方答案 B 不符；此選項混淆了主體、條件或效果，與本題的判斷不符。 依「風險值」，正確結論應以「拔靴複製法」為準。",
+        "D": "不正確。D「Copula」與官方答案 B 不符；此選項混淆了主體、條件或效果，與本題的判斷不符。 依「風險值」，正確結論應以「拔靴複製法」為準。"
+      }
+    },
+    "href": "#/past-exams?question=futures-107Q3-futures-risk-17",
+    "concepts": [
+      {
+        "conceptId": "stat-07-06",
+        "role": "core"
       }
     ]
   },
@@ -4890,6 +5178,42 @@ window.STAT_QUESTION_INDEX = {
       },
       {
         "conceptId": "stat-12-01",
+        "role": "core"
+      }
+    ]
+  },
+  "futures-114Q1-futures-risk-33": {
+    "id": "futures-114Q1-futures-risk-33",
+    "type": "choice",
+    "kind": "",
+    "subject": "futures-risk",
+    "year": 114,
+    "session": 1,
+    "number": 33,
+    "label": "114 1 33",
+    "stem": "要解決風險值衡量時樣本不足問題時，可採用何種方法來改善？",
+    "options": [
+      "歷史模擬法",
+      "拔靴複製法",
+      "變異數共變異數法",
+      "蒙地卡羅模擬法"
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "本題考「風險值衡量方法」。比較變異數—共變異數法、歷史模擬法與蒙地卡羅模擬法的假設、計算與限制。 官方答案為 B。",
+      "options": {
+        "A": "不正確。A「歷史模擬法」與官方答案 B 不符；此選項混淆了主體、條件或效果，與本題的判斷不符。 依「風險值衡量方法」，正確結論應以「拔靴複製法」為準。",
+        "B": "正確。B「拔靴複製法」符合「風險值衡量方法」的判斷；常態假設是變異數—共變異數法的主要限制。 官方答案包含 B。",
+        "C": "不正確。C「變異數共變異數法」與官方答案 B 不符；此選項混淆了主體、條件或效果，與本題的判斷不符。 依「風險值衡量方法」，正確結論應以「拔靴複製法」為準。",
+        "D": "不正確。D「蒙地卡羅模擬法」與官方答案 B 不符；此選項混淆了主體、條件或效果，與本題的判斷不符。 依「風險值衡量方法」，正確結論應以「拔靴複製法」為準。"
+      }
+    },
+    "href": "#/past-exams?question=futures-114Q1-futures-risk-33",
+    "concepts": [
+      {
+        "conceptId": "stat-07-06",
         "role": "core"
       }
     ]

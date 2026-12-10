@@ -697,6 +697,7 @@ function subjectPage(subject, slug) {
     isStatistics ? "" : '    <a class="btn" href="' + rootHref(2, "#/question-groups") + '">看題組解析</a>',
     "  </div>",
     "</section>",
+    isStatistics ? statisticsCoverageSection() : "",
     '<section class="landing-section">',
     '  <div class="section-heading"><div><p class="eyebrow">章節範圍</p><h2>' + statsForSubject.chapters + " 章完整目錄</h2><p>點章節可直接進入互動版，閱讀名詞、考試重點、公式與考古題。</p></div></div>",
     '  <div class="landing-chapter-list">' + chapters + "</div>",
@@ -987,6 +988,38 @@ function landingTableHtml(table) {
     table.note ? '<p class="landing-note">' + renderRichText(table.note) + '</p>' : '',
     '</div>'
   ].join('');
+}
+
+function statisticsCoverageSection() {
+  const concepts = Array.isArray(data.STATISTICS_CONCEPTS) ? data.STATISTICS_CONCEPTS : [];
+  const formulas = Array.isArray(data.STATISTICS_FORMULAS) ? data.STATISTICS_FORMULAS : [];
+  const links = data.STAT_QUESTION_LINKS || {};
+  const conceptIds = new Set(concepts.map(function (concept) { return concept.id; }));
+  const linked = new Set();
+  Object.keys(links).forEach(function (questionId) {
+    (Array.isArray(links[questionId]) ? links[questionId] : []).forEach(function (ref) {
+      if (ref && conceptIds.has(ref.conceptId)) {
+        linked.add(ref.conceptId);
+      }
+    });
+  });
+  const missing = concepts.filter(function (concept) { return !linked.has(concept.id); });
+  const missingFormulas = formulas.filter(function (formula) { return !linked.has(formula.conceptId); });
+  const coveredFormulas = formulas.length - missingFormulas.length;
+  const percent = concepts.length ? Math.round((linked.size / concepts.length) * 100) : 0;
+  return [
+    '<section class="landing-section" id="stat-coverage">',
+    '  <div class="section-heading"><div><p class="eyebrow">知識覆蓋率 · P0</p><h2>概念與考古題的雙向關聯</h2><p>以人工確認的考古題關聯計算；暫無直接題目的概念不代表教材缺失。</p></div></div>',
+    '  <div class="landing-term-grid">',
+    '    <div class="landing-term"><strong>' + linked.size + ' / ' + concepts.length + '（' + percent + '%）</strong><p>概念有直接考古題</p></div>',
+    '    <div class="landing-term"><strong>' + Object.keys(links).length + '</strong><p>已人工確認題目</p></div>',
+    '    <div class="landing-term"><strong>' + coveredFormulas + ' / ' + formulas.length + '</strong><p>公式所屬概念有題目</p></div>',
+    '    <div class="landing-term"><strong>' + missing.length + '</strong><p>待補直接題目的概念</p></div>',
+    '  </div>',
+    missing.length ? '  <p class="landing-note">待補概念：' + missing.map(function (concept) { return escapeHtml(concept.title); }).join("、") + '</p>' : '',
+    missingFormulas.length ? '  <details class="landing-note"><summary>查看 ' + missingFormulas.length + ' 條所屬概念尚無直接題目的公式</summary><ul>' + missingFormulas.map(function (formula) { return '<li>' + escapeHtml(formula.name) + '</li>'; }).join("") + '</ul></details>' : '',
+    "</section>"
+  ].join("");
 }
 
 function chapterPage(subject, slug, chapter, index) {

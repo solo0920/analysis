@@ -6513,6 +6513,51 @@
     ].join("");
   }
 
+  function renderStatisticsCoverageCard() {
+    const concepts = Array.isArray(window.STATISTICS_CONCEPTS) ? window.STATISTICS_CONCEPTS : [];
+    const formulas = Array.isArray(window.STATISTICS_FORMULAS) ? window.STATISTICS_FORMULAS : [];
+    const links = window.STAT_QUESTION_LINKS || {};
+    const conceptIds = new Set(concepts.map(function (concept) { return concept.id; }));
+    const linkedConceptIds = new Set();
+    let referenceCount = 0;
+    Object.keys(links).forEach(function (questionId) {
+      (Array.isArray(links[questionId]) ? links[questionId] : []).forEach(function (ref) {
+        if (ref && conceptIds.has(ref.conceptId)) {
+          linkedConceptIds.add(ref.conceptId);
+          referenceCount += 1;
+        }
+      });
+    });
+    const missingConcepts = concepts.filter(function (concept) { return !linkedConceptIds.has(concept.id); });
+    const missingFormulas = formulas.filter(function (formula) { return !linkedConceptIds.has(formula.conceptId); });
+    const coveredFormulas = formulas.length - missingFormulas.length;
+    const conceptPercent = concepts.length ? Math.round((linkedConceptIds.size / concepts.length) * 100) : 0;
+    return [
+      '<section class="stat-coverage" id="stat-coverage">',
+      '  <div class="stat-chapter-links-head">',
+      '    <div>',
+      '      <p class="eyebrow">知識覆蓋率 · P0</p>',
+      '      <h2>概念與考古題的雙向關聯</h2>',
+      '    </div>',
+      '    <span class="stat-chapter-links-count">' + conceptPercent + '%</span>',
+      '  </div>',
+      '  <div class="stat-coverage-grid">',
+      '    <div><strong>' + linkedConceptIds.size + ' / ' + concepts.length + '</strong><span>概念有直接考古題</span></div>',
+      '    <div><strong>' + Object.keys(links).length + '</strong><span>已人工確認題目</span></div>',
+      '    <div><strong>' + referenceCount + '</strong><span>概念—題目關聯數</span></div>',
+      '    <div><strong>' + coveredFormulas + ' / ' + formulas.length + '</strong><span>公式所屬概念有題目</span></div>',
+      '  </div>',
+      '  <p class="stat-chapter-links-note">以人工確認的考古題關聯計算；暫無直接題目的概念不代表教材缺失，會列在下方向上補齊。</p>',
+      missingConcepts.length
+        ? '  <details class="stat-coverage-missing"><summary>查看 ' + missingConcepts.length + ' 個待補直接題目的概念</summary><ul>' + missingConcepts.map(function (concept) { return '<li>' + escapeHtml(concept.title) + '</li>'; }).join('') + '</ul></details>'
+        : '',
+      missingFormulas.length
+        ? '  <details class="stat-coverage-missing"><summary>查看 ' + missingFormulas.length + ' 條所屬概念尚無直接題目的公式</summary><ul>' + missingFormulas.map(function (formula) { return '<li>' + escapeHtml(formula.name) + '</li>'; }).join('') + '</ul></details>'
+        : '',
+      '</section>'
+    ].join("");
+  }
+
   function renderInvestmentFormulasPage() {
     const ratioCount = investmentRatioFormulas().length;
     const optionCount = investmentOptionPriorities().length;
@@ -14708,6 +14753,7 @@
       subject.id === "investment" ? renderInvestmentFormulasCard() : "",
       subject.id === "investment" ? renderInvestmentTechnicalCard() : "",
       subject.id === "statistics" ? renderStatisticsFormulasCard() : "",
+      subject.id === "statistics" ? renderStatisticsCoverageCard() : "",
       subject.id === "accounting" ? '<div class="notice"><strong>IFRS 版本查核：</strong>2026 年考試仍請以金管會當年度認可之 IFRS 正體中文版為準。IASB 發布之 IFRS 18「財務報表之表達與揭露」自 2027-01-01 起適用；金管會規劃臺灣公開發行公司於 117 會計年度（2028 年）接軌，符合條件者可於認可後提前適用。IFRS 19 自 2027-01-01 起適用，屬符合條件子公司之減少揭露選項。本章節以現行教材與 IFRS 9／15／16／10 等為主，考前請再核對 <a href="https://www.sfb.gov.tw/ch/home.jsp?id=931&amp;parentpath=0%2C2%2C929" target="_blank" rel="noopener noreferrer">金管會 IFRS 推動情形</a>。</div>' : "",
       '  <div class="subject-parts">' + partMarkup + "</div>",
       subject.note
