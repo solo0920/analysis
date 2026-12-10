@@ -106,7 +106,7 @@ const mermaidFiles = ["diagrams-mermaid.js", "diagrams-mermaid-static.js"];
 function loadContent() {
   const context = { window: {} };
   vm.createContext(context);
-  ["content-macro.js", "content-macro-2.js", "content-macro-3.js", "content-macro-special.js", "content-macro-evolution.js", "content-investment.js", "content-investment-formulas.js", "content-investment-technical.js", "content-investment-chapter-formulas.js", "content-macro-formula-derivations.js", "content-investment-formula-derivations.js", "content-statistics-formula-derivations.js", "content-formula-references.js", "content-accounting.js", "content-accounting-2.js", "content-law.js", "content-futures.js", "content-law-articles.js", "content-futures-law-articles.js", "content-chapter-supplements.js", "content-exam-gap-supplements.js", "content-law-deepdive.js", "content-law-deepdive-2.js", "content-law-quickread.js", "content-formula-tex.js", "content-statistics.js", "content-statistics-formulas.js", "content-statistics-links.js", "content-statistics-question-index.js", "content-macro-formulas.js", "content.js", "content-nobel.js", "content-macro-current.js", "content-exam-forecast.js", "content-exam-forecast-answers.js", "content-past-exam-stats.js", "content-past-exams-written.js", "content-written-layouts.js", "content-futures-written-layouts.js", "content-past-exams.js", "content-past-exam-search.js", "content-past-exams-explanations.js", "content-futures-explanations.js", "content-exam-solutions-115.js", "content-exam-solutions-114.js", "content-exam-solutions-113.js", "content-exam-solutions-112.js", "content-exam-solutions-111.js", "content-exam-solutions-110.js", "content-exam-solutions-109.js", "content-exam-solutions-108.js", "content-exam-solutions-107.js"].forEach(function (file) {
+  ["content-macro.js", "content-macro-2.js", "content-macro-3.js", "content-macro-special.js", "content-macro-evolution.js", "content-investment.js", "content-investment-formulas.js", "content-investment-technical.js", "content-investment-chapter-formulas.js", "content-macro-formula-derivations.js", "content-investment-formula-derivations.js", "content-statistics-formula-derivations.js", "content-formula-references.js", "content-accounting.js", "content-accounting-2.js", "content-law.js", "content-futures.js", "content-law-articles.js", "content-futures-law-articles.js", "content-chapter-supplements.js", "content-exam-gap-supplements.js", "content-law-deepdive.js", "content-law-deepdive-2.js", "content-law-quickread.js", "content-formula-tex.js", "content-statistics.js", "content-statistics-formulas.js", "content-statistics-links.js", "content-statistics-exercises.js", "content-statistics-question-index.js", "content-macro-formulas.js", "content.js", "content-nobel.js", "content-macro-current.js", "content-exam-forecast.js", "content-exam-forecast-answers.js", "content-past-exam-stats.js", "content-past-exams-written.js", "content-written-layouts.js", "content-futures-written-layouts.js", "content-past-exams.js", "content-past-exam-search.js", "content-past-exams-explanations.js", "content-futures-explanations.js", "content-exam-solutions-115.js", "content-exam-solutions-114.js", "content-exam-solutions-113.js", "content-exam-solutions-112.js", "content-exam-solutions-111.js", "content-exam-solutions-110.js", "content-exam-solutions-109.js", "content-exam-solutions-108.js", "content-exam-solutions-107.js"].forEach(function (file) {
     const fullPath = path.join(siteDir, "assets", file);
     vm.runInContext(fs.readFileSync(fullPath, "utf8"), context, { filename: file });
   });
@@ -142,6 +142,7 @@ function loadContent() {
     macroFormulaLibrary: context.window.MACRO_FORMULA_LIBRARY || { meta: {}, chapters: [] },
     statisticsConcepts: context.window.STATISTICS_CONCEPTS || [],
     statisticsFormulas: context.window.STATISTICS_FORMULAS || [],
+    statisticsExercises: context.window.STATISTICS_EXERCISES || [],
     statQuestionLinks: context.window.STAT_QUESTION_LINKS || {},
     statQuestionIndex: context.window.STAT_QUESTION_INDEX || {},
     pastExams: context.window.PAST_EXAMS || { meta: {}, subjects: [], sessions: [], questions: [] },
@@ -2949,6 +2950,71 @@ check(loaded.statisticsConcepts.length >= 45, "統計概念至少應有 45 個�
 check(loaded.statisticsFormulas.length >= 60, "統計公式至少應有 60 條（目前 " + loaded.statisticsFormulas.length + " 條）");
 check(statLinkIds.length >= 140, "統計題目關聯至少應有 140 題（目前 " + statLinkIds.length + " 題）");
 
+const statExercises = loaded.statisticsExercises || [];
+const statExerciseIds = new Set();
+const statExerciseFormulaIds = new Set();
+const statExerciseConceptIds = new Set();
+const statFormulaById = new Map(loaded.statisticsFormulas.map(function (formula) { return [formula.id, formula]; }));
+check(statExercises.length >= 28, "統計計算練習至少應有 28 題（目前 " + statExercises.length + " 題）");
+statExercises.forEach(function (exercise, index) {
+  const label = "統計計算練習 " + (exercise && exercise.id ? exercise.id : "#" + (index + 1));
+  check(Boolean(exercise && typeof exercise.id === "string" && /^stat-ex-[a-z0-9-]+$/.test(exercise.id)), "統計計算練習 id 格式錯誤：" + label);
+  if (!exercise || !exercise.id) return;
+  check(!statExerciseIds.has(exercise.id), "統計計算練習 id 重複：" + exercise.id);
+  statExerciseIds.add(exercise.id);
+  check(typeof exercise.title === "string" && exercise.title.trim().length > 0, "統計計算練習缺少標題：" + exercise.id);
+  check(["基礎", "進階"].indexOf(exercise.difficulty) !== -1, "統計計算練習 difficulty 錯誤：" + exercise.id);
+  check(exercise.type === "計算", "統計計算練習 type 應為計算：" + exercise.id);
+  check(Boolean(exercise.formulaId && statFormulaIds.has(exercise.formulaId)), "統計計算練習引用不存在的公式：" + exercise.id + " → " + exercise.formulaId);
+  check(Boolean(exercise.conceptId && statConceptIds.has(exercise.conceptId)), "統計計算練習引用不存在的概念：" + exercise.id + " → " + exercise.conceptId);
+  const formula = statFormulaById.get(exercise.formulaId);
+  if (formula) {
+    check(formula.conceptId === exercise.conceptId, "統計計算練習概念與公式不一致：" + exercise.id + " → " + exercise.conceptId + "／" + formula.conceptId);
+  }
+  statExerciseFormulaIds.add(exercise.formulaId);
+  statExerciseConceptIds.add(exercise.conceptId);
+  check(typeof exercise.prompt === "string" && exercise.prompt.trim().length > 10, "統計計算練習缺少題幹：" + exercise.id);
+  check(Array.isArray(exercise.given) && exercise.given.length > 0, "統計計算練習缺少已知條件：" + exercise.id);
+  check(typeof exercise.answer === "string" && exercise.answer.trim().length > 0, "統計計算練習缺少答案：" + exercise.id);
+  check(typeof exercise.answerTex === "string" && exercise.answerTex.trim().length > 0, "統計計算練習缺少答案 KaTeX：" + exercise.id);
+  check(Array.isArray(exercise.steps) && exercise.steps.length >= 2, "統計計算練習步驟不足：" + exercise.id);
+  check(typeof exercise.commonMistakes === "string" && exercise.commonMistakes.trim().length > 0, "統計計算練習缺少常見錯誤：" + exercise.id);
+  check(Array.isArray(exercise.tags) && exercise.tags.length > 0, "統計計算練習缺少 tags：" + exercise.id);
+  checkRenderedMath(exercise.prompt, label + " 題幹");
+  (exercise.given || []).forEach(function (tex, givenIndex) {
+    check(typeof tex === "string" && tex.trim().length > 0, label + " 已知條件格式錯誤：" + (givenIndex + 1));
+    if (typeof tex === "string" && tex.trim()) {
+      checkRenderedMath("\\(" + tex + "\\)", label + " 已知條件 " + (givenIndex + 1));
+    }
+  });
+  checkRenderedMath("\\(" + exercise.answerTex + "\\)", label + " 答案");
+  (exercise.steps || []).forEach(function (step, stepIndex) {
+    check(Boolean(step && typeof step.title === "string" && step.title.trim().length > 0), label + " 步驟缺少標題：" + (stepIndex + 1));
+    check(Boolean(step && typeof step.body === "string" && step.body.trim().length > 0), label + " 步驟缺少說明：" + (stepIndex + 1));
+    check(Boolean(step && typeof step.latex === "string" && step.latex.trim().length > 0), label + " 步驟缺少 KaTeX：" + (stepIndex + 1));
+    if (step && typeof step.latex === "string" && step.latex.trim()) {
+      checkRenderedMath("\\(" + step.latex + "\\)", label + " 步驟 " + (stepIndex + 1));
+    }
+  });
+});
+check(statExerciseIds.size === statExercises.length, "統計計算練習 id 數不一致");
+check(statExerciseFormulaIds.size >= 28, "統計計算練習應涵蓋至少 28 條公式（目前 " + statExerciseFormulaIds.size + " 條）");
+check(statExerciseConceptIds.size >= 8, "統計計算練習應涵蓋至少 8 個概念（目前 " + statExerciseConceptIds.size + " 個）");
+const officialLinkedConceptIds = new Set();
+Object.keys(loaded.statQuestionLinks || {}).forEach(function (questionId) {
+  (loaded.statQuestionLinks[questionId] || []).forEach(function (ref) {
+    if (ref && statConceptIds.has(ref.conceptId)) {
+      officialLinkedConceptIds.add(ref.conceptId);
+    }
+  });
+});
+const zeroQuestionFormulaIds = loaded.statisticsFormulas.filter(function (formula) {
+  return !officialLinkedConceptIds.has(formula.conceptId);
+}).map(function (formula) { return formula.id; });
+zeroQuestionFormulaIds.forEach(function (formulaId) {
+  check(statExerciseFormulaIds.has(formulaId), "零官方題目公式缺少計算練習：" + formulaId);
+});
+
 console.log("科目：" + content.subjects.length);
 console.log("章節：" + allChapters.length + "（統計學 " + statistics.chapters.length + "、總體經濟學 " + macro.chapters.length + "、投資學 " + investment.chapters.length + "、會計學 " + accounting.chapters.length + "、證券法規 " + law.chapters.length + "、期貨三科 " + (futuresLaw.chapters.length + futuresRisk.chapters.length + futuresDerivatives.chapters.length) + "）");
 console.log("學習單元：" + totalSections + "（統計學 " + statisticsSections + " 個單元、總體經濟學 " + macroSections + " 節、投資學 " + investmentSections + " 個重點、會計學 " + accountingSections + " 個單元、證券法規 " + lawSections + " 節、期貨三科 " + (futuresLawSections + futuresRiskSections + futuresDerivativesSections) + " 節）");
@@ -2995,4 +3061,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log("驗證通過：統計學（12 章、" + statisticsSections + " 個學習重點、" + statTerms + " 張名詞卡、" + loaded.statisticsConcepts.length + " 個概念、" + loaded.statisticsFormulas.length + " 條公式、" + statLinkIds.length + " 題關聯）、總體經濟學（14 章、61 節）、投資學（16 章、69 個重點）、會計學（23 章、65 個單元）、證券法規（21 章、52 節、1,507 條官方全文）、期貨三科（51 章、51 節、812 條官方全文）、" + totalChapterDiagrams + " 張章節教學圖（總體 " + totalMacroDiagrams + "、投資 " + totalInvestmentDiagrams + "、會計 " + totalAccountingDiagrams + "；含 " + mermaidNewEntries.length + " 張 Mermaid 新推導圖）、" + formulaSections.length + " 個 KaTeX 公式、諾貝爾年表（1969–2026），以及 105–115 年證券四科與期貨三科 7,168 題考古題練習庫結構一致。");
+console.log("驗證通過：統計學（12 章、" + statisticsSections + " 個學習重點、" + statTerms + " 張名詞卡、" + loaded.statisticsConcepts.length + " 個概念、" + loaded.statisticsFormulas.length + " 條公式、" + statLinkIds.length + " 題關聯、" + statExercises.length + " 題計算練習）、總體經濟學（14 章、61 節）、投資學（16 章、69 個重點）、會計學（23 章、65 個單元）、證券法規（21 章、52 節、1,507 條官方全文）、期貨三科（51 章、51 節、812 條官方全文）、" + totalChapterDiagrams + " 張章節教學圖（總體 " + totalMacroDiagrams + "、投資 " + totalInvestmentDiagrams + "、會計 " + totalAccountingDiagrams + "；含 " + mermaidNewEntries.length + " 張 Mermaid 新推導圖）、" + formulaSections.length + " 個 KaTeX 公式、諾貝爾年表（1969–2026），以及 105–115 年證券四科與期貨三科 7,168 題考古題練習庫結構一致。");

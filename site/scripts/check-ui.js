@@ -88,6 +88,7 @@ const ROUTES = [
   { name: "subject", path: "/#/subject/macro", selector: ".subject-hero", expect: null },
   { name: "statistics", path: "/#/subject/statistics", selector: ".subject-hero", expect: null },
   { name: "statistics-coverage", path: "/#/subject/statistics", selector: "#stat-coverage", expect: 1 },
+  { name: "statistics-practice", path: "/#/statistics/practice", selector: ".statistics-practice-page", expect: 1 },
   { name: "statistics-chapter", path: "/#/chapter/statistics-02", selector: "#section-1", expect: 1 },
   { name: "statistics-concepts", path: "/#/chapter/statistics-09", selector: ".stat-chapter-links", expect: 1 },
   { name: "statistics-formulas", path: "/#/statistics/formulas", selector: "#statistics-formulas", expect: 1 },
@@ -155,6 +156,8 @@ const CONTENT_CHECKS = [
   { name: "statistics-06-other-continuous", path: "/#/chapter/statistics-06?section=5", selector: "#section-5", contains: "Weibull", minKatex: 10 },
   { name: "statistics-07-overview", path: "/#/chapter/statistics-07?section=1", selector: "#section-1 .section-table", contains: "抽樣分配" },
   { name: "statistics-coverage-content", path: "/#/subject/statistics", selector: "#stat-coverage", contains: "知識覆蓋率" },
+  { name: "statistics-practice-content", path: "/#/statistics/practice", selector: ".statistics-practice-page", contains: "均方誤差" },
+  { name: "statistics-practice-disclaimer", path: "/#/statistics/practice", selector: ".statistics-practice-page .notice", contains: "非官方考古題" },
   { name: "statistics-07-noncentral", path: "/#/chapter/statistics-07?section=5", selector: "#section-5", contains: "非中央", minKatex: 8 },
   { name: "statistics-06-copula", path: "/#/chapter/statistics-06?section=5", selector: "#section-5", contains: "Copula", minKatex: 8 },
   { name: "statistics-07-bootstrap", path: "/#/chapter/statistics-07?section=6", selector: "#section-6", contains: "Bootstrap", minKatex: 8 },
@@ -2757,6 +2760,56 @@ async function checkStatisticsFormulaPage(send, events, args) {
   return failed;
 }
 
+async function checkStatisticsPractice(send, events, args) {
+  let failed = 0;
+  for (const viewport of [
+    { width: 1280, height: 1000, mobile: false, theme: "light" },
+    { width: 390, height: 900, mobile: true, theme: "dark" }
+  ]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: viewport.width,
+      height: viewport.height,
+      deviceScaleFactor: 1,
+      mobile: viewport.mobile
+    });
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/statistics/practice") });
+    const ready = await waitFor(send, `Boolean(document.querySelector(".practice-card .practice-answer"))`);
+    await evaluate(send, `document.documentElement.setAttribute("data-theme", ${JSON.stringify(viewport.theme)})`);
+    await sleep(250);
+    const state = await evaluate(send, `(() => {
+      const page = document.querySelector(".statistics-practice-page");
+      const first = document.querySelector(".practice-card .practice-answer");
+      if (first) first.open = true;
+      const text = first ? first.textContent : "";
+      return {
+        cards: document.querySelectorAll(".practice-card").length,
+        groups: document.querySelectorAll(".practice-group").length,
+        details: document.querySelectorAll(".practice-answer").length,
+        answerVisible: Boolean(first && first.open),
+        hasAnswer: text.includes("答案"),
+        hasSteps: text.includes("常見錯誤"),
+        notice: page ? page.textContent.includes("本站自編") && page.textContent.includes("不是官方考古題") : false,
+        katexErrors: document.querySelectorAll(".katex-error").length,
+        overflow: document.documentElement.scrollWidth - window.innerWidth
+      };
+    })()`);
+    const problems = [];
+    if (!ready) problems.push("practice page not ready");
+    if (state.cards !== 28) problems.push("cards " + state.cards);
+    if (state.groups !== 4) problems.push("groups " + state.groups);
+    if (state.details !== 28) problems.push("details " + state.details);
+    if (!state.answerVisible || !state.hasAnswer || !state.hasSteps) problems.push("answer details not expandable");
+    if (!state.notice) problems.push("non-official notice missing");
+    if (state.katexErrors) problems.push("katex errors " + state.katexErrors);
+    if (state.overflow > 1) problems.push("overflow " + state.overflow);
+    if (problems.length) failed += 1;
+    console.log((problems.length ? "FAIL" : "ok  ") + " statistics practice " + viewport.width + "px" +
+      (problems.length ? " — " + problems.join("; ") : ""));
+  }
+  return failed;
+}
+
 async function checkStatisticsLinks(send, events, args) {
   let failed = 0;
   for (const viewport of [
@@ -4469,7 +4522,7 @@ async function main() {
   await send("Log.enable");
   await send("Network.enable");
   /* 每次執行先清一次快取以確保載入最新 manifest；之後允許快取子資源，
-     避免 128 個 route/viewport/theme 檢查反覆下載 app.js、CSS 與內容 bundle。 */
+     避免 136 個 route/viewport/theme 檢查反覆下載 app.js、CSS 與內容 bundle。 */
   await send("Network.clearBrowserCache");
   await send("Network.setCacheDisabled", { cacheDisabled: false });
 
@@ -4687,6 +4740,9 @@ async function main() {
     if (args.only.indexOf("statistics") !== -1 || args.only.indexOf("statistics-formulas") !== -1) {
       failed += await checkStatisticsFormulaPage(send, events, args);
     }
+    if (args.only.indexOf("statistics") !== -1 || args.only.indexOf("statistics-practice") !== -1) {
+      failed += await checkStatisticsPractice(send, events, args);
+    }
     const allResultScopes = [];
     if (args.only.indexOf("past-exams") !== -1 || args.only.indexOf("past-search") !== -1 || args.only.indexOf("past-exam") !== -1) {
       allResultScopes.push("past");
@@ -4790,6 +4846,7 @@ async function main() {
     console.log((problems.length ? "FAIL" : "ok  ") + " content " + check.name + (problems.length ? " — " + problems.join("; ") : ""));
   }
 
+  failed += await checkStatisticsPractice(send, events, args);
   failed += await checkFormulaDerivations(send, events, args);
   failed += await checkQuestionGroups(send, events, args);
 

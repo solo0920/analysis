@@ -14,7 +14,7 @@ const files = [
   "content-accounting.js", "content-accounting-2.js", "content-law.js",
   "content-futures.js",
   "content-chapter-supplements.js", "content-exam-gap-supplements.js", "content-law-deepdive.js", "content-law-deepdive-2.js",
-  "content-law-quickread.js", "content-formula-tex.js", "content-statistics.js", "content-statistics-formulas.js", "content-statistics-links.js", "content-statistics-question-index.js", "content-macro-formulas.js", "content.js",
+  "content-law-quickread.js", "content-formula-tex.js", "content-statistics.js", "content-statistics-formulas.js", "content-statistics-links.js", "content-statistics-exercises.js", "content-statistics-question-index.js", "content-macro-formulas.js", "content.js",
   "content-exam-forecast.js", "content-exam-forecast-answers.js", "content-past-exam-stats.js"
 ];
 const source = files.map(function (file) {

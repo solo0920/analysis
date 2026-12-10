@@ -120,6 +120,7 @@
 - **FR-028**：統計學章節的公式區塊 MUST 在滑入、聚焦或點擊時，以單一 tooltip 列出該公式實際使用到的所有參數；每一列 MUST 顯示符號、英文全名（若有）與中文意義／定義。不得要求使用者精準命中微小的單一符號。變數定義 MUST 優先採用該節公式庫的 `variables`；常見符號僅在沒有更特定定義時作為 fallback，不得以通用定義覆蓋公式專屬定義。同一 KEY FORMULA 含多個公式時，MUST 取所有公式參數的聯集並依符號去重，每個參數只出現一次。公式工具列 MUST 能從整個公式區塊接收滑鼠命中；裝飾性的 fbox／stretchy 線條不得攔截 pointer events。
 - **FR-029**：名詞與公式符號 tooltip MUST 共用同一個 tooltip 元件與約 100ms hover 延遲，不得新增第三方 tooltip library；公式符號標記 MUST 只加在 KaTeX 的 `.katex-html` 顯示層，不得修改 MathML 或公式 TeX。其他科目在完成檢視前 MUST 維持原本展開式名詞速查，且不套用公式符號 tooltip。
 - **FR-030**：統計學所有顯示分數的公式（章節公式、行內公式與 tooltip 參數符號）MUST 使用 display style 或 `\dfrac` 呈現，分子與分母的 computed font-size MUST ≥ 同一公式主字級的 `0.9` 倍；上標與下標 MAY 依 KaTeX 正常比例縮小。行內分數 MUST 以 inline-block 撐高行距，不得與上下行文字重疊或造成頁面水平溢出。
+- **FR-031**：統計學 MUST 提供 `#/statistics/practice` 公式計算練習頁，練習資料存於 `window.STATISTICS_EXERCISES`，每題 MUST 有穩定的 `id`、`formulaId`、`conceptId`、已知條件、答案、至少兩個計算步驟與常見錯誤。練習 MUST 明確標示「本站自編、非官方考古題」，不得改寫或冒充 7,168 題選擇題與 645 題計算／申論題。練習預設只顯示題目與已知條件，答案與步驟 MUST 以 `<details>` 收合；頁面 MUST 在 390px／1280px、深淺主題下無水平溢出與 `.katex-error`。知識覆蓋率面板 MUST 顯示「公式有專屬計算練習」與「零官方題目公式已補練習」兩個指標，並可連到練習頁。
 
 ## Verification
 
@@ -138,6 +139,7 @@
 - **SC-013**：`check-ui.js` MUST 驗證統計學名詞速查預設收合、名詞顏色與名詞卡一致、MSB／MSW tooltip 含英文全名與中文定義、390px 不溢出，以及名詞深連結會自動展開名詞速查。
 - **SC-014**：`check-ui.js` MUST 驗證統計學公式區塊的單一 tooltip 含 `Z statistic`、「標準化檢定統計量」、`p 值`、`機率` 與多個參數列，且在 390px／1280px 不造成水平溢出或 `.katex-error`。
 - **SC-015**：`check-ui.js` MUST 逐一檢查統計學 12 章所有含 `.mfrac` 的章節公式與行內公式，排除上標／下標後，分子分母 computed font-size MUST ≥ 主公式的 `0.9` 倍；tooltip 參數主符號字級 MUST ≥ 15px，且 390px／1280px 無水平溢出或 `.katex-error`。
+- **SC-016**：`check-ui.js` MUST 驗證 `#/statistics/practice` 在 390px／1280px、深淺主題下可載入，頁面含「本站自編、非官方考古題」與第一題內容，28 題練習與答案 `<details>` 可展開，且無水平溢出或 `.katex-error`。
 
 ## Out of Scope
 

@@ -765,6 +765,50 @@
     });
   }
 
+  function statisticsExerciseList() {
+    return (Array.isArray(window.STATISTICS_EXERCISES) ? window.STATISTICS_EXERCISES : []).filter(function (exercise) {
+      return exercise && exercise.id && exercise.formulaId && exercise.conceptId;
+    });
+  }
+
+  function statisticsExerciseGroups() {
+    const groups = new Map();
+    const subject = getSubject("statistics");
+    statisticsExerciseList().forEach(function (exercise) {
+      const concept = statisticsConceptById(exercise.conceptId);
+      const chapter = concept && subject ? subject.chapters.find(function (item) {
+        return item.id === concept.chapterId;
+      }) : null;
+      if (!chapter) {
+        return;
+      }
+      if (!groups.has(chapter.id)) {
+        groups.set(chapter.id, { chapter: chapter, entries: [] });
+      }
+      groups.get(chapter.id).entries.push({
+        exercise: exercise,
+        chapter: chapter,
+        concept: concept,
+        formula: statisticsFormulaById(exercise.formulaId)
+      });
+    });
+    return Array.from(groups.values()).sort(function (a, b) {
+      return (Number(a.chapter.number) || 0) - (Number(b.chapter.number) || 0);
+    }).map(function (group) {
+      return {
+        chapter: group.chapter,
+        entries: group.entries.slice().sort(function (a, b) {
+          return (Number(a.concept.sectionIndex) || 0) - (Number(b.concept.sectionIndex) || 0);
+        })
+      };
+    });
+  }
+
+  function statisticsExerciseHref(exercise) {
+    const concept = exercise ? statisticsConceptById(exercise.conceptId) : null;
+    return concept ? "#/chapter/" + concept.chapterId + "?section=" + concept.sectionIndex : "#/statistics/practice";
+  }
+
   function statisticsQuestionLinks(questionId) {
     const links = window.STAT_QUESTION_LINKS || {};
     const list = links[questionId];
@@ -6126,6 +6170,100 @@
     });
   }
 
+  function renderStatisticsExerciseCard(entry) {
+    const exercise = entry.exercise;
+    const chapter = entry.chapter;
+    const concept = entry.concept;
+    const formula = entry.formula;
+    const href = statisticsExerciseHref(exercise);
+    return [
+      '<article class="practice-card" id="' + escapeHtml(exercise.id) + '">',
+      '  <div class="practice-card-meta">',
+      '    <span class="practice-badge">' + escapeHtml(chapterLabel(chapter)) + "</span>",
+      '    <span class="practice-badge is-concept">' + escapeHtml(concept.title) + "</span>",
+      '    <span class="practice-difficulty">' + escapeHtml(exercise.difficulty) + "</span>",
+      "  </div>",
+      "  <h3>" + escapeHtml(exercise.title) + "</h3>",
+      '  <p class="practice-prompt">' + renderInlineMath(exercise.prompt) + "</p>",
+      '  <div class="practice-given">' + (exercise.given || []).map(function (tex) {
+        return '<span class="practice-given-item">' + renderKatex(tex, false) + "</span>";
+      }).join("") + "</div>",
+      '  <details class="practice-answer">',
+      "    <summary>查看答案與計算步驟</summary>",
+      '    <div class="practice-answer-body">',
+      '      <div class="practice-answer-line"><span>答案</span><strong>' + escapeHtml(exercise.answer) + "</strong></div>",
+      '      <div class="practice-answer-math">' + renderKatex(exercise.answerTex, true) + "</div>",
+      '      <ol class="practice-steps">' + (exercise.steps || []).map(function (step, index) {
+        return [
+          "<li>",
+          '  <div class="practice-step-head"><span class="practice-step-num">' + (index + 1) + "</span><strong>" + escapeHtml(step.title) + "</strong></div>",
+          "  <p>" + renderInlineMath(step.body) + "</p>",
+          '  <div class="practice-step-math">' + renderKatex(step.latex, true) + "</div>",
+          "</li>"
+        ].join("");
+      }).join("") + "</ol>",
+      '      <p class="practice-mistake"><strong>常見錯誤：</strong>' + renderInlineMath(exercise.commonMistakes) + "</p>",
+      '      <p class="practice-source">本站自編練習，非官方考古題。 <a class="text-link" href="' + escapeHtml(href) + '">回到所屬學習重點 →</a></p>',
+      "    </div>",
+      "  </details>",
+      formula ? '  <p class="practice-formula">對應公式：<span>' + escapeHtml(formula.name) + "</span></p>" : "",
+      "</article>"
+    ].join("");
+  }
+
+  function renderStatisticsPracticePage() {
+    const subject = getSubject("statistics");
+    const groups = statisticsExerciseGroups();
+    const total = groups.reduce(function (sum, group) { return sum + group.entries.length; }, 0);
+    const formulaCount = new Set(statisticsExerciseList().map(function (exercise) { return exercise.formulaId; })).size;
+    const conceptCount = new Set(statisticsExerciseList().map(function (exercise) { return exercise.conceptId; })).size;
+    return [
+      '<div class="page subject-statistics statistics-practice-page">',
+      subject ? renderSubjectQuickNav(subject, null, false, false) : "",
+      renderPageHead("統計學 · 計算練習", "統計學計算練習", "第一波以 28 條目前沒有直接官方考古題的公式為主，每題都有已知條件、答案、計算步驟與常見錯誤。"),
+      '  <div class="practice-summary">',
+      "    <div><strong>" + total + "</strong><span>題計算練習</span></div>",
+      "    <div><strong>" + formulaCount + "</strong><span>條公式</span></div>",
+      "    <div><strong>" + conceptCount + "</strong><span>個知識概念</span></div>",
+      "    <div><strong>" + groups.length + "</strong><span>個章節</span></div>",
+      "  </div>",
+      '  <div class="notice"><strong>使用說明：</strong>以下題目由本站依公式與概念自編，<strong>不是官方考古題</strong>；答案與步驟供核對，不替代正式教材。若題目與你手上的教材版本不同，請以主管機關公告或正式教材為準。</div>',
+      '  <section class="practice-list" id="statistics-practice">',
+      groups.map(function (group) {
+        return [
+          '<section class="practice-group">',
+          '  <div class="practice-group-head">',
+          "    <div>",
+          '      <p class="eyebrow">' + escapeHtml(chapterLabel(group.chapter)) + "</p>",
+          "      <h2>" + escapeHtml(group.chapter.title) + "</h2>",
+          "    </div>",
+          '    <span class="practice-group-count">' + group.entries.length + " 題</span>",
+          "  </div>",
+          '  <div class="practice-grid">' + group.entries.map(renderStatisticsExerciseCard).join("") + "</div>",
+          "</section>"
+        ].join("");
+      }).join(""),
+      "  </section>",
+      '  <div class="chapter-actions"><a class="btn" href="#/statistics/formulas">← 回公式專區</a><a class="btn" href="#/subject/statistics">回統計學</a></div>',
+      "</div>"
+    ].join("");
+  }
+
+  function renderStatisticsPracticeCard() {
+    const exercises = statisticsExerciseList();
+    const formulaCount = new Set(exercises.map(function (exercise) { return exercise.formulaId; })).size;
+    return [
+      '<a class="subject-written-cta" href="#/statistics/practice">',
+      '  <div>',
+      '    <p class="eyebrow">統計學 · 計算練習</p>',
+      "    <strong>公式計算練習</strong>",
+      "    <span>第一波 " + exercises.length + " 題，對應 " + formulaCount + " 條目前沒有直接官方考古題的公式；每題附參數、答案、計算步驟與常見錯誤。</span>",
+      "  </div>",
+      '  <span class="subject-written-cta-arrow">開始練習 →</span>',
+      "</a>"
+    ].join("");
+  }
+
   function renderStatisticsFormulasPage() {
     return renderChapterFormulaPage({
       subjectId: "statistics",
@@ -6136,12 +6274,12 @@
       eyebrow: "統計學 · 公式專區",
       title: "統計學公式專區",
       description: function (total) {
-        return "依統計學 12 章與 45 個學習重點順序整理各章使用的公式，共 " + total + " 條；重複公式只保留第一次出現，每條都可連回所屬章節與學習重點。";
+        return "依統計學 12 章與 45 個學習重點順序整理各章使用的公式，共 " + total + " 條；重複公式只保留第一次出現，每條都可連回所屬章節與學習重點。另可前往 " + statisticsExerciseList().length + " 題公式計算練習。";
       },
       sectionEyebrow: "依章節排序",
       sectionTitle: "第 1–12 章統計公式",
       sectionNote: "公式以 KaTeX 排版；標有「推導」的公式可點選查看推導步驟。同一公式若在不同章節重複出現，只保留第一次出現的章節。",
-      actions: '<a class="btn" href="#/subject/statistics">← 回統計學</a>',
+      actions: '<a class="btn" href="#/statistics/practice">計算練習 →</a><a class="btn" href="#/subject/statistics">← 回統計學</a>',
       tocHref: "#/statistics/formulas"
     });
   }
@@ -6506,7 +6644,7 @@
       '  <div>',
       '    <p class="eyebrow">統計學 · 公式專區</p>',
       '    <strong>統計學公式專區</strong>',
-      '    <span>依 12 章、45 個學習重點整理 ' + count + " 條公式，涵蓋敘述統計、機率、抽樣、迴歸、時間序列、VaR 與績效指標，並可連回所屬章節。</span>",
+      '    <span>依 12 章、45 個學習重點整理 ' + count + " 條公式，涵蓋敘述統計、機率、抽樣、迴歸、時間序列、VaR 與績效指標，並可連回所屬章節；另有 " + statisticsExerciseList().length + " 題計算練習。</span>",
       '  </div>',
       '  <span class="subject-written-cta-arrow">查看 →</span>',
       '</a>'
@@ -6531,13 +6669,16 @@
     const missingConcepts = concepts.filter(function (concept) { return !linkedConceptIds.has(concept.id); });
     const missingFormulas = formulas.filter(function (formula) { return !linkedConceptIds.has(formula.conceptId); });
     const coveredFormulas = formulas.length - missingFormulas.length;
+    const exercises = statisticsExerciseList();
+    const exerciseFormulaIds = new Set(exercises.map(function (exercise) { return exercise.formulaId; }));
+    const zeroQuestionFormulasWithExercise = missingFormulas.filter(function (formula) { return exerciseFormulaIds.has(formula.id); });
     const conceptPercent = concepts.length ? Math.round((linkedConceptIds.size / concepts.length) * 100) : 0;
     return [
       '<section class="stat-coverage" id="stat-coverage">',
       '  <div class="stat-chapter-links-head">',
       '    <div>',
-      '      <p class="eyebrow">知識覆蓋率 · P0</p>',
-      '      <h2>概念與考古題的雙向關聯</h2>',
+      '      <p class="eyebrow">知識覆蓋率 · P0 / P1</p>',
+      '      <h2>概念、考古題與計算練習</h2>',
       '    </div>',
       '    <span class="stat-chapter-links-count">' + conceptPercent + '%</span>',
       '  </div>',
@@ -6546,14 +6687,17 @@
       '    <div><strong>' + Object.keys(links).length + '</strong><span>已人工確認題目</span></div>',
       '    <div><strong>' + referenceCount + '</strong><span>概念—題目關聯數</span></div>',
       '    <div><strong>' + coveredFormulas + ' / ' + formulas.length + '</strong><span>公式所屬概念有題目</span></div>',
+      '    <div><strong>' + exerciseFormulaIds.size + ' / ' + formulas.length + '</strong><span>公式有專屬計算練習</span></div>',
+      '    <div><strong>' + zeroQuestionFormulasWithExercise.length + ' / ' + missingFormulas.length + '</strong><span>零題目公式已補練習</span></div>',
       '  </div>',
-      '  <p class="stat-chapter-links-note">以人工確認的考古題關聯計算；暫無直接題目的概念不代表教材缺失，會列在下方向上補齊。</p>',
+      '  <p class="stat-chapter-links-note">以人工確認的考古題關聯與本站自編練習計算；暫無直接題目的概念不代表教材缺失，會列在下方向上補齊。</p>',
       missingConcepts.length
         ? '  <details class="stat-coverage-missing"><summary>查看 ' + missingConcepts.length + ' 個待補直接題目的概念</summary><ul>' + missingConcepts.map(function (concept) { return '<li>' + escapeHtml(concept.title) + '</li>'; }).join('') + '</ul></details>'
         : '',
       missingFormulas.length
-        ? '  <details class="stat-coverage-missing"><summary>查看 ' + missingFormulas.length + ' 條所屬概念尚無直接題目的公式</summary><ul>' + missingFormulas.map(function (formula) { return '<li>' + escapeHtml(formula.name) + '</li>'; }).join('') + '</ul></details>'
+        ? '  <details class="stat-coverage-missing"><summary>查看 ' + missingFormulas.length + ' 條所屬概念尚無官方考古題的公式</summary><ul>' + missingFormulas.map(function (formula) { return '<li>' + escapeHtml(formula.name) + (exerciseFormulaIds.has(formula.id) ? '（已有計算練習）' : '') + '</li>'; }).join('') + '</ul></details>'
         : '',
+      '  <div class="stat-coverage-actions"><a class="btn btn-primary" href="#/statistics/practice">前往 ' + exercises.length + ' 題計算練習 →</a></div>',
       '</section>'
     ].join("");
   }
@@ -14753,6 +14897,7 @@
       subject.id === "investment" ? renderInvestmentFormulasCard() : "",
       subject.id === "investment" ? renderInvestmentTechnicalCard() : "",
       subject.id === "statistics" ? renderStatisticsFormulasCard() : "",
+      subject.id === "statistics" ? renderStatisticsPracticeCard() : "",
       subject.id === "statistics" ? renderStatisticsCoverageCard() : "",
       subject.id === "accounting" ? '<div class="notice"><strong>IFRS 版本查核：</strong>2026 年考試仍請以金管會當年度認可之 IFRS 正體中文版為準。IASB 發布之 IFRS 18「財務報表之表達與揭露」自 2027-01-01 起適用；金管會規劃臺灣公開發行公司於 117 會計年度（2028 年）接軌，符合條件者可於認可後提前適用。IFRS 19 自 2027-01-01 起適用，屬符合條件子公司之減少揭露選項。本章節以現行教材與 IFRS 9／15／16／10 等為主，考前請再核對 <a href="https://www.sfb.gov.tw/ch/home.jsp?id=931&amp;parentpath=0%2C2%2C929" target="_blank" rel="noopener noreferrer">金管會 IFRS 推動情形</a>。</div>' : "",
       '  <div class="subject-parts">' + partMarkup + "</div>",
@@ -15755,6 +15900,9 @@
     if (parts[0] === "macro" && parts[1] === "formulas") {
       return "總體經濟學公式專區：依第 1–14 章順序整理 " + chapterFormulaCount(macroFormulaLibrary()) + " 條公式，重複公式只保留第一次出現，並可連回所屬章節。";
     }
+    if (parts[0] === "statistics" && parts[1] === "practice") {
+      return "統計學公式計算練習：第一波 " + statisticsExerciseList().length + " 題，涵蓋目前沒有直接官方考古題的 " + new Set(statisticsExerciseList().map(function (exercise) { return exercise.formulaId; })).size + " 條公式，附答案、計算步驟與常見錯誤。";
+    }
     if (parts[0] === "statistics" && parts[1] === "formulas") {
       return "統計學公式專區：依 12 章、45 個學習重點順序整理 " + chapterFormulaCount(statisticsChapterFormulaLibrary()) + " 條公式，重複公式只保留第一次出現，並可連回所屬章節。";
     }
@@ -16067,6 +16215,9 @@
     } else if (route.parts[0] === "macro" && route.parts[1] === "formulas") {
       html = renderMacroFormulasPage();
       title = "總體經濟學公式專區｜" + examBrand;
+    } else if (route.parts[0] === "statistics" && route.parts[1] === "practice") {
+      html = renderStatisticsPracticePage();
+      title = "統計學計算練習｜" + examBrand;
     } else if (route.parts[0] === "statistics" && route.parts[1] === "formulas") {
       html = renderStatisticsFormulasPage();
       title = "統計學公式專區｜" + examBrand;
@@ -17006,6 +17157,7 @@
         '<a class="search-result" href="#/macro/formulas"><span class="result-type">公式</span><span><strong>總體經濟學公式專區</strong><small>依第 1–14 章順序整理 ' + chapterFormulaCount(macroFormulaLibrary()) + ' 條公式，重複公式只保留第一次出現</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/investment/chapter-formulas"><span class="result-type">公式</span><span><strong>投資學公式專區</strong><small>依投資學章節順序整理 ' + chapterFormulaCount(investmentChapterFormulaLibrary()) + ' 條公式，重複公式只保留第一次出現</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/statistics/formulas"><span class="result-type">公式</span><span><strong>統計學公式專區</strong><small>依 12 章、45 個學習重點整理 ' + chapterFormulaCount(statisticsChapterFormulaLibrary()) + ' 條公式，重複公式只保留第一次出現</small></span><span class="result-arrow">→</span></a>',
+        '<a class="search-result" href="#/statistics/practice"><span class="result-type">練習</span><span><strong>統計學計算練習</strong><small>第一波 ' + statisticsExerciseList().length + ' 題，涵蓋目前沒有直接官方考古題的公式；附答案、步驟與常見錯誤</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/subject/investment"><span class="result-type">科目</span><span><strong>投資學</strong><small>金融體系、利率與各類金融工具</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/subject/accounting"><span class="result-type">科目</span><span><strong>會計學</strong><small>現金與存貨、金融資產、報表分析與資本預算</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/past-exams"><span class="result-type">題庫</span><span><strong>考古題練習庫</strong><small>105–115 年證券與期貨選擇題；進入後可用題幹關鍵字搜尋</small></span><span class="result-arrow">→</span></a>',

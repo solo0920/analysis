@@ -641,7 +641,7 @@ function subjectPage(subject, slug) {
     {
       question: "有考古題可以練習嗎？",
       answer: isStatistics
-        ? "統計學是共同基礎科目，本身沒有官方考古題；互動版會把已人工確認的投資學、總體經濟、風險管理與衍生性商品考古題連到對應統計單元。"
+        ? "統計學是共同基礎科目，本身沒有官方考古題；互動版會把已人工確認的投資學、總體經濟、風險管理與衍生性商品考古題連到對應統計單元，另有 28 題本站自編公式計算練習，附答案與步驟。"
         : "有。考古題練習庫收錄 " + yearRange + " 年 " + formatNumber(questions) + " 題" + subject.name + "選擇題" + (written ? "，並可搭配 " + formatNumber(written) + " 題計算／申論題" : "") + "。"
     },
     {
@@ -1006,18 +1006,24 @@ function statisticsCoverageSection() {
   const missing = concepts.filter(function (concept) { return !linked.has(concept.id); });
   const missingFormulas = formulas.filter(function (formula) { return !linked.has(formula.conceptId); });
   const coveredFormulas = formulas.length - missingFormulas.length;
+  const exercises = Array.isArray(data.STATISTICS_EXERCISES) ? data.STATISTICS_EXERCISES : [];
+  const exerciseFormulaIds = new Set(exercises.map(function (exercise) { return exercise.formulaId; }));
+  const zeroQuestionFormulasWithExercise = missingFormulas.filter(function (formula) { return exerciseFormulaIds.has(formula.id); });
   const percent = concepts.length ? Math.round((linked.size / concepts.length) * 100) : 0;
   return [
     '<section class="landing-section" id="stat-coverage">',
-    '  <div class="section-heading"><div><p class="eyebrow">知識覆蓋率 · P0</p><h2>概念與考古題的雙向關聯</h2><p>以人工確認的考古題關聯計算；暫無直接題目的概念不代表教材缺失。</p></div></div>',
+    '  <div class="section-heading"><div><p class="eyebrow">知識覆蓋率 · P0 / P1</p><h2>概念、考古題與計算練習</h2><p>以人工確認的考古題關聯與本站自編練習計算；暫無直接題目的概念不代表教材缺失。</p></div></div>',
     '  <div class="landing-term-grid">',
     '    <div class="landing-term"><strong>' + linked.size + ' / ' + concepts.length + '（' + percent + '%）</strong><p>概念有直接考古題</p></div>',
     '    <div class="landing-term"><strong>' + Object.keys(links).length + '</strong><p>已人工確認題目</p></div>',
     '    <div class="landing-term"><strong>' + coveredFormulas + ' / ' + formulas.length + '</strong><p>公式所屬概念有題目</p></div>',
+    '    <div class="landing-term"><strong>' + exerciseFormulaIds.size + ' / ' + formulas.length + '</strong><p>公式有專屬計算練習</p></div>',
+    '    <div class="landing-term"><strong>' + zeroQuestionFormulasWithExercise.length + ' / ' + missingFormulas.length + '</strong><p>零題目公式已補練習</p></div>',
     '    <div class="landing-term"><strong>' + missing.length + '</strong><p>待補直接題目的概念</p></div>',
     '  </div>',
     missing.length ? '  <p class="landing-note">待補概念：' + missing.map(function (concept) { return escapeHtml(concept.title); }).join("、") + '</p>' : '',
-    missingFormulas.length ? '  <details class="landing-note"><summary>查看 ' + missingFormulas.length + ' 條所屬概念尚無直接題目的公式</summary><ul>' + missingFormulas.map(function (formula) { return '<li>' + escapeHtml(formula.name) + '</li>'; }).join("") + '</ul></details>' : '',
+    missingFormulas.length ? '  <details class="landing-note"><summary>查看 ' + missingFormulas.length + ' 條所屬概念尚無官方考古題的公式</summary><ul>' + missingFormulas.map(function (formula) { return '<li>' + escapeHtml(formula.name) + (exerciseFormulaIds.has(formula.id) ? '（已有計算練習）' : '') + '</li>'; }).join("") + '</ul></details>' : '',
+    '  <div class="landing-actions"><a class="btn btn-primary" href="' + rootHref(2, "#/statistics/practice") + '">前往 ' + exercises.length + ' 題計算練習 →</a></div>',
     "</section>"
   ].join("");
 }
