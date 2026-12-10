@@ -59,6 +59,10 @@
   let statisticsFormulaIndex = null;
   let statConceptTooltip = null;
   let statConceptTooltipTrigger = null;
+  let statisticsTermGlossary = null;
+  let termTooltip = null;
+  let termTooltipTrigger = null;
+  let termTooltipTimer = 0;
 
   function currentChapterId() {
     const parts = (location.hash || "").replace(/^#/, "").split("?")[0].split("/").filter(Boolean);
@@ -3253,6 +3257,404 @@
     }).join("") + "</dl>";
   }
 
+  function renderTermDisclosure(terms, sectionIndex) {
+    if (!Array.isArray(terms) || !terms.length) {
+      return "";
+    }
+    return [
+      '<details class="term-disclosure">',
+      '  <summary class="subheading term-disclosure-summary">名詞速查 <span class="term-count">' + terms.length + " 個名詞</span></summary>",
+      renderTerms(terms, sectionIndex),
+      "</details>"
+    ].join("");
+  }
+
+  /* 統計學名詞：縮寫原文、中文名與定義。名詞卡與正文中的名詞共用同一份索引。 */
+  const STAT_TERM_ABBREVIATIONS = {
+    ACF: "Autocorrelation Function",
+    ADF: "Augmented Dickey-Fuller",
+    AIC: "Akaike Information Criterion",
+    ANOVA: "Analysis of Variance",
+    APT: "Arbitrage Pricing Theory",
+    ARIMA: "Autoregressive Integrated Moving Average",
+    ARMA: "Autoregressive Moving Average",
+    BIC: "Bayesian Information Criterion",
+    CAGR: "Compound Annual Growth Rate",
+    CAPM: "Capital Asset Pricing Model",
+    CVaR: "Conditional Value at Risk",
+    EAD: "Exposure at Default",
+    EWMA: "Exponentially Weighted Moving Average",
+    EVT: "Extreme Value Theory",
+    GARCH: "Generalized Autoregressive Conditional Heteroskedasticity",
+    GDP: "Gross Domestic Product",
+    HSD: "Honestly Significant Difference",
+    LGD: "Loss Given Default",
+    MAE: "Mean Absolute Error",
+    MSB: "Mean Square Between",
+    MSW: "Mean Square Within",
+    OLS: "Ordinary Least Squares",
+    PD: "Probability of Default",
+    PDF: "Probability Density Function",
+    PMF: "Probability Mass Function",
+    RMSE: "Root Mean Squared Error",
+    SARIMA: "Seasonal Autoregressive Integrated Moving Average",
+    SSB: "Sum of Squares Between",
+    SSE: "Sum of Squared Errors",
+    SSR: "Sum of Squares Regression",
+    SSW: "Sum of Squares Within",
+    SST: "Total Sum of Squares",
+    VaR: "Value at Risk",
+    VIF: "Variance Inflation Factor"
+  };
+
+  const STAT_TERM_CHINESE = {
+    ACF: "自相關函數",
+    ADF: "增廣迪基-福勒單根檢定",
+    AIC: "赤池資訊準則",
+    ANOVA: "變異數分析",
+    APT: "套利定價理論",
+    ARIMA: "自我迴歸整合移動平均模型",
+    ARMA: "自我迴歸移動平均模型",
+    BIC: "貝氏資訊準則",
+    CAGR: "年化複合成長率",
+    CAPM: "資本資產定價模型",
+    CVaR: "條件風險值",
+    EVT: "極端值理論",
+    GARCH: "廣義自迴歸條件異質變異數模型",
+    GDP: "國內生產毛額",
+    HSD: "誠實顯著差異",
+    MAE: "平均絕對誤差",
+    MSB: "組間均方",
+    MSW: "組內均方",
+    OLS: "普通最小平方法",
+    PDF: "機率密度函數",
+    PMF: "機率質量函數",
+    RMSE: "均方根誤差",
+    SARIMA: "季節性自我迴歸整合移動平均模型",
+    SSB: "組間平方和",
+    SSW: "組內平方和",
+    VaR: "風險值",
+    VIF: "變異數膨脹因子"
+  };
+
+  function statisticsTermParts(name) {
+    const raw = String(name == null ? "" : name).trim();
+    const match = raw.match(/^(.*?)[（(]([^）)]*)[）)]\s*$/);
+    let chinese = match ? match[1].trim() : raw;
+    const inside = match ? match[2].trim() : "";
+    let english = "";
+    let abbr = "";
+    if (inside) {
+      inside.split(/[,，]/).map(function (part) {
+        return part.trim();
+      }).filter(Boolean).forEach(function (part) {
+        if (STAT_TERM_ABBREVIATIONS[part] || /^[A-Z][A-Z0-9]{1,8}$/.test(part)) {
+          if (!abbr) abbr = part;
+        } else if (/[A-Za-z]/.test(part) && !english) {
+          english = part;
+        }
+      });
+    }
+    if (!match && (STAT_TERM_ABBREVIATIONS[raw] || /^[A-Z][A-Z0-9]{1,8}$/.test(raw))) {
+      abbr = raw;
+      chinese = "";
+    }
+    if (!abbr) {
+      const tokens = chinese.match(/\b[A-Z][A-Z0-9]{2,8}\b/g);
+      if (tokens && tokens.length) {
+        abbr = tokens[tokens.length - 1];
+      }
+    }
+    if (abbr === "II") {
+      abbr = "";
+    }
+    return {
+      chinese: chinese || (abbr ? STAT_TERM_CHINESE[abbr] || "" : ""),
+      english: english || (abbr ? STAT_TERM_ABBREVIATIONS[abbr] || "" : ""),
+      abbr: abbr
+    };
+  }
+
+  function buildStatisticsTermGlossary(chapter) {
+    const byKey = new Map();
+    const byTermId = new Map();
+    const keys = new Set();
+    (chapter.sections || []).forEach(function (section, sectionIndex) {
+      (section.terms || []).forEach(function (term, termIndex) {
+        const termId = "section-" + (sectionIndex + 1) + "-term-" + (termIndex + 1);
+        const parts = statisticsTermParts(term[0]);
+        const entry = {
+          termId: termId,
+          sectionIndex: sectionIndex + 1,
+          name: term[0],
+          definition: term[1],
+          chinese: parts.chinese,
+          english: parts.english,
+          abbr: parts.abbr
+        };
+        byTermId.set(termId, entry);
+        const termKeys = [];
+        if (parts.abbr) termKeys.push(parts.abbr);
+        if (parts.chinese && parts.chinese !== parts.abbr) termKeys.push(parts.chinese);
+        if (!termKeys.length && parts.english) termKeys.push(parts.english);
+        termKeys.forEach(function (key) {
+          if (!key || key.length < 2) return;
+          if (!byKey.has(key)) byKey.set(key, entry);
+          keys.add(key);
+        });
+      });
+    });
+    return {
+      chapterId: chapter.id,
+      byKey: byKey,
+      byTermId: byTermId,
+      keys: Array.from(keys).sort(function (a, b) {
+        return b.length - a.length || a.localeCompare(b);
+      })
+    };
+  }
+
+  function statisticsTermRegExp(keys) {
+    if (!keys.length) return null;
+    const source = keys.map(function (key) {
+      const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const prefix = /^[A-Za-z0-9]/.test(key) ? "(?<![A-Za-z0-9])" : "";
+      const suffix = /[A-Za-z0-9]$/.test(key) ? "(?![A-Za-z0-9])" : "";
+      return prefix + escaped + suffix;
+    }).join("|");
+    return new RegExp(source, "g");
+  }
+
+  function decorateStatisticsTerms(root, chapter) {
+    if (!root || !chapter) return;
+    const glossary = buildStatisticsTermGlossary(chapter);
+    statisticsTermGlossary = glossary;
+    root.querySelectorAll(".term-card").forEach(function (card) {
+      const entry = glossary.byTermId.get(card.id);
+      const dt = card.querySelector("dt");
+      if (!entry || !dt) return;
+      dt.classList.add("term-card-name");
+      dt.setAttribute("data-term-id", card.id);
+      dt.tabIndex = 0;
+    });
+    const pattern = statisticsTermRegExp(glossary.keys);
+    if (!pattern) return;
+    function decorateTextNodes(sectionRoot, seen) {
+      const walker = document.createTreeWalker(sectionRoot, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (node) {
+          const parent = node.parentElement;
+          if (!parent || !node.nodeValue || !node.nodeValue.trim()) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          if (parent.closest(".katex, svg, script, style, textarea, input, .term-card, .term-ref, mark, a, button, .sr-only, .formula, .stat-exam-links, .section-solutions")) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const nodes = [];
+      while (walker.nextNode()) {
+        nodes.push(walker.currentNode);
+      }
+      nodes.forEach(function (node) {
+        const text = node.nodeValue;
+        pattern.lastIndex = 0;
+        let match;
+        let last = 0;
+        let changed = false;
+        const fragment = document.createDocumentFragment();
+        while ((match = pattern.exec(text))) {
+          const key = match[0];
+          const entry = glossary.byKey.get(key);
+          if (!entry || seen.has(key)) continue;
+          seen.add(key);
+          if (match.index > last) {
+            fragment.appendChild(document.createTextNode(text.slice(last, match.index)));
+          }
+          const span = document.createElement("span");
+          span.className = "term-ref";
+          span.setAttribute("data-term-key", key);
+          span.setAttribute("data-term-id", entry.termId);
+          span.tabIndex = 0;
+          span.textContent = key;
+          fragment.appendChild(span);
+          last = match.index + key.length;
+          changed = true;
+        }
+        if (!changed) return;
+        if (last < text.length) {
+          fragment.appendChild(document.createTextNode(text.slice(last)));
+        }
+        node.parentNode.replaceChild(fragment, node);
+      });
+    }
+    root.querySelectorAll(".section-block").forEach(function (sectionRoot) {
+      decorateTextNodes(sectionRoot, new Set());
+    });
+  }
+
+  function statisticsTermEntryFor(trigger) {
+    if (!statisticsTermGlossary || !trigger) return null;
+    const termId = trigger.getAttribute("data-term-id");
+    if (termId) {
+      return statisticsTermGlossary.byTermId.get(termId) || null;
+    }
+    return statisticsTermGlossary.byKey.get(trigger.getAttribute("data-term-key") || "") || null;
+  }
+
+  function renderTermTooltipContent(entry) {
+    const title = entry.abbr || entry.chinese || entry.name;
+    const english = entry.english && entry.english !== title ? entry.english : "";
+    const chinese = entry.chinese && entry.chinese !== title ? entry.chinese : "";
+    return [
+      '<div class="term-tooltip-kicker">' + (entry.abbr ? "縮寫" : "名詞") + "</div>",
+      '<div class="term-tooltip-title">' + escapeHtml(title) + (english ? ' <span class="term-tooltip-english">' + escapeHtml(english) + "</span>" : "") + "</div>",
+      chinese ? '<div class="term-tooltip-zh">' + escapeHtml(chinese) + "</div>" : "",
+      entry.definition ? '<p class="term-tooltip-definition">' + renderInlineMath(entry.definition) + "</p>" : ""
+    ].join("");
+  }
+
+  function ensureTermTooltip() {
+    if (termTooltip) return termTooltip;
+    termTooltip = document.createElement("div");
+    termTooltip.className = "term-tooltip";
+    termTooltip.id = "term-tooltip";
+    termTooltip.setAttribute("role", "tooltip");
+    termTooltip.hidden = true;
+    document.body.appendChild(termTooltip);
+    return termTooltip;
+  }
+
+  function positionTermTooltip(trigger) {
+    const tooltip = ensureTermTooltip();
+    const rect = trigger.getBoundingClientRect();
+    const width = Math.min(360, window.innerWidth - 24);
+    let left = rect.left + rect.width / 2 - width / 2;
+    left = Math.max(12, Math.min(left, window.innerWidth - width - 12));
+    let top = rect.bottom + 8;
+    const height = tooltip.offsetHeight || 120;
+    if (top + height > window.innerHeight - 12) {
+      top = Math.max(12, rect.top - height - 8);
+    }
+    tooltip.style.left = Math.round(left) + "px";
+    tooltip.style.top = Math.round(top) + "px";
+    tooltip.style.width = Math.round(width) + "px";
+  }
+
+  function openTermTooltip(trigger) {
+    const entry = statisticsTermEntryFor(trigger);
+    if (!entry) return;
+    window.clearTimeout(termTooltipTimer);
+    termTooltipTimer = 0;
+    const tooltip = ensureTermTooltip();
+    tooltip.innerHTML = renderTermTooltipContent(entry);
+    tooltip.hidden = false;
+    tooltip.classList.add("is-visible");
+    termTooltipTrigger = trigger;
+    positionTermTooltip(trigger);
+  }
+
+  function closeTermTooltip() {
+    window.clearTimeout(termTooltipTimer);
+    termTooltipTimer = 0;
+    termTooltipTrigger = null;
+    if (!termTooltip) return;
+    termTooltip.classList.remove("is-visible");
+    termTooltip.hidden = true;
+    termTooltip.innerHTML = "";
+  }
+
+  function scheduleTermTooltip(trigger) {
+    if (!trigger || trigger === termTooltipTrigger) return;
+    closeTermTooltip();
+    termTooltipTrigger = trigger;
+    const entry = statisticsTermEntryFor(trigger);
+    if (!entry) return;
+    termTooltipTimer = window.setTimeout(function () {
+      termTooltipTimer = 0;
+      if (termTooltipTrigger === trigger && trigger.isConnected) {
+        openTermTooltip(trigger);
+      }
+    }, 100);
+  }
+
+  function termTooltipTriggerFrom(event) {
+    const target = event.target && event.target.closest ? event.target : null;
+    return target ? target.closest(".term-ref[data-term-key], .term-card dt[data-term-id]") : null;
+  }
+
+  document.addEventListener("pointerover", function (event) {
+    if (event.pointerType && event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+    const trigger = termTooltipTriggerFrom(event);
+    if (!trigger) return;
+    scheduleTermTooltip(trigger);
+  });
+
+  document.addEventListener("pointerout", function (event) {
+    const trigger = termTooltipTriggerFrom(event);
+    if (!trigger) return;
+    const next = event.relatedTarget;
+    if (next && trigger.contains(next)) return;
+    if (trigger === termTooltipTrigger) {
+      closeTermTooltip();
+    }
+  });
+
+  document.addEventListener("focusin", function (event) {
+    const trigger = termTooltipTriggerFrom(event);
+    if (!trigger) return;
+    scheduleTermTooltip(trigger);
+  });
+
+  document.addEventListener("focusout", function (event) {
+    const trigger = termTooltipTriggerFrom(event);
+    if (!trigger) return;
+    const next = event.relatedTarget;
+    if (next && trigger.contains(next)) return;
+    if (trigger === termTooltipTrigger) {
+      closeTermTooltip();
+    }
+  });
+
+  document.addEventListener("click", function (event) {
+    const trigger = termTooltipTriggerFrom(event);
+    if (!trigger) {
+      if (termTooltip && !termTooltip.hidden && !event.target.closest("#term-tooltip")) {
+        closeTermTooltip();
+      }
+      return;
+    }
+    if (termTooltip && !termTooltip.hidden && termTooltipTrigger === trigger) {
+      closeTermTooltip();
+    } else {
+      openTermTooltip(trigger);
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && termTooltip && !termTooltip.hidden) {
+      closeTermTooltip();
+      return;
+    }
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const trigger = termTooltipTriggerFrom(event);
+    if (!trigger) return;
+    event.preventDefault();
+    openTermTooltip(trigger);
+  });
+
+  window.addEventListener("scroll", function () {
+    if (termTooltip && !termTooltip.hidden) {
+      closeTermTooltip();
+    }
+  }, true);
+
+  window.addEventListener("resize", function () {
+    if (termTooltip && !termTooltip.hidden) {
+      closeTermTooltip();
+    }
+  });
+
   function diagramSortParts(key) {
     const suffix = key.slice(key.indexOf("#") + 1);
     return suffix.split("-").map(function (part) {
@@ -4067,8 +4469,9 @@
       renderSectionTable(section.table),
       renderSectionSubsections(section, index + 1, stackFormulas, chapter),
       sectionDiagrams.map(renderDiagram).join(""),
-      '  <div class="subheading">名詞速查</div>',
-      renderTerms(section.terms, index + 1),
+      subject.id === "statistics"
+        ? renderTermDisclosure(section.terms, index + 1)
+        : '  <div class="subheading">名詞速查</div>' + renderTerms(section.terms, index + 1),
       formulaMarkup,
       ratioFormulas.length
         ? '  <div class="ratio-inline"><div class="subheading">比率公式總表</div><p class="ratio-inline-note">以下公式與投資學頁面的比率列表共用同一份資料。</p>' + renderRatioFormulaTables(ratioFormulas, { showChapter: false }) + "</div>"
@@ -15245,6 +15648,13 @@
       window.MermaidLab.reset();
     }
     main.innerHTML = html;
+    closeTermTooltip();
+    if (route.parts[0] === "chapter" && route.parts[1]) {
+      const termChapter = getChapter(route.parts[1]);
+      if (termChapter && termChapter.subjectId === "statistics") {
+        decorateStatisticsTerms(main, termChapter);
+      }
+    }
     if (suppressNextPageAnimation) {
       const page = main.querySelector(".page");
       if (page) page.classList.add("no-entry-animation");
@@ -15381,6 +15791,10 @@
           ? (document.getElementById(targetId) || (sectionId ? document.getElementById(sectionId) : null))
           : document.querySelector(".chapter-content");
         if (target) {
+          const disclosure = target.closest("details");
+          if (disclosure) {
+            disclosure.open = true;
+          }
           const firstMark = highlightSearchMatches(target, highlightQuery);
           if (highlightQuery) {
             document.documentElement.classList.add("is-search-jump");
@@ -16039,7 +16453,7 @@
         if (!parent || !node.nodeValue || !node.nodeValue.trim()) {
           return NodeFilter.FILTER_REJECT;
         }
-        if (parent.closest(".katex, svg, script, style, textarea, input, .sr-only, mark.search-highlight")) {
+        if (parent.closest(".katex, svg, script, style, textarea, input, .sr-only, .term-ref, mark.search-highlight")) {
           return NodeFilter.FILTER_REJECT;
         }
         return NodeFilter.FILTER_ACCEPT;

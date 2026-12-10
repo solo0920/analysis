@@ -1055,6 +1055,18 @@ window.STATISTICS_SUBJECT = {
             [
               "期望損失（Expected Loss）",
               "\\(EL=PD\\times LGD\\times EAD\\)，信用風險的基本量。"
+            ],
+            [
+              "違約機率（Probability of Default, PD）",
+              "交易對手在特定期間內違約的機率。"
+            ],
+            [
+              "違約損失率（Loss Given Default, LGD）",
+              "違約發生時，暴露金額中無法回收的比例。"
+            ],
+            [
+              "違約暴險額（Exposure at Default, EAD）",
+              "違約發生時的實際暴露金額。"
             ]
           ],
           "points": [
@@ -2370,7 +2382,7 @@ window.STATISTICS_SUBJECT = {
             {
               "title": "三、ANOVA 與事後比較",
               "body": [
-                "單因子 ANOVA 的 F 統計量為 \\(F=\\frac{MSB}{MSW}\\)，其中 \\(MSB\\) 是組間均方、\\(MSW\\) 是組內均方。虛無假設為 \\(\\mu_1=\\mu_2=\\cdots=\\mu_k\\)。若 F 值大於臨界值，拒絕 \\(H_0\\)。",
+                "單因子 ANOVA 的 F 統計量為 \\(F=\\frac{MSB}{MSW}\\)，其中 MSB 是組間均方、MSW 是組內均方。虛無假設為 \\(\\mu_1=\\mu_2=\\cdots=\\mu_k\\)。若 F 值大於臨界值，拒絕 \\(H_0\\)。",
                 "ANOVA 顯著後，需做事後比較（如 Tukey HSD）找出哪些組不同。事後比較要控制整體型一錯誤率，不能對所有配對直接做多次 t 檢定，否則偽陽性會增加。"
               ],
               "formula": "F=\\frac{MSB}{MSW}\\\\[8pt]MSB=\\frac{SSB}{k-1},\\quad MSW=\\frac{SSW}{N-k}"
@@ -2404,6 +2416,26 @@ window.STATISTICS_SUBJECT = {
             [
               "組內變異（Within-group Variation）",
               "各組內部觀察值與組平均數的差異。"
+            ],
+            [
+              "組間均方（Mean Square Between, MSB）",
+              "組間變異除以自由度 \\(k-1\\)；\\(MSB=SSB/(k-1)\\)。"
+            ],
+            [
+              "組內均方（Mean Square Within, MSW）",
+              "組內變異除以自由度 \\(N-k\\)；\\(MSW=SSW/(N-k)\\)。"
+            ],
+            [
+              "組間平方和（Sum of Squares Between, SSB）",
+              "各組平均數與總平均數的加權平方和，衡量組間差異。"
+            ],
+            [
+              "組內平方和（Sum of Squares Within, SSW）",
+              "各組內部觀察值與組平均數的平方和，衡量組內變異。"
+            ],
+            [
+              "Tukey HSD（Honestly Significant Difference）",
+              "Tukey 事後比較的臨界差距；兩組平均數差異超過 HSD 即達顯著。"
             ],
             [
               "事後比較（Post-hoc Comparison）",
@@ -3095,6 +3127,10 @@ window.STATISTICS_SUBJECT = {
               "結合 AR、差分與 MA 的時間序列模型。"
             ],
             [
+              "ARMA 模型（Autoregressive Moving Average, ARMA）",
+              "同時以過去值與過去誤差解釋現在值。"
+            ],
+            [
               "ADF 檢定",
               "單根檢定；虛無假設通常是有單根。"
             ],
@@ -3159,6 +3195,10 @@ window.STATISTICS_SUBJECT = {
             [
               "季節性（Seasonality）",
               "固定週期重複的型態；可用季節差分或 SARIMA 處理。"
+            ],
+            [
+              "SARIMA（Seasonal ARIMA）",
+              "加入季節差分與季節 AR／MA 的時間序列模型。"
             ],
             [
               "移動平均（Moving Average）",

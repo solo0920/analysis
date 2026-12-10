@@ -3379,6 +3379,138 @@ a.landing-item:hover {
   line-height: 1.7;
 }
 
+.term-disclosure {
+  margin-top: 0;
+}
+
+.term-disclosure > summary {
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.term-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.term-disclosure > summary::before {
+  content: "▸";
+  color: var(--accent);
+  font-size: 0.8rem;
+  letter-spacing: 0;
+}
+
+.term-disclosure[open] > summary::before {
+  content: "▾";
+}
+
+.term-disclosure > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.term-disclosure > .term-grid {
+  margin-top: 12px;
+}
+
+.term-count {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.term-card dt.term-card-name {
+  cursor: help;
+}
+
+.term-ref,
+.chapter-content .term-ref {
+  color: var(--accent);
+  font-weight: 600;
+  cursor: help;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.term-ref:hover,
+.term-ref:focus-visible {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+
+.term-ref:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.term-tooltip {
+  position: fixed;
+  z-index: 360;
+  max-width: min(360px, calc(100vw - 16px));
+  padding: 11px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-md);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.term-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.term-tooltip[hidden] {
+  display: none;
+}
+
+.term-tooltip-kicker {
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.term-tooltip-title {
+  margin-top: 2px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.term-tooltip-english {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.term-tooltip-zh {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.term-tooltip-definition {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.term-tooltip-definition .katex {
+  font-size: 0.95em;
+}
+
 .exam-box {
   margin-top: 22px;
   padding: 18px 20px;

@@ -2394,6 +2394,112 @@ async function checkHeaderNavNoFlicker(send, events, args) {
   return failed;
 }
 
+async function checkStatisticsTerms(send, events, args) {
+  let failed = 0;
+  for (const viewport of [
+    { width: 1280, height: 1000, mobile: false },
+    { width: 390, height: 900, mobile: true }
+  ]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width: viewport.width,
+      height: viewport.height,
+      deviceScaleFactor: 1,
+      mobile: viewport.mobile
+    });
+    events.length = 0;
+    await send("Page.navigate", { url: urlFor(args.base, "/#/chapter/statistics-08?section=3") });
+    const ready = await waitFor(send, `Boolean(document.querySelector("#section-3 .term-disclosure"))`);
+    await sleep(250);
+    const initial = await evaluate(send, `(() => {
+      const details = document.querySelector("#section-3 .term-disclosure");
+      const firstCard = document.querySelector("#section-3 .term-card");
+      const msb = document.querySelector('#section-3 .term-ref[data-term-key="MSB"]');
+      const msw = document.querySelector('#section-3 .term-ref[data-term-key="MSW"]');
+      return {
+        open: details ? details.open : null,
+        summary: details ? details.querySelector("summary").textContent.replace(/\s+/g, " ").trim() : "",
+        cards: document.querySelectorAll("#section-3 .term-card").length,
+        msb: Boolean(msb),
+        msw: Boolean(msw),
+        refColor: msb ? getComputedStyle(msb).color : "",
+        cardColor: firstCard ? getComputedStyle(firstCard.querySelector("dt")).color : "",
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+        katexErrors: document.querySelectorAll(".katex-error").length
+      };
+    })()`);
+    const problems = [];
+    if (!ready) problems.push("term disclosure missing");
+    if (initial.open !== false) problems.push("term disclosure should start collapsed");
+    if (initial.summary.indexOf("名詞速查") === -1 || initial.summary.indexOf("13 個名詞") === -1) problems.push("term summary " + initial.summary);
+    if (initial.cards !== 13) problems.push("term cards " + initial.cards);
+    if (!initial.msb || !initial.msw) problems.push("MSB/MSW term links missing");
+    if (!initial.refColor || initial.refColor !== initial.cardColor) problems.push("term link color " + initial.refColor + " != " + initial.cardColor);
+    if (initial.overflow > 1) problems.push("terms overflow " + initial.overflow);
+    if (initial.katexErrors) problems.push("terms katex errors " + initial.katexErrors);
+
+    const hovered = await evaluate(send, `(() => {
+      const el = document.querySelector('#section-3 .term-ref[data-term-key="MSB"]');
+      if (!el) return false;
+      document.documentElement.style.scrollBehavior = "auto";
+      el.scrollIntoView({ block: "center" });
+      el.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, pointerType: "mouse" }));
+      return true;
+    })()`);
+    const tooltipReady = hovered && await waitFor(send, `Boolean(document.querySelector("#term-tooltip:not([hidden])"))`, 3000);
+    await sleep(150);
+    const tooltipState = await evaluate(send, `(() => {
+      const tip = document.querySelector("#term-tooltip:not([hidden])");
+      const rect = tip ? tip.getBoundingClientRect() : null;
+      return {
+        text: tip ? tip.textContent.replace(/\s+/g, " ").trim() : "",
+        left: rect ? rect.left : -1,
+        right: rect ? rect.right : -1,
+        top: rect ? rect.top : -1,
+        bottom: rect ? rect.bottom : -1,
+        overflow: document.documentElement.scrollWidth - window.innerWidth,
+        katexErrors: document.querySelectorAll(".katex-error").length
+      };
+    })()`);
+    if (!tooltipReady) problems.push("term tooltip did not open");
+    if (tooltipState.text.indexOf("MSB") === -1 || tooltipState.text.indexOf("Mean Square Between") === -1 || tooltipState.text.indexOf("組間均方") === -1) problems.push("term tooltip text");
+    if (tooltipState.left < -1 || tooltipState.right > viewport.width + 1 || tooltipState.top < -1 || tooltipState.bottom > viewport.height + 1) problems.push("term tooltip offscreen");
+    if (tooltipState.overflow > 1) problems.push("term tooltip overflow " + tooltipState.overflow);
+    if (tooltipState.katexErrors) problems.push("term tooltip katex errors " + tooltipState.katexErrors);
+
+    await evaluate(send, `document.querySelector("#section-3 .term-disclosure > summary").click()`);
+    const opened = await waitFor(send, `Boolean(document.querySelector("#section-3 .term-disclosure[open]"))`, 3000);
+    const openedState = await evaluate(send, `(() => {
+      const details = document.querySelector("#section-3 .term-disclosure");
+      const card = details ? details.querySelector(".term-card") : null;
+      const rect = card ? card.getBoundingClientRect() : null;
+      return { cardsVisible: Boolean(card && card.getClientRects().length), top: rect ? rect.top : -1 };
+    })()`);
+    if (!opened || !openedState.cardsVisible) problems.push("term disclosure did not open");
+
+    if (!viewport.mobile) {
+      events.length = 0;
+      await send("Page.navigate", { url: urlFor(args.base, "/#/chapter/statistics-08?section=3&target=section-3-term-8") });
+      const deepReady = await waitFor(send, `Boolean(document.querySelector("#section-3 .term-disclosure[open]") && document.querySelector("#section-3-term-8"))`, 4000);
+      const deepInView = deepReady && await waitFor(send, `(() => {
+        const term = document.querySelector("#section-3-term-8");
+        const rect = term ? term.getBoundingClientRect() : null;
+        return Boolean(rect && rect.top >= 0 && rect.bottom <= window.innerHeight);
+      })()`, 4000);
+      const deepState = await evaluate(send, `(() => {
+        const term = document.querySelector("#section-3-term-8");
+        return { text: term ? term.textContent.replace(/\s+/g, " ").trim() : "" };
+      })()`);
+      if (!deepReady) problems.push("term deep link did not open disclosure");
+      if (!deepInView || deepState.text.indexOf("MSB") === -1) problems.push("term deep link target " + deepState.text);
+    }
+
+    if (problems.length) failed += 1;
+    console.log((problems.length ? "FAIL" : "ok  ") + " statistics terms " + viewport.width + "px" +
+      (problems.length ? " — " + problems.join("; ") : ""));
+  }
+  return failed;
+}
+
 async function checkStatisticsFormulaPage(send, events, args) {
   let failed = 0;
   for (const viewport of [
@@ -4378,6 +4484,7 @@ async function main() {
     }
     if (args.only.indexOf("statistics") !== -1) {
       failed += await checkStatisticsLinks(send, events, args);
+      failed += await checkStatisticsTerms(send, events, args);
     }
     if (args.only.indexOf("statistics") !== -1 || args.only.indexOf("statistics-formulas") !== -1) {
       failed += await checkStatisticsFormulaPage(send, events, args);
@@ -4961,6 +5068,7 @@ async function main() {
   if (!args.only) {
     failed += await checkSettingsMenu(send, events, args);
     failed += await checkStatisticsLinks(send, events, args);
+    failed += await checkStatisticsTerms(send, events, args);
   }
 
   // 404 page only when testing a remote origin (local Python server has its own 404).
