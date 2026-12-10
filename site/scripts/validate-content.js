@@ -342,7 +342,7 @@ const lawSections = law.chapters.reduce(function (sum, chapter) { return sum + c
 const futuresLawSections = futuresLaw.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
 const futuresRiskSections = futuresRisk.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
 const futuresDerivativesSections = futuresDerivatives.chapters.reduce(function (sum, chapter) { return sum + chapter.sections.length; }, 0);
-check(statistics.parts.length === 5 && statistics.chapters.length === 12 && statisticsSections === 37, "統計學應為 5 階段、12 章、37 個學習重點");
+check(statistics.parts.length === 5 && statistics.chapters.length === 12 && statisticsSections === 40, "統計學應為 5 階段、12 章、40 個學習重點");
 check(futuresLaw.parts.length === 3 && futuresLaw.chapters.length === 20 && futuresLawSections === 20, "期貨法規與自律規範應為 3 Part、20 章、20 個學習單元");
 check(futuresRisk.parts.length === 3 && futuresRisk.chapters.length === 13 && futuresRiskSections === 13, "衍生性商品之風險管理應為 3 Part、13 章、13 個學習單元");
 check(futuresDerivatives.parts.length === 3 && futuresDerivatives.chapters.length === 18 && futuresDerivativesSections === 18, "期貨、選擇權與其他衍生性商品應為 3 Part、18 章、18 個學習單元");
@@ -2941,7 +2941,7 @@ statLinkIds.forEach(function (questionId) {
     check(Array.isArray(entry.answer) && entry.answer.length <= 4, "統計選擇題索引答案數錯誤：" + questionId);
   }
 });
-check(loaded.statisticsConcepts.length >= 37, "統計概念至少應有 37 個（目前 " + loaded.statisticsConcepts.length + " 個）");
+check(loaded.statisticsConcepts.length >= 40, "統計概念至少應有 40 個（目前 " + loaded.statisticsConcepts.length + " 個）");
 check(loaded.statisticsFormulas.length >= 60, "統計公式至少應有 60 條（目前 " + loaded.statisticsFormulas.length + " 條）");
 check(statLinkIds.length >= 140, "統計題目關聯至少應有 140 題（目前 " + statLinkIds.length + " 題）");
 

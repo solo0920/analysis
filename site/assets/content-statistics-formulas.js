@@ -1,5 +1,5 @@
 /* 統計學 — 公式與概念知識庫
-   12 章、37 個學習重點；公式 ID 以語意命名，章節頁公式由 FORMULA_TEX 統一渲染；
+   12 章、40 個學習重點；公式 ID 以語意命名，章節頁公式由 FORMULA_TEX 統一渲染；
    STATISTICS_CONCEPTS 提供 tooltip、反向索引與跨學科應用。 */
 
 window.STATISTICS_FORMULAS = [
@@ -51,7 +51,7 @@ window.STATISTICS_FORMULAS = [
     "commonMistakes": [
       "抽樣比例很小時仍硬套修正因子；此時修正因子接近 1。"
     ],
-    "conceptId": "stat-01-03"
+    "conceptId": "stat-07-01"
   },
   {
     "id": "stat-formula-arithmetic-mean",
@@ -1006,20 +1006,12 @@ window.STATISTICS_FORMULAS = [
       {
         "symbol": "\\sigma^2",
         "meaning": "母體變異數"
-      },
-      {
-        "symbol": "O",
-        "meaning": "觀察次數（observed frequency）"
-      },
-      {
-        "symbol": "E",
-        "meaning": "期望次數（expected frequency）"
       }
     ],
-    "conditions": "常態母體下，樣本變異數的抽樣分配；類別資料另用 O、E 計算適合度或獨立性。",
+    "conditions": "常態母體下，樣本變異數的抽樣分配。",
     "assumptions": "母體需近似常態；非常態時檢定不穩健。",
     "commonMistakes": [
-      "把卡方檢定用於明顯非常態的母體變異數推論。"
+      "把卡方變異數檢定用於明顯非常態的母體。"
     ],
     "conceptId": "stat-07-02"
   },
@@ -1271,6 +1263,18 @@ window.STATISTICS_FORMULAS = [
       },
       {
         "symbol": "n",
+        "meaning": "總樣本數"
+      },
+      {
+        "symbol": "SSB",
+        "meaning": "組間平方和"
+      },
+      {
+        "symbol": "SSW",
+        "meaning": "組內平方和"
+      },
+      {
+        "symbol": "N",
         "meaning": "總樣本數"
       }
     ],
@@ -2094,6 +2098,780 @@ window.STATISTICS_FORMULAS = [
       "只看期末報酬，忽略期間內的巨大回撤。"
     ],
     "conceptId": "stat-12-03"
+  },
+  {
+    "id": "stat-formula-chebyshev",
+    "name": "Chebyshev 不等式",
+    "latex": "P(|X-\\mu|\\ge k\\sigma)\\le\\frac{1}{k^2}",
+    "variables": [
+      {
+        "symbol": "k",
+        "meaning": "標準差倍數"
+      },
+      {
+        "symbol": "\\mu",
+        "meaning": "平均數"
+      },
+      {
+        "symbol": "\\sigma",
+        "meaning": "標準差"
+      }
+    ],
+    "conditions": "任何平均數與標準差存在的分配。",
+    "assumptions": "μ 與 σ 存在，且 k>1。",
+    "commonMistakes": [
+      "把 Chebyshev 的保守下界當成常態分配的精确機率。"
+    ],
+    "conceptId": "stat-02-02"
+  },
+  {
+    "id": "stat-formula-market-cap-index",
+    "name": "市值加權股價指數",
+    "latex": "I_t^{MW}=\\frac{\\sum_i P_{i,t}Q_{i,t}}{\\sum_i P_{i,0}Q_{i,0}}\\times I_0",
+    "variables": [
+      {
+        "symbol": "P_{i,t}",
+        "meaning": "第 i 檔股票第 t 期價格"
+      },
+      {
+        "symbol": "Q_{i,t}",
+        "meaning": "第 i 檔股票第 t 期股數"
+      },
+      {
+        "symbol": "I_0",
+        "meaning": "基期指數值"
+      }
+    ],
+    "conditions": "以市值加權的股價指數。",
+    "assumptions": "成分股與基期一致，股數定義固定。",
+    "commonMistakes": [
+      "把價格加權與市值加權混用。"
+    ],
+    "conceptId": "stat-03-04"
+  },
+  {
+    "id": "stat-formula-price-weighted-index",
+    "name": "價格加權股價指數",
+    "latex": "I_t^{PW}=\\frac{\\sum_i P_{i,t}}{\\sum_i P_{i,0}}\\times I_0",
+    "variables": [
+      {
+        "symbol": "P_{i,t}",
+        "meaning": "第 i 檔股票第 t 期價格"
+      },
+      {
+        "symbol": "I_0",
+        "meaning": "基期指數值"
+      }
+    ],
+    "conditions": "以股價加權的指數。",
+    "assumptions": "需以除數處理分割與成分股變動。",
+    "commonMistakes": [
+      "股票分割後未調整除數，指數會跳動。"
+    ],
+    "conceptId": "stat-03-04"
+  },
+  {
+    "id": "stat-formula-index-divisor",
+    "name": "指數除數調整",
+    "latex": "Divisor_{new}=Divisor_{old}\\times\\frac{\\sum_i P_{i,after}}{\\sum_i P_{i,before}}",
+    "variables": [
+      {
+        "symbol": "Divisor_{old}",
+        "meaning": "事件前除數"
+      },
+      {
+        "symbol": "\\sum_i P_{i,after}",
+        "meaning": "事件後價格和"
+      },
+      {
+        "symbol": "\\sum_i P_{i,before}",
+        "meaning": "事件前價格和"
+      }
+    ],
+    "conditions": "成分股或價格事件造成指數連續性改變時。",
+    "assumptions": "事件前後指數值應相同。",
+    "commonMistakes": [
+      "把除數當成經濟指標，或事件後忘記調整。"
+    ],
+    "conceptId": "stat-03-04"
+  },
+  {
+    "id": "stat-formula-total-return-index",
+    "name": "總報酬指數報酬",
+    "latex": "R_t^{TR}=\\frac{I_t^{TR}-I_{t-1}^{TR}}{I_{t-1}^{TR}}",
+    "variables": [
+      {
+        "symbol": "I_t^{TR}",
+        "meaning": "第 t 期總報酬指數"
+      },
+      {
+        "symbol": "I_{t-1}^{TR}",
+        "meaning": "第 t−1 期總報酬指數"
+      }
+    ],
+    "conditions": "比較含股利再投資的總報酬。",
+    "assumptions": "股利以指數方法再投資。",
+    "commonMistakes": [
+      "用價格指數報酬與總報酬基金比較。"
+    ],
+    "conceptId": "stat-03-04"
+  },
+  {
+    "id": "stat-formula-quarterly-annualized",
+    "name": "季增率年化",
+    "latex": "g_{annual}=(1+g_Q)^4-1",
+    "variables": [
+      {
+        "symbol": "g_Q",
+        "meaning": "季增率"
+      },
+      {
+        "symbol": "g_{annual}",
+        "meaning": "年化成長率"
+      }
+    ],
+    "conditions": "由季增率年化，假設四季成長率可複製。",
+    "assumptions": "季節性已調整，成長率為複利。",
+    "commonMistakes": [
+      "把季增率直接乘 4，忽略複利。"
+    ],
+    "conceptId": "stat-03-03"
+  },
+  {
+    "id": "stat-formula-mvp-weights",
+    "name": "最小變異數組合權重",
+    "latex": "w_A=\\frac{\\sigma_B^2-\\rho\\sigma_A\\sigma_B}{\\sigma_A^2+\\sigma_B^2-2\\rho\\sigma_A\\sigma_B}",
+    "variables": [
+      {
+        "symbol": "\\sigma_A",
+        "meaning": "A 資產標準差"
+      },
+      {
+        "symbol": "\\sigma_B",
+        "meaning": "B 資產標準差"
+      },
+      {
+        "symbol": "\\rho",
+        "meaning": "兩資產相關係數"
+      }
+    ],
+    "conditions": "兩資產、允許放空且無交易成本。",
+    "assumptions": "以變異數最小為目標，不考慮期望報酬。",
+    "commonMistakes": [
+      "把 MVP 權重當成最大報酬組合。"
+    ],
+    "conceptId": "stat-05-04"
+  },
+  {
+    "id": "stat-formula-perfect-hedge-weight",
+    "name": "完全避險組合權重",
+    "latex": "w_A=\\frac{\\sigma_B}{\\sigma_A+\\sigma_B},\\quad \\sigma_p=0\\quad(\\rho=-1)",
+    "variables": [
+      {
+        "symbol": "\\sigma_A",
+        "meaning": "A 資產標準差"
+      },
+      {
+        "symbol": "\\sigma_B",
+        "meaning": "B 資產標準差"
+      }
+    ],
+    "conditions": "ρ=−1 且可放空。",
+    "assumptions": "無交易成本與借券限制。",
+    "commonMistakes": [
+      "在 ρ≠−1 時仍宣稱可完全避險。"
+    ],
+    "conceptId": "stat-05-04"
+  },
+  {
+    "id": "stat-formula-equal-weight-variance",
+    "name": "等權重組合變異數",
+    "latex": "\\sigma_p^2=\\frac{1}{n}\\bar{\\sigma}^2+\\left(1-\\frac{1}{n}\\right)\\bar{\\sigma}_{ij}",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "資產數量"
+      },
+      {
+        "symbol": "\\bar{\\sigma}^2",
+        "meaning": "平均變異數"
+      },
+      {
+        "symbol": "\\bar{\\sigma}_{ij}",
+        "meaning": "平均共變異數"
+      }
+    ],
+    "conditions": "n 資產等權重組合。",
+    "assumptions": "平均變異數與平均共變異數固定。",
+    "commonMistakes": [
+      "以為 n 越大組合風險一定降到 0。"
+    ],
+    "conceptId": "stat-05-04"
+  },
+  {
+    "id": "stat-formula-wiener-process",
+    "name": "Wiener 過程",
+    "latex": "W_t-W_s\\sim N(0,t-s),\\quad \\operatorname{Var}(W_t)=t",
+    "variables": [
+      {
+        "symbol": "W_t",
+        "meaning": "第 t 期 Wiener 過程值"
+      },
+      {
+        "symbol": "t",
+        "meaning": "時間"
+      },
+      {
+        "symbol": "s",
+        "meaning": "較早時間"
+      }
+    ],
+    "conditions": "連續時間隨機漫步。",
+    "assumptions": "增量獨立且常態。",
+    "commonMistakes": [
+      "把 Wiener 過程當成可微的平滑函數。"
+    ],
+    "conceptId": "stat-06-03"
+  },
+  {
+    "id": "stat-formula-gbm",
+    "name": "幾何布朗運動",
+    "latex": "dS_t=\\mu S_tdt+\\sigma S_tdW_t,\\qquad S_t=S_0\\exp\\left[\\left(\\mu-\\frac{\\sigma^2}{2}\\right)t+\\sigma W_t\\right]",
+    "variables": [
+      {
+        "symbol": "S_t",
+        "meaning": "第 t 期資產價格"
+      },
+      {
+        "symbol": "\\mu",
+        "meaning": "漂移率"
+      },
+      {
+        "symbol": "\\sigma",
+        "meaning": "波動率"
+      },
+      {
+        "symbol": "W_t",
+        "meaning": "Wiener 過程"
+      }
+    ],
+    "conditions": "股價或資產價格的連續時間模型。",
+    "assumptions": "報酬獨立、波動度固定、無跳躍。",
+    "commonMistakes": [
+      "把 GBM 的 μ 直接當成期望算術報酬；漂移項需扣 σ²/2。"
+    ],
+    "conceptId": "stat-06-03"
+  },
+  {
+    "id": "stat-formula-chi-square-variance",
+    "name": "單母體變異數卡方檢定",
+    "latex": "\\chi^2=\\frac{(n-1)s^2}{\\sigma_0^2}\\sim\\chi^2_{n-1}",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "樣本數"
+      },
+      {
+        "symbol": "s^2",
+        "meaning": "樣本變異數"
+      },
+      {
+        "symbol": "\\sigma_0^2",
+        "meaning": "虛無假設的母體變異數"
+      }
+    ],
+    "conditions": "常態母體下檢定單一母體變異數。",
+    "assumptions": "母體近似常態、樣本獨立。",
+    "commonMistakes": [
+      "非常態資料仍直接用卡方變異數檢定。"
+    ],
+    "conceptId": "stat-08-02"
+  },
+  {
+    "id": "stat-formula-two-proportion",
+    "name": "兩比例檢定",
+    "latex": "Z=\\frac{\\hat p_1-\\hat p_2}{\\sqrt{\\hat p(1-\\hat p)(1/n_1+1/n_2)}},\\quad \\hat p=\\frac{x_1+x_2}{n_1+n_2}",
+    "variables": [
+      {
+        "symbol": "\\hat p_1",
+        "meaning": "第一組樣本比例"
+      },
+      {
+        "symbol": "\\hat p_2",
+        "meaning": "第二組樣本比例"
+      },
+      {
+        "symbol": "n_1,n_2",
+        "meaning": "兩組樣本數"
+      },
+      {
+        "symbol": "\\hat p",
+        "meaning": "合併比例"
+      }
+    ],
+    "conditions": "比較兩個獨立樣本比例。",
+    "assumptions": "樣本夠大，各組成功與失敗次數足夠。",
+    "commonMistakes": [
+      "用未合併的標準誤或忽略小樣本精確檢定。"
+    ],
+    "conceptId": "stat-08-02"
+  },
+  {
+    "id": "stat-formula-chi-square-goodness",
+    "name": "卡方適合度與獨立性檢定",
+    "latex": "\\chi^2=\\sum_i\\frac{(O_i-E_i)^2}{E_i}",
+    "variables": [
+      {
+        "symbol": "O",
+        "meaning": "觀察次數（observed frequency）"
+      },
+      {
+        "symbol": "E",
+        "meaning": "期望次數（expected frequency）"
+      }
+    ],
+    "conditions": "適合度或獨立性檢定。",
+    "assumptions": "期望次數不能太小，樣本獨立。",
+    "commonMistakes": [
+      "期望次數太小仍用卡方近似。"
+    ],
+    "conceptId": "stat-08-02"
+  },
+  {
+    "id": "stat-formula-jarque-bera",
+    "name": "Jarque-Bera 常態性檢定",
+    "latex": "JB=\\frac{n}{6}\\left(S^2+\\frac{(K-3)^2}{4}\\right)\\sim\\chi^2_2",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "樣本數"
+      },
+      {
+        "symbol": "S",
+        "meaning": "偏態"
+      },
+      {
+        "symbol": "K",
+        "meaning": "峰態"
+      }
+    ],
+    "conditions": "檢定資料是否近似常態。",
+    "assumptions": "虛無假設為常態；大樣本下漸近卡方。",
+    "commonMistakes": [
+      "把 JB 顯著直接解讀為資料一定非常態或模型失效。"
+    ],
+    "conceptId": "stat-08-03"
+  },
+  {
+    "id": "stat-formula-coefficient-t",
+    "name": "迴歸係數 t 檢定",
+    "latex": "t=\\frac{\\hat\\beta_1-\\beta_{1,0}}{\\mathrm{SE}(\\hat\\beta_1)}\\sim t_{n-2}",
+    "variables": [
+      {
+        "symbol": "\\hat\\beta_1",
+        "meaning": "斜率估計值"
+      },
+      {
+        "symbol": "\\beta_{1,0}",
+        "meaning": "虛無假設的斜率"
+      },
+      {
+        "symbol": "\\mathrm{SE}(\\hat\\beta_1)",
+        "meaning": "斜率標準誤"
+      },
+      {
+        "symbol": "n",
+        "meaning": "樣本數"
+      }
+    ],
+    "conditions": "簡單線性迴歸斜率檢定。",
+    "assumptions": "誤差常態、同質變異、獨立。",
+    "commonMistakes": [
+      "用常態臨界值取代小樣本 t 臨界值。"
+    ],
+    "conceptId": "stat-09-02"
+  },
+  {
+    "id": "stat-formula-coefficient-ci",
+    "name": "迴歸係數信賴區間",
+    "latex": "\\hat\\beta_1\\pm t_{\\alpha/2,n-2}\\mathrm{SE}(\\hat\\beta_1)",
+    "variables": [
+      {
+        "symbol": "\\hat\\beta_1",
+        "meaning": "斜率估計值"
+      },
+      {
+        "symbol": "t_{\\alpha/2,n-2}",
+        "meaning": "t 臨界值"
+      },
+      {
+        "symbol": "\\mathrm{SE}(\\hat\\beta_1)",
+        "meaning": "斜率標準誤"
+      }
+    ],
+    "conditions": "斜率信賴區間。",
+    "assumptions": "迴歸誤差假設成立。",
+    "commonMistakes": [
+      "區間含 0 仍宣稱斜率顯著。"
+    ],
+    "conceptId": "stat-09-02"
+  },
+  {
+    "id": "stat-formula-min-var-hedge-ratio",
+    "name": "最小變異數避險比率",
+    "latex": "h^*=\\frac{\\operatorname{Cov}(\\Delta S,\\Delta F)}{\\operatorname{Var}(\\Delta F)}=\\rho\\frac{\\sigma_S}{\\sigma_F}",
+    "variables": [
+      {
+        "symbol": "\\Delta S",
+        "meaning": "現貨價格變動"
+      },
+      {
+        "symbol": "\\Delta F",
+        "meaning": "期貨價格變動"
+      },
+      {
+        "symbol": "\\rho",
+        "meaning": "現貨與期貨相關係數"
+      },
+      {
+        "symbol": "\\sigma_S",
+        "meaning": "現貨標準差"
+      },
+      {
+        "symbol": "\\sigma_F",
+        "meaning": "期貨標準差"
+      }
+    ],
+    "conditions": "最小變異數避險。",
+    "assumptions": "現貨與期貨報酬穩定、無交易成本。",
+    "commonMistakes": [
+      "把避險比率當成 1，忽略現貨與期貨波動差異。"
+    ],
+    "conceptId": "stat-09-04"
+  },
+  {
+    "id": "stat-formula-hedge-effectiveness",
+    "name": "避險效果",
+    "latex": "HE=1-\\frac{\\operatorname{Var}(\\Delta S-h^*\\Delta F)}{\\operatorname{Var}(\\Delta S)}=\\rho^2",
+    "variables": [
+      {
+        "symbol": "HE",
+        "meaning": "避險效果"
+      },
+      {
+        "symbol": "\\Delta S",
+        "meaning": "現貨價格變動"
+      },
+      {
+        "symbol": "\\Delta F",
+        "meaning": "期貨價格變動"
+      },
+      {
+        "symbol": "h^*",
+        "meaning": "最適避險比率"
+      },
+      {
+        "symbol": "\\rho",
+        "meaning": "相關係數"
+      }
+    ],
+    "conditions": "衡量避險後變異數下降比例。",
+    "assumptions": "使用同一期間與頻率估計。",
+    "commonMistakes": [
+      "把避險效果與避險損益混淆。"
+    ],
+    "conceptId": "stat-09-04"
+  },
+  {
+    "id": "stat-formula-overall-f-r2",
+    "name": "整體 F 檢定（R² 形式）",
+    "latex": "F=\\frac{R^2/k}{(1-R^2)/(n-k-1)}",
+    "variables": [
+      {
+        "symbol": "R^2",
+        "meaning": "判定係數"
+      },
+      {
+        "symbol": "k",
+        "meaning": "自變數個數"
+      },
+      {
+        "symbol": "n",
+        "meaning": "樣本數"
+      }
+    ],
+    "conditions": "整體 F 檢定的 R² 形式。",
+    "assumptions": "含截距、誤差同質變異。",
+    "commonMistakes": [
+      "把整體 F 顯著解讀為每個係數都顯著。"
+    ],
+    "conceptId": "stat-10-02"
+  },
+  {
+    "id": "stat-formula-breusch-pagan",
+    "name": "Breusch-Pagan 異質變異檢定",
+    "latex": "LM=nR^2\\sim\\chi^2_k",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "樣本數"
+      },
+      {
+        "symbol": "R^2",
+        "meaning": "輔助迴歸的判定係數"
+      },
+      {
+        "symbol": "k",
+        "meaning": "自變數個數"
+      }
+    ],
+    "conditions": "Breusch-Pagan 異質變異檢定。",
+    "assumptions": "輔助迴歸使用殘差平方。",
+    "commonMistakes": [
+      "把 LM 檢定當成係數顯著性檢定。"
+    ],
+    "conceptId": "stat-10-03"
+  },
+  {
+    "id": "stat-formula-white",
+    "name": "White 異質變異檢定",
+    "latex": "LM_{W}=nR^2\\sim\\chi^2_{k(k+3)/2}",
+    "variables": [
+      {
+        "symbol": "n",
+        "meaning": "樣本數"
+      },
+      {
+        "symbol": "R^2",
+        "meaning": "輔助迴歸的判定係數"
+      },
+      {
+        "symbol": "k",
+        "meaning": "自變數個數"
+      }
+    ],
+    "conditions": "White 異質變異檢定。",
+    "assumptions": "輔助迴歸含平方項與交叉項。",
+    "commonMistakes": [
+      "自由度算錯，或把 White 檢定用在小樣本。"
+    ],
+    "conceptId": "stat-10-03"
+  },
+  {
+    "id": "stat-formula-durbin-watson",
+    "name": "Durbin-Watson 統計量",
+    "latex": "DW=\\frac{\\sum_{t=2}^{T}(e_t-e_{t-1})^2}{\\sum_{t=1}^{T}e_t^2}\\approx2(1-r_1)",
+    "variables": [
+      {
+        "symbol": "e_t",
+        "meaning": "第 t 期殘差"
+      },
+      {
+        "symbol": "T",
+        "meaning": "樣本期間"
+      },
+      {
+        "symbol": "r_1",
+        "meaning": "一階自我相關係數"
+      }
+    ],
+    "conditions": "一階自我相關檢定。",
+    "assumptions": "含截距、誤差常態；不適用高階自我相關。",
+    "commonMistakes": [
+      "把 DW 接近 0 當成無自我相關；無自我相關是接近 2。"
+    ],
+    "conceptId": "stat-10-03"
+  },
+  {
+    "id": "stat-formula-ewma",
+    "name": "EWMA 波動度",
+    "latex": "\\sigma_t^2=\\lambda\\sigma_{t-1}^2+(1-\\lambda)r_{t-1}^2",
+    "variables": [
+      {
+        "symbol": "\\lambda",
+        "meaning": "衰減係數"
+      },
+      {
+        "symbol": "\\sigma_t^2",
+        "meaning": "第 t 期變異數"
+      },
+      {
+        "symbol": "r_{t-1}",
+        "meaning": "第 t−1 期報酬"
+      }
+    ],
+    "conditions": "短期波動度追蹤。",
+    "assumptions": "λ 固定，報酬平均近似 0。",
+    "commonMistakes": [
+      "把 EWMA 當成有長期平均的 GARCH。"
+    ],
+    "conceptId": "stat-11-03"
+  },
+  {
+    "id": "stat-formula-garch-long-run",
+    "name": "GARCH 長期變異數",
+    "latex": "\\sigma^2=\\frac{\\omega}{1-\\alpha-\\beta},\\quad \\alpha+\\beta<1",
+    "variables": [
+      {
+        "symbol": "\\omega",
+        "meaning": "長期變異數成分"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "衝擊係數"
+      },
+      {
+        "symbol": "\\beta",
+        "meaning": "持續性係數"
+      }
+    ],
+    "conditions": "GARCH(1,1) 長期變異數。",
+    "assumptions": "α+β<1，模型平穩。",
+    "commonMistakes": [
+      "在 α+β≥1 時仍使用長期變異數公式。"
+    ],
+    "conceptId": "stat-11-03"
+  },
+  {
+    "id": "stat-formula-cointegration",
+    "name": "共整合關係",
+    "latex": "y_t=\\alpha+\\beta x_t+u_t,\\quad u_t\\sim I(0)",
+    "variables": [
+      {
+        "symbol": "y_t",
+        "meaning": "第 t 期序列"
+      },
+      {
+        "symbol": "x_t",
+        "meaning": "第 t 期另一個序列"
+      },
+      {
+        "symbol": "u_t",
+        "meaning": "平穩殘差"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "截距"
+      },
+      {
+        "symbol": "\\beta",
+        "meaning": "長期係數"
+      }
+    ],
+    "conditions": "兩個非平穩序列存在平穩線性組合。",
+    "assumptions": "序列為 I(1)，共整合關係穩定。",
+    "commonMistakes": [
+      "把高度相關的趨勢序列直接當成共整合。"
+    ],
+    "conceptId": "stat-11-01"
+  },
+  {
+    "id": "stat-formula-portfolio-var",
+    "name": "投資組合參數法 VaR",
+    "latex": "VaR_p=z_\\alpha V_0\\sqrt{\\mathbf{w}^T\\Sigma\\mathbf{w}}",
+    "variables": [
+      {
+        "symbol": "z_\\alpha",
+        "meaning": "標準常態分位數"
+      },
+      {
+        "symbol": "V_0",
+        "meaning": "組合初始價值"
+      },
+      {
+        "symbol": "\\mathbf{w}",
+        "meaning": "權重向量"
+      },
+      {
+        "symbol": "\\Sigma",
+        "meaning": "共變異數矩陣"
+      }
+    ],
+    "conditions": "常態假設、平均報酬為 0 的參數法組合 VaR。",
+    "assumptions": "報酬常態、權重與共變異數矩陣穩定。",
+    "commonMistakes": [
+      "忽略平均報酬或直接把個別 VaR 相加。"
+    ],
+    "conceptId": "stat-12-01"
+  },
+  {
+    "id": "stat-formula-backtest-rate",
+    "name": "VaR 回溯測試穿透率",
+    "latex": "\\hat\\pi=\\frac{x}{T},\\qquad E[x]=(1-\\alpha)T",
+    "variables": [
+      {
+        "symbol": "x",
+        "meaning": "穿透次數"
+      },
+      {
+        "symbol": "T",
+        "meaning": "觀察期間"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "信賴水準"
+      }
+    ],
+    "conditions": "VaR 回溯測試的穿透率。",
+    "assumptions": "觀察期間與持有期間一致。",
+    "commonMistakes": [
+      "只看穿透次數，不看穿透是否集中。"
+    ],
+    "conceptId": "stat-12-01"
+  },
+  {
+    "id": "stat-formula-kupiec-pof",
+    "name": "Kupiec POF 檢定",
+    "latex": "LR=-2\\ln\\frac{(1-p)^{T-x}p^x}{(1-\\hat\\pi)^{T-x}\\hat\\pi^x}\\sim\\chi^2_1",
+    "variables": [
+      {
+        "symbol": "p",
+        "meaning": "預期失敗率"
+      },
+      {
+        "symbol": "T",
+        "meaning": "觀察期間"
+      },
+      {
+        "symbol": "x",
+        "meaning": "穿透次數"
+      },
+      {
+        "symbol": "\\hat\\pi",
+        "meaning": "實際穿透率"
+      }
+    ],
+    "conditions": "Kupiec 比例失敗檢定。",
+    "assumptions": "穿透次數獨立、VaR 模型固定。",
+    "commonMistakes": [
+      "把不拒絕 POF 當成模型一定正確。"
+    ],
+    "conceptId": "stat-12-01"
+  },
+  {
+    "id": "stat-formula-tracking-error",
+    "name": "追蹤誤差",
+    "latex": "TE=\\sigma(R_p-R_b)",
+    "variables": [
+      {
+        "symbol": "R_p",
+        "meaning": "投資組合報酬"
+      },
+      {
+        "symbol": "R_b",
+        "meaning": "基準報酬"
+      },
+      {
+        "symbol": "\\sigma",
+        "meaning": "標準差"
+      }
+    ],
+    "conditions": "衡量主動報酬的波動。",
+    "assumptions": "組合與基準報酬頻率一致。",
+    "commonMistakes": [
+      "把追蹤誤差與總標準差混用。"
+    ],
+    "conceptId": "stat-12-03"
   }
 ];
 
@@ -2237,7 +3015,8 @@ window.STATISTICS_CONCEPTS = [
     "formulaIds": [
       "stat-formula-sample-variance",
       "stat-formula-sample-standard-deviation",
-      "stat-formula-cv"
+      "stat-formula-cv",
+      "stat-formula-chebyshev"
     ],
     "relatedConceptIds": [
       "stat-02-01",
@@ -2380,7 +3159,8 @@ window.STATISTICS_CONCEPTS = [
     "formulaIds": [
       "stat-formula-growth-rate",
       "stat-formula-rule-of-72",
-      "stat-formula-cagr"
+      "stat-formula-cagr",
+      "stat-formula-quarterly-annualized"
     ],
     "relatedConceptIds": [
       "stat-03-01",
@@ -2687,7 +3467,9 @@ window.STATISTICS_CONCEPTS = [
     "formulaIds": [
       "stat-formula-lognormal-mean",
       "stat-formula-uniform-mean-var",
-      "stat-formula-exponential"
+      "stat-formula-exponential",
+      "stat-formula-wiener-process",
+      "stat-formula-gbm"
     ],
     "relatedConceptIds": [
       "stat-06-01",
@@ -2899,7 +3681,10 @@ window.STATISTICS_CONCEPTS = [
     "formulaIds": [
       "stat-formula-t-statistic",
       "stat-formula-two-sample-t",
-      "stat-formula-paired-t"
+      "stat-formula-paired-t",
+      "stat-formula-chi-square-variance",
+      "stat-formula-two-proportion",
+      "stat-formula-chi-square-goodness"
     ],
     "relatedConceptIds": [
       "stat-08-01",
@@ -2932,7 +3717,8 @@ window.STATISTICS_CONCEPTS = [
     "shortDefinition": "型一是誤拒真 H0；型二是漏拒假 H0；檢定力是正確拒絕的機率；ANOVA 比較多組平均數。",
     "formulaIds": [
       "stat-formula-anova-f",
-      "stat-formula-f-statistic"
+      "stat-formula-f-statistic",
+      "stat-formula-jarque-bera"
     ],
     "relatedConceptIds": [
       "stat-08-01",
@@ -3002,7 +3788,9 @@ window.STATISTICS_CONCEPTS = [
     "formulaIds": [
       "stat-formula-r-squared",
       "stat-formula-residual-se",
-      "stat-formula-beta-hat-se"
+      "stat-formula-beta-hat-se",
+      "stat-formula-coefficient-t",
+      "stat-formula-coefficient-ci"
     ],
     "relatedConceptIds": [
       "stat-09-01",
@@ -3107,7 +3895,8 @@ window.STATISTICS_CONCEPTS = [
       "stat-formula-adjusted-r-squared",
       "stat-formula-overall-f",
       "stat-formula-nested-f",
-      "stat-formula-aic-bic"
+      "stat-formula-aic-bic",
+      "stat-formula-overall-f-r2"
     ],
     "relatedConceptIds": [
       "stat-10-01",
@@ -3142,7 +3931,10 @@ window.STATISTICS_CONCEPTS = [
     "formulaIds": [
       "stat-formula-vif",
       "stat-formula-robust-se",
-      "stat-formula-apt"
+      "stat-formula-apt",
+      "stat-formula-breusch-pagan",
+      "stat-formula-white",
+      "stat-formula-durbin-watson"
     ],
     "relatedConceptIds": [
       "stat-10-01",
@@ -3175,7 +3967,8 @@ window.STATISTICS_CONCEPTS = [
     "title": "時間序列特徵、ACF 與平穩性",
     "shortDefinition": "時間序列的觀察值通常相關；ACF 描述自身落後相關；平穩性是 ARMA 建模的前提。",
     "formulaIds": [
-      "stat-formula-acf"
+      "stat-formula-acf",
+      "stat-formula-cointegration"
     ],
     "relatedConceptIds": [
       "stat-11-02",
@@ -3244,7 +4037,9 @@ window.STATISTICS_CONCEPTS = [
     "formulaIds": [
       "stat-formula-moving-average",
       "stat-formula-garch",
-      "stat-formula-rmse"
+      "stat-formula-rmse",
+      "stat-formula-ewma",
+      "stat-formula-garch-long-run"
     ],
     "relatedConceptIds": [
       "stat-11-01",
@@ -3277,7 +4072,10 @@ window.STATISTICS_CONCEPTS = [
     "title": "VaR 的定義與三種估計法",
     "shortDefinition": "VaR 是損失分配的分位數；參數法、歷史模擬與蒙地卡羅各有假設與限制。",
     "formulaIds": [
-      "stat-formula-var-normal"
+      "stat-formula-var-normal",
+      "stat-formula-portfolio-var",
+      "stat-formula-backtest-rate",
+      "stat-formula-kupiec-pof"
     ],
     "relatedConceptIds": [
       "stat-12-02",
@@ -3352,7 +4150,8 @@ window.STATISTICS_CONCEPTS = [
       "stat-formula-jensen-alpha",
       "stat-formula-information-ratio",
       "stat-formula-sortino",
-      "stat-formula-max-drawdown"
+      "stat-formula-max-drawdown",
+      "stat-formula-tracking-error"
     ],
     "relatedConceptIds": [
       "stat-09-03",
@@ -3378,19 +4177,114 @@ window.STATISTICS_CONCEPTS = [
       "information-ratio",
       "sortino"
     ]
+  },
+  {
+    "id": "stat-03-04",
+    "chapterId": "statistics-03",
+    "sectionIndex": 4,
+    "title": "股價指數編製與市場指標",
+    "shortDefinition": "股價指數可用市值加權、價格加權或等權重編製；成分股與價格事件需用除數調整，總報酬指數另含股利。",
+    "formulaIds": [
+      "stat-formula-market-cap-index",
+      "stat-formula-price-weighted-index",
+      "stat-formula-index-divisor",
+      "stat-formula-total-return-index"
+    ],
+    "relatedConceptIds": [
+      "stat-03-01",
+      "stat-03-03"
+    ],
+    "applications": [
+      {
+        "subject": "investment",
+        "topic": "stock-index",
+        "description": "解讀臺灣加權指數、S&P 500 與道瓊的編製差異。"
+      },
+      {
+        "subject": "investment",
+        "topic": "index-fund",
+        "description": "比較指數化商品的追蹤誤差與總報酬。"
+      }
+    ],
+    "tags": [
+      "stock-index",
+      "market-cap-weighted",
+      "price-weighted",
+      "divisor",
+      "total-return"
+    ]
+  },
+  {
+    "id": "stat-05-04",
+    "chapterId": "statistics-05",
+    "sectionIndex": 4,
+    "title": "最小變異數組合與相關係數特例",
+    "shortDefinition": "MVP 權重使組合變異數最小；ρ=+1 無分散、ρ=0 部分分散、ρ=−1 可完全避險；n 資產極限趨近平均共變異數。",
+    "formulaIds": [
+      "stat-formula-mvp-weights",
+      "stat-formula-perfect-hedge-weight",
+      "stat-formula-equal-weight-variance"
+    ],
+    "relatedConceptIds": [
+      "stat-05-03",
+      "stat-09-04"
+    ],
+    "applications": [
+      {
+        "subject": "investment",
+        "topic": "portfolio-optimization",
+        "description": "求兩資產最小變異數組合與分散極限。"
+      },
+      {
+        "subject": "futures-risk",
+        "topic": "hedging",
+        "description": "理解完全避險與相關係數的關係。"
+      }
+    ],
+    "tags": [
+      "minimum-variance-portfolio",
+      "diversification",
+      "correlation",
+      "equal-weight"
+    ]
+  },
+  {
+    "id": "stat-09-04",
+    "chapterId": "statistics-09",
+    "sectionIndex": 4,
+    "title": "最小變異數避險比率與避險效果",
+    "shortDefinition": "最小變異數避險比率 h*=Cov(ΔS,ΔF)/Var(ΔF)=ρσS/σF；最適比率下避險效果等於 ρ²。",
+    "formulaIds": [
+      "stat-formula-min-var-hedge-ratio",
+      "stat-formula-hedge-effectiveness"
+    ],
+    "relatedConceptIds": [
+      "stat-09-02",
+      "stat-05-04"
+    ],
+    "applications": [
+      {
+        "subject": "futures-risk",
+        "topic": "hedge-ratio",
+        "description": "計算期貨避險口數與避險效果。"
+      },
+      {
+        "subject": "investment",
+        "topic": "hedging",
+        "description": "評估交叉避險、基差風險與動態避險。"
+      }
+    ],
+    "tags": [
+      "hedge-ratio",
+      "hedging-effectiveness",
+      "basis-risk",
+      "cross-hedge"
+    ]
   }
 ];
 
 window.FORMULA_TEX = window.FORMULA_TEX || {};
 Object.assign(window.FORMULA_TEX, {
-  "statistics-01::學習重點 2：資料": {
-    "tex": "r_t=\\frac{P_t-P_{t-1}}{P_{t-1}}",
-    "note": "簡單報酬率；多期累積報酬須以複利串接，不能直接把單期報酬相加。"
-  },
-  "statistics-01::學習重點 3：抽樣": {
-    "tex": "\\mathrm{SE}(\\bar{x})=\\frac{s}{\\sqrt{n}}\\sqrt{\\frac{N-n}{N-1}}",
-    "note": "有限母體修正下的樣本平均數標準誤；無放回且抽樣比例較大時才需要修正。"
-  },
   "statistics-02::學習重點 1：集中趨勢": {
     "tex": "\\bar{x}=\\frac{1}{n}\\sum_{i=1}^{n}x_i",
     "note": "算術平均數；適合單期等權重資料，對極端值敏感。"
@@ -3526,5 +4420,9 @@ Object.assign(window.FORMULA_TEX, {
   "statistics-12::學習重點 3：風險調整績效指標": {
     "tex": "S_p=\\frac{E(R_p)-R_f}{\\sigma_p}",
     "note": "Sharpe 指標；分母是總風險（標準差），不是 Beta。"
+  },
+  "statistics-01::學習重點 1：統計學": {
+    "tex": "\\mu=\\frac{1}{N}\\sum_{i=1}^{N}X_i",
+    "note": "母體平均數；母體所有成員已知時使用。"
   }
 });

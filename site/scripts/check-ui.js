@@ -2430,8 +2430,8 @@ async function checkStatisticsTerms(send, events, args) {
     const problems = [];
     if (!ready) problems.push("term disclosure missing");
     if (initial.open !== false) problems.push("term disclosure should start collapsed");
-    if (initial.summary.indexOf("名詞速查") === -1 || initial.summary.indexOf("13 個名詞") === -1) problems.push("term summary " + initial.summary);
-    if (initial.cards !== 13) problems.push("term cards " + initial.cards);
+    if (initial.summary.indexOf("名詞速查") === -1 || initial.summary.indexOf("15 個名詞") === -1) problems.push("term summary " + initial.summary);
+    if (initial.cards !== 15) problems.push("term cards " + initial.cards);
     if (!initial.msb || !initial.msw) problems.push("MSB/MSW term links missing");
     if (!initial.refColor || initial.refColor !== initial.cardColor) problems.push("term link color " + initial.refColor + " != " + initial.cardColor);
     if (initial.overflow > 1) problems.push("terms overflow " + initial.overflow);
@@ -2619,7 +2619,7 @@ async function checkStatisticsTerms(send, events, args) {
       if (!deepInView || deepState.text.indexOf("MSB") === -1) problems.push("term deep link target " + deepState.text);
 
       const coverageChecks = [
-        { label: "chi-square", chapter: "statistics-07", section: 2, needle: "(O-E)", expected: ["O", "E", "σ2", "n", "s2"] },
+        { label: "chi-square", chapter: "statistics-08", section: 2, needle: "(O-E)", expected: ["O", "E", "n", "s2"] },
         { label: "anova", chapter: "statistics-08", section: 3, needle: "SSB", expected: ["MSB", "MSW", "SSB", "SSW", "N", "k", "F"] },
         { label: "regression", chapter: "statistics-09", section: 2, needle: "SST=SSR+SSE", expected: ["SST", "SSR", "SSE"] }
       ];
@@ -2724,8 +2724,8 @@ async function checkStatisticsFormulaPage(send, events, args) {
     if (!ready) problems.push("formula page not ready");
     if (state.toc !== 12) problems.push("toc " + state.toc);
     if (state.groups !== 12) problems.push("groups " + state.groups);
-    if (state.rows !== 88) problems.push("formula rows " + state.rows);
-    if (state.sectionLinks !== 88) problems.push("section links " + state.sectionLinks);
+    if (state.rows !== 118) problems.push("formula rows " + state.rows);
+    if (state.sectionLinks !== 118) problems.push("section links " + state.sectionLinks);
     if (!state.title) problems.push("section heading missing");
     if (!state.quickFormulaActive) problems.push("formula quick nav not active");
     if (state.formulaHref !== "#/statistics/formulas") problems.push("formula quick nav href " + state.formulaHref);
@@ -4892,7 +4892,7 @@ async function main() {
     console.log((found ? "ok  " : "FAIL") + " " + label);
   }
   await expectSearchResult("不是所有數字都能加減乘除", "chapter/statistics-01?section=2", "search section highlights");
-  await expectSearchResult("多期累積報酬須以複利串接", "chapter/statistics-01?section=2", "search formula notes");
+  await expectSearchResult("母體所有成員已知時使用", "chapter/statistics-01?section=1", "search formula notes");
   await expectSearchResult("效率市場角度", "past-exams/written?question=107Q1-investment-written-3", "search written answer");
   await expectSearchResult("限制交易對手違約風險", "past-exams?question=futures-115Q2-futures-derivatives-01", "search futures question");
 

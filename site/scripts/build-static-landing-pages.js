@@ -976,6 +976,15 @@ function chapterPage(subject, slug, chapter, index) {
   const termKeys = new Set();
   const points = [];
   const formulas = [];
+  const formulaKeys = new Set();
+  function pushFormula(value) {
+    const source = String(value == null ? "" : value).trim();
+    if (!source) return;
+    const key = source.replace(/^\\\(|\\\)$/g, "").replace(/\\dfrac/g, "\\frac").replace(/\s+/g, "");
+    if (!key || formulaKeys.has(key)) return;
+    formulaKeys.add(key);
+    formulas.push(source.indexOf("\\(") === 0 ? source : "\\(" + source + "\\)");
+  }
   sections.forEach(function (section) {
     (Array.isArray(section.terms) ? section.terms : []).forEach(function (term) {
       if (Array.isArray(term) && term[0]) {
@@ -993,12 +1002,27 @@ function chapterPage(subject, slug, chapter, index) {
     });
     const texEntry = formulaTex[chapter.id + "::" + section.title];
     const tex = typeof texEntry === "string" ? texEntry : texEntry && texEntry.tex;
-    if (tex) {
-      formulas.push("\\(" + tex + "\\)");
-    } else if (cleanText(section.formula)) {
-      formulas.push(String(section.formula));
+    if (!isStatistics) {
+      if (tex) {
+        pushFormula(tex);
+      } else if (cleanText(section.formula)) {
+        pushFormula(String(section.formula));
+      }
     }
   });
+  if (isStatistics && Array.isArray(data.STATISTICS_CONCEPTS) && Array.isArray(data.STATISTICS_FORMULAS)) {
+    const conceptChapters = new Map();
+    data.STATISTICS_CONCEPTS.forEach(function (concept) {
+      if (concept && concept.id) {
+        conceptChapters.set(concept.id, concept.chapterId);
+      }
+    });
+    data.STATISTICS_FORMULAS.forEach(function (formula) {
+      if (formula && formula.latex && conceptChapters.get(formula.conceptId) === chapter.id) {
+        pushFormula(formula.latex);
+      }
+    });
+  }
   const practice = Number((stats.practice.chapters || {})[chapter.id] && (stats.practice.chapters || {})[chapter.id].count) || 0;
   const written = Number((stats.written.chapters || {})[chapter.id] && (stats.written.chapters || {})[chapter.id].count) || 0;
   const chapterNumber = chapter.number || index + 1;

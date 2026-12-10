@@ -6132,7 +6132,7 @@
       eyebrow: "統計學 · 公式專區",
       title: "統計學公式專區",
       description: function (total) {
-        return "依統計學 12 章與 37 個學習重點順序整理各章使用的公式，共 " + total + " 條；重複公式只保留第一次出現，每條都可連回所屬章節與學習重點。";
+        return "依統計學 12 章與 40 個學習重點順序整理各章使用的公式，共 " + total + " 條；重複公式只保留第一次出現，每條都可連回所屬章節與學習重點。";
       },
       sectionEyebrow: "依章節排序",
       sectionTitle: "第 1–12 章統計公式",
@@ -6502,7 +6502,7 @@
       '  <div>',
       '    <p class="eyebrow">統計學 · 公式專區</p>',
       '    <strong>統計學公式專區</strong>',
-      '    <span>依 12 章、37 個學習重點整理 ' + count + " 條公式，涵蓋敘述統計、機率、抽樣、迴歸、時間序列、VaR 與績效指標，並可連回所屬章節。</span>",
+      '    <span>依 12 章、40 個學習重點整理 ' + count + " 條公式，涵蓋敘述統計、機率、抽樣、迴歸、時間序列、VaR 與績效指標，並可連回所屬章節。</span>",
       '  </div>',
       '  <span class="subject-written-cta-arrow">查看 →</span>',
       '</a>'
@@ -15706,7 +15706,7 @@
       return "總體經濟學公式專區：依第 1–14 章順序整理 " + chapterFormulaCount(macroFormulaLibrary()) + " 條公式，重複公式只保留第一次出現，並可連回所屬章節。";
     }
     if (parts[0] === "statistics" && parts[1] === "formulas") {
-      return "統計學公式專區：依 12 章、37 個學習重點順序整理 " + chapterFormulaCount(statisticsChapterFormulaLibrary()) + " 條公式，重複公式只保留第一次出現，並可連回所屬章節。";
+      return "統計學公式專區：依 12 章、40 個學習重點順序整理 " + chapterFormulaCount(statisticsChapterFormulaLibrary()) + " 條公式，重複公式只保留第一次出現，並可連回所屬章節。";
     }
     if (parts[0] === "subject" && getSubject(parts[1])) {
       const subject = getSubject(parts[1]);
@@ -16955,7 +16955,7 @@
         '<a class="search-result" href="#/macro/special"><span class="result-type">圖解</span><span><strong>總體經濟特殊情形圖解</strong><small>' + (Array.isArray(window.MACRO_SPECIAL_CASES) ? window.MACRO_SPECIAL_CASES.length : 21) + ' 張特殊情形圖、' + (Array.isArray(window.MACRO_SPECIAL_GROUPS) ? window.MACRO_SPECIAL_GROUPS.length : 15) + ' 個模型組別與對照總表</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/macro/formulas"><span class="result-type">公式</span><span><strong>總體經濟學公式專區</strong><small>依第 1–14 章順序整理 ' + chapterFormulaCount(macroFormulaLibrary()) + ' 條公式，重複公式只保留第一次出現</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/investment/chapter-formulas"><span class="result-type">公式</span><span><strong>投資學公式專區</strong><small>依投資學章節順序整理 ' + chapterFormulaCount(investmentChapterFormulaLibrary()) + ' 條公式，重複公式只保留第一次出現</small></span><span class="result-arrow">→</span></a>',
-        '<a class="search-result" href="#/statistics/formulas"><span class="result-type">公式</span><span><strong>統計學公式專區</strong><small>依 12 章、37 個學習重點整理 ' + chapterFormulaCount(statisticsChapterFormulaLibrary()) + ' 條公式，重複公式只保留第一次出現</small></span><span class="result-arrow">→</span></a>',
+        '<a class="search-result" href="#/statistics/formulas"><span class="result-type">公式</span><span><strong>統計學公式專區</strong><small>依 12 章、40 個學習重點整理 ' + chapterFormulaCount(statisticsChapterFormulaLibrary()) + ' 條公式，重複公式只保留第一次出現</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/subject/investment"><span class="result-type">科目</span><span><strong>投資學</strong><small>金融體系、利率與各類金融工具</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/subject/accounting"><span class="result-type">科目</span><span><strong>會計學</strong><small>現金與存貨、金融資產、報表分析與資本預算</small></span><span class="result-arrow">→</span></a>',
         '<a class="search-result" href="#/past-exams"><span class="result-type">題庫</span><span><strong>考古題練習庫</strong><small>105–115 年證券與期貨選擇題；進入後可用題幹關鍵字搜尋</small></span><span class="result-arrow">→</span></a>',
