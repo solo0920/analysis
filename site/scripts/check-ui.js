@@ -154,6 +154,12 @@ const CONTENT_CHECKS = [
   { name: "statistics-06-other-continuous", path: "/#/chapter/statistics-06?section=5", selector: "#section-5", contains: "Weibull", minKatex: 10 },
   { name: "statistics-07-overview", path: "/#/chapter/statistics-07?section=1", selector: "#section-1 .section-table", contains: "抽樣分配" },
   { name: "statistics-07-noncentral", path: "/#/chapter/statistics-07?section=5", selector: "#section-5", contains: "非中央", minKatex: 8 },
+  { name: "statistics-06-copula", path: "/#/chapter/statistics-06?section=5", selector: "#section-5", contains: "Copula", minKatex: 8 },
+  { name: "statistics-07-bootstrap", path: "/#/chapter/statistics-07?section=6", selector: "#section-6", contains: "Bootstrap", minKatex: 8 },
+  { name: "statistics-08-multiple-tests", path: "/#/chapter/statistics-08?section=4", selector: "#section-4", contains: "Bonferroni", minKatex: 8 },
+  { name: "statistics-10-influence", path: "/#/chapter/statistics-10?section=3", selector: "#section-3", contains: "Cook", minKatex: 8 },
+  { name: "statistics-11-ar1", path: "/#/chapter/statistics-11?section=2", selector: "#section-2", contains: "半衰期", minKatex: 8 },
+  { name: "statistics-12-component-var", path: "/#/chapter/statistics-12?section=1", selector: "#section-1", contains: "Component", minKatex: 8 },
   { name: "statistics-07-katex-spacing", path: "/#/chapter/statistics-07", selector: ".chapter-content", contains: "統計" },
   { name: "statistics-08-katex-spacing", path: "/#/chapter/statistics-08", selector: ".chapter-content", contains: "統計" },
   { name: "statistics-09-katex-spacing", path: "/#/chapter/statistics-09", selector: ".chapter-content", contains: "統計" },
@@ -2729,8 +2735,8 @@ async function checkStatisticsFormulaPage(send, events, args) {
     if (!ready) problems.push("formula page not ready");
     if (state.toc !== 12) problems.push("toc " + state.toc);
     if (state.groups !== 12) problems.push("groups " + state.groups);
-    if (state.rows !== 130) problems.push("formula rows " + state.rows);
-    if (state.sectionLinks !== 130) problems.push("section links " + state.sectionLinks);
+    if (state.rows !== 146) problems.push("formula rows " + state.rows);
+    if (state.sectionLinks !== 146) problems.push("section links " + state.sectionLinks);
     if (!state.title) problems.push("section heading missing");
     if (!state.quickFormulaActive) problems.push("formula quick nav not active");
     if (state.formulaHref !== "#/statistics/formulas") problems.push("formula quick nav href " + state.formulaHref);

@@ -1,5 +1,5 @@
 /* 統計學 — 公式與概念知識庫
-   12 章、43 個學習重點；公式 ID 以語意命名，章節頁公式由 FORMULA_TEX 統一渲染；
+   12 章、45 個學習重點；公式 ID 以語意命名，章節頁公式由 FORMULA_TEX 統一渲染；
    STATISTICS_CONCEPTS 提供 tooltip、反向索引與跨學科應用。 */
 
 window.STATISTICS_FORMULAS = [
@@ -3168,6 +3168,426 @@ window.STATISTICS_FORMULAS = [
       "把非中心參數當成檢定統計量本身。"
     ],
     "conceptId": "stat-07-05"
+  },
+  {
+    "id": "stat-formula-design-effect",
+    "name": "設計效果",
+    "latex": "\\mathrm{DEFF}=\\frac{\\operatorname{Var}_{\\text{complex}}}{\\operatorname{Var}_{\\text{SRS}}},\\quad n_{\\text{eff}}=\\frac{n}{\\mathrm{DEFF}}",
+    "variables": [
+      {
+        "symbol": "\\operatorname{Var}_{\\text{complex}}",
+        "meaning": "複雜抽樣的變異數"
+      },
+      {
+        "symbol": "\\operatorname{Var}_{\\text{SRS}}",
+        "meaning": "簡單隨機抽樣的變異數"
+      },
+      {
+        "symbol": "n",
+        "meaning": "樣本數"
+      }
+    ],
+    "conditions": "分層、集群、加權等複雜抽樣。",
+    "assumptions": "以簡單隨機抽樣為基準比較變異數。",
+    "commonMistakes": [
+      "把 DEFF 當成無條件大於 1；分層設計可能小於 1。"
+    ],
+    "conceptId": "stat-07-01"
+  },
+  {
+    "id": "stat-formula-bootstrap-se",
+    "name": "Bootstrap 標準誤",
+    "latex": "\\widehat{\\mathrm{SE}}_{\\text{boot}}=\\sqrt{\\frac{1}{B-1}\\sum_{b=1}^{B}\\left(\\hat\\theta_b^*-\\bar{\\hat\\theta}^*\\right)^2}",
+    "variables": [
+      {
+        "symbol": "B",
+        "meaning": "重抽樣次數"
+      },
+      {
+        "symbol": "\\hat\\theta_b^*",
+        "meaning": "第 b 次重抽樣估計值"
+      },
+      {
+        "symbol": "\\bar{\\hat\\theta}^*",
+        "meaning": "bootstrap 估計值平均"
+      }
+    ],
+    "conditions": "估計統計量的抽樣標準誤。",
+    "assumptions": "原樣本具代表性，重抽樣次數足夠。",
+    "commonMistakes": [
+      "把 bootstrap 標準誤當成原始資料標準差。"
+    ],
+    "conceptId": "stat-07-06"
+  },
+  {
+    "id": "stat-formula-bootstrap-percentile",
+    "name": "Bootstrap 百分位數信賴區間",
+    "latex": "\\left[q_{\\alpha/2}^*,\\ q_{1-\\alpha/2}^*\\right]",
+    "variables": [
+      {
+        "symbol": "q_{\\alpha/2}^*",
+        "meaning": "bootstrap 分布的 α/2 分位數"
+      },
+      {
+        "symbol": "q_{1-\\alpha/2}^*",
+        "meaning": "bootstrap 分布的 1−α/2 分位數"
+      }
+    ],
+    "conditions": "建立統計量的信賴區間。",
+    "assumptions": "bootstrap 分布能代表抽樣分配。",
+    "commonMistakes": [
+      "把百分位數區間當成一定對稱。"
+    ],
+    "conceptId": "stat-07-06"
+  },
+  {
+    "id": "stat-formula-bonferroni-fdr",
+    "name": "Bonferroni 與 FDR 校正",
+    "latex": "\\alpha_{\\text{Bonferroni}}=\\frac{\\alpha}{m}\\\\[8pt]p_{(i)}\\le\\frac{i}{m}\\alpha\\quad(\\text{BH-FDR})",
+    "variables": [
+      {
+        "symbol": "\\alpha",
+        "meaning": "整體顯著水準"
+      },
+      {
+        "symbol": "m",
+        "meaning": "檢定次數"
+      },
+      {
+        "symbol": "p_{(i)}",
+        "meaning": "排序後第 i 個 p 值"
+      }
+    ],
+    "conditions": "多重比較校正。",
+    "assumptions": "Bonferroni 控制 FWER；BH 控制 FDR。",
+    "commonMistakes": [
+      "把 FDR 當成 FWER，或忽略檢定之間的相關性。"
+    ],
+    "conceptId": "stat-08-04"
+  },
+  {
+    "id": "stat-formula-wilcoxon-rank",
+    "name": "Wilcoxon／Mann-Whitney 秩和",
+    "latex": "W=\\sum_{i=1}^{n_1}R_i",
+    "variables": [
+      {
+        "symbol": "R_i",
+        "meaning": "第 i 個觀察值的秩"
+      },
+      {
+        "symbol": "n_1",
+        "meaning": "第一組樣本數"
+      }
+    ],
+    "conditions": "成對或兩獨立組的無母數檢定。",
+    "assumptions": "觀察值獨立，分布形狀相似。",
+    "commonMistakes": [
+      "把 Wilcoxon 符號秩檢定與 Mann-Whitney 檢定混用。"
+    ],
+    "conceptId": "stat-08-04"
+  },
+  {
+    "id": "stat-formula-kruskal-wallis",
+    "name": "Kruskal-Wallis 檢定",
+    "latex": "H=\\frac{12}{N(N+1)}\\sum_{i=1}^{k}n_i\\left(\\bar R_i-\\frac{N+1}{2}\\right)^2",
+    "variables": [
+      {
+        "symbol": "N",
+        "meaning": "總樣本數"
+      },
+      {
+        "symbol": "k",
+        "meaning": "組數"
+      },
+      {
+        "symbol": "n_i",
+        "meaning": "第 i 組樣本數"
+      },
+      {
+        "symbol": "\\bar R_i",
+        "meaning": "第 i 組平均秩"
+      }
+    ],
+    "conditions": "三組以上分布位置的無母數檢定。",
+    "assumptions": "各組獨立，分布形狀相似。",
+    "commonMistakes": [
+      "把 Kruskal-Wallis 當成中位數相等的精確檢定。"
+    ],
+    "conceptId": "stat-08-04"
+  },
+  {
+    "id": "stat-formula-cooks-distance",
+    "name": "Cook's distance",
+    "latex": "D_i=\\frac{e_i^2}{p s^2}\\frac{h_i}{(1-h_i)^2}",
+    "variables": [
+      {
+        "symbol": "e_i",
+        "meaning": "第 i 個殘差"
+      },
+      {
+        "symbol": "p",
+        "meaning": "參數個數"
+      },
+      {
+        "symbol": "s^2",
+        "meaning": "殘差變異數"
+      },
+      {
+        "symbol": "h_i",
+        "meaning": "槓桿值"
+      }
+    ],
+    "conditions": "找出對迴歸係數影響大的觀察點。",
+    "assumptions": "迴歸模型已估計，殘差與槓桿值可得。",
+    "commonMistakes": [
+      "只看殘差大小，忽略高槓桿點。"
+    ],
+    "conceptId": "stat-10-03"
+  },
+  {
+    "id": "stat-formula-reset",
+    "name": "RESET 檢定",
+    "latex": "y=\\beta_0+\\beta_1x+\\gamma_1\\hat y^2+\\gamma_2\\hat y^3+u",
+    "variables": [
+      {
+        "symbol": "\\hat y",
+        "meaning": "配適值"
+      },
+      {
+        "symbol": "\\gamma_1,\\gamma_2",
+        "meaning": "高次項係數"
+      }
+    ],
+    "conditions": "檢定迴歸函數形式是否設定錯誤。",
+    "assumptions": "虛無假設為 γ1=γ2=0。",
+    "commonMistakes": [
+      "把 RESET 顯著直接解讀為特定非線性形式。"
+    ],
+    "conceptId": "stat-10-03"
+  },
+  {
+    "id": "stat-formula-chow",
+    "name": "Chow 檢定",
+    "latex": "F=\\frac{(SSE_R-SSE_U)/(k+1)}{SSE_U/(n-2k-2)}",
+    "variables": [
+      {
+        "symbol": "SSE_R",
+        "meaning": "受限模型殘差平方和"
+      },
+      {
+        "symbol": "SSE_U",
+        "meaning": "不受限模型殘差平方和"
+      },
+      {
+        "symbol": "k",
+        "meaning": "自變數個數"
+      },
+      {
+        "symbol": "n",
+        "meaning": "總樣本數"
+      }
+    ],
+    "conditions": "檢定不同期間或群組的迴歸係數是否相同。",
+    "assumptions": "兩段資料獨立、誤差同質變異。",
+    "commonMistakes": [
+      "在變異數不同或樣本重疊時直接使用。"
+    ],
+    "conceptId": "stat-10-03"
+  },
+  {
+    "id": "stat-formula-newey-west",
+    "name": "Newey-West HAC 標準誤",
+    "latex": "\\hat{\\operatorname{Var}}(\\hat\\beta)=(\\mathbf{X}^T\\mathbf{X})^{-1}\\hat\\Omega(\\mathbf{X}^T\\mathbf{X})^{-1}",
+    "variables": [
+      {
+        "symbol": "\\hat\\Omega",
+        "meaning": "HAC 共變異數矩陣"
+      },
+      {
+        "symbol": "\\mathbf{X}",
+        "meaning": "自變數矩陣"
+      }
+    ],
+    "conditions": "異質變異與自我相關下的穩健標準誤。",
+    "assumptions": "需選擇落後期數 m；樣本足夠。",
+    "commonMistakes": [
+      "落後期數選太短或太長，導致標準誤偏差。"
+    ],
+    "conceptId": "stat-10-03"
+  },
+  {
+    "id": "stat-formula-ar1-long-run",
+    "name": "AR(1) 長期均值與半衰期",
+    "latex": "E(Y)=\\frac{c}{1-\\phi},\\quad h=\\frac{\\ln(0.5)}{\\ln(\\phi)}",
+    "variables": [
+      {
+        "symbol": "c",
+        "meaning": "常數項"
+      },
+      {
+        "symbol": "\\phi",
+        "meaning": "AR(1) 係數"
+      },
+      {
+        "symbol": "h",
+        "meaning": "半衰期"
+      }
+    ],
+    "conditions": "平穩 AR(1) 的長期均值與衝擊衰減速度。",
+    "assumptions": "|φ|<1。",
+    "commonMistakes": [
+      "在 φ≥1 時仍使用長期均值公式。"
+    ],
+    "conceptId": "stat-11-02"
+  },
+  {
+    "id": "stat-formula-garch-forecast",
+    "name": "GARCH(1,1) 預測",
+    "latex": "\\sigma_{t+1}^2=\\omega+\\alpha\\epsilon_t^2+\\beta\\sigma_t^2\\\\[8pt]\\sigma_{t+h}^2=\\sigma^2+(\\alpha+\\beta)^{h-1}(\\sigma_{t+1}^2-\\sigma^2)",
+    "variables": [
+      {
+        "symbol": "\\omega",
+        "meaning": "長期變異數成分"
+      },
+      {
+        "symbol": "\\alpha",
+        "meaning": "衝擊係數"
+      },
+      {
+        "symbol": "\\beta",
+        "meaning": "持續性係數"
+      },
+      {
+        "symbol": "h",
+        "meaning": "預測期數"
+      }
+    ],
+    "conditions": "預測下一期與多期變異數。",
+    "assumptions": "α+β<1，模型平穩。",
+    "commonMistakes": [
+      "忽略 α+β 接近 1 時預測衰減很慢。"
+    ],
+    "conceptId": "stat-11-03"
+  },
+  {
+    "id": "stat-formula-component-var",
+    "name": "Component 與 Marginal VaR",
+    "latex": "MVaR_i=z_\\alpha\\frac{(\\Sigma w)_i}{\\sqrt{w^T\\Sigma w}},\\quad CVaR_i=w_iMVaR_i",
+    "variables": [
+      {
+        "symbol": "z_\\alpha",
+        "meaning": "標準常態分位數"
+      },
+      {
+        "symbol": "\\Sigma",
+        "meaning": "共變異數矩陣"
+      },
+      {
+        "symbol": "w",
+        "meaning": "權重向量"
+      },
+      {
+        "symbol": "MVaR_i",
+        "meaning": "邊際 VaR"
+      },
+      {
+        "symbol": "CVaR_i",
+        "meaning": "成分 VaR"
+      }
+    ],
+    "conditions": "分解組合 VaR 的資產風險貢獻。",
+    "assumptions": "常態假設、組合 VaR 可微。",
+    "commonMistakes": [
+      "把 Component VaR 當成個別資產的獨立 VaR。"
+    ],
+    "conceptId": "stat-12-01"
+  },
+  {
+    "id": "stat-formula-christoffersen",
+    "name": "Christoffersen 獨立性檢定",
+    "latex": "LR_{\\text{ind}}=-2\\ln\\frac{(1-\\pi)^{n_{00}+n_{10}}\\pi^{n_{01}+n_{11}}}{(1-\\pi_0)^{n_{00}}\\pi_0^{n_{01}}(1-\\pi_1)^{n_{10}}\\pi_1^{n_{11}}}",
+    "variables": [
+      {
+        "symbol": "n_{ij}",
+        "meaning": "穿透狀態轉移次數"
+      },
+      {
+        "symbol": "\\pi",
+        "meaning": "整體穿透率"
+      },
+      {
+        "symbol": "\\pi_0,\\pi_1",
+        "meaning": "前一期無／有穿透時的穿透率"
+      }
+    ],
+    "conditions": "檢查 VaR 穿透是否獨立、是否叢聚。",
+    "assumptions": "穿透序列可分成 00、01、10、11。",
+    "commonMistakes": [
+      "只看 Kupiec 次數，忽略穿透叢聚。"
+    ],
+    "conceptId": "stat-12-01"
+  },
+  {
+    "id": "stat-formula-gpd",
+    "name": "廣義 Pareto 分配（GPD）",
+    "latex": "P(Y\\le y)=1-\\left(1+\\frac{\\xi y}{\\beta}\\right)^{-1/\\xi}\\\\[8pt]VaR_\\alpha=u+\\frac{\\beta}{\\xi}\\left[\\left(\\frac{n}{N_u}(1-\\alpha)\\right)^{-\\xi}-1\\right]",
+    "variables": [
+      {
+        "symbol": "u",
+        "meaning": "門檻"
+      },
+      {
+        "symbol": "\\xi",
+        "meaning": "尾指數"
+      },
+      {
+        "symbol": "\\beta",
+        "meaning": "尺度參數"
+      },
+      {
+        "symbol": "N_u",
+        "meaning": "超過門檻的樣本數"
+      },
+      {
+        "symbol": "n",
+        "meaning": "總樣本數"
+      }
+    ],
+    "conditions": "極端值理論的 POT 方法。",
+    "assumptions": "超過門檻的損失近似 GPD。",
+    "commonMistakes": [
+      "門檻選太高導致樣本不足，或太低違反 GPD 近似。"
+    ],
+    "conceptId": "stat-12-02"
+  },
+  {
+    "id": "stat-formula-copula",
+    "name": "高斯 Copula",
+    "latex": "C(u_1,\\ldots,u_d)=\\Phi_\\Sigma\\left(\\Phi^{-1}(u_1),\\ldots,\\Phi^{-1}(u_d)\\right)",
+    "variables": [
+      {
+        "symbol": "u_i",
+        "meaning": "第 i 個變數的機率"
+      },
+      {
+        "symbol": "\\Phi",
+        "meaning": "標準常態 CDF"
+      },
+      {
+        "symbol": "\\Phi_\\Sigma",
+        "meaning": "多變量常態 CDF"
+      },
+      {
+        "symbol": "\\Sigma",
+        "meaning": "相關矩陣"
+      }
+    ],
+    "conditions": "分離邊際分配與多變數相依結構。",
+    "assumptions": "相關矩陣為正定；尾端相依可能不足。",
+    "commonMistakes": [
+      "把 Copula 當成單一變數的分配。"
+    ],
+    "conceptId": "stat-06-05"
   }
 ];
 
@@ -3800,7 +4220,8 @@ window.STATISTICS_CONCEPTS = [
     "formulaIds": [
       "stat-formula-sampling-standard-error",
       "stat-formula-clt",
-      "stat-formula-finite-population-se"
+      "stat-formula-finite-population-se",
+      "stat-formula-design-effect"
     ],
     "relatedConceptIds": [
       "stat-07-02",
@@ -4230,7 +4651,11 @@ window.STATISTICS_CONCEPTS = [
       "stat-formula-apt",
       "stat-formula-breusch-pagan",
       "stat-formula-white",
-      "stat-formula-durbin-watson"
+      "stat-formula-durbin-watson",
+      "stat-formula-cooks-distance",
+      "stat-formula-reset",
+      "stat-formula-chow",
+      "stat-formula-newey-west"
     ],
     "relatedConceptIds": [
       "stat-10-01",
@@ -4298,7 +4723,8 @@ window.STATISTICS_CONCEPTS = [
     "formulaIds": [
       "stat-formula-random-walk",
       "stat-formula-ar1",
-      "stat-formula-arima"
+      "stat-formula-arima",
+      "stat-formula-ar1-long-run"
     ],
     "relatedConceptIds": [
       "stat-11-01",
@@ -4335,7 +4761,8 @@ window.STATISTICS_CONCEPTS = [
       "stat-formula-garch",
       "stat-formula-rmse",
       "stat-formula-ewma",
-      "stat-formula-garch-long-run"
+      "stat-formula-garch-long-run",
+      "stat-formula-garch-forecast"
     ],
     "relatedConceptIds": [
       "stat-11-01",
@@ -4371,7 +4798,9 @@ window.STATISTICS_CONCEPTS = [
       "stat-formula-var-normal",
       "stat-formula-portfolio-var",
       "stat-formula-backtest-rate",
-      "stat-formula-kupiec-pof"
+      "stat-formula-kupiec-pof",
+      "stat-formula-component-var",
+      "stat-formula-christoffersen"
     ],
     "relatedConceptIds": [
       "stat-12-02",
@@ -4407,7 +4836,8 @@ window.STATISTICS_CONCEPTS = [
     "formulaIds": [
       "stat-formula-expected-shortfall",
       "stat-formula-es-integral",
-      "stat-formula-sqrt-time"
+      "stat-formula-sqrt-time",
+      "stat-formula-gpd"
     ],
     "relatedConceptIds": [
       "stat-12-01",
@@ -4625,7 +5055,8 @@ window.STATISTICS_CONCEPTS = [
       "stat-formula-beta-distribution",
       "stat-formula-weibull",
       "stat-formula-cauchy",
-      "stat-formula-pareto"
+      "stat-formula-pareto",
+      "stat-formula-copula"
     ],
     "relatedConceptIds": [
       "stat-06-03",
@@ -4685,6 +5116,77 @@ window.STATISTICS_CONCEPTS = [
       "noncentral",
       "power",
       "degrees-of-freedom"
+    ]
+  },
+  {
+    "id": "stat-07-06",
+    "chapterId": "statistics-07",
+    "sectionIndex": 6,
+    "title": "統計拔靴法與模擬",
+    "shortDefinition": "Bootstrap 從樣本有放回重抽樣，估計統計量分布、標準誤與信賴區間；與債券拔靴法的利率期限結構校準不同。",
+    "formulaIds": [
+      "stat-formula-bootstrap-se",
+      "stat-formula-bootstrap-percentile"
+    ],
+    "relatedConceptIds": [
+      "stat-07-04",
+      "stat-07-01",
+      "stat-07-05"
+    ],
+    "applications": [
+      {
+        "subject": "investment",
+        "topic": "resampling",
+        "description": "估計基金報酬、VaR 或相關係數的不確定性。"
+      },
+      {
+        "subject": "futures-risk",
+        "topic": "backtesting",
+        "description": "以重抽樣建立風險模型的不確定性區間。"
+      }
+    ],
+    "tags": [
+      "bootstrap",
+      "resampling",
+      "standard-error",
+      "confidence-interval",
+      "block-bootstrap"
+    ]
+  },
+  {
+    "id": "stat-08-04",
+    "chapterId": "statistics-08",
+    "sectionIndex": 4,
+    "title": "多重比較、無母數與常態性檢定",
+    "shortDefinition": "多重比較用 Bonferroni 或 FDR 控制錯誤率；無母數檢定用秩次比較分布；常態性檢定用 JB、Shapiro-Wilk、Anderson-Darling。",
+    "formulaIds": [
+      "stat-formula-bonferroni-fdr",
+      "stat-formula-wilcoxon-rank",
+      "stat-formula-kruskal-wallis"
+    ],
+    "relatedConceptIds": [
+      "stat-08-02",
+      "stat-08-03"
+    ],
+    "applications": [
+      {
+        "subject": "investment",
+        "topic": "strategy-comparison",
+        "description": "比較多個策略或因子時的 multiple testing。"
+      },
+      {
+        "subject": "macro",
+        "topic": "nonparametric",
+        "description": "非常態或小樣本的經濟資料檢定。"
+      }
+    ],
+    "tags": [
+      "multiple-comparisons",
+      "bonferroni",
+      "fdr",
+      "wilcoxon",
+      "kruskal-wallis",
+      "normality"
     ]
   }
 ];
@@ -4842,5 +5344,13 @@ Object.assign(window.FORMULA_TEX, {
   "statistics-07::學習重點 5：抽樣分配關係、非中央分配與檢定選擇": {
     "tex": "T_\\nu^2\\sim F_{1,\\nu}",
     "note": "t 分配與 F 分配的關係；雙尾 t 檢定的平方等於 F(1,ν)。"
+  },
+  "statistics-07::學習重點 6：統計拔靴法與模擬": {
+    "tex": "\\widehat{\\mathrm{SE}}_{\\text{boot}}=\\sqrt{\\frac{1}{B-1}\\sum_{b=1}^{B}\\left(\\hat\\theta_b^*-\\bar{\\hat\\theta}^*\\right)^2}",
+    "note": "Bootstrap 標準誤；B 為重抽樣次數，θ*_b 為第 b 次重抽樣估計值。"
+  },
+  "statistics-08::學習重點 4：多重比較、無母數與常態性檢定": {
+    "tex": "\\alpha_{\\text{Bonferroni}}=\\frac{\\alpha}{m}",
+    "note": "Bonferroni 校正；m 為同時檢定的次數。"
   }
 });

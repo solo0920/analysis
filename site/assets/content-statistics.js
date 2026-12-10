@@ -1,5 +1,5 @@
 /* 統計學 — 共同基礎科目
-   12 章、43 個學習重點；每章依內容拆成 2–4 個學習重點。
+   12 章、45 個學習重點；每章依內容拆成 2–4 個學習重點。
    公式、概念與考古題關聯集中在 content-statistics-formulas.js 與 content-statistics-links.js。 */
 
 window.STATISTICS_SUBJECT = {
@@ -10,7 +10,7 @@ window.STATISTICS_SUBJECT = {
   "kind": "foundation",
   "badge": "共同基礎",
   "tagline": "從資料描述、機率、推論到迴歸、時間序列與風險衡量，建立投資學、總體經濟與風險管理的共同數學基礎。",
-  "description": "統計學是投資學、總體經濟學與風險管理的共同基礎。課程依「先理解資料，再理解機率，接著從樣本推論母體，最後進入迴歸、時間序列與金融風險」安排，共 5 階段、12 章、43 個學習重點。每個單元先建立觀念與公式，再連到相關考古題與跨科目應用。",
+  "description": "統計學是投資學、總體經濟學與風險管理的共同基礎。課程依「先理解資料，再理解機率，接著從樣本推論母體，最後進入迴歸、時間序列與金融風險」安排，共 5 階段、12 章、45 個學習重點。每個單元先建立觀念與公式，再連到相關考古題與跨科目應用。",
   "note": "統計學為第 8 個學習科目，但不是新增的考古題科目；本章程以投資學、總體經濟、風險管理與期貨衍生性商品常見的統計觀念為範圍。每章依內容拆成 2–4 個學習重點，公式以 KaTeX 排版，並附變數、適用條件與常見錯誤。",
   "parts": [
     {
@@ -2133,6 +2133,15 @@ window.STATISTICS_SUBJECT = {
                 "厚尾分配下，樣本標準差與常態 VaR 可能嚴重低估風險；應搭配歷史模擬、極端值理論（EVT）或壓力測試。"
               ],
               "formula": "f(x)=\\frac{1}{\\pi s\\left[1+\\left(\\frac{x-\\mu}{s}\\right)^2\\right]}\\\\[8pt]f(x)=\\frac{\\alpha x_m^\\alpha}{x^{\\alpha+1}},\\quad x\\ge x_m"
+            },
+            {
+              "title": "四、Copula 與極端值理論",
+              "body": [
+                "Copula 把各變數的邊際分配與相依結構分開建模。高斯 Copula 用多變量常態的相關矩陣描述相依，常用於投資組合與信用風險；但它對尾端相依的捕捉有限。",
+                "高斯 Copula 可寫成 \\(C(u_1,\\ldots,u_d)=\\Phi_\\Sigma(\\Phi^{-1}(u_1),\\ldots,\\Phi^{-1}(u_d))\\)。t Copula 的尾端相依較強，較適合極端市場。",
+                "極端值理論（EVT）則專門建模尾端；第 12 章會用 GPD／POT 估計極端損失。Copula 管「多變數如何一起動」，EVT 管「單一變數的尾部有多厚」，兩者可以搭配。"
+              ],
+              "formula": "C(u_1,\\ldots,u_d)=\\Phi_\\Sigma\\left(\\Phi^{-1}(u_1),\\ldots,\\Phi^{-1}(u_d)\\right)\\\\[8pt]P(Y\\le y)=1-\\left(1+\\frac{\\xi y}{\\beta}\\right)^{-1/\\xi}\\quad(\\text{GPD})"
             }
           ],
           "terms": [
@@ -2167,6 +2176,18 @@ window.STATISTICS_SUBJECT = {
             [
               "厚尾分配（Heavy-tailed Distribution）",
               "尾端機率衰減比常態慢的分配；極端值出現機率高於常態。"
+            ],
+            [
+              "Copula",
+              "把邊際分配與相依結構分開描述的多變量模型。"
+            ],
+            [
+              "尾部相依（Tail Dependence）",
+              "極端事件同時發生的相依程度；t Copula 通常比高斯 Copula 強。"
+            ],
+            [
+              "廣義 Pareto 分配（GPD）",
+              "極端值理論中超過門檻損失的分配；第 12 章用於 VaR／ES。"
             ]
           ],
           "points": [
@@ -2174,7 +2195,8 @@ window.STATISTICS_SUBJECT = {
             "Beta 定義在 0 到 1，常用於比例、成功率與貝氏先驗。",
             "Weibull 的形狀參數 k<1 風險遞減、k=1 固定、k>1 風險遞增。",
             "Cauchy 的平均數與變異數不存在，不能直接算標準差或常態 VaR。",
-            "Pareto 的變異數只在尾指數大於 2 時存在；厚尾資料應搭配 EVT 或壓力測試。"
+            "Pareto 的變異數只在尾指數大於 2 時存在；厚尾資料應搭配 EVT 或壓力測試。",
+            "Copula 描述多變數相依，EVT 描述單變數尾部；極端風險常兩者並用。"
           ],
           "memory": "Gamma 等多次事件、Beta 管比例、Weibull 看壽命、Cauchy 最厚尾、Pareto 管極端損失。",
           "formula": "f(x)=\\frac{x^{k-1}e^{-x/\\theta}}{\\theta^k\\Gamma(k)}",
@@ -2213,9 +2235,10 @@ window.STATISTICS_SUBJECT = {
                 "抽樣方法、抽樣偏誤與非抽樣誤差已在第 1 章說明；本章只處理統計量的抽樣分配。",
                 "樣本平均數、樣本比例與樣本變異數都會隨抽樣而變，它們的機率分配就是抽樣分配。標準誤是統計量抽樣分配的標準差，與樣本數的平方根成反比。",
                 "若母體有限且採無放回抽樣，樣本平均數的標準誤需乘上有限母體修正因子：\\(\\mathrm{SE}(\\bar{x})=\\frac{\\sigma}{\\sqrt{n}}\\sqrt{\\frac{N-n}{N-1}}\\)。當 \\(n/N\\) 很小時，修正因子接近 1，可忽略。",
-                "標準誤只描述抽樣誤差，不描述偏誤或模型錯誤；樣本數可以降低抽樣誤差，但不能修正抽樣偏誤。"
+                "標準誤只描述抽樣誤差，不描述偏誤或模型錯誤；樣本數可以降低抽樣誤差，但不能修正抽樣偏誤。",
+                "複雜抽樣（分層、集群、加權）會改變變異數，常用設計效果 \\(\\mathrm{DEFF}=\\frac{\\operatorname{Var}_{\\text{complex}}}{\\operatorname{Var}_{\\text{SRS}}}\\) 衡量。有效樣本數為 \\(n_{\\text{eff}}=n/\\mathrm{DEFF}\\)；DEFF 越大，同樣 n 的資訊量越少。"
               ],
-              "formula": "\\mathrm{SE}(\\bar{X})=\\frac{\\sigma}{\\sqrt{n}}\\\\[8pt]\\widehat{\\mathrm{SE}}(\\bar{X})=\\frac{s}{\\sqrt{n}}"
+              "formula": "\\mathrm{SE}(\\bar{X})=\\frac{\\sigma}{\\sqrt{n}}\\\\[8pt]\\mathrm{DEFF}=\\frac{\\operatorname{Var}_{\\text{complex}}}{\\operatorname{Var}_{\\text{SRS}}},\\quad n_{\\text{eff}}=\\frac{n}{\\mathrm{DEFF}}"
             },
             {
               "title": "二、中央極限定理",
@@ -2295,6 +2318,10 @@ window.STATISTICS_SUBJECT = {
             [
               "Bootstrap",
               "從樣本中有放回重抽樣，估計統計量分配與信賴區間。"
+            ],
+            [
+              "設計效果（Design Effect, DEFF）",
+              "複雜抽樣變異數相對簡單隨機抽樣的倍數；DEFF 越大，有效樣本數越小。"
             ]
           ],
           "points": [
@@ -2302,7 +2329,8 @@ window.STATISTICS_SUBJECT = {
             "標準誤與 \\(\\sqrt{n}\\) 成反比；樣本數四倍，標準誤才減半。",
             "CLT 說樣本平均數的分配近似常態，不是原始母體變成常態。",
             "LLN 說樣本平均數會趨近母體平均數；CLT 說它的分配形狀近似常態。",
-            "有限母體修正只在無放回且抽樣比例較大時才需要。"
+            "有限母體修正只在無放回且抽樣比例較大時才需要。",
+            "分層、集群與加權會改變標準誤；必要時用設計效果換算有效樣本數。"
           ],
           "memory": "抽樣分配看統計量、標準誤看精度；CLT 看形狀、LLN 看收斂；有限母體才修正。",
           "formula": "\\mathrm{SE}(\\bar{X})=\\frac{\\sigma}{\\sqrt{n}}",
@@ -2745,6 +2773,113 @@ window.STATISTICS_SUBJECT = {
           "memory": "t 平方變 F、F 是卡方比；H0 為假看非中央；平均數 Z/t、變異數卡方、變異數比與 ANOVA 用 F。",
           "formula": "T_\\nu^2\\sim F_{1,\\nu}",
           "formulaNote": "t 分配與 F 分配的關係；雙尾 t 檢定的平方等於 F(1,ν)。"
+        },
+        {
+          "title": "學習重點 6：統計拔靴法與模擬",
+          "body": [
+            "統計拔靴法（statistical bootstrap）是一種重抽樣方法：從現有樣本中有放回抽取同樣本數的資料，重複計算統計量，用這些統計量的分布估計標準誤與信賴區間。它不要求母體常態，適合小樣本、厚尾或統計量沒有簡單公式的情況。",
+            "步驟是：從樣本抽出 \\(B\\) 組有放回樣本；每組計算 \\(\\hat\\theta_b^*\\)；用 \\(\\hat\\theta_1^*,\\ldots,\\hat\\theta_B^*\\) 的標準差估計標準誤，或用分位數建立百分位數信賴區間。常見的 \\(B\\) 為 1,000 到 10,000。",
+            "統計拔靴法與投資學的債券拔靴法中文同名，但方法完全不同：統計拔靴法是對資料重抽樣；債券拔靴法是從債券價格逐期反推即期利率。兩者不要混用。"
+          ],
+          "subsections": [
+            {
+              "title": "一、Bootstrap 的步驟與標準誤",
+              "body": [
+                "Bootstrap 標準誤為 \\(\\widehat{\\mathrm{SE}}_{\\text{boot}}=\\sqrt{\\frac{1}{B-1}\\sum_{b=1}^{B}(\\hat\\theta_b^*-\\bar{\\hat\\theta}^*)^2}\\)。它估計的是統計量抽樣分配的標準差，不是原始資料的標準差。",
+                "若統計量是樣本平均數，bootstrap 標準誤通常接近 \\(s/\\sqrt{n}\\)；若統計量是中位數、相關係數、迴歸係數或 VaR，bootstrap 可以避開複雜的解析公式。",
+                "Bootstrap 的準確性取決於原樣本是否代表母體、樣本數是否足夠，以及抽樣是否獨立。原樣本有偏誤時，bootstrap 只會複製同樣的偏誤。"
+              ],
+              "formula": "\\widehat{\\mathrm{SE}}_{\\text{boot}}=\\sqrt{\\frac{1}{B-1}\\sum_{b=1}^{B}\\left(\\hat\\theta_b^*-\\bar{\\hat\\theta}^*\\right)^2}"
+            },
+            {
+              "title": "二、百分位數信賴區間與偏差修正",
+              "body": [
+                "百分位數信賴區間取 bootstrap 分布的 \\(\\alpha/2\\) 與 \\(1-\\alpha/2\\) 分位數：\\([q_{\\alpha/2}^*,q_{1-\\alpha/2}^*]\\)。它不假設統計量對稱，因此比常態區間更適合偏態統計量。",
+                "若 bootstrap 分布明顯偏斜，可使用偏差修正與加速（BCa）區間；時間序列資料不能直接打散重抽，應使用區塊拔靴法（block bootstrap）保留時間相依。",
+                "Bootstrap 不能修正模型設定錯誤、遺漏變數或非代表性樣本；它只處理抽樣不確定性。"
+              ],
+              "formula": "\\left[q_{\\alpha/2}^*,\\ q_{1-\\alpha/2}^*\\right]\\\\[8pt]\\text{Block bootstrap：以區塊為單位重抽，保留時間相依}"
+            },
+            {
+              "title": "三、統計 Bootstrap 與債券拔靴法的比較",
+              "body": [
+                "兩者中文都叫拔靴法，但一個是統計重抽樣，一個是利率期限結構校準。看到題目時先問：它是在重抽樣資料，還是在解債券價格？",
+                "統計 Bootstrap 的輸出是標準誤、信賴區間或統計量分布；債券拔靴法的輸出是各年期即期利率與遠期利率。"
+              ],
+              "table": {
+                "title": "統計 Bootstrap 與債券拔靴法",
+                "columns": [
+                  "項目",
+                  "統計 Bootstrap",
+                  "債券拔靴法"
+                ],
+                "rows": [
+                  [
+                    "目的",
+                    "估計統計量的不確定性",
+                    "由債券價格反推即期利率"
+                  ],
+                  [
+                    "輸入",
+                    "一組樣本資料",
+                    "不同年期的債券價格與現金流"
+                  ],
+                  [
+                    "方法",
+                    "有放回重抽樣，重複計算統計量",
+                    "逐期拆解現金流，解出各年期利率"
+                  ],
+                  [
+                    "輸出",
+                    "標準誤、信賴區間、分布",
+                    "即期利率曲線、遠期利率"
+                  ],
+                  [
+                    "常見錯誤",
+                    "把原樣本偏誤當成已修正",
+                    "和統計重抽樣混為一談"
+                  ]
+                ],
+                "note": "統計 Bootstrap 在第 7 章；債券拔靴法在投資學第 7 章「利率期限結構」。"
+              }
+            }
+          ],
+          "terms": [
+            [
+              "統計拔靴法（Statistical Bootstrap）",
+              "從樣本中有放回重抽樣，估計統計量分布、標準誤與信賴區間的方法。"
+            ],
+            [
+              "Bootstrap 標準誤（Bootstrap Standard Error）",
+              "bootstrap 統計量分布的標準差，用來估計統計量的抽樣誤差。"
+            ],
+            [
+              "百分位數信賴區間（Percentile CI）",
+              "取 bootstrap 分布的 α/2 與 1−α/2 分位數作為信賴區間。"
+            ],
+            [
+              "區塊拔靴法（Block Bootstrap）",
+              "以區塊為單位重抽，保留時間序列相依結構的 bootstrap。"
+            ],
+            [
+              "偏差修正拔靴法（Bias-corrected Bootstrap）",
+              "修正 bootstrap 分布偏誤的區間方法，BCa 是常見版本。"
+            ],
+            [
+              "重抽樣（Resampling）",
+              "從現有樣本重複抽取資料，用模擬方式近似抽樣分布。"
+            ]
+          ],
+          "points": [
+            "Bootstrap 用有放回重抽樣估計統計量分布，不要求常態。",
+            "Bootstrap 標準誤是 bootstrap 統計量分布的標準差，不是原始資料標準差。",
+            "百分位數 CI 不假設對稱；偏態時可考慮 BCa。",
+            "時間序列要用 block bootstrap，不能直接打散重抽。",
+            "統計 Bootstrap 與債券拔靴法同名但方法不同；後者在投資學第 7 章。"
+          ],
+          "memory": "Bootstrap 重抽樣、看分布、估標準誤；有偏樣本救不了；時間序列用區塊；債券拔靴法在投資學。",
+          "formula": "\\widehat{\\mathrm{SE}}_{\\text{boot}}=\\sqrt{\\frac{1}{B-1}\\sum_{b=1}^{B}\\left(\\hat\\theta_b^*-\\bar{\\hat\\theta}^*\\right)^2}",
+          "formulaNote": "Bootstrap 標準誤；B 為重抽樣次數，θ*_b 為第 b 次重抽樣估計值。"
         }
       ]
     },
@@ -3051,6 +3186,122 @@ window.STATISTICS_SUBJECT = {
           "memory": "型一誤拒真、型二漏拒假；檢定力 1-β；ANOVA 看 F，顯著後做事後比較。",
           "formula": "F=\\frac{MSB}{MSW}",
           "formulaNote": "ANOVA 的 F 統計量；組間均方除以組內均方。"
+        },
+        {
+          "title": "學習重點 4：多重比較、無母數與常態性檢定",
+          "body": [
+            "同一個研究做多次檢定會膨脹型一錯誤；需要多重比較校正。常態性與變異數假設不成立時，則要改用無母數檢定或穩健方法。",
+            "Bonferroni 與 FDR 是常見的校正方式；Wilcoxon、Mann-Whitney 與 Kruskal-Wallis 用秩次比較中位數或分布；Shapiro-Wilk、Anderson-Darling 與 Jarque-Bera 則檢查常態性。",
+            "這些方法不是「比較不嚴謹」的替代品，而是針對不同資料型態與研究設計的正確工具。"
+          ],
+          "subsections": [
+            {
+              "title": "一、多重比較：Bonferroni 與 FDR",
+              "body": [
+                "Bonferroni 校正把每個檢定的顯著水準設為 \\(\\alpha/m\\)，控制整體型一錯誤在 \\(\\alpha\\) 以下。它簡單但保守，檢定數多時檢定力下降。",
+                "Benjamini-Hochberg 的 FDR 控制錯誤發現比例：把 p 值排序後，找到最大的 i 使 \\(p_{(i)}\\le \\frac{i}{m}\\alpha\\)，拒絕前 i 個檢定。它比 Bonferroni 寬鬆，適合探索性分析。",
+                "事先指定主要終點與檢定數量，比事後補救更重要；不要對所有配對直接做多次 t 檢定。"
+              ],
+              "formula": "\\alpha_{\\text{Bonferroni}}=\\frac{\\alpha}{m}\\\\[8pt]p_{(i)}\\le\\frac{i}{m}\\alpha\\quad(\\text{BH-FDR})"
+            },
+            {
+              "title": "二、無母數檢定：Wilcoxon、Mann-Whitney 與 Kruskal-Wallis",
+              "body": [
+                "Wilcoxon 符號秩檢定用成對差值與秩次檢定中位數是否為 0；Mann-Whitney U 檢定比較兩獨立組的分布位置；Kruskal-Wallis 檢定比較三組以上分布位置。",
+                "Mann-Whitney 的檢定統計量可用秩和 \\(W=\\sum_{i=1}^{n_1}R_i\\) 表示；Kruskal-Wallis 為 \\(H=\\frac{12}{N(N+1)}\\sum_{i=1}^{k}n_i(\\bar R_i-\\frac{N+1}{2})^2\\)。",
+                "無母數檢定不要求常態，但仍要求獨立性與相似形狀；若分布形狀差異很大，解讀中位數差異要保守。"
+              ],
+              "formula": "W=\\sum_{i=1}^{n_1}R_i\\\\[8pt]H=\\frac{12}{N(N+1)}\\sum_{i=1}^{k}n_i\\left(\\bar R_i-\\frac{N+1}{2}\\right)^2"
+            },
+            {
+              "title": "三、常態性檢定：JB、Shapiro-Wilk 與 Anderson-Darling",
+              "body": [
+                "Jarque-Bera 用偏態與峰態檢查常態性，適合大樣本；Shapiro-Wilk 對小樣本檢定力較好；Anderson-Darling 對尾端差異較敏感；K-S 檢定則比較累積分布。",
+                "常態性檢定在大樣本下很容易顯著，統計顯著不等於不能使用常態近似；應搭配 Q-Q 圖、直方圖與樣本數判斷。",
+                "若資料明顯非常態，平均數推論可考慮 bootstrap 或無母數方法；變異數與迴歸檢定則可考慮穩健標準誤。"
+              ],
+              "table": {
+                "title": "常態性檢定方法比較",
+                "columns": [
+                  "方法",
+                  "主要優點",
+                  "限制",
+                  "適用"
+                ],
+                "rows": [
+                  [
+                    "Jarque-Bera",
+                    "用偏態與峰態，計算簡單",
+                    "大樣本容易顯著",
+                    "大樣本、快速檢查"
+                  ],
+                  [
+                    "Shapiro-Wilk",
+                    "小樣本檢定力較好",
+                    "計算較複雜",
+                    "小到中樣本"
+                  ],
+                  [
+                    "Anderson-Darling",
+                    "對尾端差異敏感",
+                    "臨界值依分布而定",
+                    "重視尾部"
+                  ],
+                  [
+                    "K-S",
+                    "比較累積分布",
+                    "參數需已知或估計",
+                    "一般適合度"
+                  ]
+                ],
+                "note": "常態性檢定只是輔助；圖形與研究目的同樣重要。"
+              }
+            }
+          ],
+          "terms": [
+            [
+              "多重比較（Multiple Comparisons）",
+              "同時進行多個檢定時，控制整體型一錯誤或錯誤發現比例的方法。"
+            ],
+            [
+              "Bonferroni 校正",
+              "把每個檢定的顯著水準設為 α/m 的保守校正。"
+            ],
+            [
+              "錯誤發現率（False Discovery Rate, FDR）",
+              "被拒絕的檢定中，錯誤拒絕所占比例的期望值。"
+            ],
+            [
+              "Wilcoxon 符號秩檢定",
+              "以成對差值秩次檢定中位數是否為 0 的無母數方法。"
+            ],
+            [
+              "Mann-Whitney U 檢定",
+              "比較兩獨立組分布位置的無母數檢定。"
+            ],
+            [
+              "Kruskal-Wallis 檢定",
+              "比較三組以上分布位置的無母數檢定。"
+            ],
+            [
+              "Shapiro-Wilk 檢定",
+              "小樣本常態性檢定，檢定力通常優於 JB。"
+            ],
+            [
+              "Anderson-Darling 檢定",
+              "對尾端差異較敏感的常態性與適合度檢定。"
+            ]
+          ],
+          "points": [
+            "多次檢定會膨脹型一錯誤；Bonferroni 保守，BH-FDR 較寬鬆。",
+            "無母數檢定不要求常態，但仍要求獨立性與相似形狀。",
+            "Wilcoxon 用成對差值；Mann-Whitney 用兩獨立組；Kruskal-Wallis 用三組以上。",
+            "JB 適合大樣本快速檢查；Shapiro-Wilk 對小樣本較好；AD 對尾端較敏感。",
+            "常態性檢定顯著不等於不能使用常態近似；要看圖形、樣本數與目的。"
+          ],
+          "memory": "多重比較先校正；成對 Wilcoxon、兩組 Mann-Whitney、多組 Kruskal-Wallis；常態看 JB／SW／AD。",
+          "formula": "\\alpha_{\\text{Bonferroni}}=\\frac{\\alpha}{m}",
+          "formulaNote": "Bonferroni 校正；m 為同時檢定的次數。"
         }
       ]
     },
@@ -3630,7 +3881,16 @@ window.STATISTICS_SUBJECT = {
               "formula": "LM=nR^2\\sim\\chi^2_k\\quad\\text{(BP/White)}\\\\[8pt]DW=\\frac{\\sum_{t=2}^T(e_t-e_{t-1})^2}{\\sum_{t=1}^T e_t^2}\\approx2(1-r_1)"
             },
             {
-              "title": "四、多因子模型與 APT",
+              "title": "四、影響點、模型設定與 HAC 標準誤",
+              "body": [
+                "槓桿值 \\(h_i\\) 衡量第 i 個觀察值在自變數空間中的影響力；標準化殘差與 Cook's distance 則結合殘差大小與槓桿值，用來找出離群值與影響點。",
+                "RESET 檢定把配適值的平方、三次方加入迴歸，檢驗是否還有非線性；Chow 檢定則比較不同期間或群組的迴歸係數是否相同，常用於結構變動。",
+                "異質變異與自我相關下，OLS 係數仍可能不偏，但標準誤要用 White／HC 或 Newey-West／HAC。HAC 會對不同落後期的共變異數加權，常用於時間序列迴歸。"
+              ],
+              "formula": "D_i=\\frac{e_i^2}{p s^2}\\frac{h_i}{(1-h_i)^2}\\\\[8pt]y=\\beta_0+\\beta_1x+\\gamma_1\\hat y^2+\\gamma_2\\hat y^3+u\\quad(\\text{RESET})\\\\[8pt]F=\\frac{(SSE_R-SSE_U)/(k+1)}{SSE_U/(n-2k-2)}\\quad(\\text{Chow})\\\\[8pt]\\hat{\\operatorname{Var}}(\\hat\\beta)=(\\mathbf{X}^T\\mathbf{X})^{-1}\\hat\\Omega(\\mathbf{X}^T\\mathbf{X})^{-1}\\quad(\\text{HAC})"
+            },
+            {
+              "title": "五、多因子模型與 APT",
               "body": [
                 "多因子模型把資產期望報酬寫成無風險利率加上多個因子風險溢酬的線性組合：\\(E(R_i)=R_f+\\sum_{k=1}^{K}\\beta_{ik}\\lambda_k\\)。APT 不要求市場組合是唯一因子，但要求沒有套利機會。",
                 "Fama-French 三因子加入規模與價值因子；Carhart 四因子再加入動能；Barra 等風險模型則使用多個風格與產業因子。因子模型的難點在因子選擇、β 估計、資料探勘與模型穩定性。"
@@ -3682,6 +3942,26 @@ window.STATISTICS_SUBJECT = {
             [
               "Durbin-Watson 統計量（Durbin-Watson Statistic）",
               "檢查一階自我相關的統計量；接近 2 表示無自我相關。"
+            ],
+            [
+              "槓桿值（Leverage）",
+              "第 i 個觀察值在自變數空間中的影響力；高槓桿點可能主導迴歸線。"
+            ],
+            [
+              "Cook's distance",
+              "結合殘差與槓桿值衡量單一觀察點對迴歸係數的影響。"
+            ],
+            [
+              "RESET 檢定",
+              "加入配適值的高次項，檢定迴歸函數形式是否設定錯誤。"
+            ],
+            [
+              "Chow 檢定",
+              "檢定不同期間或群組的迴歸係數是否相同，常用於結構變動。"
+            ],
+            [
+              "Newey-West 標準誤",
+              "異質變異與自我相關下仍一致的 HAC 標準誤。"
             ]
           ],
           "points": [
@@ -3690,7 +3970,8 @@ window.STATISTICS_SUBJECT = {
             "殘差有異質變異或自我相關時，應使用穩健標準誤或改模型。",
             "多因子模型的因子選擇與 β 估計會影響結論，需注意資料探勘。",
             "APT 不要求市場組合是唯一因子，但要求沒有套利機會。",
-            "異質變異可用 BP／White 檢定；一階自我相關用 DW 統計量，DW 接近 2 表示無自我相關。"
+            "異質變異可用 BP／White 檢定；一階自我相關用 DW 統計量，DW 接近 2 表示無自我相關。",
+            "高槓桿、離群值與 Cook's distance 要一起看；RESET／Chow 檢查函數形式與結構變動；時間序列迴歸用 HAC 標準誤。"
           ],
           "memory": "共線性看 VIF、殘差看診斷、多因子看 APT；係數穩定比 R 平方更重要。",
           "formula": "VIF_j=\\frac{1}{1-R_j^2}",
@@ -3826,9 +4107,10 @@ window.STATISTICS_SUBJECT = {
               "title": "二、AR(1) 與 MA(1)",
               "body": [
                 "AR(1) 為 \\(Y_t=c+\\phi Y_{t-1}+\\epsilon_t\\)。平穩條件是 \\(|\\phi|<1\\)；此時長期平均為 \\(c/(1-\\phi)\\)，衝擊的影響以 \\(\\phi^k\\) 衰減。若 \\(\\phi\\) 接近 1，序列持續性很強。",
-                "MA(1) 為 \\(Y_t=\\mu+\\epsilon_t+\\theta\\epsilon_{t-1}\\)。MA 模型總是平穩，但未必可逆；可逆條件是 \\(|\\theta|<1\\)。AR 與 MA 可以互相轉換，ARMA(p,q) 則同時包含兩者。"
+                "MA(1) 為 \\(Y_t=\\mu+\\epsilon_t+\\theta\\epsilon_{t-1}\\)。MA 模型總是平穩，但未必可逆；可逆條件是 \\(|\\theta|<1\\)。AR 與 MA 可以互相轉換，ARMA(p,q) 則同時包含兩者。",
+                "AR(1) 的長期均值為 \\(E(Y)=c/(1-\\phi)\\)（\\(|\\phi|<1\\)）。衝擊的半衰期為 \\(h=\\ln(0.5)/\\ln(\\phi)\\)，\\(\\phi\\) 越接近 1，回到長期均值的速度越慢。"
               ],
-              "formula": "Y_t=c+\\phi Y_{t-1}+\\epsilon_t\\\\[8pt]Y_t=\\mu+\\epsilon_t+\\theta\\epsilon_{t-1}"
+              "formula": "Y_t=c+\\phi Y_{t-1}+\\epsilon_t\\\\[8pt]E(Y)=\\frac{c}{1-\\phi},\\quad h=\\frac{\\ln(0.5)}{\\ln(\\phi)}"
             },
             {
               "title": "三、ARIMA 與單根檢定",
@@ -3875,6 +4157,10 @@ window.STATISTICS_SUBJECT = {
             [
               "均值回歸（Mean Reversion）",
               "序列有回到長期平均的傾向；平穩 AR 模型具有此性質。"
+            ],
+            [
+              "半衰期（Half-life）",
+              "AR(1) 衝擊衰減到一半所需的期數；ln(0.5)/ln(φ)。"
             ]
           ],
           "points": [
@@ -3882,7 +4168,8 @@ window.STATISTICS_SUBJECT = {
             "AR(1) 平穩條件是 \\(|\\phi|<1\\)；\\(\\phi=1\\) 是隨機漫步。",
             "ARIMA 的 d 是差分次數；差分過度會引入負移動平均。",
             "ADF 虛無假設是有單根；拒絕 \\(H_0\\) 才支持平穩。",
-            "單根檢定在近單根或結構變動時檢定力較低。"
+            "單根檢定在近單根或結構變動時檢定力較低。",
+            "AR(1) 長期均值 c/(1−φ)；半衰期 ln(0.5)/ln(φ)，φ 越接近 1 衰減越慢。"
           ],
           "memory": "隨機漫步看單根、AR 看持續性、MA 看誤差；ARIMA 先差分再建模。",
           "formula": "Y_t=c+\\phi Y_{t-1}+\\epsilon_t",
@@ -3913,9 +4200,10 @@ window.STATISTICS_SUBJECT = {
               "body": [
                 "EWMA 用指數加權更新變異數：\\(\\sigma_t^2=\\lambda\\sigma_{t-1}^2+(1-\\lambda)r_{t-1}^2\\)。λ 越接近 1，近期衝擊衰減越慢；RiskMetrics 常用 λ=0.94。EWMA 沒有長期平均，適合短期波動度追蹤。",
                 "GARCH(1,1) 為 \\(\\sigma_t^2=\\omega+\\alpha\\epsilon_{t-1}^2+\\beta\\sigma_{t-1}^2\\)。當 \\(\\alpha+\\beta<1\\) 時，長期變異數為 \\(\\omega/(1-\\alpha-\\beta)\\)；\\(\\alpha+\\beta\\) 稱為持續性，越接近 1 表示波動衝擊衰減越慢。",
-                "GARCH 捕捉波動度叢聚，但不能捕捉厚尾、跳躍與結構變動。實務上常搭配 t 分配、EGARCH、GJR-GARCH 或已實現波動度，並用回溯測試檢驗風險模型。"
+                "GARCH 捕捉波動度叢聚，但不能捕捉厚尾、跳躍與結構變動。實務上常搭配 t 分配、EGARCH、GJR-GARCH 或已實現波動度，並用回溯測試檢驗風險模型。",
+                "GARCH(1,1) 的下一期預測為 \\(\\sigma_{t+1}^2=\\omega+\\alpha\\epsilon_t^2+\\beta\\sigma_t^2\\)。多期預測會以 \\(\\alpha+\\beta\\) 的速度回到長期變異數：\\(\\sigma_{t+h}^2=\\sigma^2+(\\alpha+\\beta)^{h-1}(\\sigma_{t+1}^2-\\sigma^2)\\)。"
               ],
-              "formula": "\\sigma_t^2=\\lambda\\sigma_{t-1}^2+(1-\\lambda)r_{t-1}^2\\\\[8pt]\\sigma_t^2=\\omega+\\alpha\\epsilon_{t-1}^2+\\beta\\sigma_{t-1}^2\\\\[8pt]\\sigma^2=\\frac{\\omega}{1-\\alpha-\\beta}\\quad(\\alpha+\\beta<1)"
+              "formula": "\\sigma_t^2=\\lambda\\sigma_{t-1}^2+(1-\\lambda)r_{t-1}^2\\\\[8pt]\\sigma_t^2=\\omega+\\alpha\\epsilon_{t-1}^2+\\beta\\sigma_{t-1}^2\\\\[8pt]\\sigma_{t+h}^2=\\sigma^2+(\\alpha+\\beta)^{h-1}(\\sigma_{t+1}^2-\\sigma^2)"
             },
             {
               "title": "三、預測評估與回溯測試",
@@ -3974,6 +4262,10 @@ window.STATISTICS_SUBJECT = {
             [
               "長期變異數（Long-run Variance）",
               "GARCH(1,1) 的無條件變異數 ω/(1−α−β)。"
+            ],
+            [
+              "GARCH 預測（GARCH Forecast）",
+              "以目前衝擊與變異數預測下一期；多期預測按 α+β 回到長期變異數。"
             ]
           ],
           "points": [
@@ -3982,7 +4274,8 @@ window.STATISTICS_SUBJECT = {
             "預測評估必須用樣本外資料，不能只看樣本內配適。",
             "RMSE 對大誤差較敏感，MAE 較穩健；兩者要一起看。",
             "風險模型要用回溯測試檢驗穿透率，不能只看模型配適。",
-            "EWMA 以 λ 更新波動度；GARCH 長期變異數為 ω/(1−α−β)，α+β 越接近 1 持續性越強。"
+            "EWMA 以 λ 更新波動度；GARCH 長期變異數為 ω/(1−α−β)，α+β 越接近 1 持續性越強。",
+            "GARCH 下一期預測用 ω+αε_t^2+βσ_t^2；多期預測按 α+β 回到長期變異數。"
           ],
           "memory": "季節看週期、波動看 GARCH、預測看樣本外；RMSE 重尾、MAE 穩健。",
           "formula": "\\sigma_t^2=\\omega+\\alpha\\epsilon_{t-1}^2+\\beta\\sigma_{t-1}^2",
@@ -4046,6 +4339,24 @@ window.STATISTICS_SUBJECT = {
                 "Kupiec 比例失敗檢定（POF）的概似比為 \\(LR=-2\\ln\\frac{(1-p)^{T-x}p^x}{(1-\\hat\\pi)^{T-x}\\hat\\pi^x}\\)，在 \\(H_0:\\pi=p\\) 下近似 \\(\\chi^2_1\\)。除了次數，還要檢查穿透是否集中在特定時期（獨立性）。"
               ],
               "formula": "VaR_p=z_\\alpha V_0\\sqrt{\\mathbf{w}^T\\Sigma\\mathbf{w}}\\\\[8pt]LR=-2\\ln\\frac{(1-p)^{T-x}p^x}{(1-\\hat\\pi)^{T-x}\\hat\\pi^x},\\quad \\hat\\pi=\\frac{x}{T}"
+            },
+            {
+              "title": "五、組合 VaR 的分解：Component 與 Marginal VaR",
+              "body": [
+                "組合 VaR 可以拆成各資產的風險貢獻。邊際 VaR 為 \\(MVaR_i=z_\\alpha\\frac{(\\Sigma w)_i}{\\sqrt{w^T\\Sigma w}}\\)，Component VaR 為 \\(CVaR_i=w_i MVaR_i\\)。",
+                "在常態假設下，各資產的 Component VaR 加總等於組合 VaR：\\(\\sum_i CVaR_i=VaR_p\\)。這讓風險預算可以按資產或部門分配。",
+                "Component VaR 可為負值，表示該資產對組合風險有分散效果；不能直接把負貢獻當成「沒有風險」。"
+              ],
+              "formula": "MVaR_i=z_\\alpha\\frac{(\\Sigma w)_i}{\\sqrt{w^T\\Sigma w}},\\quad CVaR_i=w_iMVaR_i\\\\[8pt]\\sum_i CVaR_i=VaR_p"
+            },
+            {
+              "title": "六、回測獨立性：Christoffersen 檢定",
+              "body": [
+                "Kupiec POF 只檢查穿透次數是否接近預期，沒有檢查穿透是否集中。Christoffersen 獨立性檢定把穿透序列分成 00、01、10、11 四種轉移，檢查穿透是否獨立。",
+                "若穿透會叢聚，代表模型在波動高時低估風險。Christoffersen 的概似比檢定統計量近似 \\(\\chi^2_1\\)，可與 Kupiec 合併成條件覆蓋檢定。",
+                "回測通過不代表模型在極端情境一定可靠；還要搭配壓力測試、ES 回測與模型驗證。"
+              ],
+              "formula": "LR_{\\text{ind}}=-2\\ln\\frac{(1-\\pi)^{n_{00}+n_{10}}\\pi^{n_{01}+n_{11}}}{(1-\\pi_0)^{n_{00}}\\pi_0^{n_{01}}(1-\\pi_1)^{n_{10}}\\pi_1^{n_{11}}}\\sim\\chi^2_1"
             }
           ],
           "terms": [
@@ -4092,6 +4403,18 @@ window.STATISTICS_SUBJECT = {
             [
               "Kupiec POF 檢定（Proportion of Failures Test）",
               "比較實際穿透率與預期失敗率的概似比檢定。"
+            ],
+            [
+              "邊際 VaR（Marginal VaR）",
+              "增加一單位資產權重對組合 VaR 的邊際影響。"
+            ],
+            [
+              "Component VaR",
+              "資產權重乘以邊際 VaR，可加總成組合 VaR 的風險貢獻。"
+            ],
+            [
+              "Christoffersen 獨立性檢定",
+              "檢查 VaR 穿透是否獨立、是否叢聚的回測檢定。"
             ]
           ],
           "points": [
@@ -4100,7 +4423,8 @@ window.STATISTICS_SUBJECT = {
             "參數法假設常態，厚尾時可能低估風險。",
             "歷史模擬不假設常態，但假設歷史會重演。",
             "VaR 不滿足次可加性，應搭配 ES 與壓力測試。",
-            "投資組合 VaR 用 w′Σw 計算；回溯測試比較穿透次數與預期失敗次數，並可用 Kupiec POF 檢定。"
+            "投資組合 VaR 用 w′Σw 計算；回溯測試比較穿透次數與預期失敗次數，並可用 Kupiec POF 檢定。",
+            "Component VaR 可分解組合風險，且加總等於組合 VaR；Christoffersen 檢定檢查穿透是否叢聚。"
           ],
           "memory": "VaR 看分位數、參數法看常態、歷史模擬看經驗分配；VaR 不是最大損失。",
           "formula": "VaR_\\alpha=V_0(z_\\alpha\\sigma-\\mu)",
@@ -4141,6 +4465,15 @@ window.STATISTICS_SUBJECT = {
                 "壓力測試設定極端但合理的情境（例如金融危機、利率急升、流動性枯竭），評估組合在情境下的損失。壓力測試不是機率模型，而是補充 VaR／ES 的尾部風險工具。"
               ],
               "formula": "ES_\\alpha=\\frac{1}{1-\\alpha}\\int_\\alpha^1 VaR_u\\,du"
+            },
+            {
+              "title": "四、極端值理論：GPD 與 POT",
+              "body": [
+                "極端值理論（EVT）用超過門檻 \\(u\\) 的損失建模。POT 方法假設超額損失 \\(Y=X-u\\) 服從廣義 Pareto 分配（GPD）：\\(P(Y\\le y)=1-(1+\\xi y/\\beta)^{-1/\\xi}\\)。",
+                "給定樣本數 \\(n\\) 與超過門檻的個數 \\(N_u\\)，尾端機率與 VaR 可用 GPD 外推：\\(VaR_\\alpha=u+\\frac{\\beta}{\\xi}[(\\frac{n}{N_u}(1-\\alpha))^{-\\xi}-1]\\)。",
+                "GPD 的尾指數 ξ 決定尾端厚度；ξ>0 為厚尾，ξ=0 退化為指數尾。門檻選太高會樣本不足，太低會違反 GPD 近似。"
+              ],
+              "formula": "P(Y\\le y)=1-\\left(1+\\frac{\\xi y}{\\beta}\\right)^{-1/\\xi}\\\\[8pt]VaR_\\alpha=u+\\frac{\\beta}{\\xi}\\left[\\left(\\frac{n}{N_u}(1-\\alpha)\\right)^{-\\xi}-1\\right]"
             }
           ],
           "terms": [
@@ -4175,6 +4508,14 @@ window.STATISTICS_SUBJECT = {
             [
               "CVaR",
               "條件風險值；與 ES 在連續分配下相同。"
+            ],
+            [
+              "廣義 Pareto 分配（GPD）",
+              "超過門檻的極端損失分配；尾指數 ξ 決定尾端厚度。"
+            ],
+            [
+              "POT 方法（Peaks Over Threshold）",
+              "以超過門檻的極端值建模，常用 GPD 估計尾端風險。"
             ]
           ],
           "points": [
@@ -4182,7 +4523,8 @@ window.STATISTICS_SUBJECT = {
             "ES 具有次可加性，是一致性風險測度。",
             "時間平方根法則需要獨立同分布假設；波動度叢聚時不適用。",
             "厚尾會使常態 VaR 低估極端損失。",
-            "壓力測試是補充 VaR／ES 的尾部風險工具，不是機率模型。"
+            "壓力測試是補充 VaR／ES 的尾部風險工具，不是機率模型。",
+            "EVT 的 POT 方法用 GPD 建模超額損失；ξ>0 表示厚尾，門檻選擇是關鍵。"
           ],
           "memory": "ES 看尾端平均、VaR 看分位數；時間平方根看 √t、厚尾要看壓力測試。",
           "formula": "ES_\\alpha=E[L\\mid L>VaR_\\alpha]",
@@ -4224,6 +4566,40 @@ window.STATISTICS_SUBJECT = {
                 "最大回撤為 \\(MDD=\\max_t\\frac{\\text{Peak}_t-P_t}{\\text{Peak}_t}\\)，衡量從高峰到谷底的最大跌幅。績效評估還要考慮基準選擇、存活者偏誤、回填偏誤、交易成本與樣本期間；單一指標不能代表全部。"
               ],
               "formula": "Sortino=\\frac{E(R_p)-R_f}{\\sigma_{down}}\\\\[8pt]MDD=\\max_t\\frac{\\text{Peak}_t-P_t}{\\text{Peak}_t}"
+            },
+            {
+              "title": "四、與投資學績效指標的連結",
+              "body": [
+                "統計學第 12 章已建立 Sharpe、Treynor、Jensen、IR、Sortino、MDD 與 TE。投資學第 17 章另有 M 平方、Calmar、Omega、Treynor-Black 等指標，兩邊不要重複定義。",
+                "M 平方 把組合調整到與市場相同的總風險，再比較報酬；Calmar 用最大回撤代替標準差；Omega 用損失與利得的比率；Treynor-Black 則結合主動組合與被動市場組合。",
+                "考試時先確認指標的分母是總風險、系統風險、下行風險還是回撤，再選擇對應章節複習。"
+              ],
+              "table": {
+                "title": "統計學與投資學的績效指標分工",
+                "columns": [
+                  "指標",
+                  "分母",
+                  "主要章節"
+                ],
+                "rows": [
+                  [
+                    "Sharpe、Sortino、IR、TE",
+                    "總風險、下行風險、追蹤誤差",
+                    "統計學第 12 章"
+                  ],
+                  [
+                    "Treynor、Jensen Alpha",
+                    "系統風險 Beta",
+                    "統計學第 12 章"
+                  ],
+                  [
+                    "M 平方、Calmar、Omega、Treynor-Black",
+                    "總風險、最大回撤、損失／利得、主動＋被動組合",
+                    "投資學第 17 章"
+                  ]
+                ],
+                "note": "同一指標只保留一處主定義；另一章用連結與比較表帶過。"
+              }
             }
           ],
           "terms": [
@@ -4266,7 +4642,8 @@ window.STATISTICS_SUBJECT = {
             "Sortino 只懲罰下行波動，較符合損失厭惡。",
             "最大回撤衡量極端期間的跌幅，不能只看平均報酬。",
             "績效評估要考慮基準、期間、頻率、交易成本與存活者偏誤。",
-            "追蹤誤差是主動報酬的標準差；IR=平均主動報酬/追蹤誤差。"
+            "追蹤誤差是主動報酬的標準差；IR=平均主動報酬/追蹤誤差。",
+            "M 平方、Calmar、Omega、Treynor-Black 屬投資學第 17 章；統計學只保留 Sharpe、Treynor、Jensen、IR、Sortino、MDD、TE。"
           ],
           "memory": "Sharpe 看總風險、Treynor 看 Beta、Alpha 看超額、IR 看追蹤誤差；單一指標不夠。",
           "formula": "S_p=\\frac{E(R_p)-R_f}{\\sigma_p}",
