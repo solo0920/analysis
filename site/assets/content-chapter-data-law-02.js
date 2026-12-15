@@ -5,7 +5,7 @@ window.CHAPTER_DATA["law-02"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["law-02"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["law-02"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["law-02"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["law-02"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -7759,15 +7796,351 @@ window.CHAPTER_DATA["law-02"] = {
           "sectionIndex": 1
         }
       ]
+    },
+    {
+      "id": "115Q3-law-12",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 12,
+      "stem": "依現行公司法規定，公司參與員工勞動權益之講習部分，下列敘述何者正確？",
+      "options": [
+        "以參與各級政府機關或其指定之營利組織所辦理為限",
+        "以參與各級政府機關或其指定之非營利組織所辦理為限",
+        "得參與各營利組織或非營利組織所辦理者，均可",
+        "法無明文規定"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-13",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 13,
+      "stem": "為因應國際化，公司法導入公司外文名稱之規定。下列敘述，何者正確？",
+      "options": [
+        "本國公司應擇一使用中文或外文為公司名稱",
+        "外國公司依據本法選用外文名稱後，其公司名稱便無須再譯成中文",
+        "公司若欲選用外文名稱，應經股東會普通決議",
+        "公司內部依法定程序選用外文名稱後，可不必辦理登記"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-14",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 14,
+      "stem": "依公司法規定，相關股東會、公司債債權人會議的出席、決議要件，下列敘述何者正確？",
+      "options": [
+        "股東會除另有規定外，應有代表已發行股份總數過半數股東之出席，以出席股東表決權過半數之同意行之，而公司債債權人會議則應有代表公司債債權總額三分之二以上債權人之出席，以出席債權人表決權四分之三以上之同意行之",
+        "股東會除另有規定外，應有代表已發行股份總數三分之二以上股東之出席，以出席股東表決權過半數之同意行之，而公司債債權人會議亦應有代表公司債債權總額三分之二以上債權人之出席，以出席債權人表決權過半數之同意行之",
+        "股東會除另有規定外，應有代表已發行股份總數過半數股東之出席，以出席股東表決權過半數之同意行之，而公司債債權人會議則應有代表公司債債權總額四分之三以上債權人之出席，以出席債權人表決權三分之二以上之同意行之",
+        "股東會除另有規定外，應有代表已發行股份總數三分之二以上股東之出席，以出席股東表決權過半數之同意行之，而公司債債權人會議亦應有代表公司債債權總額三分之二以上債權人之出席，以出席債權人表決權三分之二以上之同意行之"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-15",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 15,
+      "stem": "依公司法規定，相關私募公司債的敘述，下列何者正確？",
+      "options": [
+        "所有公司均無須向證券管理機關辦理",
+        "私募公司債者，不受公司法第 249 條及第 250 條之限制",
+        "若由金融機構應募該私募公司債時，則應募人受限不得超過 35 人",
+        "私募者，不以上市櫃等公開發行公司為限"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-16",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 16,
+      "stem": "依公司法規定，下列何者股東得聲請法院選派檢查人？",
+      "options": [
+        "連續 3 年以上，持股百分之 3 以上的股東",
+        "連續 1 年以上，持股百分之 3 以上的股東",
+        "連續 1 年以上，持股百分之 1 以上的股東",
+        "連續 6 個月以上，持股百分之 1 以上的股東"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-17",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 17,
+      "stem": "依公司法規定，公司得將下列資本公積之全部或一部，按股東原有股份之比例發給新股或現金，何者正確？",
+      "options": [
+        "公司合併利益",
+        "超過票面金額發行股票所得之溢額",
+        "資產重估價值",
+        "處分固定資產收益"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-18",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 18,
+      "stem": "依公司法規定，下列何者非公司得自將股份收回、收買之例外情形？",
+      "options": [
+        "股東於清算或受破產之宣告時，有抵償其於清算或破產宣告前結欠公司債務之需",
+        "公司收回所發行之特別股時",
+        "公司計畫 10 年間轉讓持股給員工者",
+        "公司計畫以股票配發員工酬勞者"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-19",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 19,
+      "stem": "依公司法規定，股東依規定提名董事候選人時，應提出並敘明的資料為何？",
+      "options": [
+        "被提名人的姓名、學歷及經歷",
+        "被提名人的當選後願任承諾書",
+        "無公司法第 30 條規定情事聲明書",
+        "如為法人股東或其代表人時之檢附法人股東登記基本資料及持有股份數額證明文件"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-20",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 20,
+      "stem": "依現行公司法的規定，相關未公開發行股票公司之召開股東會，下列敘述何者最正確？",
+      "options": [
+        "章程得訂明股東會開會時，以視訊會議方式為之",
+        "章程得訂明股東會開會，依中央主管機關所公告之方式為之",
+        "因天災、事變或其他不可抗力情事，中央主管機關得公告公司於一定期間內，得不經章程訂明，以視訊會議或其公告之方式開會",
+        "選項(A)(B)(C) 皆是"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-21",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 21,
+      "stem": "依公司法規定，關於無票面金額股的敘述，何者正確？",
+      "options": [
+        "公開發行股票之公司，始得發行",
+        "公司採行無票面金額股時，不得印製股票",
+        "公司得依股東會之普通決議，將票面金額股，全數轉換為無票面金額股",
+        "採行無票面金額股之公司，不得轉換為票面金額股"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-22",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 22,
+      "stem": "依公司法規定，相關公司轉投資的敘述，下列何者正確？",
+      "options": [
+        "所有公司均不得為他公司無限責任股東",
+        "所有公司均不得為他公司有限責任股東",
+        "公開發行股票之公司因接受被投資公司以盈餘或公積增資配股所得之股份，不計入超過公司實收股本百分之五十轉投資限額的投資總額內",
+        "公開發行股票之公司因接受被投資公司以盈餘或公積增資配股所得之股份，不計入超過公司實收股本百分之六十轉投資限額的投資總額內"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-23",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 23,
+      "stem": "依公司法規定，相關經理人的敘述，下列何者正確？",
+      "options": [
+        "所有公司均得不設置經理人",
+        "無限公司、兩合公司設置經理人時，須有全體股東過半數同意",
+        "有限公司設置經理人時，須有全體股東過半數同意",
+        "股份有限公司設置經理人時，應由股東會以股東過半數之出席，及出席股東過半數同意之決議行之"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
     }
   ]
 },
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -7790,9 +8163,9 @@ window.CHAPTER_DATA["law-02"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {
@@ -8827,6 +9200,27 @@ window.CHAPTER_DATA["law-02"] = {
         "公司應調整董事名單或補選，使非親屬董事席次超過半數；否則可能受主管機關處分或被要求改正。"
       ],
       "answerType": "reference"
+    },
+    {
+      "id": "115Q3-law-written-1",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 1,
+      "stem": "依現行公司法規定，董事會得予不列入股東常會議案的股東提案為何？（10 分）",
+      "sourceIds": [
+        "law-02"
+      ],
+      "kind": "申論題",
+      "note": "本站參考解答（非官方）",
+      "answer": [
+        "依公司法第 172 條之 1，持有已發行股份總數 1% 以上股份之股東，得向公司提出股東常會議案，但以一項為限，提案超過一項者均不列入。股東所提議案以 300 字為限，且提案股東應親自或委託他人出席股東常會並參與討論。",
+        "除下列情事之一者外，董事會應將股東提案列為議案：（一）該議案非股東會所得決議；（二）提案股東於公司依第 165 條第 2 項或第 3 項停止股票過戶時，持股未達 1%；（三）該議案於公告受理期間外提出；（四）該議案超過 300 字，或提案超過一項。",
+        "此外，公司應於股東常會召開前之停止股票過戶日前，公告受理股東提案之期間（不得少於 10 日）、書面或電子受理方式及受理處所；並於股東會召集通知日前將處理結果通知提案股東，對未列入議案之提案應於股東會說明理由。若股東提案係為敦促公司增進公共利益或善盡社會責任之建議，董事會仍得列入議案。",
+        "因此本題應列舉上開四款得不列入之事由，並補充提案股東資格、字數、項數及程序要件；董事會不得僅因主觀不認同提案內容即拒絕列入，違反者公司負責人可能受罰鍰處分。"
+      ],
+      "answerType": "reference"
     }
   ]
 },
@@ -8910,6 +9304,17 @@ window.CHAPTER_DATA["law-02"] = {
             ],
             "takeaway": "有限公司的監察權屬於不執行業務股東，不是監察人。",
             "trap": "把股份有限公司的監察人制度直接套到有限公司。"
+          },
+          {
+            "questionId": "115Q3-law-written-1",
+            "steps": [
+              "定位條文：公司法第172條之1股東提案權，持股1%以上股東得提出股東常會議案，以一項為限、300字為限。",
+              "董事會得不列入之四款事由：議案非股東會所得決議、提案股東於停止過戶時持股未達1%、議案於公告受理期間外提出、議案超過300字或提案超過一項。",
+              "程序要件：公司應公告受理期間（不少於10日）、受理處所與方式；董事會應將處理結果通知提案股東，未列入者應於股東會說明理由。",
+              "補充：提案若僅為敦促公司增進公共利益或善盡社會責任之建議，董事會仍得列入議案；違反者公司負責人可能受罰鍰處分。"
+            ],
+            "takeaway": "股東提案權答題口訣：先寫持股1%、一項、300字，再列四款得不列入事由，最後補程序與救濟。",
+            "trap": "只背四款事由而漏寫1%、一項、300字或公告受理期間。"
           }
         ]
       }

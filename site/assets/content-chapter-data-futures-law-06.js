@@ -5,7 +5,7 @@ window.CHAPTER_DATA["futures-law-06"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["futures-law-06"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["futures-law-06"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["futures-law-06"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["futures-law-06"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -2296,9 +2333,9 @@ window.CHAPTER_DATA["futures-law-06"] = {
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -2321,9 +2358,9 @@ window.CHAPTER_DATA["futures-law-06"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {
@@ -2361,6 +2398,27 @@ window.CHAPTER_DATA["futures-law-06"] = {
       "answer": [
         "期貨顧問事業管理規則第15條規定，期貨顧問事業對委任人以外之不特定人以出版品、講習或電視、網際網路等傳播媒體從事顧問服務，除不得有第26條禁止行為外，並不得有下列行為，可舉五例：（1）涉及個別期貨交易契約未來交易價位之研判、建議或提供交易策略之建議；（2）於傳播媒體從事期貨交易分析之同時，以任何方式招攬客戶之廣告行為；（3）涉有利益衝突、詐欺、虛偽不實或意圖影響市場行情之行為；（4）對市場之行情研判或分析，未列合理研判依據；（5）以業務人員或內部研究單位等非公司名義，從事期貨交易分析或製發書面文件。",
         "另依同規則第26條，期貨顧問事業負責人及業務員應本誠實及信用原則忠實執行業務，不得有第63條所禁止行為，並不得以詐欺、脅迫或其他不正當方式簽訂委任契約、為虛偽隱匿詐欺或足致他人誤信之行為、意圖利用研究分析意見謀求自己或第三人利益、以非登記名稱或非真實姓名從事期貨交易分析、接受全權委託進行期貨交易、保管或挪用委任人款項印鑑存摺、與委任人借貸款項或媒介借貸、代理他人開立期貨交易帳戶或從事期貨交易等。違反者，主管機關得依期貨交易法第100條、第101條及相關規定處分。"
+      ],
+      "answerType": "reference",
+      "note": "本站參考解答（非官方）"
+    },
+    {
+      "id": "futures-115Q3-futures-law-written-3",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 3,
+      "stem": "請簡述期貨顧問事業若透過大眾媒體廣告來招攬業務時，應避免出現的行為有哪些？（10 分）",
+      "sourceIds": [
+        "futures-law-06"
+      ],
+      "kind": "申論題",
+      "answer": [
+        "依期貨顧問事業管理規則第 14 條，期貨顧問事業為招攬業務，以文字、圖畫或口頭所為之宣傳，或在報章、雜誌、廣播電台、電視、電傳系統或其他大眾傳播媒體製作之廣告，不得有下列情形之一：（一）為不實陳述、強行推銷或宣稱期貨交易適合所有人士；（二）隱匿重要事實，有致人誤信之虞；（三）強調獲利，未同時說明相對之風險；（四）使用圖表、公式、電腦軟體或其他期貨技術分析工具為宣傳時，未顯著說明其功能限制；（五）於廣告中未平衡揭示對公司本身有利及不利之事項，或有其他過度宣傳之內容。",
+        "（六）不得為保證獲利或負擔損失之表示；（七）不得引用各種推薦書、感謝函、過去績效或其他易使人認為確可獲利之類似文字或表示；（八）不得有其他誇大、偏頗之情事或有欺罔相對人之虞。",
+        "另依同規則第 15 條，期貨顧問事業透過電視、電話、報紙、網際網路等傳播媒體對不特定人從事期貨交易分析時，除不得有第 26 條禁止行為外，並不得涉及個別期貨交易契約未來交易價位之研判、建議或提供交易策略之建議；不得於傳播媒體從事期貨交易分析之同時，以任何方式招攬客戶之廣告行為；不得涉有利益衝突、詐欺、虛偽不實或意圖影響市場行情之行為；對市場行情研判或分析應列合理研判依據；不得以業務人員或內部研究單位等非公司名義為之。",
+        "違反者主管機關得依期貨交易法及相關管理規則予以警告、罰鍰、停止業務或撤銷許可等處分；投資人亦得請求損害賠償。因此廣告招攬應謹守真實、平衡、揭示風險、不得保證獲利及不得與分析同時招攬等原則。"
       ],
       "answerType": "reference",
       "note": "本站參考解答（非官方）"

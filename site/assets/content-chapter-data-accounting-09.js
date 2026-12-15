@@ -5,7 +5,7 @@ window.CHAPTER_DATA["accounting-09"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["accounting-09"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["accounting-09"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["accounting-09"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1221,6 +1241,23 @@ window.CHAPTER_DATA["accounting-09"] = {
         "futures-risk": 35,
         "futures-derivatives": 35
       },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
       "questionUrl": "https://examweb.sfi.org.tw/Download/01/34.pdf",
       "answerUrl": "https://examweb.sfi.org.tw/Download/01/34a.pdf",
       "sourceName": "證基會官方試題與解答"
@@ -1764,9 +1801,9 @@ window.CHAPTER_DATA["accounting-09"] = {
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -1789,9 +1826,9 @@ window.CHAPTER_DATA["accounting-09"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {
@@ -1857,6 +1894,27 @@ window.CHAPTER_DATA["accounting-09"] = {
       ],
       "answerType": "reference",
       "note": "本站參考解答（非官方）"
+    },
+    {
+      "id": "115Q3-accounting-written-1",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 1,
+      "stem": "承宏公司於 X3 年 1 月 1 日與出租人協議，立即退還原承租辦公空間的 40%，其餘空間繼續承租 3 年。修改前租賃負債帳面金額 1,800 萬元、使用權資產帳面金額 1,560 萬元；各單位面積之原使用權價值相同；部分終止時，租賃負債亦按退還面積比例減少。租賃修改不構成獨立租賃，沒有終止補償或其他現金收付。\n\n修改後於 X3、X4 及 X5 各年底支付租金 500 萬元，修改日適用折現率 10%。本題忽略所得稅，且修改日無資產減損。請使用 3 期、10% 普通年金現值因子 2.486852 計算，過程不另行四捨五入。\n\n(1) X3 年 1 月 1 日因租賃範圍縮減而認列之利益為多少萬元？（4 分）\n(2) X3 年 1 月 1 日完成租賃修改後，使用權資產帳面金額為多少萬元？（6 分）",
+      "sourceIds": [
+        "accounting-09"
+      ],
+      "kind": "計算題",
+      "note": "本站參考解答（非官方）",
+      "answer": [
+        "(1) 部分終止：退還 40% 面積，按比例除列租賃負債 \\(1,800\\times40\\%=720\\) 萬元，並除列使用權資產 \\(1,560\\times40\\%=624\\) 萬元。除列差額 \\(720-624=96\\) 萬元認列為租賃修改利益。",
+        "(2) 終止部分後，剩餘租賃負債帳面金額 \\(1,800-720=1,080\\) 萬元，剩餘使用權資產 \\(1,560-624=936\\) 萬元。修改後剩餘 3 年租金給付現值為 \\(500\\times2.486852=1,243.426\\) 萬元，作為修改後租賃負債。",
+        "租賃負債增加數 \\(1,243.426-1,080=163.426\\) 萬元，應調整使用權資產（非單獨租賃且無減損），故修改後使用權資產帳面金額 \\(=936+163.426=1,099.426\\) 萬元，四捨五入至小數點後二位為 1,099.43 萬元。",
+        "分錄概念：借記租賃負債 720、貸記使用權資產 624、貸記租賃修改利益 96；另借記使用權資產 163.426、貸記租賃負債 163.426。"
+      ],
+      "answerType": "reference"
     }
   ]
 },
@@ -1884,6 +1942,17 @@ window.CHAPTER_DATA["accounting-09"] = {
             ],
             "takeaway": "使用權資產要把預付、初始直接成本加回，租賃誘因減掉。",
             "trap": "把租賃誘因加進使用權資產；誘因是出租人補貼，應減少成本。"
+          },
+          {
+            "questionId": "115Q3-accounting-written-1",
+            "steps": [
+              "部分終止比例40%：除列租賃負債1,800×40%＝720萬元，除列使用權資產1,560×40%＝624萬元，差額720－624＝96萬元認列租賃修改利益。",
+              "剩餘租賃負債＝1,800－720＝1,080萬元；剩餘使用權資產＝1,560－624＝936萬元。",
+              "修改後租賃負債＝500×2.486852＝1,243.426萬元；負債增加163.426萬元，調整使用權資產。",
+              "修改後使用權資產＝936＋163.426＝1,099.426萬元，四捨五入為1,099.43萬元。"
+            ],
+            "takeaway": "租賃修改先按比例除列部分終止的負債與使用權資產認列利益，再以修改日折現率重算剩餘租賃負債並調整使用權資產。",
+            "trap": "把部分終止利益算成全部除列，或忘記修改後負債增加要調整使用權資產。"
           }
         ]
       }

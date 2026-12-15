@@ -25,9 +25,9 @@ const subjectIds = ["futures-law", "futures-risk", "futures-derivatives"];
 const failures = [];
 function check(ok, message) { if (!ok) failures.push(message); }
 
-check(questions.length === 297, "期貨申論題應為 297 題，目前 " + questions.length);
-check(written.questions.filter(function (q) { return q.id.indexOf("futures-") === 0; }).length === 297, "合併後期貨申論題應為 297 題");
-check(written.questions.length === 645, "計算／申論題總數應為 645 題，目前 " + written.questions.length);
+check(questions.length === 306, "期貨申論題應為 306 題，目前 " + questions.length);
+check(written.questions.filter(function (q) { return q.id.indexOf("futures-") === 0; }).length === 306, "合併後期貨申論題應為 306 題");
+check(written.questions.length === 666, "計算／申論題總數應為 666 題，目前 " + written.questions.length);
 
 const ids = new Set();
 const groups = {};

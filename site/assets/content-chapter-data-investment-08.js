@@ -5,7 +5,7 @@ window.CHAPTER_DATA["investment-08"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["investment-08"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["investment-08"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["investment-08"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["investment-08"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -4197,15 +4234,43 @@ window.CHAPTER_DATA["investment-08"] = {
           "sectionIndex": 1
         }
       ]
+    },
+    {
+      "id": "115Q3-investment-07",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 7,
+      "stem": "有一公司流通在外的普通股有 50,000 股，每股市價 40 元，每股股利 2 元，公司股利發放率為 40%，則此公司本益比為：",
+      "options": [
+        "20",
+        "10",
+        "8",
+        "13.33"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "investment-08",
+      "sourceIds": [
+        "investment-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-08",
+          "sectionIndex": 1
+        }
+      ]
     }
   ]
 },
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -4228,9 +4293,9 @@ window.CHAPTER_DATA["investment-08"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {
@@ -4664,6 +4729,26 @@ window.CHAPTER_DATA["investment-08"] = {
         "轉型後ROE15%、r10%，g＝6%，P＝7.2/(0.10−0.06)＝180；PVGO＝180−12/0.10＝60。"
       ],
       "answerType": "reference"
+    },
+    {
+      "id": "115Q3-investment-written-3",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 3,
+      "stem": "現有甲、乙、丙三家同產業公司，除股利政策不同外，其營運風險與資本結構完全相同。三家公司最近皆剛發放每股現金股利 $10。試利用股利折現模式（Dividend Discount Model）回答下列問題：\n(1) 甲公司預期股利將以 5% 的固定成長率逐年成長直到永遠，且目前股票市價為 $210。試求投資人對甲公司股票的要求報酬率為多少？（3 分）\n(2) 乙公司持續不保留任何盈餘，每年皆將盈餘全數發放為現金股利。試計算乙公司股票的合理價值。（2 分）\n(3) 丙公司因新產品突破，預期未來第 1 年及第 2 年的股利成長率可達 10%；自第 3 年起，因同業競爭使股利成長率降至 5% 並維持直到永遠。試計算丙公司股票的合理價值。（5 分）",
+      "sourceIds": [
+        "investment-08"
+      ],
+      "kind": "計算題",
+      "note": "本站參考解答（非官方）",
+      "answer": [
+        "(1) 甲公司剛發放 \\(D_0=\\$10\\)，固定成長率 \\(g=5\\%\\)，市價 \\(P_0=\\$210\\)。由固定成長 DDM：\\(P_0=D_1/(r-g)=D_0(1+g)/(r-g)\\)，故 \\(r=D_1/P_0+g=10\\times1.05/210+0.05=10.5/210+0.05=0.05+0.05=10\\%\\)。",
+        "(2) 甲、乙、丙同產業且營運風險與資本結構相同，僅股利政策不同，故要求報酬率同為 \\(r=10\\%\\)。乙公司不保留盈餘，成長率 \\(g=0\\)，每年股利 \\(D_1=\\$10\\)，合理價值 \\(P_0=D_1/r=10/0.10=\\$100\\)。",
+        "(3) 丙公司 \\(D_0=\\$10\\)，\\(g_1=g_2=10\\%\\)，\\(D_1=10\\times1.1=\\$11\\)，\\(D_2=11\\times1.1=\\$12.1\\)；自第 3 年起 \\(g=5\\%\\)，\\(D_3=12.1\\times1.05=\\$12.705\\)。第 2 年底之終值 \\(P_2=D_3/(r-g)=12.705/(0.10-0.05)=\\$254.1\\)。現值 \\(P_0=11/1.1+12.1/1.1^2+254.1/1.1^2=10+10+210=\\$230\\)。"
+      ],
+      "answerType": "reference"
     }
   ]
 },
@@ -4724,6 +4809,17 @@ window.CHAPTER_DATA["investment-08"] = {
             ],
             "takeaway": "EPS 成長率＝保留率×ROE；固定股利發放率下，保留越多成長越快。",
             "trap": "把 60% 的發放率當成保留率，算成 g＝9%。"
+          },
+          {
+            "questionId": "115Q3-investment-written-3",
+            "steps": [
+              "甲公司固定成長DDM：P0＝D0(1＋g)/(r－g)；210＝10×1.05/(r－0.05)，得r＝10.5/210＋0.05＝10%。",
+              "三家公司營運風險與資本結構相同，僅股利政策不同，故要求報酬率均為10%。乙公司不保留盈餘成長率0，每年股利10元，價值＝10/0.10＝100元。",
+              "丙公司D1＝11、D2＝12.1，自第3年起g＝5%，D3＝12.705；第2年底終值P2＝12.705/(0.10－0.05)＝254.1。",
+              "\\(P_0=11/1.1+12.1/1.1^2+254.1/1.1^2=10+10+210=230\\) 元。"
+            ],
+            "takeaway": "多階段成長DDM先算各期股利，再算成長穩定期開始的終值並折現回現在；要求報酬率可由同產業公司推得。",
+            "trap": "把D0當D1，或終值折現少折一期。"
           }
         ]
       },

@@ -5,7 +5,7 @@ window.CHAPTER_DATA["law-01"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["law-01"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["law-01"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["law-01"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["law-01"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -6809,15 +6846,155 @@ window.CHAPTER_DATA["law-01"] = {
           "sectionIndex": 1
         }
       ]
+    },
+    {
+      "id": "115Q3-law-24",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 24,
+      "stem": "依現行證交法下列何者規定，對審計委員會之獨立董事成員未準用？",
+      "options": [
+        "公司法第 200 條之訴請法院裁判解任",
+        "公司法第 218 條之監督公司業務執行",
+        "公司法第 220 條之召集股東會",
+        "公司法第 245 條之召集股東會"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "law-01",
+      "sourceIds": [
+        "law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-25",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 25,
+      "stem": "依現行證交法規定，如有正當理由無法召開審計委員會時，相關證交法第 14 條之 5 第 1 項訂定或修正內控制度等各款(除第 10 款) 事項，另依下列何種程序即可？",
+      "options": [
+        "應以全體董事二分之一以上同意行之",
+        "非前述二分之一，應以全體董事三分之二以上同意行之",
+        "非前述三分之二，應以全體董事四分之三以上同意行之",
+        "非前述四分之三，應以全體董事同意行之"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "law-01",
+      "sourceIds": [
+        "law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-26",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 26,
+      "stem": "依證券交易法規定，相關我國現行公開收購制度，下列敘述何者正確？",
+      "options": [
+        "公開收購人依法有交付公開收購說明書義務，但依第二十八條之二規定者，不在此限",
+        "公開收購人進行公開收購後，得停止公開收購之進行",
+        "公開收購人及其關係人自申報並公告之日起至公開收購期間屆滿日止，得於集中交易市場、證券商營業處所、其他任何場所或以其他方式，購買同種類之公開發行公司有價證券",
+        "公開收購人以同一收購條件為公開收購，且得變更公開收購之條件"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "law-01",
+      "sourceIds": [
+        "law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-27",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 27,
+      "stem": "依現行證交法規定，凡上市(櫃) 公司應於何處揭露主管機關所規定的公司薪資報酬政策？",
+      "options": [
+        "第 1 季財務報告",
+        "第 2 季，即半年度財務報告",
+        "第 3 季財務報告",
+        "第 4 季，即年度財務報告"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "law-01",
+      "sourceIds": [
+        "law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-28",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 28,
+      "stem": "依現行證交法規定，凡上市(櫃) 公司應於章程訂明以年度盈餘提撥一定比率為基層員工調整薪資或分派酬勞。下列敘述，何者正確？",
+      "options": [
+        "公司尚有累積虧損時，無須彌補",
+        "相關調整薪資或分派酬勞金額，得自前一年度營利事業所得額減除之",
+        "相關調整薪資或分派酬勞金額，得自當年度營利事業所得額減除之",
+        "法無明文規定"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "law-01",
+      "sourceIds": [
+        "law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-01",
+          "sectionIndex": 1
+        }
+      ]
     }
   ]
 },
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -6840,9 +7017,9 @@ window.CHAPTER_DATA["law-01"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {
@@ -7619,6 +7796,49 @@ window.CHAPTER_DATA["law-01"] = {
         "阿昌應對交易相對人負民事損害賠償責任，法院得提高賠償金額；另可能負刑事責任，包括有期徒刑與罰金，並受行政處分，不法所得得予沒收或追徵。"
       ],
       "answerType": "reference"
+    },
+    {
+      "id": "115Q3-law-written-2",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 2,
+      "stem": "違反證交法第 157 條的董事、監察人、經理人或大股東等，若其取得或賣出種類均相同的有價證券時，依現行規定如何計算是否獲得利益？（10 分）",
+      "sourceIds": [
+        "law-01"
+      ],
+      "kind": "申論題",
+      "note": "本站參考解答（非官方）",
+      "answer": [
+        "證交法第 157 條第 1 項之歸入權，以內部人於取得後 6 個月內再行賣出，或於賣出後 6 個月內再行買進，因而獲得利益者為要件。所得利益之計算，依證券交易法施行細則第 11 條規定辦理。",
+        "取得及賣出之有價證券種類均相同者，以「最高賣價與最低買價相配，次取次高賣價與次低買價相配」之方式依序計算差價，虧損部分不予計入。此即實務所稱最高賣價減最低買價法，並非以全部買賣總額相抵，亦不按交易時間順序逐筆配對。",
+        "計算差價利益時，尚應加計列入計算之交易股票所獲配之股息；並自計算差價利益之最後一筆交易日起或獲配現金股利之日起，至交付公司時止，依民法第 203 條年利率 5% 計算法定利息。",
+        "列入計算之買賣所支付證券商手續費及證券交易稅，得自利益中扣除。若取得或賣出之有價證券種類不同，除普通股按交易價格及股數核計外，其餘有價證券以各該證券取得或賣出當日普通股收盤價格為買價或賣價，並以得行使或轉換普通股之股數為計算標準，配對方式準用上開最高賣價與最低買價配對規定。"
+      ],
+      "answerType": "reference"
+    },
+    {
+      "id": "115Q3-law-written-3",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 3,
+      "stem": "上市(櫃)公司依現行證交法規定私募有價證券時，如何選定私募的對象？（10 分）",
+      "sourceIds": [
+        "law-01",
+        "law-03"
+      ],
+      "kind": "申論題",
+      "note": "本站參考解答（非官方）",
+      "answer": [
+        "依證券交易法第 43 條之 6 第 1 項，公開發行公司私募有價證券，其應募人以下列三款為限：（一）銀行業、票券業、信託業、保險業、證券業或其他經主管機關核准之法人或機構；（二）符合主管機關所定條件之自然人、法人或基金；（三）該公司或其關係企業之董事、監察人及經理人。",
+        "其中第 2 款及第 3 款之應募人總數，不得超過 35 人。所謂符合主管機關所定條件之自然人、法人或基金，依「公開發行公司辦理私募有價證券應注意事項」等規定認定，例如自然人須年滿 20 歲且具備一定財務能力或專業知識，法人或基金須符合淨資產或專業投資能力等條件。",
+        "公司應於股東會召集事由中列舉並說明私募價格訂定之依據及合理性、特定人選擇之方式；已洽定應募人者，並應說明應募人與公司之關係，及辦理私募之必要理由，不得以臨時動議提出。私募係為公司引進策略性投資人或籌措資金，公司得依資金需求、策略目的、投資人專業能力與認同度選定應募人，但仍受上開資格、人數及程序限制。",
+        "此外，私募普通股或公司債等應於股款或價款繳納完成日起 15 日內報請主管機關備查；私募有價證券於交付日起 3 年內原則上不得自由轉讓，除符合主管機關規定之例外情形外，並應依規定辦理補辦公開發行。"
+      ],
+      "answerType": "reference"
     }
   ]
 },
@@ -7735,6 +7955,17 @@ window.CHAPTER_DATA["law-01"] = {
             ],
             "takeaway": "公開說明書不實的責任主體以「發行人、負責人、簽章職員、承銷商」為核心。",
             "trap": "把所有公司員工都當成賠償義務人；條文要求的是在公開說明書上簽章者。"
+          },
+          {
+            "questionId": "115Q3-law-written-2",
+            "steps": [
+              "定位條文：證交法第157條短線交易歸入權，內部人於6個月內反向買賣同種類股票獲利者，公司得請求利益歸入。",
+              "計算依據：證券交易法施行細則第11條，種類相同者以最高賣價與最低買價配對，次高賣價與次低買價配對，依序計算差價，虧損部分不計入。",
+              "加項與扣除：加計交易股票所獲配股息，並自最後一筆交易日起或獲配現金股利之日起至交付公司時按年利率5%計算法定利息；得扣除手續費及證券交易稅。",
+              "種類不同時：除普通股按交易價格及股數外，其餘以取得或賣出當日普通股收盤價為買賣價，並以可行使或轉換普通股股數為計算標準。"
+            ],
+            "takeaway": "短線交易獲利計算是「最高賣價配最低買價」，不是按時間順序相減；記得加股息、利息並可扣手續費證交稅。",
+            "trap": "誤以為以全部買賣總額相抵或按時間先後配對。"
           }
         ]
       }

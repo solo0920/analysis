@@ -5,7 +5,7 @@ window.CHAPTER_DATA["futures-risk-07"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["futures-risk-07"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["futures-risk-07"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["futures-risk-07"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["futures-risk-07"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -5987,15 +6024,183 @@ window.CHAPTER_DATA["futures-risk-07"] = {
           "sectionIndex": 1
         }
       ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-01",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 1,
+      "stem": "某自營交易部門連續 20 個交易日的損益排序結果（單位：百萬元，負號代表損失）由最差至最佳依序為：-18, -14, -11, -8, -6, -4, -3, -2, -1, 0, …。請問該部門單日 90% 風險值（\\(\\mathrm{VaR}_{0.90}\\)）與單日 90% 條件風險值（\\(\\mathrm{CVaR}_{0.90}\\)）分別為何？",
+      "options": [
+        "\\(\\mathrm{VaR}_{0.90}=11\\)百萬元；\\(\\mathrm{CVaR}_{0.90}=16\\)百萬元",
+        "\\(\\mathrm{VaR}_{0.90}=14\\)百萬元；\\(\\mathrm{CVaR}_{0.90}=16\\)百萬元",
+        "\\(\\mathrm{VaR}_{0.90}=11\\)百萬元；\\(\\mathrm{CVaR}_{0.90}=14.33\\)百萬元",
+        "\\(\\mathrm{VaR}_{0.90}=14\\)百萬元；\\(\\mathrm{CVaR}_{0.90}=18\\)百萬元"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-02",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 2,
+      "stem": "在常態分配假設且平均日報酬為零的情況下，若某投資組合的單日 95% VaR 為 1,000 萬元，當風險管理部門將信心水準提高至 99.5%（已知\\(Z_{0.95}=1.645\\)，\\(Z_{0.995}=2.576\\)），且評估期間不變時，新的 VaR 約為多少？",
+      "options": [
+        "1,288 萬元",
+        "1,414 萬元",
+        "1,566 萬元",
+        "2,576 萬元"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-03",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 3,
+      "stem": "當金融監理機關將市場風險資本計提指標從傳統的「99% 風險值（VaR）」改採巴塞爾協定新制（FRTB）的「97.5% 預期短缺（Expected Shortfall / CVaR）」，其最主要的實務考量為何？",
+      "options": [
+        "計算速度比 VaR 更快，且不需要模擬尾部情境",
+        "能夠捕捉超過臨界點之後的「尾部損失嚴重度」，並避免機構透過拆分交易簿來規避資本要求（滿足分散化原則）",
+        "使得所有銀行的法定資本計提金額大幅下降",
+        "因為 Expected Shortfall 不需要進行任何回溯測試（Backtesting）"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-16",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 16,
+      "stem": "選擇權投資組合的 Gamma 風險在下列哪一種市場情境下最為劇烈，使得單純依賴線性 Delta-Normal 法估算的 VaR 會產生最嚴重的誤差？",
+      "options": [
+        "持有深度價外選擇權，且距離到期日尚有 2 年",
+        "持有深度價內選擇權，且市場波動率極低",
+        "賣出大量價平（At-the-money）選擇權，且距離到期日僅剩數日（Gamma 急劇放大）",
+        "僅持有現貨股票與無風險公債的線性投資組合"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-24",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 24,
+      "stem": "衡量單一信用曝險部位的「預期信用損失（Expected Loss, EL）」時，標準的計算公式為下列何者？",
+      "options": [
+        "\\(EL=PD\\times EAD\\times RR\\)（違約機率 × 違約曝險額 × 回收率）",
+        "\\(EL=PD\\times EAD\\times(1-RR)\\)（違約機率 × 違約曝險額 × 違約損失率 LGD）",
+        "\\(EL=EAD\\times(1-PD)\\)",
+        "\\(EL=\\mathrm{VaR}_{0.99}-\\mathrm{CVaR}_{0.99}\\)"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-28",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 28,
+      "stem": "金融機構在彙總全行不同業務部門的經濟資本（Economic Capital）時，若將各部門的風險值直接相加（簡單加總），通常會比考慮部門間相關性後的整合風險值高出許多。此一差額在風險管理中稱為何者？",
+      "options": [
+        "風險溢酬（Risk Premium）",
+        "分散化效益（Diversification Benefit）",
+        "追蹤誤差（Tracking Error）",
+        "流動性貼水（Liquidity Discount）"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
+      ]
     }
   ]
 },
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -6018,9 +6223,9 @@ window.CHAPTER_DATA["futures-risk-07"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {

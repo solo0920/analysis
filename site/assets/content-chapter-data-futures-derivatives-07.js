@@ -5,7 +5,7 @@ window.CHAPTER_DATA["futures-derivatives-07"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["futures-derivatives-07"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["futures-derivatives-07"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["futures-derivatives-07"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["futures-derivatives-07"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -4672,15 +4709,127 @@ window.CHAPTER_DATA["futures-derivatives-07"] = {
           "sectionIndex": 1
         }
       ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-07",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 7,
+      "stem": "現貨與期貨每單位價格變動的標準差分別為 40 及 50，相關係數為 0.75。最小變異避險比率為何？",
+      "options": [
+        "0.9375",
+        "0.75",
+        "1.20",
+        "0.60"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-07",
+      "sourceIds": [
+        "futures-derivatives-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-11",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 11,
+      "stem": "投資人持有債券投資組合的 DV01 為 36,000 元，假設每口公債期貨 DV01 為 800 元，皆為利率敏感度絕對值。若擔心利率上升而要全額避險，最適合的公債期貨交易策略為何？",
+      "options": [
+        "買進 90 口",
+        "放空 90 口",
+        "買進 45 口",
+        "放空 45 口"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-07",
+      "sourceIds": [
+        "futures-derivatives-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-18",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 18,
+      "stem": "交易員使用甲股票對沖甲股票對應的歐式買權之空單，若股價連續上升，在其他條件相同下，為維持 Delta 中性，應如何調整？",
+      "options": [
+        "改持相同股數的空頭",
+        "只要曾避險就永久不需調整",
+        "逐步賣掉現股",
+        "追加買股"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-07",
+      "sourceIds": [
+        "futures-derivatives-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-30",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 30,
+      "stem": "假設某綜合證券商發行以甲公司股票為標的之認售權證，若證券商進行 Delta-Neutral 避險，應採取下列哪一項操作最為合適？",
+      "options": [
+        "買進甲公司股票",
+        "放空甲公司股票",
+        "買進台指期貨",
+        "放空台指期貨"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-07",
+      "sourceIds": [
+        "futures-derivatives-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-07",
+          "sectionIndex": 1
+        }
+      ]
     }
   ]
 },
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -4703,9 +4852,9 @@ window.CHAPTER_DATA["futures-derivatives-07"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {

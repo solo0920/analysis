@@ -5,7 +5,7 @@ window.CHAPTER_DATA["accounting-15"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["accounting-15"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["accounting-15"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["accounting-15"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["accounting-15"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -4030,15 +4067,323 @@ window.CHAPTER_DATA["accounting-15"] = {
           "sectionIndex": 4
         }
       ]
+    },
+    {
+      "id": "115Q3-accounting-02",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 2,
+      "stem": "營運槓桿效果為：",
+      "options": [
+        "邊際貢獻÷銷貨報酬率",
+        "邊際貢獻÷營業利益率",
+        "邊際貢獻率÷營業利益率",
+        "邊際貢獻率÷淨利率"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-04",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 4,
+      "stem": "假設一企業淨值為正，負債比率可用來衡量企業資本結構是否健全，下列哪一交易的發生會導致負債比率增加？",
+      "options": [
+        "簽訂融資租賃契約",
+        "支付已宣告之現金股利",
+        "發行普通股償還公司債",
+        "可轉換公司債轉換為普通股"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-05",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 5,
+      "stem": "下列哪一種公司受景氣波動的影響最大？",
+      "options": [
+        "高營運槓桿且高財務槓桿",
+        "高營運槓桿且低財務槓桿",
+        "低營運槓桿且高財務槓桿",
+        "低營運槓桿且低財務槓桿"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-08",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 8,
+      "stem": "甲公司 X1 年度財務報表之相關資訊如下：銷貨淨額為 $1,200,000，銷貨成本為 $600,000，營業費用為銷貨淨額的 25%，營業外損失為銷貨淨額的 2%，利息費用為銷貨淨額的 3%，所得稅率為 20%，則下列敘述何者正確？",
+      "options": [
+        "銷貨成本率為 40%，營業淨利率為 30%",
+        "營業淨利率為 24%，稅前息前淨利率為 34%",
+        "稅前淨利率為 35%，營業淨利率為 25%",
+        "稅前淨利率為 20%，稅前息前淨利率為 23%"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-24",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 24,
+      "stem": "正源公司現有速動資產 900 萬元（其中現金 600 萬元），流動負債 500 萬元且全為應付帳款。公司將先以現金購買存貨 100 萬元，再以現金清償部分應付帳款。若交易後速動比率至少須為 200%，最低須清償應付帳款多少萬元？",
+      "options": [
+        "100 萬元",
+        "200 萬元",
+        "300 萬元",
+        "400 萬元"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-25",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 25,
+      "stem": "衡新公司原列本期淨利 420 萬元、利息費用 100 萬元；期初資產 4,000 萬元。經查本期漏列信用減損，其應減少稅後淨利之金額為 160 萬元；更正後期末資產為 5,800 萬元。利息之所得稅效果為 20%，沒有其他錯誤。依公開說明書公式，更正後資產報酬率約為何？",
+      "options": [
+        "5.31%",
+        "6.80%",
+        "6.94%",
+        "10.00%"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-26",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 26,
+      "stem": "安禾公司全年賒銷淨額 36,500 萬元、銷貨成本與賒購淨額均為 21,900 萬元，全年 365 天且每日平均發生。公司預計平均收現日數減少 5 天、平均存貨持有日數減少 10 天，但平均付款日數也減少 3 天。假設營收、成本及其他條件不變，應收、存貨與應付餘額按天數同比調整，三項變動合計可釋出多少萬元的非現金營運資金？",
+      "options": [
+        "740 萬元",
+        "920 萬元",
+        "1,100 萬元",
+        "1,280 萬元"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-27",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 27,
+      "stem": "瑞原公司本年稅前淨利 1,600 萬元、利息費用 200 萬元，稅前淨利中包含一次性處分利益 300 萬元；除該處分利益及利息費用外，無其他營業外收支。次年處分利益不再發生，且除利息費用外無其他營業外收支，預計利息費用增為 300 萬元；銀行要求依公開說明書公式計算之利息保障倍數至少 4 倍。次年營業利益相較本年營業利益，最多可下跌多少百分比？",
+      "options": [
+        "16.67%",
+        "20.00%",
+        "25.00%",
+        "33.33%"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-28",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 28,
+      "stem": "華展公司初編現金流量表列營業活動淨現金流入 1,000 萬元，其中誤含一筆應列籌資活動的應收款質借收款 300 萬元；另將本應列投資活動的設備購置付款 150 萬元誤列為營業活動流出。資產負債表已正確入帳，年底流動負債 1,200 萬元，無其他錯誤。更正分類後，依公開說明書公式計算之現金流量比率約為何？",
+      "options": [
+        "58.33%",
+        "70.83%",
+        "83.33%",
+        "95.83%"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-30",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 30,
+      "stem": "天岳公司營業活動淨現金流量 900 萬元，已扣除全部所得稅付現；依一貫政策，利息付現 120 萬元全部列為籌資活動。本年利息支出全數可自課稅所得中減除，並已使營業活動中的所得稅付現減少 24 萬元；稅率 20%，無遞延稅款或其他非營業調整。資本支出付現 400 萬元，無資產處分。以不含融資稅盾之營業現金流量計算，FCFF 為多少萬元？",
+      "options": [
+        "476 萬元",
+        "500 萬元",
+        "596 萬元",
+        "620 萬元"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-31",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 31,
+      "stem": "崇安公司次年預計營業利益 720 萬元；若不還款，次年全年利息費用為 300 萬元。公司可於次年年初償還年利率 5% 的借款，提前還款無費用，全年利息隨還款金額減少。還款不影響預計營業利益，公司現金及可清償借款均足夠。若依公開說明書公式計算的次年財務槓桿度不得超過 1.5，最低須還款多少萬元？",
+      "options": [
+        "600 萬元",
+        "1,000 萬元",
+        "1,200 萬元",
+        "2,400 萬元"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
     }
   ]
 },
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -4061,9 +4406,9 @@ window.CHAPTER_DATA["accounting-15"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {

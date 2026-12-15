@@ -5,7 +5,7 @@ window.CHAPTER_DATA["futures-derivatives-05"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["futures-derivatives-05"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["futures-derivatives-05"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["futures-derivatives-05"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["futures-derivatives-05"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -2324,9 +2361,9 @@ window.CHAPTER_DATA["futures-derivatives-05"] = {
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -2349,9 +2386,9 @@ window.CHAPTER_DATA["futures-derivatives-05"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {
@@ -2448,6 +2485,27 @@ window.CHAPTER_DATA["futures-derivatives-05"] = {
         "不支付股利時，美式買權不會提前履約，故 \\(C=c\\)。美式買、賣權的無套利界限為 \\(S_0-K\\le C-P\\le S_0-Ke^{-rT}\\)，移項得 \\(C-S_0+Ke^{-rT}\\le P\\le C-S_0+K\\)。",
         "代入 \\(C=1.5\\)、\\(S_0=18\\)、\\(K=20\\)、\\(r=1.5\\%\\)、\\(T=5/12\\)：\\(Ke^{-rT}=20e^{-0.015\\times5/12}=20e^{-0.00625}=20\\times0.99377=19.8754\\)。下限 \\(=1.5-18+19.8754=3.3754\\)；上限 \\(=1.5-18+20=3.5\\)。",
         "因此美式賣權價格範圍為 \\(3.3754\\le P\\le3.5\\) 元；此範圍高於履約價值 \\(K-S_0=2\\) 元。若只問最寬鬆的無套利範圍，則為 \\(2\\le P\\le20\\)，但利用買權價格與平價關係可縮小至上述區間。"
+      ],
+      "answerType": "reference",
+      "note": "本站參考解答（非官方）"
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-written-3",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 3,
+      "stem": "在無發放股利條件下，請運用無套利觀點，每小題均建構兩個合適的投資組合證明，並利用以下假設條件完成：\n\\(C_0\\)＝歐式買權目前價格；\\(P_0\\)＝歐式賣權目前價格；\\(r\\)＝無風險利率；\\(S_0\\)＝標的資產目前價格；\\(K\\)＝履約價格；\\(T\\)＝距到期日時間。\n(1) \\(C_0(K)\\ge S_0-K(1+r)^{-T}\\)（5 分）\n(2) \\(K(1+r)^{-T}-S_0\\ge P_0(K)\\)（5 分）",
+      "sourceIds": [
+        "futures-derivatives-05"
+      ],
+      "kind": "計算題",
+      "answer": [
+        "(1) 建構兩個投資組合：投資組合 A＝買進 1 口歐式買權（履約價 K、到期日 T）＋持有現值為 \\(K(1+r)^{-T}\\) 的無風險零息債券（到期可領 K）；投資組合 B＝買進 1 股標的股票，成本 \\(S_0\\)。到期時：A 的價值＝\\(\\max(S_T-K,0)+K=\\max(S_T,K)\\)；B 的價值＝\\(S_T\\)。對所有 \\(S_T\\) 均有 A 到期價值 \\(\\ge\\) B 到期價值，依無套利原則，今日成本亦須 \\(C_0+K(1+r)^{-T}\\ge S_0\\)，整理得 \\(C_0\\ge S_0-K(1+r)^{-T}\\)。",
+        "經濟意義：歐式買權價格至少等於履約價值之折現下界（扣除現金 K 的現值後之股票價值），否則可買進 A、賣空 B 進行無風險套利。",
+        "(2) 標準歐式賣權下界應為 \\(P_0(K)\\ge K(1+r)^{-T}-S_0\\)（亦即 \\(P_0(K)\\ge\\max(K(1+r)^{-T}-S_0,0)\\)）。證明：建構投資組合 A＝買進 1 口歐式賣權（履約價 K、到期日 T）＋買進 1 股標的股票；投資組合 B＝持有現值為 \\(K(1+r)^{-T}\\) 的無風險零息債券。到期時：A 的價值＝\\(\\max(K-S_T,0)+S_T=\\max(K,S_T)\\)；B 的價值＝\\(K\\)。對所有 \\(S_T\\) 均有 A 到期價值 \\(\\ge B\\)，故今日 \\(P_0+S_0\\ge K(1+r)^{-T}\\)，移項得 \\(P_0(K)\\ge K(1+r)^{-T}-S_0\\)。",
+        "若題目原式確實印為 \\(K(1+r)^{-T}-S_0\\ge P_0(K)\\)，則不等號方向與標準無套利下界相反：例如 \\(S_0=K\\)、\\(r=0\\) 時右式為 0，而歐式賣權價格 \\(P_0>0\\)，該不等式不成立。合理推論原題係要證明歐式賣權下界 \\(P_0(K)\\ge K(1+r)^{-T}-S_0\\)，只是左右項排版顛倒；答題時可寫出標準下界之投資組合證明，並註明不等式方向。"
       ],
       "answerType": "reference",
       "note": "本站參考解答（非官方）"

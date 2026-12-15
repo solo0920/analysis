@@ -2,23 +2,23 @@
 
 window.PAST_EXAM_STATS = {
   "meta": {
-    "generated": "2026-12-06",
+    "generated": "2026-12-15",
     "note": "輕量統計，供科目頁與練習頁年度概況使用。"
   },
   "practice": {
-    "total": 7168,
+    "total": 7399,
     "subjects": {
-      "law": 910,
-      "investment": 924,
-      "accounting": 882,
-      "macro": 994,
-      "futures-law": 1155,
-      "futures-risk": 1155,
-      "futures-derivatives": 1148
+      "law": 938,
+      "investment": 952,
+      "accounting": 917,
+      "macro": 1029,
+      "futures-law": 1190,
+      "futures-risk": 1190,
+      "futures-derivatives": 1183
     },
     "chapters": {
       "law-02": {
-        "count": 228,
+        "count": 240,
         "sessions": {
           "107Q1": 10,
           "107Q2": 2,
@@ -48,7 +48,8 @@ window.PAST_EXAM_STATS = {
           "114Q2": 6,
           "114Q3": 9,
           "115Q1": 7,
-          "115Q2": 7
+          "115Q2": 7,
+          "115Q3": 12
         }
       },
       "law-03": {
@@ -101,7 +102,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "law-12": {
-        "count": 31,
+        "count": 33,
         "sessions": {
           "107Q1": 2,
           "107Q2": 1,
@@ -124,11 +125,12 @@ window.PAST_EXAM_STATS = {
           "113Q3": 1,
           "114Q1": 1,
           "114Q3": 1,
-          "115Q1": 1
+          "115Q1": 1,
+          "115Q3": 2
         }
       },
       "law-01": {
-        "count": 196,
+        "count": 201,
         "sessions": {
           "107Q1": 6,
           "107Q2": 8,
@@ -158,7 +160,8 @@ window.PAST_EXAM_STATS = {
           "114Q2": 4,
           "114Q3": 4,
           "115Q1": 5,
-          "115Q2": 16
+          "115Q2": 16,
+          "115Q3": 5
         }
       },
       "law-16": {
@@ -179,7 +182,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "law-11": {
-        "count": 53,
+        "count": 55,
         "sessions": {
           "107Q1": 2,
           "107Q2": 2,
@@ -204,11 +207,12 @@ window.PAST_EXAM_STATS = {
           "114Q2": 4,
           "114Q3": 2,
           "115Q1": 3,
-          "115Q2": 2
+          "115Q2": 2,
+          "115Q3": 2
         }
       },
       "law-13": {
-        "count": 85,
+        "count": 88,
         "sessions": {
           "107Q1": 1,
           "107Q2": 3,
@@ -237,7 +241,8 @@ window.PAST_EXAM_STATS = {
           "114Q2": 4,
           "114Q3": 1,
           "115Q1": 3,
-          "115Q2": 3
+          "115Q2": 3,
+          "115Q3": 3
         }
       },
       "law-19": {
@@ -305,7 +310,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "investment-16": {
-        "count": 40,
+        "count": 41,
         "sessions": {
           "107Q1": 1,
           "107Q2": 2,
@@ -330,11 +335,12 @@ window.PAST_EXAM_STATS = {
           "114Q2": 3,
           "114Q3": 3,
           "115Q1": 1,
-          "115Q2": 3
+          "115Q2": 3,
+          "115Q3": 1
         }
       },
       "investment-02": {
-        "count": 14,
+        "count": 16,
         "sessions": {
           "107Q1": 1,
           "107Q2": 1,
@@ -347,11 +353,12 @@ window.PAST_EXAM_STATS = {
           "112Q1": 2,
           "113Q2": 1,
           "113Q3": 2,
-          "115Q1": 1
+          "115Q1": 1,
+          "115Q3": 2
         }
       },
       "investment-07": {
-        "count": 169,
+        "count": 175,
         "sessions": {
           "107Q1": 5,
           "107Q2": 4,
@@ -381,11 +388,12 @@ window.PAST_EXAM_STATS = {
           "114Q2": 7,
           "114Q3": 5,
           "115Q1": 5,
-          "115Q2": 12
+          "115Q2": 12,
+          "115Q3": 6
         }
       },
       "investment-08": {
-        "count": 102,
+        "count": 103,
         "sessions": {
           "107Q1": 5,
           "107Q2": 5,
@@ -413,11 +421,12 @@ window.PAST_EXAM_STATS = {
           "114Q2": 6,
           "114Q3": 4,
           "115Q1": 5,
-          "115Q2": 1
+          "115Q2": 1,
+          "115Q3": 1
         }
       },
       "investment-11": {
-        "count": 65,
+        "count": 66,
         "sessions": {
           "107Q1": 1,
           "107Q2": 5,
@@ -445,11 +454,12 @@ window.PAST_EXAM_STATS = {
           "114Q2": 2,
           "114Q3": 4,
           "115Q1": 3,
-          "115Q2": 1
+          "115Q2": 1,
+          "115Q3": 1
         }
       },
       "investment-05": {
-        "count": 98,
+        "count": 102,
         "sessions": {
           "107Q1": 4,
           "107Q2": 3,
@@ -478,11 +488,12 @@ window.PAST_EXAM_STATS = {
           "114Q1": 3,
           "114Q2": 4,
           "114Q3": 3,
-          "115Q1": 1
+          "115Q1": 1,
+          "115Q3": 4
         }
       },
       "investment-15": {
-        "count": 44,
+        "count": 45,
         "sessions": {
           "107Q1": 3,
           "108Q1": 2,
@@ -502,11 +513,12 @@ window.PAST_EXAM_STATS = {
           "114Q1": 1,
           "114Q2": 1,
           "114Q3": 3,
-          "115Q1": 1
+          "115Q1": 1,
+          "115Q3": 1
         }
       },
       "investment-03": {
-        "count": 92,
+        "count": 93,
         "sessions": {
           "107Q1": 2,
           "107Q2": 2,
@@ -534,11 +546,12 @@ window.PAST_EXAM_STATS = {
           "114Q2": 4,
           "114Q3": 3,
           "115Q1": 3,
-          "115Q2": 3
+          "115Q2": 3,
+          "115Q3": 1
         }
       },
       "investment-17": {
-        "count": 28,
+        "count": 31,
         "sessions": {
           "107Q1": 1,
           "107Q3": 1,
@@ -561,11 +574,12 @@ window.PAST_EXAM_STATS = {
           "114Q1": 2,
           "114Q2": 1,
           "114Q3": 1,
-          "115Q1": 3
+          "115Q1": 3,
+          "115Q3": 3
         }
       },
       "investment-04": {
-        "count": 107,
+        "count": 111,
         "sessions": {
           "107Q1": 2,
           "107Q2": 1,
@@ -594,7 +608,8 @@ window.PAST_EXAM_STATS = {
           "114Q2": 2,
           "114Q3": 4,
           "115Q1": 4,
-          "115Q2": 7
+          "115Q2": 7,
+          "115Q3": 4
         }
       },
       "investment-09": {
@@ -629,7 +644,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "investment-10": {
-        "count": 107,
+        "count": 109,
         "sessions": {
           "107Q1": 3,
           "107Q2": 5,
@@ -659,11 +674,12 @@ window.PAST_EXAM_STATS = {
           "114Q2": 5,
           "114Q3": 2,
           "115Q1": 3,
-          "115Q2": 3
+          "115Q2": 3,
+          "115Q3": 2
         }
       },
       "accounting-20": {
-        "count": 30,
+        "count": 32,
         "sessions": {
           "107Q1": 2,
           "107Q2": 3,
@@ -685,11 +701,12 @@ window.PAST_EXAM_STATS = {
           "113Q3": 1,
           "114Q2": 1,
           "114Q3": 1,
-          "115Q2": 1
+          "115Q2": 1,
+          "115Q3": 2
         }
       },
       "accounting-23": {
-        "count": 41,
+        "count": 44,
         "sessions": {
           "107Q1": 1,
           "107Q2": 2,
@@ -712,11 +729,12 @@ window.PAST_EXAM_STATS = {
           "114Q2": 2,
           "114Q3": 3,
           "115Q1": 2,
-          "115Q2": 1
+          "115Q2": 1,
+          "115Q3": 3
         }
       },
       "accounting-15": {
-        "count": 98,
+        "count": 109,
         "sessions": {
           "107Q1": 7,
           "107Q2": 6,
@@ -746,11 +764,12 @@ window.PAST_EXAM_STATS = {
           "114Q2": 1,
           "114Q3": 2,
           "115Q1": 4,
-          "115Q2": 3
+          "115Q2": 3,
+          "115Q3": 11
         }
       },
       "accounting-13": {
-        "count": 75,
+        "count": 77,
         "sessions": {
           "107Q1": 3,
           "107Q2": 3,
@@ -780,7 +799,8 @@ window.PAST_EXAM_STATS = {
           "114Q2": 5,
           "114Q3": 2,
           "115Q1": 1,
-          "115Q2": 4
+          "115Q2": 4,
+          "115Q3": 2
         }
       },
       "accounting-07": {
@@ -816,7 +836,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "accounting-01": {
-        "count": 89,
+        "count": 90,
         "sessions": {
           "107Q1": 4,
           "107Q3": 4,
@@ -844,7 +864,8 @@ window.PAST_EXAM_STATS = {
           "114Q2": 2,
           "114Q3": 1,
           "115Q1": 3,
-          "115Q2": 3
+          "115Q2": 3,
+          "115Q3": 1
         }
       },
       "accounting-17": {
@@ -872,7 +893,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "accounting-03": {
-        "count": 109,
+        "count": 112,
         "sessions": {
           "107Q1": 4,
           "107Q2": 4,
@@ -902,11 +923,12 @@ window.PAST_EXAM_STATS = {
           "114Q2": 4,
           "114Q3": 2,
           "115Q1": 5,
-          "115Q2": 2
+          "115Q2": 2,
+          "115Q3": 3
         }
       },
       "accounting-06": {
-        "count": 82,
+        "count": 84,
         "sessions": {
           "107Q1": 2,
           "107Q2": 2,
@@ -934,11 +956,12 @@ window.PAST_EXAM_STATS = {
           "113Q3": 1,
           "114Q1": 1,
           "114Q2": 4,
-          "115Q2": 1
+          "115Q2": 1,
+          "115Q3": 2
         }
       },
       "accounting-14": {
-        "count": 8,
+        "count": 9,
         "sessions": {
           "107Q1": 1,
           "107Q4": 1,
@@ -946,7 +969,8 @@ window.PAST_EXAM_STATS = {
           "108Q4": 1,
           "109Q3": 2,
           "110Q3": 1,
-          "114Q1": 1
+          "114Q1": 1,
+          "115Q3": 1
         }
       },
       "accounting-12": {
@@ -962,7 +986,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "accounting-08": {
-        "count": 23,
+        "count": 26,
         "sessions": {
           "107Q1": 1,
           "107Q3": 2,
@@ -980,7 +1004,8 @@ window.PAST_EXAM_STATS = {
           "114Q1": 1,
           "114Q2": 2,
           "114Q3": 1,
-          "115Q2": 1
+          "115Q2": 1,
+          "115Q3": 3
         }
       },
       "accounting-10": {
@@ -1010,7 +1035,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "accounting-04": {
-        "count": 33,
+        "count": 35,
         "sessions": {
           "107Q1": 3,
           "107Q2": 2,
@@ -1031,11 +1056,12 @@ window.PAST_EXAM_STATS = {
           "114Q2": 2,
           "114Q3": 2,
           "115Q1": 1,
-          "115Q2": 1
+          "115Q2": 1,
+          "115Q3": 2
         }
       },
       "accounting-02": {
-        "count": 79,
+        "count": 80,
         "sessions": {
           "107Q1": 1,
           "107Q2": 1,
@@ -1062,7 +1088,8 @@ window.PAST_EXAM_STATS = {
           "114Q2": 5,
           "114Q3": 4,
           "115Q1": 5,
-          "115Q2": 4
+          "115Q2": 4,
+          "115Q3": 1
         }
       },
       "accounting-09": {
@@ -1087,7 +1114,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "macro-08": {
-        "count": 65,
+        "count": 67,
         "sessions": {
           "107Q1": 1,
           "107Q2": 1,
@@ -1114,11 +1141,12 @@ window.PAST_EXAM_STATS = {
           "114Q2": 2,
           "114Q3": 2,
           "115Q1": 2,
-          "115Q2": 1
+          "115Q2": 1,
+          "115Q3": 2
         }
       },
       "macro-07": {
-        "count": 53,
+        "count": 54,
         "sessions": {
           "107Q1": 1,
           "107Q2": 3,
@@ -1143,11 +1171,12 @@ window.PAST_EXAM_STATS = {
           "113Q3": 4,
           "114Q3": 2,
           "115Q1": 1,
-          "115Q2": 1
+          "115Q2": 1,
+          "115Q3": 1
         }
       },
       "macro-11": {
-        "count": 164,
+        "count": 170,
         "sessions": {
           "107Q1": 7,
           "107Q2": 7,
@@ -1177,11 +1206,12 @@ window.PAST_EXAM_STATS = {
           "114Q2": 15,
           "114Q3": 5,
           "115Q1": 6,
-          "115Q2": 5
+          "115Q2": 5,
+          "115Q3": 6
         }
       },
       "macro-06": {
-        "count": 125,
+        "count": 128,
         "sessions": {
           "107Q1": 5,
           "107Q2": 8,
@@ -1210,11 +1240,12 @@ window.PAST_EXAM_STATS = {
           "114Q1": 3,
           "114Q3": 4,
           "115Q1": 2,
-          "115Q2": 5
+          "115Q2": 5,
+          "115Q3": 3
         }
       },
       "macro-13": {
-        "count": 190,
+        "count": 199,
         "sessions": {
           "107Q1": 7,
           "107Q2": 12,
@@ -1244,11 +1275,12 @@ window.PAST_EXAM_STATS = {
           "114Q2": 2,
           "114Q3": 9,
           "115Q1": 3,
-          "115Q2": 4
+          "115Q2": 4,
+          "115Q3": 9
         }
       },
       "macro-10": {
-        "count": 60,
+        "count": 62,
         "sessions": {
           "107Q1": 2,
           "107Q2": 1,
@@ -1276,7 +1308,8 @@ window.PAST_EXAM_STATS = {
           "114Q2": 1,
           "114Q3": 1,
           "115Q1": 2,
-          "115Q2": 4
+          "115Q2": 4,
+          "115Q3": 2
         }
       },
       "macro-12": {
@@ -1302,7 +1335,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "macro-09": {
-        "count": 56,
+        "count": 59,
         "sessions": {
           "107Q1": 2,
           "107Q3": 1,
@@ -1324,7 +1357,8 @@ window.PAST_EXAM_STATS = {
           "114Q2": 1,
           "114Q3": 2,
           "115Q1": 6,
-          "115Q2": 2
+          "115Q2": 2,
+          "115Q3": 3
         }
       },
       "macro-04": {
@@ -1356,7 +1390,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "macro-03": {
-        "count": 58,
+        "count": 59,
         "sessions": {
           "107Q1": 1,
           "107Q3": 3,
@@ -1381,11 +1415,12 @@ window.PAST_EXAM_STATS = {
           "114Q2": 4,
           "114Q3": 1,
           "115Q1": 2,
-          "115Q2": 2
+          "115Q2": 2,
+          "115Q3": 1
         }
       },
       "law-04": {
-        "count": 46,
+        "count": 50,
         "sessions": {
           "107Q2": 4,
           "107Q4": 2,
@@ -1409,7 +1444,8 @@ window.PAST_EXAM_STATS = {
           "114Q2": 2,
           "114Q3": 3,
           "115Q1": 1,
-          "115Q2": 1
+          "115Q2": 1,
+          "115Q3": 4
         }
       },
       "law-20": {
@@ -1425,7 +1461,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "investment-13": {
-        "count": 14,
+        "count": 15,
         "sessions": {
           "107Q2": 3,
           "108Q1": 1,
@@ -1435,7 +1471,8 @@ window.PAST_EXAM_STATS = {
           "111Q3": 1,
           "113Q1": 1,
           "113Q2": 1,
-          "114Q3": 2
+          "114Q3": 2,
+          "115Q3": 1
         }
       },
       "accounting-19": {
@@ -1467,7 +1504,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "accounting-11": {
-        "count": 15,
+        "count": 16,
         "sessions": {
           "107Q2": 1,
           "107Q3": 1,
@@ -1483,11 +1520,12 @@ window.PAST_EXAM_STATS = {
           "113Q1": 1,
           "113Q3": 1,
           "114Q1": 1,
-          "114Q3": 1
+          "114Q3": 1,
+          "115Q3": 1
         }
       },
       "macro-14": {
-        "count": 47,
+        "count": 51,
         "sessions": {
           "107Q2": 1,
           "107Q3": 2,
@@ -1506,7 +1544,8 @@ window.PAST_EXAM_STATS = {
           "113Q3": 2,
           "114Q2": 1,
           "114Q3": 4,
-          "115Q1": 2
+          "115Q1": 2,
+          "115Q3": 4
         }
       },
       "law-06": {
@@ -1566,7 +1605,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "accounting-05": {
-        "count": 55,
+        "count": 57,
         "sessions": {
           "107Q3": 2,
           "107Q4": 5,
@@ -1591,11 +1630,12 @@ window.PAST_EXAM_STATS = {
           "114Q2": 4,
           "114Q3": 1,
           "115Q1": 1,
-          "115Q2": 1
+          "115Q2": 1,
+          "115Q3": 2
         }
       },
       "macro-01": {
-        "count": 59,
+        "count": 62,
         "sessions": {
           "107Q3": 2,
           "107Q4": 3,
@@ -1621,7 +1661,8 @@ window.PAST_EXAM_STATS = {
           "114Q2": 3,
           "114Q3": 1,
           "115Q1": 4,
-          "115Q2": 3
+          "115Q2": 3,
+          "115Q3": 3
         }
       },
       "law-18": {
@@ -1701,12 +1742,13 @@ window.PAST_EXAM_STATS = {
         }
       },
       "law-14": {
-        "count": 4,
+        "count": 5,
         "sessions": {
           "108Q1": 1,
           "110Q1": 1,
           "114Q3": 1,
-          "115Q1": 1
+          "115Q1": 1,
+          "115Q3": 1
         }
       },
       "law-08": {
@@ -1729,7 +1771,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "accounting-21": {
-        "count": 11,
+        "count": 12,
         "sessions": {
           "108Q1": 1,
           "108Q2": 1,
@@ -1741,7 +1783,8 @@ window.PAST_EXAM_STATS = {
           "111Q3": 1,
           "112Q3": 1,
           "115Q1": 1,
-          "115Q2": 1
+          "115Q2": 1,
+          "115Q3": 1
         }
       },
       "law-10": {
@@ -1762,11 +1805,12 @@ window.PAST_EXAM_STATS = {
         }
       },
       "investment-14": {
-        "count": 6,
+        "count": 7,
         "sessions": {
           "109Q1": 1,
           "113Q1": 4,
-          "114Q3": 1
+          "114Q3": 1,
+          "115Q3": 1
         }
       },
       "accounting-18": {
@@ -1777,8 +1821,14 @@ window.PAST_EXAM_STATS = {
           "115Q2": 1
         }
       },
+      "macro-02": {
+        "count": 1,
+        "sessions": {
+          "115Q3": 1
+        }
+      },
       "futures-law-03": {
-        "count": 163,
+        "count": 168,
         "sessions": {
           "futures-105Q1": 7,
           "futures-105Q2": 2,
@@ -1812,11 +1862,12 @@ window.PAST_EXAM_STATS = {
           "futures-114Q2": 9,
           "futures-114Q3": 4,
           "futures-115Q1": 4,
-          "futures-115Q2": 3
+          "futures-115Q2": 3,
+          "futures-115Q3": 5
         }
       },
       "futures-law-01": {
-        "count": 474,
+        "count": 485,
         "sessions": {
           "futures-105Q1": 13,
           "futures-105Q2": 17,
@@ -1850,7 +1901,8 @@ window.PAST_EXAM_STATS = {
           "futures-114Q2": 11,
           "futures-114Q3": 14,
           "futures-115Q1": 17,
-          "futures-115Q2": 15
+          "futures-115Q2": 15,
+          "futures-115Q3": 11
         }
       },
       "futures-law-14": {
@@ -1889,7 +1941,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "futures-law-08": {
-        "count": 69,
+        "count": 71,
         "sessions": {
           "futures-105Q1": 3,
           "futures-105Q2": 2,
@@ -1922,11 +1974,12 @@ window.PAST_EXAM_STATS = {
           "futures-114Q1": 2,
           "futures-114Q2": 2,
           "futures-115Q1": 2,
-          "futures-115Q2": 1
+          "futures-115Q2": 1,
+          "futures-115Q3": 2
         }
       },
       "futures-law-04": {
-        "count": 76,
+        "count": 78,
         "sessions": {
           "futures-105Q1": 1,
           "futures-105Q2": 3,
@@ -1955,7 +2008,8 @@ window.PAST_EXAM_STATS = {
           "futures-114Q1": 3,
           "futures-114Q2": 4,
           "futures-114Q3": 4,
-          "futures-115Q2": 4
+          "futures-115Q2": 4,
+          "futures-115Q3": 2
         }
       },
       "futures-law-06": {
@@ -1995,7 +2049,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "futures-law-07": {
-        "count": 33,
+        "count": 36,
         "sessions": {
           "futures-105Q1": 1,
           "futures-105Q3": 3,
@@ -2015,11 +2069,12 @@ window.PAST_EXAM_STATS = {
           "futures-113Q3": 3,
           "futures-114Q1": 1,
           "futures-114Q3": 3,
-          "futures-115Q1": 4
+          "futures-115Q1": 4,
+          "futures-115Q3": 3
         }
       },
       "futures-law-17": {
-        "count": 95,
+        "count": 99,
         "sessions": {
           "futures-105Q1": 1,
           "futures-105Q2": 2,
@@ -2050,7 +2105,8 @@ window.PAST_EXAM_STATS = {
           "futures-114Q2": 2,
           "futures-114Q3": 4,
           "futures-115Q1": 1,
-          "futures-115Q2": 4
+          "futures-115Q2": 4,
+          "futures-115Q3": 4
         }
       },
       "futures-law-20": {
@@ -2060,7 +2116,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "futures-law-12": {
-        "count": 13,
+        "count": 14,
         "sessions": {
           "futures-105Q1": 1,
           "futures-105Q2": 1,
@@ -2073,7 +2129,8 @@ window.PAST_EXAM_STATS = {
           "futures-112Q2": 1,
           "futures-114Q1": 1,
           "futures-114Q2": 1,
-          "futures-115Q2": 1
+          "futures-115Q2": 1,
+          "futures-115Q3": 1
         }
       },
       "futures-law-05": {
@@ -2107,7 +2164,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "futures-law-15": {
-        "count": 20,
+        "count": 21,
         "sessions": {
           "futures-105Q1": 1,
           "futures-105Q3": 1,
@@ -2123,11 +2180,12 @@ window.PAST_EXAM_STATS = {
           "futures-113Q1": 1,
           "futures-113Q2": 2,
           "futures-114Q1": 1,
-          "futures-115Q2": 1
+          "futures-115Q2": 1,
+          "futures-115Q3": 1
         }
       },
       "futures-risk-09": {
-        "count": 128,
+        "count": 131,
         "sessions": {
           "futures-105Q1": 3,
           "futures-105Q3": 2,
@@ -2160,11 +2218,12 @@ window.PAST_EXAM_STATS = {
           "futures-114Q2": 2,
           "futures-114Q3": 2,
           "futures-115Q1": 9,
-          "futures-115Q2": 6
+          "futures-115Q2": 6,
+          "futures-115Q3": 3
         }
       },
       "futures-risk-11": {
-        "count": 181,
+        "count": 190,
         "sessions": {
           "futures-105Q1": 8,
           "futures-105Q2": 2,
@@ -2198,11 +2257,12 @@ window.PAST_EXAM_STATS = {
           "futures-114Q2": 7,
           "futures-114Q3": 4,
           "futures-115Q1": 8,
-          "futures-115Q2": 5
+          "futures-115Q2": 5,
+          "futures-115Q3": 9
         }
       },
       "futures-risk-10": {
-        "count": 146,
+        "count": 149,
         "sessions": {
           "futures-105Q1": 9,
           "futures-105Q2": 3,
@@ -2236,11 +2296,12 @@ window.PAST_EXAM_STATS = {
           "futures-114Q2": 6,
           "futures-114Q3": 4,
           "futures-115Q1": 4,
-          "futures-115Q2": 6
+          "futures-115Q2": 6,
+          "futures-115Q3": 3
         }
       },
       "futures-risk-02": {
-        "count": 114,
+        "count": 116,
         "sessions": {
           "futures-105Q1": 2,
           "futures-105Q2": 4,
@@ -2272,11 +2333,12 @@ window.PAST_EXAM_STATS = {
           "futures-114Q2": 1,
           "futures-114Q3": 4,
           "futures-115Q1": 2,
-          "futures-115Q2": 5
+          "futures-115Q2": 5,
+          "futures-115Q3": 2
         }
       },
       "futures-risk-01": {
-        "count": 179,
+        "count": 182,
         "sessions": {
           "futures-105Q1": 2,
           "futures-105Q2": 16,
@@ -2305,11 +2367,12 @@ window.PAST_EXAM_STATS = {
           "futures-113Q3": 5,
           "futures-114Q1": 2,
           "futures-114Q3": 8,
-          "futures-115Q1": 3
+          "futures-115Q1": 3,
+          "futures-115Q3": 3
         }
       },
       "futures-risk-12": {
-        "count": 131,
+        "count": 134,
         "sessions": {
           "futures-105Q1": 7,
           "futures-105Q2": 3,
@@ -2343,11 +2406,12 @@ window.PAST_EXAM_STATS = {
           "futures-114Q2": 5,
           "futures-114Q3": 4,
           "futures-115Q1": 4,
-          "futures-115Q2": 3
+          "futures-115Q2": 3,
+          "futures-115Q3": 3
         }
       },
       "futures-risk-07": {
-        "count": 170,
+        "count": 176,
         "sessions": {
           "futures-105Q1": 4,
           "futures-105Q2": 6,
@@ -2380,11 +2444,12 @@ window.PAST_EXAM_STATS = {
           "futures-114Q1": 3,
           "futures-114Q2": 8,
           "futures-114Q3": 7,
-          "futures-115Q2": 5
+          "futures-115Q2": 5,
+          "futures-115Q3": 6
         }
       },
       "futures-derivatives-02": {
-        "count": 204,
+        "count": 209,
         "sessions": {
           "futures-105Q1": 2,
           "futures-105Q2": 4,
@@ -2418,7 +2483,8 @@ window.PAST_EXAM_STATS = {
           "futures-114Q2": 13,
           "futures-114Q3": 11,
           "futures-115Q1": 5,
-          "futures-115Q2": 2
+          "futures-115Q2": 2,
+          "futures-115Q3": 5
         }
       },
       "futures-derivatives-10": {
@@ -2450,7 +2516,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "futures-derivatives-17": {
-        "count": 77,
+        "count": 82,
         "sessions": {
           "futures-105Q1": 1,
           "futures-105Q2": 1,
@@ -2482,11 +2548,12 @@ window.PAST_EXAM_STATS = {
           "futures-114Q2": 1,
           "futures-114Q3": 5,
           "futures-115Q1": 4,
-          "futures-115Q2": 1
+          "futures-115Q2": 1,
+          "futures-115Q3": 5
         }
       },
       "futures-derivatives-01": {
-        "count": 129,
+        "count": 132,
         "sessions": {
           "futures-105Q1": 7,
           "futures-105Q2": 2,
@@ -2518,11 +2585,12 @@ window.PAST_EXAM_STATS = {
           "futures-113Q3": 1,
           "futures-114Q1": 1,
           "futures-114Q3": 2,
-          "futures-115Q2": 8
+          "futures-115Q2": 8,
+          "futures-115Q3": 3
         }
       },
       "futures-derivatives-12": {
-        "count": 153,
+        "count": 158,
         "sessions": {
           "futures-105Q1": 7,
           "futures-105Q2": 8,
@@ -2556,11 +2624,12 @@ window.PAST_EXAM_STATS = {
           "futures-114Q2": 3,
           "futures-114Q3": 4,
           "futures-115Q1": 3,
-          "futures-115Q2": 2
+          "futures-115Q2": 2,
+          "futures-115Q3": 5
         }
       },
       "futures-derivatives-03": {
-        "count": 20,
+        "count": 22,
         "sessions": {
           "futures-105Q1": 2,
           "futures-105Q3": 3,
@@ -2574,7 +2643,8 @@ window.PAST_EXAM_STATS = {
           "futures-113Q1": 2,
           "futures-114Q3": 1,
           "futures-115Q1": 2,
-          "futures-115Q2": 1
+          "futures-115Q2": 1,
+          "futures-115Q3": 2
         }
       },
       "futures-derivatives-13": {
@@ -2608,7 +2678,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "futures-derivatives-11": {
-        "count": 80,
+        "count": 83,
         "sessions": {
           "futures-105Q1": 2,
           "futures-105Q2": 3,
@@ -2639,11 +2709,12 @@ window.PAST_EXAM_STATS = {
           "futures-114Q2": 3,
           "futures-114Q3": 1,
           "futures-115Q1": 4,
-          "futures-115Q2": 2
+          "futures-115Q2": 2,
+          "futures-115Q3": 3
         }
       },
       "futures-derivatives-07": {
-        "count": 123,
+        "count": 127,
         "sessions": {
           "futures-105Q1": 3,
           "futures-105Q2": 5,
@@ -2677,7 +2748,8 @@ window.PAST_EXAM_STATS = {
           "futures-114Q2": 3,
           "futures-114Q3": 1,
           "futures-115Q1": 6,
-          "futures-115Q2": 7
+          "futures-115Q2": 7,
+          "futures-115Q3": 4
         }
       },
       "futures-derivatives-05": {
@@ -2720,7 +2792,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "futures-law-18": {
-        "count": 15,
+        "count": 18,
         "sessions": {
           "futures-105Q2": 1,
           "futures-106Q1": 1,
@@ -2735,11 +2807,12 @@ window.PAST_EXAM_STATS = {
           "futures-112Q3": 1,
           "futures-113Q1": 1,
           "futures-113Q2": 1,
-          "futures-114Q2": 1
+          "futures-114Q2": 1,
+          "futures-115Q3": 3
         }
       },
       "futures-risk-05": {
-        "count": 32,
+        "count": 36,
         "sessions": {
           "futures-105Q2": 1,
           "futures-105Q3": 1,
@@ -2767,7 +2840,8 @@ window.PAST_EXAM_STATS = {
           "futures-114Q1": 2,
           "futures-114Q2": 2,
           "futures-114Q3": 1,
-          "futures-115Q1": 1
+          "futures-115Q1": 1,
+          "futures-115Q3": 4
         }
       },
       "futures-derivatives-14": {
@@ -2812,7 +2886,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "futures-derivatives-16": {
-        "count": 32,
+        "count": 33,
         "sessions": {
           "futures-105Q2": 2,
           "futures-105Q4": 1,
@@ -2831,11 +2905,12 @@ window.PAST_EXAM_STATS = {
           "futures-113Q3": 3,
           "futures-114Q1": 1,
           "futures-115Q1": 1,
-          "futures-115Q2": 1
+          "futures-115Q2": 1,
+          "futures-115Q3": 1
         }
       },
       "futures-derivatives-09": {
-        "count": 79,
+        "count": 82,
         "sessions": {
           "futures-105Q2": 2,
           "futures-105Q4": 4,
@@ -2862,11 +2937,12 @@ window.PAST_EXAM_STATS = {
           "futures-114Q2": 2,
           "futures-114Q3": 2,
           "futures-115Q1": 3,
-          "futures-115Q2": 5
+          "futures-115Q2": 5,
+          "futures-115Q3": 3
         }
       },
       "futures-law-16": {
-        "count": 22,
+        "count": 25,
         "sessions": {
           "futures-105Q3": 1,
           "futures-107Q1": 1,
@@ -2883,7 +2959,8 @@ window.PAST_EXAM_STATS = {
           "futures-114Q1": 1,
           "futures-114Q2": 1,
           "futures-114Q3": 2,
-          "futures-115Q1": 3
+          "futures-115Q1": 3,
+          "futures-115Q3": 3
         }
       },
       "futures-derivatives-06": {
@@ -2949,7 +3026,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "futures-risk-08": {
-        "count": 17,
+        "count": 18,
         "sessions": {
           "futures-106Q2": 1,
           "futures-106Q4": 1,
@@ -2965,7 +3042,8 @@ window.PAST_EXAM_STATS = {
           "futures-112Q3": 1,
           "futures-113Q2": 1,
           "futures-114Q1": 2,
-          "futures-114Q2": 2
+          "futures-114Q2": 2,
+          "futures-115Q3": 1
         }
       },
       "futures-risk-03": {
@@ -2982,7 +3060,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "futures-risk-06": {
-        "count": 18,
+        "count": 19,
         "sessions": {
           "futures-106Q4": 1,
           "futures-111Q3": 3,
@@ -2991,7 +3069,8 @@ window.PAST_EXAM_STATS = {
           "futures-113Q3": 1,
           "futures-114Q1": 7,
           "futures-114Q2": 2,
-          "futures-115Q1": 1
+          "futures-115Q1": 1,
+          "futures-115Q3": 1
         }
       },
       "futures-law-13": {
@@ -3019,11 +3098,12 @@ window.PAST_EXAM_STATS = {
         }
       },
       "futures-derivatives-18": {
-        "count": 30,
+        "count": 34,
         "sessions": {
           "futures-110Q2": 11,
           "futures-113Q3": 13,
-          "futures-114Q1": 6
+          "futures-114Q1": 6,
+          "futures-115Q3": 4
         }
       },
       "futures-derivatives-15": {
@@ -3092,10 +3172,6 @@ window.PAST_EXAM_STATS = {
         "count": 0,
         "sessions": {}
       },
-      "macro-02": {
-        "count": 0,
-        "sessions": {}
-      },
       "law-21": {
         "count": 0,
         "sessions": {}
@@ -3131,6 +3207,7 @@ window.PAST_EXAM_STATS = {
       "114Q3": 133,
       "115Q1": 126,
       "115Q2": 126,
+      "115Q3": 126,
       "futures-105Q1": 98,
       "futures-105Q2": 105,
       "futures-105Q3": 105,
@@ -3163,7 +3240,8 @@ window.PAST_EXAM_STATS = {
       "futures-114Q2": 105,
       "futures-114Q3": 105,
       "futures-115Q1": 105,
-      "futures-115Q2": 105
+      "futures-115Q2": 105,
+      "futures-115Q3": 105
     },
     "years": {
       "105": {
@@ -3357,40 +3435,42 @@ window.PAST_EXAM_STATS = {
         }
       },
       "115": {
-        "count": 462,
+        "count": 693,
         "subjects": {
-          "law": 63,
-          "investment": 63,
-          "accounting": 56,
-          "macro": 70,
-          "futures-law": 70,
-          "futures-risk": 70,
-          "futures-derivatives": 70
+          "law": 91,
+          "investment": 91,
+          "accounting": 91,
+          "macro": 105,
+          "futures-law": 105,
+          "futures-risk": 105,
+          "futures-derivatives": 105
         },
         "sessions": {
           "115Q1": 126,
           "115Q2": 126,
+          "115Q3": 126,
           "futures-115Q1": 105,
-          "futures-115Q2": 105
+          "futures-115Q2": 105,
+          "futures-115Q3": 105
         }
       }
     },
     "latestYear": 115
   },
   "written": {
-    "total": 645,
+    "total": 666,
     "subjects": {
-      "law": 87,
-      "investment": 87,
-      "accounting": 87,
-      "macro": 87,
-      "futures-law": 99,
-      "futures-risk": 99,
-      "futures-derivatives": 99
+      "law": 90,
+      "investment": 90,
+      "accounting": 90,
+      "macro": 90,
+      "futures-law": 102,
+      "futures-risk": 102,
+      "futures-derivatives": 102
     },
     "chapters": {
       "law-02": {
-        "count": 49,
+        "count": 50,
         "sessions": {
           "107Q1": 2,
           "107Q2": 2,
@@ -3420,11 +3500,12 @@ window.PAST_EXAM_STATS = {
           "114Q2": 2,
           "114Q3": 2,
           "115Q1": 2,
-          "115Q2": 1
+          "115Q2": 1,
+          "115Q3": 1
         }
       },
       "law-01": {
-        "count": 37,
+        "count": 39,
         "sessions": {
           "107Q1": 1,
           "107Q2": 1,
@@ -3453,7 +3534,8 @@ window.PAST_EXAM_STATS = {
           "114Q2": 1,
           "114Q3": 1,
           "115Q1": 1,
-          "115Q2": 3
+          "115Q2": 3,
+          "115Q3": 2
         }
       },
       "investment-02": {
@@ -3487,7 +3569,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "investment-08": {
-        "count": 21,
+        "count": 22,
         "sessions": {
           "107Q1": 1,
           "107Q3": 1,
@@ -3507,7 +3589,8 @@ window.PAST_EXAM_STATS = {
           "113Q3": 1,
           "114Q1": 1,
           "115Q1": 1,
-          "115Q2": 1
+          "115Q2": 1,
+          "115Q3": 1
         }
       },
       "investment-06": {
@@ -3566,7 +3649,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "macro-13": {
-        "count": 16,
+        "count": 18,
         "sessions": {
           "107Q1": 1,
           "107Q2": 1,
@@ -3580,7 +3663,8 @@ window.PAST_EXAM_STATS = {
           "112Q2": 3,
           "112Q3": 1,
           "113Q2": 1,
-          "115Q1": 1
+          "115Q1": 1,
+          "115Q3": 2
         }
       },
       "macro-06": {
@@ -3612,12 +3696,13 @@ window.PAST_EXAM_STATS = {
         }
       },
       "investment-04": {
-        "count": 4,
+        "count": 5,
         "sessions": {
           "107Q2": 1,
           "109Q3": 1,
           "114Q1": 1,
-          "114Q2": 1
+          "114Q2": 1,
+          "115Q3": 1
         }
       },
       "investment-09": {
@@ -3638,7 +3723,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "investment-07": {
-        "count": 13,
+        "count": 14,
         "sessions": {
           "107Q2": 1,
           "107Q4": 1,
@@ -3652,7 +3737,8 @@ window.PAST_EXAM_STATS = {
           "113Q2": 1,
           "114Q1": 1,
           "114Q2": 1,
-          "114Q3": 1
+          "114Q3": 1,
+          "115Q3": 1
         }
       },
       "accounting-06": {
@@ -3709,7 +3795,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "macro-03": {
-        "count": 12,
+        "count": 13,
         "sessions": {
           "107Q2": 1,
           "108Q1": 2,
@@ -3720,11 +3806,12 @@ window.PAST_EXAM_STATS = {
           "111Q2": 1,
           "112Q3": 1,
           "113Q3": 1,
-          "115Q1": 1
+          "115Q1": 1,
+          "115Q3": 1
         }
       },
       "investment-03": {
-        "count": 24,
+        "count": 25,
         "sessions": {
           "107Q3": 3,
           "107Q4": 1,
@@ -3742,7 +3829,8 @@ window.PAST_EXAM_STATS = {
           "113Q3": 3,
           "114Q1": 1,
           "114Q3": 1,
-          "115Q1": 1
+          "115Q1": 1,
+          "115Q3": 1
         }
       },
       "accounting-13": {
@@ -3759,15 +3847,16 @@ window.PAST_EXAM_STATS = {
         }
       },
       "accounting-09": {
-        "count": 3,
+        "count": 4,
         "sessions": {
           "107Q3": 1,
           "108Q1": 1,
-          "113Q1": 1
+          "113Q1": 1,
+          "115Q3": 1
         }
       },
       "macro-11": {
-        "count": 14,
+        "count": 16,
         "sessions": {
           "107Q3": 1,
           "107Q4": 1,
@@ -3782,7 +3871,8 @@ window.PAST_EXAM_STATS = {
           "114Q1": 1,
           "114Q2": 1,
           "114Q3": 1,
-          "115Q1": 1
+          "115Q1": 1,
+          "115Q3": 2
         }
       },
       "law-11": {
@@ -3794,7 +3884,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "accounting-23": {
-        "count": 14,
+        "count": 16,
         "sessions": {
           "107Q4": 2,
           "108Q4": 1,
@@ -3807,7 +3897,8 @@ window.PAST_EXAM_STATS = {
           "111Q3": 2,
           "113Q3": 1,
           "114Q1": 1,
-          "115Q2": 1
+          "115Q2": 1,
+          "115Q3": 2
         }
       },
       "accounting-15": {
@@ -3965,11 +4056,12 @@ window.PAST_EXAM_STATS = {
         }
       },
       "law-03": {
-        "count": 3,
+        "count": 4,
         "sessions": {
           "109Q2": 1,
           "112Q2": 1,
-          "112Q3": 1
+          "112Q3": 1,
+          "115Q3": 1
         }
       },
       "accounting-11": {
@@ -4043,7 +4135,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "futures-law-01": {
-        "count": 71,
+        "count": 73,
         "sessions": {
           "futures-105Q1": 3,
           "futures-105Q2": 3,
@@ -4075,7 +4167,8 @@ window.PAST_EXAM_STATS = {
           "futures-114Q2": 2,
           "futures-114Q3": 3,
           "futures-115Q1": 2,
-          "futures-115Q2": 2
+          "futures-115Q2": 2,
+          "futures-115Q3": 2
         }
       },
       "futures-risk-12": {
@@ -4120,17 +4213,18 @@ window.PAST_EXAM_STATS = {
         }
       },
       "futures-derivatives-05": {
-        "count": 5,
+        "count": 6,
         "sessions": {
           "futures-105Q1": 1,
           "futures-106Q4": 1,
           "futures-107Q1": 1,
           "futures-107Q4": 1,
-          "futures-111Q2": 1
+          "futures-111Q2": 1,
+          "futures-115Q3": 1
         }
       },
       "futures-derivatives-02": {
-        "count": 30,
+        "count": 31,
         "sessions": {
           "futures-105Q1": 1,
           "futures-105Q3": 1,
@@ -4152,7 +4246,8 @@ window.PAST_EXAM_STATS = {
           "futures-114Q1": 1,
           "futures-114Q2": 3,
           "futures-115Q1": 2,
-          "futures-115Q2": 1
+          "futures-115Q2": 1,
+          "futures-115Q3": 1
         }
       },
       "futures-derivatives-08": {
@@ -4170,7 +4265,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "futures-risk-01": {
-        "count": 17,
+        "count": 18,
         "sessions": {
           "futures-105Q2": 1,
           "futures-106Q1": 2,
@@ -4182,7 +4277,8 @@ window.PAST_EXAM_STATS = {
           "futures-112Q2": 1,
           "futures-113Q3": 1,
           "futures-114Q2": 1,
-          "futures-115Q1": 1
+          "futures-115Q1": 1,
+          "futures-115Q3": 1
         }
       },
       "futures-derivatives-17": {
@@ -4198,12 +4294,13 @@ window.PAST_EXAM_STATS = {
         }
       },
       "futures-derivatives-10": {
-        "count": 4,
+        "count": 5,
         "sessions": {
           "futures-105Q2": 1,
           "futures-105Q4": 1,
           "futures-110Q1": 1,
-          "futures-113Q2": 1
+          "futures-113Q2": 1,
+          "futures-115Q3": 1
         }
       },
       "futures-law-15": {
@@ -4244,7 +4341,7 @@ window.PAST_EXAM_STATS = {
         }
       },
       "futures-risk-10": {
-        "count": 8,
+        "count": 9,
         "sessions": {
           "futures-105Q3": 1,
           "futures-107Q4": 1,
@@ -4252,7 +4349,8 @@ window.PAST_EXAM_STATS = {
           "futures-110Q2": 1,
           "futures-114Q2": 1,
           "futures-115Q1": 1,
-          "futures-115Q2": 2
+          "futures-115Q2": 2,
+          "futures-115Q3": 1
         }
       },
       "futures-derivatives-03": {
@@ -4283,13 +4381,14 @@ window.PAST_EXAM_STATS = {
         }
       },
       "futures-risk-09": {
-        "count": 5,
+        "count": 6,
         "sessions": {
           "futures-105Q4": 1,
           "futures-106Q4": 1,
           "futures-112Q3": 1,
           "futures-113Q3": 1,
-          "futures-114Q3": 1
+          "futures-114Q3": 1,
+          "futures-115Q3": 1
         }
       },
       "futures-derivatives-12": {
@@ -4322,9 +4421,10 @@ window.PAST_EXAM_STATS = {
         }
       },
       "futures-derivatives-09": {
-        "count": 1,
+        "count": 2,
         "sessions": {
-          "futures-106Q2": 1
+          "futures-106Q2": 1,
+          "futures-115Q3": 1
         }
       },
       "futures-derivatives-13": {
@@ -4355,16 +4455,18 @@ window.PAST_EXAM_STATS = {
         }
       },
       "futures-law-03": {
-        "count": 1,
+        "count": 2,
         "sessions": {
-          "futures-106Q4": 1
+          "futures-106Q4": 1,
+          "futures-115Q3": 1
         }
       },
       "futures-law-06": {
-        "count": 2,
+        "count": 3,
         "sessions": {
           "futures-107Q3": 1,
-          "futures-114Q2": 1
+          "futures-114Q2": 1,
+          "futures-115Q3": 1
         }
       },
       "futures-law-13": {
@@ -4374,12 +4476,13 @@ window.PAST_EXAM_STATS = {
         }
       },
       "futures-derivatives-04": {
-        "count": 4,
+        "count": 5,
         "sessions": {
           "futures-109Q2": 1,
           "futures-113Q1": 1,
           "futures-114Q1": 1,
-          "futures-114Q3": 1
+          "futures-114Q3": 1,
+          "futures-115Q3": 1
         }
       },
       "futures-law-09": {
@@ -4446,6 +4549,18 @@ window.PAST_EXAM_STATS = {
         "count": 1,
         "sessions": {
           "futures-113Q3": 1
+        }
+      },
+      "futures-risk-08": {
+        "count": 2,
+        "sessions": {
+          "futures-115Q3": 2
+        }
+      },
+      "futures-risk-04": {
+        "count": 1,
+        "sessions": {
+          "futures-115Q3": 1
         }
       }
     }

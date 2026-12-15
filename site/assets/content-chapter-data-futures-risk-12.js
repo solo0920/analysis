@@ -5,7 +5,7 @@ window.CHAPTER_DATA["futures-risk-12"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["futures-risk-12"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["futures-risk-12"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["futures-risk-12"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["futures-risk-12"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -4898,15 +4935,99 @@ window.CHAPTER_DATA["futures-risk-12"] = {
           "sectionIndex": 1
         }
       ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-21",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 21,
+      "stem": "在債券風險管理中，若債券投資組合的資產存續期間（Asset Duration）等於負債存續期間（Liability Duration），即實施「存續期間免疫策略（Duration Immunization）」，此策略在下列哪一種利率變動情境下最為有效？",
+      "options": [
+        "殖利率曲線發生小幅度的平行移動（Parallel Shift）",
+        "殖利率曲線發生劇烈的非平行扭曲（如短率暴升、長率暴跌）",
+        "發行機構發生信用評等調降或實質違約",
+        "市場殖利率大幅上升 500 個基點且未調整凸性"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-12",
+      "sourceIds": [
+        "futures-risk-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-22",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 22,
+      "stem": "在總體經濟處於「利率高原期（Higher-for-Longer）」的環境下，理論上高負債比的高風險企業（非投資等級債發行人）將面臨再融資利息成本攀升與違約壓力增大的挑戰。然而，若市場上卻觀察到高風險公司債的信用利差（Credit Spread）持續收窄（Tightening），甚至逼近歷史低點，從風險管理的角度分析，此現象最主要反映出下列哪一種市場狀態與潛在風險？",
+      "options": [
+        "高風險公司的違約機率已完全歸零，其信用風險水準已等同於無風險的政府公債",
+        "市場資金追逐高名目殖利率（Reach for Yield），投資人對經濟軟著陸高度樂觀並壓縮了風險溢酬；但從風控角度而言，這代表投資人承擔單位信用風險所獲得的「安全邊際（補償）」大幅縮水，一旦總體基本面轉弱，將面臨劇烈的利差擴大（Spread Widening）與非對稱下檔風險",
+        "政府公債殖利率正在大幅暴跌，導致高風險公司債的絕對價格同步重挫",
+        "債券市場的流動性已經完全枯竭，造市商不再提供高風險公司債的買賣報價"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-12",
+      "sourceIds": [
+        "futures-risk-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-29",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 29,
+      "stem": "近年美元穩定幣逐漸應用於數位資產交易、跨境支付與資產代幣化（RWA）。部分法幣儲備型穩定幣宣稱以美元計價的儲備資產支持其發行，並提供持有人依相關條件以固定比例贖回的機制。關於金融機構評估穩定幣所涉及的核心風險，下列敘述何者正確？",
+      "options": [
+        "只要穩定幣宣稱與美元維持 1：1 掛鉤，其市場價格便不可能偏離 1 美元",
+        "若穩定幣儲備資產包含銀行存款與短期政府債券，便能完全消除信用風險、利率風險及流動性風險",
+        "穩定幣的價格穩定程度取決於儲備資產品質、贖回機制、發行機構信用、金融市場流動性及市場信心等因素；當大規模贖回發生時，可能出現脫鉤與流動性危機",
+        "穩定幣僅面臨區塊鏈技術風險，不涉及傳統金融體系中的市場風險及信用風險"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-12",
+      "sourceIds": [
+        "futures-risk-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-12",
+          "sectionIndex": 1
+        }
+      ]
     }
   ]
 },
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -4929,9 +5050,9 @@ window.CHAPTER_DATA["futures-risk-12"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {

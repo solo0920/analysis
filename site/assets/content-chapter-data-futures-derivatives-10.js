@@ -5,7 +5,7 @@ window.CHAPTER_DATA["futures-derivatives-10"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["futures-derivatives-10"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["futures-derivatives-10"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["futures-derivatives-10"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["futures-derivatives-10"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -2607,9 +2644,9 @@ window.CHAPTER_DATA["futures-derivatives-10"] = {
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -2632,9 +2669,9 @@ window.CHAPTER_DATA["futures-derivatives-10"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {
@@ -2710,6 +2747,28 @@ window.CHAPTER_DATA["futures-derivatives-10"] = {
         "令 \\(D=e^{-\\int_0^Tr(t)dt}\\) 為隨機折現因子。風險中立下，遠期價格 \\(F_f=E^{\\mathbb Q}[S_TD]/E^{\\mathbb Q}[D]\\)；期貨因每日結算，在連續結算近似下 \\(F_{fut}=E^{\\mathbb Q}[S_T]\\)。",
         "兩者價差 \\(F_{fut}-F_f=E[S_T]-\\frac{E[S_TD]}{E[D]}=-\\frac{\\operatorname{Cov}(S_T,D)}{E[D]}\\)。因此價差與折現因子和到期標的價格的共變異數反向：若 \\(\\operatorname{Cov}(S_T,D)<0\\)（標的價格高時利率高、折現因子低），期貨價格高於遠期；若 \\(\\operatorname{Cov}(S_T,D)>0\\)，期貨低於遠期。",
         "直覺：期貨每日結算，上漲獲利可在利率較高時再投資，故當標的與利率正相關時，期貨比遠期有利；遠期獲利只在到期實現。若標的與利率負相關（如債券價格與利率），結論相反。其他市場條件相同且不考慮保證金、信用與流動性差異時，上述共變異數即為主要解釋。"
+      ],
+      "answerType": "reference",
+      "note": "本站參考解答（非官方）"
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-written-1",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 1,
+      "stem": "請運用履約價格為 32,000、36,000 與 40,000 的台指買權與台指賣權，至少運用一種台指選擇權的投資組合策略，組合出下列到期報酬型態（縱軸是點數）的圖形（10 分）",
+      "sourceIds": [
+        "futures-derivatives-09",
+        "futures-derivatives-10"
+      ],
+      "kind": "計算題",
+      "answer": [
+        "依圖形之到期報酬斜率變化：低於 32,000 點時斜率為 -1（下跌 45 度），32,000 至 36,000 點斜率為 +1（上升 45 度），36,000 至 40,000 點為水平高原（斜率 0），高於 40,000 點斜率為 -1（下跌 45 度）。斜率在 32,000 點跳升 2，在 36,000 點下降 1，在 40,000 點下降 1。",
+        "可採用之投資組合策略：買進 1 口履約價 32,000 台指買權、買進 1 口履約價 32,000 台指賣權（此二者合成 32,000 點之多頭跨式部位），並賣出 1 口履約價 36,000 台指買權、賣出 1 口履約價 40,000 台指買權。此策略至少運用台指選擇權之買權與賣權。",
+        "到期報酬（以點數表示，\\(S_T\\) 為到期加權指數）：\\(S_T\\le32,000\\) 時，\\(P(32,000)+C(32,000)-C(36,000)-C(40,000)=(32,000-S_T)+0-0-0=32,000-S_T\\)，斜率 -1；\\(32,000<S_T\\le36,000\\) 時為 \\(0+(S_T-32,000)=S_T-32,000\\)，斜率 +1，至 36,000 點達 4,000 點；\\(36,000<S_T\\le40,000\\) 時為 \\((S_T-32,000)-(S_T-36,000)=4,000\\)，為水平線；\\(S_T>40,000\\) 時為 \\((S_T-32,000)-(S_T-36,000)-(S_T-40,000)=44,000-S_T\\)，斜率 -1。",
+        "因此到期報酬圖形符合題圖：左側由高點以 45 度下降至 32,000 點的谷底，再以 45 度上升至 36,000 點，36,000 至 40,000 點水平，之後以 45 度下降。若考題要求以單一選擇權種類，也可用等效的買權與賣權組合替換，但需維持相同到期日與履約價之部位張數。"
       ],
       "answerType": "reference",
       "note": "本站參考解答（非官方）"

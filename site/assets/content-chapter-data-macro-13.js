@@ -5,7 +5,7 @@ window.CHAPTER_DATA["macro-13"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["macro-13"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["macro-13"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["macro-13"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["macro-13"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -6549,15 +6586,267 @@ window.CHAPTER_DATA["macro-13"] = {
           "sectionIndex": 4
         }
       ]
+    },
+    {
+      "id": "115Q3-macro-02",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 2,
+      "stem": "使投資組合對利率風險免疫的債券策略之概念為：",
+      "options": [
+        "存續期間",
+        "主動式分析",
+        "買入持有",
+        "指數化"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "macro-13",
+      "sourceIds": [
+        "macro-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-08",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 8,
+      "stem": "關於價格變動與市場收益率變動之關係，下列何者為真？",
+      "options": [
+        "若市場收益率下降，短期債券價格上升大於長期債券價格上升",
+        "若市場收益率下降，短期債券價格不變，但長期債券價格上升",
+        "若市場收益率下降，短期債券價格上升小於長期債券價格上升",
+        "若市場收益率下降，短期與長期債券價格上升幅度一致"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "macro-13",
+      "sourceIds": [
+        "macro-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-13",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 13,
+      "stem": "下列何者可以用來評價債券？",
+      "options": [
+        "市場的即期收益率曲線",
+        "遠期收益率曲線",
+        "歷史的即期收益率曲線",
+        "理論的即期收益率曲線"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "macro-13",
+      "sourceIds": [
+        "macro-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-20",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 20,
+      "stem": "某投資一年的名目報酬率為 7.12%。投資時預期通膨率為 2%，實際通膨率為 4%。以精確 Fisher 式\\(1+r=\\dfrac{1+i}{1+\\pi}\\)計算，實際實質報酬率為何？比投資時預期的實質報酬率低多少個百分點？",
+      "options": [
+        "3.00%；1.96 個百分點",
+        "3.00%；2.02 個百分點",
+        "5.02%；0 個百分點",
+        "3.12%；2.00 個百分點"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "macro-13",
+      "sourceIds": [
+        "macro-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-21",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 21,
+      "stem": "一年期與二年期零息即期利率分別為 4% 與 8%（年複利）。一年後起算、期間一年的遠期利率為何？",
+      "options": [
+        "12.0000%",
+        "3.8462%",
+        "12.1538%",
+        "8.0000%"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "macro-13",
+      "sourceIds": [
+        "macro-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-22",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 22,
+      "stem": "一年、二年、三年期零息即期利率分別為 3%、4%、5%（年複利）。一張 3 年期、面額 1,000 元、每年底付息 40 元的公債，合理價格最接近多少元？",
+      "options": [
+        "972.77",
+        "1,028.29",
+        "974.20",
+        "1,000.00"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "macro-13",
+      "sourceIds": [
+        "macro-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-23",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 23,
+      "stem": "債券組合市值 2,000 萬元，甲債占 60%、乙債占 40%，Macaulay 存續期間分別為 4.2 年與 7.35 年，殖利率均為 5%（年複利）。若殖利率全面上升 50 個基點，以修正存續期間估計（忽略凸性），組合的修正存續期間與市值損失分別為何？",
+      "options": [
+        "4.80 年；48.00 萬元",
+        "5.20 年；520.00 萬元",
+        "5.20 年；52.00 萬元",
+        "5.46 年；54.60 萬元"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "macro-13",
+      "sourceIds": [
+        "macro-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-24",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 24,
+      "stem": "某債券現貨全價為 98,000 元，遠期契約半年後交割；持有期間第 3 個月會收到票息 2,000 元。融資與票息再投資的利率均為年利率 4%（單利）。半年期遠期的無套利價格為多少元？",
+      "options": [
+        "97,940",
+        "99,960",
+        "95,940",
+        "97,980"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "macro-13",
+      "sourceIds": [
+        "macro-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-27",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 27,
+      "stem": "5 年期公債殖利率 1.8%，同年期 BBB 級公司債殖利率 3.3%。景氣轉弱後，公債殖利率降至 1.5%，公司債殖利率升至 3.6%。下列敘述何者正確？",
+      "options": [
+        "信用利差縮小 30 個基點，反映違約風險下降",
+        "信用利差擴大 60 個基點，反映違約風險上升",
+        "信用利差擴大 30 個基點，反映資金避險需求下降",
+        "信用利差不變，兩者殖利率同步變動"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "macro-13",
+      "sourceIds": [
+        "macro-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-13",
+          "sectionIndex": 1
+        }
+      ]
     }
   ]
 },
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -6580,9 +6869,9 @@ window.CHAPTER_DATA["macro-13"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {
@@ -6910,6 +7199,47 @@ window.CHAPTER_DATA["macro-13"] = {
         "以持有成本法，半年內有一筆票息100,000×4%×1/2=2,000元。以市場利率6%折現，期內票息現值=2,000/(1+6%)^{0.5}≈1,942。期貨價格≈(95,000-1,942)×(1+6%)^{0.5}≈95,810元。若不考慮票息折現，近似為(95,000-2,000)×1.03=95,790元。實際公債期貨還需除以轉換因子，題目未給，故以上為未含轉換因子的近似值。"
       ],
       "answerType": "reference"
+    },
+    {
+      "id": "115Q3-macro-written-2",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 2,
+      "stem": "下列三種無違約風險債券的面額均為 100 元，每年底付息，價格為全價。可放空，無交易成本。以 \\(d_1\\)、\\(d_2\\)、\\(d_3\\) 表示第 1、2、3 年底 1 元的現值。\n\n| 債券 | 現金流 | 價格 |\n| --- | --- | --- |\n| 一年期零息債 | 第 1 年底 100 | 96.00 |\n| 二年期零息債 | 第 2 年底 100 | 91.00 |\n| 三年期附息債 | 第 1、2 年底各 6，第 3 年底 106 | 101.32 |\n\n(1) 求 \\(d_1\\)、\\(d_2\\)、\\(d_3\\)。（6 分）\n(2) 求兩年後起算、期間一年的遠期利率（年複利）。（4 分）",
+      "sourceIds": [
+        "macro-13"
+      ],
+      "kind": "計算題",
+      "note": "本站參考解答（非官方）",
+      "answer": [
+        "(1) 一年期零息債：\\(100d_1=96.00\\)，故 \\(d_1=0.96\\)。二年期零息債：\\(100d_2=91.00\\)，故 \\(d_2=0.91\\)。三年期附息債：\\(6d_1+6d_2+106d_3=101.32\\)，代入 \\(d_1,d_2\\) 得 \\(6\\times0.96+6\\times0.91=5.76+5.46=11.22\\)，故 \\(106d_3=101.32-11.22=90.10\\)，\\(d_3=0.85\\)。",
+        "(2) 兩年後起算、第三年底到期之一年期遠期利率 \\(f_{2,3}\\) 滿足 \\((1+f_{2,3})=d_2/d_3\\)（因 \\(d_2=1/(1+s_2)^2\\)、\\(d_3=1/(1+s_3)^3\\)，且 \\((1+s_2)^2(1+f_{2,3})=(1+s_3)^3\\)）。代入得 \\(1+f_{2,3}=0.91/0.85=1.070588\\)，故 \\(f_{2,3}=7.0588\\%\\)，約 7.06%。",
+        "亦可先求即期利率：\\(s_1=4.1667\\%\\)、\\(s_2\\approx4.828\\%\\)、\\(s_3\\approx5.568\\%\\)，再以 \\((1.05568)^3/(1.04828)^2-1\\approx7.06\\%\\) 驗證。"
+      ],
+      "answerType": "reference"
+    },
+    {
+      "id": "115Q3-macro-written-3",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 3,
+      "stem": "一年期利率：新臺幣存款 2%、借款 4%；美元存款 3%、借款 5%。銀行報價如下（NT$/US$，買價、賣價皆以銀行立場表示）：\n\n| 報價 | 銀行買價 | 銀行賣價 |\n| --- | --- | --- |\n| 即期 | 31.90 | 32.00 |\n| 一年期遠期 | 32.40 | 32.50 |\n\n(1) 借入新臺幣 320 萬元，即期買進美元存款，並以遠期賣出到期的美元本息。計算到期淨損益，並判斷能否套利。（5 分）\n(2) 使第(1)小題策略損益兩平的遠期買價為多少？遠期匯率能否直接視為市場對一年後即期匯率的預期？請說明。（5 分）",
+      "sourceIds": [
+        "macro-11",
+        "macro-13"
+      ],
+      "kind": "計算題",
+      "note": "本站參考解答（非官方）",
+      "answer": [
+        "(1) 借入新臺幣 320 萬元，一年後本息 \\(=3,200,000\\times(1+4\\%)=3,328,000\\) 元。以銀行即期賣價 32.00 買進美元：\\(3,200,000/32.00=100,000\\) 美元；存入美元一年，利率 3%，到期本息 \\(=100,000\\times1.03=103,000\\) 美元。同時以一年期遠期銀行買價 32.40 賣出美元，到期得新臺幣 \\(=103,000\\times32.40=3,337,200\\) 元。淨損益 \\(=3,337,200-3,328,000=+9,200\\) 元，為正，故存在拋補利率套利機會。",
+        "(2) 令損益兩平之遠期買價為 \\(F\\)：需 \\(103,000\\times F=3,328,000\\)，解得 \\(F=3,328,000/103,000=32.3107\\)（約 32.3107 NT$/US$；取四位為 32.3107）。只要實際遠期買價高於 32.3107，借新臺幣、買美元存款並遠期賣美元的套利即有正利潤；目前報價 32.40 高於損益兩平價，故可套利。",
+        "遠期匯率不能直接視為市場對未來即期匯率的預期。遠期匯率主要由兩國利率差與拋補利率平價決定，並受銀行買賣價差影響；在風險溢酬存在或市場預期偏誤時，遠期匯率可能是未來即期匯率的不偏估計或帶有偏誤，應區分「遠期匯率」與「預期未來即期匯率」。"
+      ],
+      "answerType": "reference"
     }
   ]
 },
@@ -6985,6 +7315,17 @@ window.CHAPTER_DATA["macro-13"] = {
             ],
             "takeaway": "流動性偏好把期限溢酬加在平均短期利率上；先扣溢酬再解預期利率。",
             "trap": "把風險溢酬加在一年期利率上，或忘記除以2。"
+          },
+          {
+            "questionId": "115Q3-macro-written-2",
+            "steps": [
+              "一年期零息債：100d1＝96，d1＝0.96；二年期零息債：100d2＝91，d2＝0.91。",
+              "三年期附息債：6d1＋6d2＋106d3＝101.32；6×0.96＋6×0.91＝11.22，106d3＝90.10，d3＝0.85。",
+              "兩年後起算之一年期遠期利率f2,3滿足(1＋f2,3)＝d2/d3＝0.91/0.85＝1.070588，故f2,3＝7.0588%，約7.06%。",
+              "驗證：\\(d_1=1/(1+s_1)\\)、\\(d_2=1/(1+s_2)^2\\)、\\(d_3=1/(1+s_3)^3\\)，遠期利率使 \\((1+s_2)^2(1+f_{2,3})=(1+s_3)^3\\)。"
+            ],
+            "takeaway": "即期曲線題先用零息債求d1、d2，再從附息債求d3；遠期利率等於d2/d3－1（年複利）。",
+            "trap": "把遠期利率算成d3/d2－1，或忘記附息債要扣前兩期票息現值。"
           }
         ]
       }

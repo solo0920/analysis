@@ -5,7 +5,7 @@ window.CHAPTER_DATA["futures-risk-05"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["futures-risk-05"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["futures-risk-05"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["futures-risk-05"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["futures-risk-05"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -2122,15 +2159,127 @@ window.CHAPTER_DATA["futures-risk-05"] = {
           "sectionIndex": 1
         }
       ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-06",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 6,
+      "stem": "下列哪一項風險管理工具最主要的功能在於彌補 VaR 無法衡量「極端但發生機率極低之歷史未見黑天鵝事件（如 2008 年金融海嘯或 Covid-19 流動性枯竭）」的缺陷？",
+      "options": [
+        "移動平均線（Moving Average）",
+        "壓力測試（Stress Testing）與情境分析（Scenario Analysis）",
+        "特雷諾比率（Treynor Ratio）",
+        "修正存續期間（Modified Duration）"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-07",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 7,
+      "stem": "某金融機構的量化風控團隊為了因應未來模型參數可能失準（Model Uncertainty），設計了一套「穩健風險測度（Robust Risk Measure）」。該方法在基準歷史機率分布之外，允許機率權重進行壓力調整，但限制各情境調整後的概似比（Likelihood Ratio，即調整後機率與基準機率的比值）不得超過某一特定上限（例如設定為依市場流動性或情境變化的上界，而非傳統\\(\\mathrm{CVaR}_{\\alpha}\\)固定的\\(\\dfrac{1}{1-\\alpha}\\)，並以該受限集合下所能產生的「最大期望損失」作為最終風險值。）從風險管理理論與監理實務的角度評估，這套自訂的穩健風險測度具備下列哪一項重要特性？",
+      "options": [
+        "它仍然屬於「一致性風險測度（Coherent Risk Measure）」，因此保證滿足次可加性（分散投資不會使帳面風險上升）與正齊次性",
+        "因為概似比上限不是\\(\\dfrac{1}{1-\\alpha}\\)，它將喪失次可加性，變成與傳統風險值（VaR）相同的非一致性風險測度",
+        "只要改變概似比上限，該風險測度就會失去平移不變性（加入無風險現金後，風險值無法等額下降）",
+        "這種「在受限情境集合中取最大期望損失」的架構，僅在損失分配為常態分配時才成立"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-31",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 31,
+      "stem": "在地緣政治衝突升溫（如關鍵科技出口管制、能源運輸航道受阻或關稅壁壘提高）的情境下，特定產業（如半導體供應鏈或航運業）首先面臨營運中斷與成本激增的「產業風險」，進而引發相關類股與大盤指數劇烈震盪的「市場風險」。此一現象在風險管理分類與傳導機制上說明了什麼？",
+      "options": [
+        "地緣政治屬於可透過買進單一公司股票完全分散的純粹非系統性風險",
+        "宏觀層面的策略與地緣政治事件會透過供應鏈衝擊與市場避險情緒，產生跨資產相關性急升的「風險傳染（Contagion）」與波動率跳升",
+        "在地緣政治危機期間，歷史模擬法 VaR 因為納入了過去平穩期的數據，會過度高估當下的市場風險",
+        "產業風險與市場風險彼此完全獨立，在壓力測試中不應設定兩者的聯合情境"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-33",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 33,
+      "stem": "關於深度學習方法如 DNN、LSTM 與 Transformer 在風險管理的應用，下列何者正確？",
+      "options": [
+        "只適用於預測股價，不適用於信用風險",
+        "可處理高維、非線性資料並用於波動率、VaR/CVaR、信用風險與異常偵測，但須注意過度擬合、資料漂移與可解釋性",
+        "歷史訓練績效高可保證金融危機時準確",
+        "可完全取代回溯測試和壓力測試"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
     }
   ]
 },
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -2153,9 +2302,9 @@ window.CHAPTER_DATA["futures-risk-05"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {

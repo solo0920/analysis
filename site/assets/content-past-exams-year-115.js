@@ -4,7 +4,7 @@ window.PAST_EXAMS_YEAR_BUNDLES["115"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -18,11 +18,11 @@ window.PAST_EXAMS_YEAR_BUNDLES["115"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -636,11 +636,11 @@ window.PAST_EXAMS_YEAR_BUNDLES["115"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -656,10 +656,30 @@ window.PAST_EXAMS_YEAR_BUNDLES["115"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1214,6 +1234,23 @@ window.PAST_EXAMS_YEAR_BUNDLES["115"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -8391,6 +8428,3539 @@ window.PAST_EXAMS_YEAR_BUNDLES["115"] = {
       ]
     },
     {
+      "id": "115Q3-law-01",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 1,
+      "stem": "甲證券投資顧問公司經營有價證券全權委託投資業務，其業績成長快速，但因資本額僅有新臺幣六千萬元，受到接受委託總金額不得超過淨值二十倍數之限制，甲公司應增資多少始可不受限制？",
+      "options": [
+        "新臺幣二億四千萬元",
+        "新臺幣一億四千萬元",
+        "新臺幣五千萬元",
+        "新臺幣二億三千萬元"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "law-13",
+      "sourceIds": [
+        "law-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-02",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 2,
+      "stem": "證券投資信託及顧問法所稱之證券投資信託契約，指規範下列何者間之契約？",
+      "options": [
+        "證券投資信託事業及基金保管機構",
+        "證券投資信託事業及受益人",
+        "證券投資信託事業、基金保管機構及受益人",
+        "證券投資顧問事業、基金保管機構及受益人"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "law-04",
+      "sourceIds": [
+        "law-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-03",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 3,
+      "stem": "證券投信投顧事業經營全權委託投資業務，應由下列何者將委託投資資產交由全權委託保管機構保管？",
+      "options": [
+        "投信投顧之稽核部門",
+        "客戶",
+        "投信投顧之財務部門",
+        "由投信投顧之稽核部門會同客戶"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "law-13",
+      "sourceIds": [
+        "law-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-04",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 4,
+      "stem": "下列關於投信投顧業取得財產之描述，何者為非？",
+      "options": [
+        "證券投顧業依法規以自己名義為投資人取得之資產，與證券投顧業之自有財產，應分別獨立",
+        "證券投信業依法規以自己名義為投資人取得之資產，與證券投信業之自有財產，應分別獨立",
+        "投信業就其自有財產所負債務，其債權人得對投信業依法規以自己名義為投資人取得之資產，為任何之請求或行使其他權利",
+        "投信業就其自有財產所負債務，其債權人不得對投信業依法規以自己名義為投資人取得之資產，為任何之請求或行使其他權利"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "law-04",
+      "sourceIds": [
+        "law-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-05",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 5,
+      "stem": "下列有關證券投資信託事業募集槓桿型 ETF 或反向型 ETF 之敘述，何者有誤？",
+      "options": [
+        "ETF 以追蹤、模擬或複製標的指數之正向倍數，簡稱槓桿型 ETF",
+        "ETF 以追蹤、模擬或複製標的指數之反向倍數，簡稱反向型 ETF",
+        "槓桿型 ETF 或反向型 ETF 之標的指數成分證券，得同時包括股票及債券",
+        "於基金名稱中明確顯示所追蹤、模擬或複製標的指數之單日正向倍數或反向倍數表現"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "law-12",
+      "sourceIds": [
+        "law-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-06",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 6,
+      "stem": "證券投資顧問事業提供證券投資人專業之諮詢服務，為證券服務事業之一環，其與約定諮詢顧問相對人間之法律關係為何？",
+      "options": [
+        "僱傭",
+        "委任",
+        "承攬",
+        "經紀"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "law-04",
+      "sourceIds": [
+        "law-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-07",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 7,
+      "stem": "證券投資信託事業募集組合型基金係指投資於證券投資信託事業或外國基金管理機構所發行或經理之受益憑證、基金股份或投資單位，下列對於組合型基金之敘述，何者正確？",
+      "options": [
+        "得投資於其他組合型基金",
+        "每一組合型基金至少應投資三個以上子基金",
+        "投資於每個子基金最高投資上限不得超過組合型基金淨資產價值之百分之三十",
+        "投資於證券投資信託事業自己發行之基金者其管理費減三分之一"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "law-11",
+      "sourceIds": [
+        "law-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-08",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 8,
+      "stem": "證券投資信託及顧問法規定之損害賠償請求權，自賠償原因發生之日起逾幾年不行使而消滅？",
+      "options": [
+        "一年",
+        "三年",
+        "五年",
+        "七年"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "law-04",
+      "sourceIds": [
+        "law-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-09",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 9,
+      "stem": "證券投資信託事業證券投資顧問事業經營全權委託投資業務之資金運用，得為下列哪一行為？",
+      "options": [
+        "投資於證券交易法第六條規定以外之有價證券",
+        "從事證券相關商品以外之交易",
+        "放款",
+        "承銷中之有價證券"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "law-13",
+      "sourceIds": [
+        "law-13",
+        "law-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-13",
+          "sectionIndex": 1
+        },
+        {
+          "chapterId": "law-14",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-10",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 10,
+      "stem": "依相關規定，哪些基金名稱後面應該要加註相關警語，下列何者有誤？",
+      "options": [
+        "以投資非投資等級債券為主之債券型基金",
+        "配息來源可能為本金的股票型基金",
+        "主要投資地為大陸證券市場之平衡型基金",
+        "配息來源可能為收益平準金之指數股票型基金"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "law-12",
+      "sourceIds": [
+        "law-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-11",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 11,
+      "stem": "證券投資信託基金公開說明書中證券投資信託契約主要內容應記載哪些事項？甲、證券投資信託基金淨資產價值及單位淨資產價值之計算；乙、證券投資信託事業簡介；丙、證券投資信託契約之終止；丁、基金保管機構之權利、義務與責任",
+      "options": [
+        "甲、乙",
+        "甲、乙、丙",
+        "乙、丙、丁",
+        "甲、丙、丁"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "law-11",
+      "sourceIds": [
+        "law-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-12",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 12,
+      "stem": "依現行公司法規定，公司參與員工勞動權益之講習部分，下列敘述何者正確？",
+      "options": [
+        "以參與各級政府機關或其指定之營利組織所辦理為限",
+        "以參與各級政府機關或其指定之非營利組織所辦理為限",
+        "得參與各營利組織或非營利組織所辦理者，均可",
+        "法無明文規定"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-13",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 13,
+      "stem": "為因應國際化，公司法導入公司外文名稱之規定。下列敘述，何者正確？",
+      "options": [
+        "本國公司應擇一使用中文或外文為公司名稱",
+        "外國公司依據本法選用外文名稱後，其公司名稱便無須再譯成中文",
+        "公司若欲選用外文名稱，應經股東會普通決議",
+        "公司內部依法定程序選用外文名稱後，可不必辦理登記"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-14",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 14,
+      "stem": "依公司法規定，相關股東會、公司債債權人會議的出席、決議要件，下列敘述何者正確？",
+      "options": [
+        "股東會除另有規定外，應有代表已發行股份總數過半數股東之出席，以出席股東表決權過半數之同意行之，而公司債債權人會議則應有代表公司債債權總額三分之二以上債權人之出席，以出席債權人表決權四分之三以上之同意行之",
+        "股東會除另有規定外，應有代表已發行股份總數三分之二以上股東之出席，以出席股東表決權過半數之同意行之，而公司債債權人會議亦應有代表公司債債權總額三分之二以上債權人之出席，以出席債權人表決權過半數之同意行之",
+        "股東會除另有規定外，應有代表已發行股份總數過半數股東之出席，以出席股東表決權過半數之同意行之，而公司債債權人會議則應有代表公司債債權總額四分之三以上債權人之出席，以出席債權人表決權三分之二以上之同意行之",
+        "股東會除另有規定外，應有代表已發行股份總數三分之二以上股東之出席，以出席股東表決權過半數之同意行之，而公司債債權人會議亦應有代表公司債債權總額三分之二以上債權人之出席，以出席債權人表決權三分之二以上之同意行之"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-15",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 15,
+      "stem": "依公司法規定，相關私募公司債的敘述，下列何者正確？",
+      "options": [
+        "所有公司均無須向證券管理機關辦理",
+        "私募公司債者，不受公司法第 249 條及第 250 條之限制",
+        "若由金融機構應募該私募公司債時，則應募人受限不得超過 35 人",
+        "私募者，不以上市櫃等公開發行公司為限"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-16",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 16,
+      "stem": "依公司法規定，下列何者股東得聲請法院選派檢查人？",
+      "options": [
+        "連續 3 年以上，持股百分之 3 以上的股東",
+        "連續 1 年以上，持股百分之 3 以上的股東",
+        "連續 1 年以上，持股百分之 1 以上的股東",
+        "連續 6 個月以上，持股百分之 1 以上的股東"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-17",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 17,
+      "stem": "依公司法規定，公司得將下列資本公積之全部或一部，按股東原有股份之比例發給新股或現金，何者正確？",
+      "options": [
+        "公司合併利益",
+        "超過票面金額發行股票所得之溢額",
+        "資產重估價值",
+        "處分固定資產收益"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-18",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 18,
+      "stem": "依公司法規定，下列何者非公司得自將股份收回、收買之例外情形？",
+      "options": [
+        "股東於清算或受破產之宣告時，有抵償其於清算或破產宣告前結欠公司債務之需",
+        "公司收回所發行之特別股時",
+        "公司計畫 10 年間轉讓持股給員工者",
+        "公司計畫以股票配發員工酬勞者"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-19",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 19,
+      "stem": "依公司法規定，股東依規定提名董事候選人時，應提出並敘明的資料為何？",
+      "options": [
+        "被提名人的姓名、學歷及經歷",
+        "被提名人的當選後願任承諾書",
+        "無公司法第 30 條規定情事聲明書",
+        "如為法人股東或其代表人時之檢附法人股東登記基本資料及持有股份數額證明文件"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-20",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 20,
+      "stem": "依現行公司法的規定，相關未公開發行股票公司之召開股東會，下列敘述何者最正確？",
+      "options": [
+        "章程得訂明股東會開會時，以視訊會議方式為之",
+        "章程得訂明股東會開會，依中央主管機關所公告之方式為之",
+        "因天災、事變或其他不可抗力情事，中央主管機關得公告公司於一定期間內，得不經章程訂明，以視訊會議或其公告之方式開會",
+        "選項(A)(B)(C) 皆是"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-21",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 21,
+      "stem": "依公司法規定，關於無票面金額股的敘述，何者正確？",
+      "options": [
+        "公開發行股票之公司，始得發行",
+        "公司採行無票面金額股時，不得印製股票",
+        "公司得依股東會之普通決議，將票面金額股，全數轉換為無票面金額股",
+        "採行無票面金額股之公司，不得轉換為票面金額股"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-22",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 22,
+      "stem": "依公司法規定，相關公司轉投資的敘述，下列何者正確？",
+      "options": [
+        "所有公司均不得為他公司無限責任股東",
+        "所有公司均不得為他公司有限責任股東",
+        "公開發行股票之公司因接受被投資公司以盈餘或公積增資配股所得之股份，不計入超過公司實收股本百分之五十轉投資限額的投資總額內",
+        "公開發行股票之公司因接受被投資公司以盈餘或公積增資配股所得之股份，不計入超過公司實收股本百分之六十轉投資限額的投資總額內"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-23",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 23,
+      "stem": "依公司法規定，相關經理人的敘述，下列何者正確？",
+      "options": [
+        "所有公司均得不設置經理人",
+        "無限公司、兩合公司設置經理人時，須有全體股東過半數同意",
+        "有限公司設置經理人時，須有全體股東過半數同意",
+        "股份有限公司設置經理人時，應由股東會以股東過半數之出席，及出席股東過半數同意之決議行之"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "law-02",
+      "sourceIds": [
+        "law-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-24",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 24,
+      "stem": "依現行證交法下列何者規定，對審計委員會之獨立董事成員未準用？",
+      "options": [
+        "公司法第 200 條之訴請法院裁判解任",
+        "公司法第 218 條之監督公司業務執行",
+        "公司法第 220 條之召集股東會",
+        "公司法第 245 條之召集股東會"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "law-01",
+      "sourceIds": [
+        "law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-25",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 25,
+      "stem": "依現行證交法規定，如有正當理由無法召開審計委員會時，相關證交法第 14 條之 5 第 1 項訂定或修正內控制度等各款(除第 10 款) 事項，另依下列何種程序即可？",
+      "options": [
+        "應以全體董事二分之一以上同意行之",
+        "非前述二分之一，應以全體董事三分之二以上同意行之",
+        "非前述三分之二，應以全體董事四分之三以上同意行之",
+        "非前述四分之三，應以全體董事同意行之"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "law-01",
+      "sourceIds": [
+        "law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-26",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 26,
+      "stem": "依證券交易法規定，相關我國現行公開收購制度，下列敘述何者正確？",
+      "options": [
+        "公開收購人依法有交付公開收購說明書義務，但依第二十八條之二規定者，不在此限",
+        "公開收購人進行公開收購後，得停止公開收購之進行",
+        "公開收購人及其關係人自申報並公告之日起至公開收購期間屆滿日止，得於集中交易市場、證券商營業處所、其他任何場所或以其他方式，購買同種類之公開發行公司有價證券",
+        "公開收購人以同一收購條件為公開收購，且得變更公開收購之條件"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "law-01",
+      "sourceIds": [
+        "law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-27",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 27,
+      "stem": "依現行證交法規定，凡上市(櫃) 公司應於何處揭露主管機關所規定的公司薪資報酬政策？",
+      "options": [
+        "第 1 季財務報告",
+        "第 2 季，即半年度財務報告",
+        "第 3 季財務報告",
+        "第 4 季，即年度財務報告"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "law-01",
+      "sourceIds": [
+        "law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-law-28",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 28,
+      "stem": "依現行證交法規定，凡上市(櫃) 公司應於章程訂明以年度盈餘提撥一定比率為基層員工調整薪資或分派酬勞。下列敘述，何者正確？",
+      "options": [
+        "公司尚有累積虧損時，無須彌補",
+        "相關調整薪資或分派酬勞金額，得自前一年度營利事業所得額減除之",
+        "相關調整薪資或分派酬勞金額，得自當年度營利事業所得額減除之",
+        "法無明文規定"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "law-01",
+      "sourceIds": [
+        "law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-01",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 1,
+      "stem": "甲、乙二種債券之票面利率、殖利率、到期等條件皆相等，但甲債券每年付息一次，乙債券每半年付息一次，則下列何者正確？",
+      "options": [
+        "甲債券的價格會比乙債券高",
+        "若殖利率高於票面利率，甲債券可能為折價債券，而乙債券為溢價債券",
+        "若殖利率等於票面利率，甲、乙二債券之價格相等",
+        "如果甲債券設有贖回條款(Call Provisions)，則價格會比乙債券高"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "investment-07",
+      "sourceIds": [
+        "investment-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-02",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 2,
+      "stem": "若預期未來的市場利率將下降，請問：投資者很可能會採取下列何種策略？",
+      "options": [
+        "購買國庫券利率期貨(Treasury Bill Futures)",
+        "做多(Long Position) 小麥期貨",
+        "購買股票指數期貨(Index Futures)",
+        "做空(Short Position) 國庫券利率期貨"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "investment-10",
+      "sourceIds": [
+        "investment-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-10",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-03",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 3,
+      "stem": "以下何者凸性最大？I.10 年零息債；II.票面利率為 6% 之 10 年債券；III.票面利率為 9% 之 10 年債券",
+      "options": [
+        "I",
+        "II",
+        "III",
+        "無法判定"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "investment-07",
+      "sourceIds": [
+        "investment-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-04",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 4,
+      "stem": "文獻所指反向策略(Contrarian Strategy) 是指：",
+      "options": [
+        "買進高 beta 的股票、賣出低 beta 的股票",
+        "當股市悲觀時進場、樂觀時出場",
+        "買進前期輸家股票、賣出前期贏家股票",
+        "買進散戶賣出的股票、賣出散戶買進的股票"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "investment-16",
+      "sourceIds": [
+        "investment-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-05",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 5,
+      "stem": "某股價指數包含甲、乙、丙三種股票，三股票之發行股數分別為 100 股、300 股、300 股，昨日三股票之收盤價分別為 25 元、15 元、10 元，股價指數為 1,000，若今日三股票之收盤價分別為 27 元、14 元、11 元，依發行量加權方式計算，則今日股價指數應為：",
+      "options": [
+        "1,040",
+        "1,030",
+        "1,020",
+        "1,010"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "investment-02",
+      "sourceIds": [
+        "investment-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-06",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 6,
+      "stem": "就股票之技術分析而言，下列何者較適合短線買進股票？",
+      "options": [
+        "在空頭時，股價六日 RSI 值在 30 以下",
+        "在空頭時，股價六日 RSI 值在 90 以上",
+        "在多頭時，股價六日 RSI 值在 90 以上",
+        "在多頭時，股價威廉指標在 90 以上"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "investment-15",
+      "sourceIds": [
+        "investment-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-07",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 7,
+      "stem": "有一公司流通在外的普通股有 50,000 股，每股市價 40 元，每股股利 2 元，公司股利發放率為 40%，則此公司本益比為：",
+      "options": [
+        "20",
+        "10",
+        "8",
+        "13.33"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "investment-08",
+      "sourceIds": [
+        "investment-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-08",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 8,
+      "stem": "下列哪種操作方式比較有效規避系統性風險？",
+      "options": [
+        "部分買債券、部分買股票",
+        "讓投資組合的證券數目越多越好",
+        "買進股票並搭配賣出賣權",
+        "買進某檔股票並放空同產業同類性質另檔股票"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "investment-04",
+      "sourceIds": [
+        "investment-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-09",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 9,
+      "stem": "保險也是金融資產的一種，而投資者每期支付的保險費就是投資成本，試問下列何者為真？",
+      "options": [
+        "因為保險的期望報酬可能為負值，所以買保險是一個不理性的行為",
+        "產險可降低不確定性，因此可提高投資組合的期望報酬",
+        "壽險的目的主要是為了遺產稅的規劃",
+        "汽車險的價值是與所保險汽車的價值呈負相關"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "investment-02",
+      "sourceIds": [
+        "investment-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-10",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 10,
+      "stem": "定義經濟變數 F=（公司長期債券利率－政府長期債券利率），當 F 顯著上升時，下列何者為最有可能的情況？",
+      "options": [
+        "經濟狀況好轉，股市上漲",
+        "經濟狀況好轉，股市下跌",
+        "經濟狀況變差，股市上漲",
+        "經濟狀況變差，股市下跌"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "investment-13",
+      "sourceIds": [
+        "investment-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-11",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 11,
+      "stem": "假設大華公司的息前稅前資產報酬率（ROA）為 19%，負債權益比是 1.8，稅率為 30%，舉債資金成本是 7%，請問其股東權益報酬率（ROE）是：",
+      "options": [
+        "15.12%",
+        "28.42%",
+        "37.24%",
+        "40.6%"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "investment-14",
+      "sourceIds": [
+        "investment-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-14",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-12",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 12,
+      "stem": "依據平均數-變異數分析（Mean-Variance Analysis）與期望效用理論（Expected Utility Theory），假設某風險資產之期望報酬率為 20%、標準差大於零，而無風險資產之報酬率為 5%。若某一理性投資人最終之最佳決策為「全額配置於無風險資產」，關於此現象之財務經濟學解釋，下列敘述何者正確？",
+      "options": [
+        "只要風險資產之期望報酬率大於無風險利率，全額配置於無風險資產即違反效率市場假說（EMH）",
+        "此決策意謂該投資人之風險趨避程度極高，致使風險資產所提供之風險溢酬，不足以彌補因承擔風險所帶來的效用損失",
+        "由於無風險資產之標準差為零，其夏普指標（Sharpe's Index）在數學上趨近於無限大，故其投資效率必然優於該風險資產",
+        "根據資本資產定價模式（CAPM），無風險資產不具系統風險，在市場均衡時其期望報酬率必然高於證券市場線（SML）上\\(\\beta\\)值小於 1 之防禦型股票"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "investment-04",
+      "sourceIds": [
+        "investment-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-13",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 13,
+      "stem": "假設一投資組合由資產 X 與資產 Y 所構建。其資產 X 的報酬率標準差為 10%，資產 Y 的報酬率標準差為 20%，且兩者的報酬率相關係數為零。若希望將此投資組合的總風險降至最低，則資產 X 的最佳投資權重應為何？",
+      "options": [
+        "50%",
+        "60%",
+        "80%",
+        "90%"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "investment-04",
+      "sourceIds": [
+        "investment-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-14",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 14,
+      "stem": "假設某共同基金之報酬率與股票市場指數報酬率之相關係數為 0.6。該基金之總風險變異數中，屬於非系統風險之比例為何？",
+      "options": [
+        "36%",
+        "40%",
+        "60%",
+        "64%"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "investment-05",
+      "sourceIds": [
+        "investment-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-15",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 15,
+      "stem": "假設投資組合甲與乙過去五年的「算術平均報酬率」完全相同，惟投資組合甲的年報酬率標準差(波動度) 顯著高於投資組合乙。關於兩組合之「幾何平均報酬率」的比較，下列敘述何者正確？",
+      "options": [
+        "投資組合甲低於投資組合乙",
+        "投資組合甲高於投資組合乙",
+        "兩者完全相同",
+        "無法比較，因幾何平均數與過程之波動度無關"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "investment-03",
+      "sourceIds": [
+        "investment-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-16",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 16,
+      "stem": "當市場利率大幅上升時，在其他條件不變下，對可轉換公司債(CB) 市場價值的影響為何？",
+      "options": [
+        "純債券價值下降，買權轉換價值上升，整體市價變動方向不確定",
+        "純債券價值下降，買權轉換價值下降，整體市價將大幅下跌",
+        "純債券價值上升，買權轉換價值上升，整體市價將大幅上漲",
+        "純債券價值下降，買權轉換價值不受影響，整體市價將下跌"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "investment-11",
+      "sourceIds": [
+        "investment-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-17",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 17,
+      "stem": "某公司發行了一檔兩年期固定利率普通公司債，票面利率為 3%，每年付息一次。該債券剛支付完第一年的債息（即距離到期日尚餘一年），目前市場交易價格為 $100.46。若目前市場上相同到期日之一年期無風險零息公債殖利率為 1%，且該公司債違約時的預期本息回收率（Recovery Rate）為 30%。在風險中立的假設下，試問該公司在未來一年內發生違約的機率最接近下列何者？",
+      "options": [
+        "2.13%",
+        "2.18%",
+        "3.01%",
+        "4.97%"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "investment-07",
+      "sourceIds": [
+        "investment-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-18",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 18,
+      "stem": "某投資機構進行外匯利差交易(Carry Trade)，投入自有資金 80,000 美元，並借入 400,000 歐元(借款期限 1 個月)，歐元借款月利率為 0.4%。該機構隨即將所有資金(含自有與借入資金) 全數兌換為澳幣進行投資，預期可獲得 1.2% 的月報酬率。已知期初之即期匯率為：1 歐元 = 1.25 美元，1 澳幣 = 0.625 美元。假設一個月後，澳幣對美元匯率維持不變，但歐元對美元大幅貶值 4%。若不考慮其他交易成本，則此筆利差交易的自有資金月報酬率最接近何者？",
+      "options": [
+        "4.32%",
+        "18.11%",
+        "21.00%",
+        "31.30%"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "investment-10",
+      "sourceIds": [
+        "investment-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-10",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-19",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 19,
+      "stem": "【題組 19-21】依下列資訊，試回答以下三題：\n某債券距離到期日尚有一年，面額為 $100,000，每半年付息一次，其後兩期的債息分別依序為 $6,000 和 $5,000。若目前同類型債券之市場殖利率為 8%，試計算該債券目前之合理價格約為多少？",
+      "options": [
+        "$95,577",
+        "$102,848",
+        "$102,997",
+        "$111,000"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "investment-07",
+      "sourceIds": [
+        "investment-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-20",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 20,
+      "stem": "【題組 19-21】依下列資訊，試回答以下三題：\n延續上題，自購買至半年後（剛發放完第一期債息 $6,000），此時該債券之市場殖利率下降至 6%。試問在其他條件不變下，單純因「時間流逝」（時間效果）對該債券價格的影響金額約為多少？",
+      "options": [
+        "減少 $1,906",
+        "減少 $1,886",
+        "減少 $906",
+        "增加 $1,646"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "investment-07",
+      "sourceIds": [
+        "investment-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-21",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 21,
+      "stem": "【題組 19-21】依下列資訊，試回答以下三題：\n延續上題，在購買半年後（第一期債息已發放），因市場殖利率由 8% 下降至 6%，試計算此一「殖利率下降」（利率效果）對該債券價值的影響金額約為多少？",
+      "options": [
+        "減少 $906",
+        "增加 $906",
+        "增加 $980",
+        "增加 $1,834"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "investment-07",
+      "sourceIds": [
+        "investment-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-22",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 22,
+      "stem": "【題組 22-25】依下列資訊，試回答以下四題：\n已知市場投資組合的報酬率標準差 25%。某投資人目前僅持有股票 X 與股票 Y 所組成的投資組合，兩者的相關市場數據如下表所示：\n\n| 資產 | 市場價值(萬元) |\\(\\beta\\)值 | 報酬率標準差 |\n| --- | --- | --- | --- |\n| 股票 X | 200 | 0.4 | 30% |\n| 股票 Y | 800 | 1.2 | 40% |\n\n假設市場環境完全符合單因子市場模式（Market Model）。\n\n試估計股票 X 與股票 Y 兩者報酬率的相關係數為何？",
+      "options": [
+        "0.00",
+        "0.25",
+        "0.50",
+        "0.75"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "investment-05",
+      "sourceIds": [
+        "investment-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-23",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 23,
+      "stem": "【題組 22-25】依下列資訊，試回答以下四題：\n已知市場投資組合的報酬率標準差 25%。某投資人目前僅持有股票 X 與股票 Y 所組成的投資組合，兩者的相關市場數據如下表所示：\n\n| 資產 | 市場價值(萬元) |\\(\\beta\\)值 | 報酬率標準差 |\n| --- | --- | --- | --- |\n| 股票 X | 200 | 0.4 | 30% |\n| 股票 Y | 800 | 1.2 | 40% |\n\n假設市場環境完全符合單因子市場模式（Market Model）。\n\n試估計該股票投資組合之報酬率標準差約為多少？",
+      "options": [
+        "26.0%",
+        "32.6%",
+        "34.0%",
+        "40.0%"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "investment-04",
+      "sourceIds": [
+        "investment-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-24",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 24,
+      "stem": "【題組 22-25】依下列資訊，試回答以下四題：\n已知市場投資組合的報酬率標準差 25%。某投資人目前僅持有股票 X 與股票 Y 所組成的投資組合，兩者的相關市場數據如下表所示：\n\n| 資產 | 市場價值(萬元) |\\(\\beta\\)值 | 報酬率標準差 |\n| --- | --- | --- | --- |\n| 股票 X | 200 | 0.4 | 30% |\n| 股票 Y | 800 | 1.2 | 40% |\n\n假設市場環境完全符合單因子市場模式（Market Model）。\n\n試估計該股票投資組合之非系統風險變異數（殘差變異數）為何？",
+      "options": [
+        "0.048",
+        "0.068",
+        "0.075",
+        "0.150"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "investment-05",
+      "sourceIds": [
+        "investment-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-25",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 25,
+      "stem": "【題組 22-25】依下列資訊，試回答以下四題：\n已知市場投資組合的報酬率標準差 25%。某投資人目前僅持有股票 X 與股票 Y 所組成的投資組合，兩者的相關市場數據如下表所示：\n\n| 資產 | 市場價值(萬元) |\\(\\beta\\)值 | 報酬率標準差 |\n| --- | --- | --- | --- |\n| 股票 X | 200 | 0.4 | 30% |\n| 股票 Y | 800 | 1.2 | 40% |\n\n假設市場環境完全符合單因子市場模式（Market Model）。\n\n若該投資人計畫在新投資組合中加入第三檔股票 Z，其報酬率標準差高達 50%，但\\(\\beta\\)值等於 0。關於將股票 Z 納入投資組合後所產生的風險效應，下列敘述何者正確？",
+      "options": [
+        "由於股票 Z 的總風險極大，新投資組合的總變異數必定會大幅上升",
+        "新投資組合的系統風險會降低，且非系統風險仍能發揮分散效果",
+        "由於股票 Z 的\\(\\beta=0\\)，其加入將導致該組合違反單因子市場模式中關於因子的基本定義",
+        "由於股票 Z 的\\(\\beta=0\\)，代表該股票對新投資組合的總變異數完全沒有任何貢獻"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "investment-05",
+      "sourceIds": [
+        "investment-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-26",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 26,
+      "stem": "【題組 26-28】依下列資訊，試回答以下三題：\n假設未來經濟環境僅有「蕭條」與「繁榮」兩種情境，且發生的機率皆為 50%。下表為各種情境下市場投資組合、股票 X 與股票 Y 的報酬率數據：\n\n| 經濟情境 | 市場投資組合 | 股票 X | 股票 Y |\n| --- | --- | --- | --- |\n| 蕭條 | -8% | -9% | -7% |\n| 繁榮 | 32% | 39% | 25% |\n\n已知目前市場的無風險利率為 2%，試根據資本資產定價模式（CAPM）的相關理論計算並回答下列問題：\n\n市場投資組合之夏普指標（Sharpe's Index）為何？",
+      "options": [
+        "0.1",
+        "0.5",
+        "0.6",
+        "0.8"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "investment-17",
+      "sourceIds": [
+        "investment-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-27",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 27,
+      "stem": "【題組 26-28】依下列資訊，試回答以下三題：\n假設未來經濟環境僅有「蕭條」與「繁榮」兩種情境，且發生的機率皆為 50%。下表為各種情境下市場投資組合、股票 X 與股票 Y 的報酬率數據：\n\n| 經濟情境 | 市場投資組合 | 股票 X | 股票 Y |\n| --- | --- | --- | --- |\n| 蕭條 | -8% | -9% | -7% |\n| 繁榮 | 32% | 39% | 25% |\n\n已知目前市場的無風險利率為 2%，試根據資本資產定價模式（CAPM）的相關理論計算並回答下列問題：\n\n股票 X 之詹森指標（Jensen's Index）為何？",
+      "options": [
+        "-1.0%",
+        "0.0%",
+        "0.5%",
+        "1.0%"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "investment-17",
+      "sourceIds": [
+        "investment-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-28",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 28,
+      "stem": "【題組 26-28】依下列資訊，試回答以下三題：\n假設未來經濟環境僅有「蕭條」與「繁榮」兩種情境，且發生的機率皆為 50%。下表為各種情境下市場投資組合、股票 X 與股票 Y 的報酬率數據：\n\n| 經濟情境 | 市場投資組合 | 股票 X | 股票 Y |\n| --- | --- | --- | --- |\n| 蕭條 | -8% | -9% | -7% |\n| 繁榮 | 32% | 39% | 25% |\n\n已知目前市場的無風險利率為 2%，試根據資本資產定價模式（CAPM）的相關理論計算並回答下列問題：\n\n股票 Y 之崔納指標（Treynor's Index）為何？",
+      "options": [
+        "8.75%",
+        "10.00%",
+        "11.25%",
+        "12.50%"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "investment-17",
+      "sourceIds": [
+        "investment-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-01",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 1,
+      "stem": "若平均收現期間為 100 天，則應收帳款週轉率為：",
+      "options": [
+        "6.64 次",
+        "7.30 次",
+        "3.65 次",
+        "選項(A)(B)(C) 皆非"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "accounting-01",
+      "sourceIds": [
+        "accounting-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-02",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 2,
+      "stem": "營運槓桿效果為：",
+      "options": [
+        "邊際貢獻÷銷貨報酬率",
+        "邊際貢獻÷營業利益率",
+        "邊際貢獻率÷營業利益率",
+        "邊際貢獻率÷淨利率"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-03",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 3,
+      "stem": "若公司向銀行借錢而支付的利息，可列示在現金流量表的哪個部分？甲.營業活動；乙.投資活動；丙.籌資活動",
+      "options": [
+        "甲、乙",
+        "乙、丙",
+        "甲、丙",
+        "選項(A)(B)(C) 皆非"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "accounting-13",
+      "sourceIds": [
+        "accounting-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-04",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 4,
+      "stem": "假設一企業淨值為正，負債比率可用來衡量企業資本結構是否健全，下列哪一交易的發生會導致負債比率增加？",
+      "options": [
+        "簽訂融資租賃契約",
+        "支付已宣告之現金股利",
+        "發行普通股償還公司債",
+        "可轉換公司債轉換為普通股"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-05",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 5,
+      "stem": "下列哪一種公司受景氣波動的影響最大？",
+      "options": [
+        "高營運槓桿且高財務槓桿",
+        "高營運槓桿且低財務槓桿",
+        "低營運槓桿且高財務槓桿",
+        "低營運槓桿且低財務槓桿"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-06",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 6,
+      "stem": "某公司於 X1 年初以 $120,000 購入一專利權，經評估其經濟效益年限為 6 年，其法定有效年限為 12 年。X3 年初此專利權蒙受重大損害，經判定專利權不再具有經濟效益。試問某公司 X3 年此專利權之攤銷費用為何？",
+      "options": [
+        "$100,000",
+        "$80,000",
+        "$40,000",
+        "$0"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "accounting-03",
+      "sourceIds": [
+        "accounting-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-07",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 7,
+      "stem": "丙公司於 20X4 年 1 月 1 日給予主要高階主管 50,000 股普通股認股權，該普通股每股面額 $10，認購價格為 20X5 年 12 月 31 日普通股市價的 80%，已知給予日按選擇權訂價模式計算之每個認股權公允價值為 $12，20X4 年 1 月 1 日及 20X5 年 12 月 31 日普通股市價分別為每股 $50 及 $60，則該主管行使認股權時應貸記「資本公積－普通股溢價」之金額若干？",
+      "options": [
+        "$2,500,000",
+        "$2,400,000",
+        "$1,900,000",
+        "$2,000,000"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "accounting-11",
+      "sourceIds": [
+        "accounting-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-08",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 8,
+      "stem": "甲公司 X1 年度財務報表之相關資訊如下：銷貨淨額為 $1,200,000，銷貨成本為 $600,000，營業費用為銷貨淨額的 25%，營業外損失為銷貨淨額的 2%，利息費用為銷貨淨額的 3%，所得稅率為 20%，則下列敘述何者正確？",
+      "options": [
+        "銷貨成本率為 40%，營業淨利率為 30%",
+        "營業淨利率為 24%，稅前息前淨利率為 34%",
+        "稅前淨利率為 35%，營業淨利率為 25%",
+        "稅前淨利率為 20%，稅前息前淨利率為 23%"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-09",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 9,
+      "stem": "下列何者不屬於綜合損益表中決定本期損益之項目？",
+      "options": [
+        "租金收入",
+        "利息收入",
+        "交易目的投資之評價利益",
+        "確定福利計劃再衡量數"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "accounting-14",
+      "sourceIds": [
+        "accounting-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-14",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-10",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 10,
+      "stem": "受同一企業控制之各企業：",
+      "options": [
+        "互為關係人",
+        "並非關係人",
+        "若彼此間有交易，則互為關係人",
+        "若彼此間有交互持股的關係，則互為關係人"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "accounting-23",
+      "sourceIds": [
+        "accounting-23"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-23",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-11",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 11,
+      "stem": "甲公司於 X1 年 7 月 1 日出售一批商品予乙公司，收取面額 $882,000 之兩年期零息票據一紙。若 X1 年 7 月 1 日時所出售之商品係符商品收入認列之條件，且與乙公司信用評等相當者所發行之類似票據之通行利率為 5%；與甲公司信用評等相當者所發行之類似票據之通行利率為 4%，試問該筆交易甲公司於 X1 年 7 月 1 日時應認列銷售商品之收入為何？",
+      "options": [
+        "$882,000",
+        "$800,000",
+        "$815,459",
+        "$807,692"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "accounting-08",
+      "sourceIds": [
+        "accounting-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-12",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 12,
+      "stem": "明華公司 X1 年度營業活動之淨現金流入為 $720,000、投資活動淨現金流出 $560,000(包括維持現有營運之資本支出 $120,000)，當年發放現金股利 $40,000，X1 年底現金 $80,000、營運資金 $260,000，則該公司之自由裁量現金流量為：",
+      "options": [
+        "$720,000",
+        "$600,000",
+        "$560,000",
+        "$160,000"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "accounting-13",
+      "sourceIds": [
+        "accounting-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-13",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 13,
+      "stem": "甲公司於 X3 年 1 月 1 日購買價值 $12,000,000 的油井設備。該設備使用年限為 10 年，無殘值，10 年後拆除該設備的預計成本為 $2,400,000(以利率 10% 計算之複利現值為 $925,304)。根據該公司情況 10% 利率應屬合理。試問甲公司 X3 年度有關該交易事項應認列之相關費用及金額為何？",
+      "options": [
+        "折舊費用 $1,440,000",
+        "折舊費用 $1,200,000、利息費用 $92,530",
+        "折舊費用 $1,200,000、利息費用 $240,000",
+        "折舊費用 $1,292,530、利息費用 $92,530"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "accounting-03",
+      "sourceIds": [
+        "accounting-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-14",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 14,
+      "stem": "假設大禹公司為百分之百權益融資，其貝它(beta) 值為 1.2，且其股票總市值為 $15,000,000，若公司於市場中將其 $3,000,000 的股票買回並向外借款 $3,000,000，再假設此負債並無風險，假設稅率為 0，則大禹公司新的貝它值為多少(假設此處使用 MM 模型)？",
+      "options": [
+        "1.0",
+        "1.2",
+        "1.5",
+        "1.8"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "accounting-20",
+      "sourceIds": [
+        "accounting-20"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-20",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-15",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 15,
+      "stem": "明岳公司一項按攤銷後成本衡量的放款，報導日總帳面金額 1,000 萬元，原始有效年利率 10%，合約約定一年後一次收取本息 1,100 萬元。信用風險已顯著增加但尚未信用減損；估計一年後有 75% 機率收回 1,100 萬元、25% 機率收回 660 萬元，無其他可能情境。調整前備抵信用損失 40 萬元，無其他變動，本期應新增減損損失多少萬元？",
+      "options": [
+        "60 萬元",
+        "100 萬元",
+        "110 萬元",
+        "150 萬元"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "accounting-04",
+      "sourceIds": [
+        "accounting-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-16",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 16,
+      "stem": "宜禾公司期末有同型商品 1,000 件，每件成本 100 元。其中 600 件已指定用以履行不可取消的固定售價合約，每件售價 110 元、尚需支出交付及銷售成本 15 元；其餘 400 件預計按一般市場售價 120 元出售，每件銷售成本 5 元。無其他成本或跌價因素。期末該批存貨應列報多少元？",
+      "options": [
+        "95,000",
+        "97,000",
+        "100,000",
+        "103,000"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "accounting-02",
+      "sourceIds": [
+        "accounting-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-17",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 17,
+      "stem": "岳川公司之設備採成本模式，相關除役義務原已同時認列於設備成本及負債準備。本年底提列折舊及利息後，設備帳面金額 70 萬元、除役負債準備 120 萬元。因復原方式改變，重新估計之除役義務現值降為 20 萬元。設備繼續使用，無其他調整。此次重估對當期稅前損益之影響為何？",
+      "options": [
+        "利益 30 萬元",
+        "利益 70 萬元",
+        "利益 100 萬元",
+        "無損益影響"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "accounting-05",
+      "sourceIds": [
+        "accounting-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-18",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 18,
+      "stem": "景茂公司採成本模式衡量一項已可供使用的商標權，原評估為非確定耐用年限，X3 年初帳面金額 1,500 萬元。7 月 1 日因市場改變，改估自當日起尚可使用 6 年、殘值零，以直線法攤銷；當日可回收金額 1,200 萬元。年底無額外減損或迴轉，忽略所得稅。X3 年度與該商標權相關之費損合計多少萬元？",
+      "options": [
+        "125 萬元",
+        "300 萬元",
+        "400 萬元",
+        "425 萬元"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "accounting-03",
+      "sourceIds": [
+        "accounting-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-19",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 19,
+      "stem": "承安公司與原債權銀行修改借款條款。原剩餘合約現金流量按原始有效利率折現為 1,000 萬元；新條款未含任何修改費用之現金流量，按同一利率折現為 920 萬元。修改日另支付銀行費用 20 萬元及獨立律師費 8 萬元，律師並非代銀行收款。僅就 IFRS 9 的 10% 量化測試，新舊現金流量現值差異占原現值的比例為多少？",
+      "options": [
+        "5.2%",
+        "6.0%",
+        "8.0%",
+        "10.0%"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "accounting-06",
+      "sourceIds": [
+        "accounting-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-20",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 20,
+      "stem": "承岳公司以 12,000 萬元發行可轉換公司債，轉換權符合固定金額換固定股數之權益分類，無其他嵌入衍生工具。發行時相同條件但無轉換權之負債組成部分公允價值為 10,800 萬元；直接可歸屬發行交易成本共 240 萬元，按原始負債與權益組成部分之比例分攤。忽略所得稅影響，原始認列之負債及權益分別為多少萬元？",
+      "options": [
+        "10,560 萬元及 1,200 萬元",
+        "11,760 萬元及 0 元",
+        "10,800 萬元及 960 萬元",
+        "10,584 萬元及 1,176 萬元"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "accounting-06",
+      "sourceIds": [
+        "accounting-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-21",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 21,
+      "stem": "鼎恆公司原約定交付 100 台同型商品，每台 20 萬元，已交付 40 台後，雙方同意再增加 30 台、每台 16 萬元。修改時單獨售價仍為 20 萬元，折價無法合理反映單獨售價；尚未交付及新增商品均可與已交付商品明確區分。其後又交付 30 台，無退貨或其他變動。這 30 台應認列收入多少萬元？",
+      "options": [
+        "480 萬元",
+        "560 萬元",
+        "576 萬元",
+        "600 萬元"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "accounting-08",
+      "sourceIds": [
+        "accounting-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-22",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 22,
+      "stem": "衡達公司承包總價 2,000 萬元工程，屬隨時間逐步滿足之單一履約義務，預期總成本 1,500 萬元。本年已發生成本 1,050 萬元，內含 600 萬元向第三方採購的未安裝設備。該設備控制已移轉客戶，且符合 IFRS 15 按設備成本等額認列收入、排除其成本衡量履約進度之條件。排除設備後，其他施工部分本年已完成 50%；無以前年度收入或虧損合約。當年工程利益為多少萬元？",
+      "options": [
+        "150 萬元",
+        "250 萬元",
+        "300 萬元",
+        "500 萬元"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "accounting-08",
+      "sourceIds": [
+        "accounting-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-23",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 23,
+      "stem": "清岳公司一項 FVOCI 債務工具，上年底未扣除備抵信用損失之總帳面金額 1,000 萬元、公允價值 920 萬元、備抵信用損失 30 萬元，累計其他綜合損益為損失 50 萬元（已包含備抵信用損失之相對調整）。本年初即以 960 萬元出售；出售前僅更新公允價值，無新增利息、信用減損估計變動、匯兌或交易成本。忽略所得稅，本次出售及重分類對本年損益之淨影響為何？",
+      "options": [
+        "損失 10 萬元",
+        "損失 40 萬元",
+        "利益 40 萬元",
+        "利益 10 萬元"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "accounting-04",
+      "sourceIds": [
+        "accounting-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-24",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 24,
+      "stem": "正源公司現有速動資產 900 萬元（其中現金 600 萬元），流動負債 500 萬元且全為應付帳款。公司將先以現金購買存貨 100 萬元，再以現金清償部分應付帳款。若交易後速動比率至少須為 200%，最低須清償應付帳款多少萬元？",
+      "options": [
+        "100 萬元",
+        "200 萬元",
+        "300 萬元",
+        "400 萬元"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-25",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 25,
+      "stem": "衡新公司原列本期淨利 420 萬元、利息費用 100 萬元；期初資產 4,000 萬元。經查本期漏列信用減損，其應減少稅後淨利之金額為 160 萬元；更正後期末資產為 5,800 萬元。利息之所得稅效果為 20%，沒有其他錯誤。依公開說明書公式，更正後資產報酬率約為何？",
+      "options": [
+        "5.31%",
+        "6.80%",
+        "6.94%",
+        "10.00%"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-26",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 26,
+      "stem": "安禾公司全年賒銷淨額 36,500 萬元、銷貨成本與賒購淨額均為 21,900 萬元，全年 365 天且每日平均發生。公司預計平均收現日數減少 5 天、平均存貨持有日數減少 10 天，但平均付款日數也減少 3 天。假設營收、成本及其他條件不變，應收、存貨與應付餘額按天數同比調整，三項變動合計可釋出多少萬元的非現金營運資金？",
+      "options": [
+        "740 萬元",
+        "920 萬元",
+        "1,100 萬元",
+        "1,280 萬元"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-27",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 27,
+      "stem": "瑞原公司本年稅前淨利 1,600 萬元、利息費用 200 萬元，稅前淨利中包含一次性處分利益 300 萬元；除該處分利益及利息費用外，無其他營業外收支。次年處分利益不再發生，且除利息費用外無其他營業外收支，預計利息費用增為 300 萬元；銀行要求依公開說明書公式計算之利息保障倍數至少 4 倍。次年營業利益相較本年營業利益，最多可下跌多少百分比？",
+      "options": [
+        "16.67%",
+        "20.00%",
+        "25.00%",
+        "33.33%"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-28",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 28,
+      "stem": "華展公司初編現金流量表列營業活動淨現金流入 1,000 萬元，其中誤含一筆應列籌資活動的應收款質借收款 300 萬元；另將本應列投資活動的設備購置付款 150 萬元誤列為營業活動流出。資產負債表已正確入帳，年底流動負債 1,200 萬元，無其他錯誤。更正分類後，依公開說明書公式計算之現金流量比率約為何？",
+      "options": [
+        "58.33%",
+        "70.83%",
+        "83.33%",
+        "95.83%"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-29",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 29,
+      "stem": "弘毅公司年底除下述借款外，其他流動負債 600 萬元。甲借款 300 萬元於 6 個月後到期，但公司於年底已可依現存融資額度自行選擇展延 3 年，且無其他未滿足條件；乙借款 400 萬元於 9 個月後到期，年底沒有展延權利，次年 1 月才簽妥長期再融資。年底流動負債合計多少萬元？",
+      "options": [
+        "600 萬元",
+        "900 萬元",
+        "1,000 萬元",
+        "1,300 萬元"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "accounting-05",
+      "sourceIds": [
+        "accounting-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-30",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 30,
+      "stem": "天岳公司營業活動淨現金流量 900 萬元，已扣除全部所得稅付現；依一貫政策，利息付現 120 萬元全部列為籌資活動。本年利息支出全數可自課稅所得中減除，並已使營業活動中的所得稅付現減少 24 萬元；稅率 20%，無遞延稅款或其他非營業調整。資本支出付現 400 萬元，無資產處分。以不含融資稅盾之營業現金流量計算，FCFF 為多少萬元？",
+      "options": [
+        "476 萬元",
+        "500 萬元",
+        "596 萬元",
+        "620 萬元"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-31",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 31,
+      "stem": "崇安公司次年預計營業利益 720 萬元；若不還款，次年全年利息費用為 300 萬元。公司可於次年年初償還年利率 5% 的借款，提前還款無費用，全年利息隨還款金額減少。還款不影響預計營業利益，公司現金及可清償借款均足夠。若依公開說明書公式計算的次年財務槓桿度不得超過 1.5，最低須還款多少萬元？",
+      "options": [
+        "600 萬元",
+        "1,000 萬元",
+        "1,200 萬元",
+        "2,400 萬元"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "accounting-15",
+      "sourceIds": [
+        "accounting-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-32",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 32,
+      "stem": "惟新公司目標資本結構按市值計，權益 6,000 萬元、負債 4,000 萬元；權益資金成本 12%。借款本金與負債市值相同，借款年利率與稅前負債資金成本均為 6%。評價已估計每年可實現的利息節稅額僅 16 萬元，其餘利息不再產生當期或未來稅益，且此情況持續不變。本題以實際可實現之利息節稅額計算稅後負債資金成本，依上述假設計算的加權平均資金成本為何？",
+      "options": [
+        "9.12%",
+        "9.44%",
+        "9.60%",
+        "10.00%"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "accounting-20",
+      "sourceIds": [
+        "accounting-20"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-20",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-33",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 33,
+      "stem": "永晟公司新產品第一年預計收入 1,200 萬元、直接付現成本 700 萬元、折舊 100 萬元。新產品另使原產品每年稅前付現貢獻減少 100 萬元，並占用原可每年收取租金 60 萬元的閒置場地；以上影響均未計入新產品收入與直接成本。第一年另增加非現金營運資金 40 萬元，無當年資本支出。相關增減額均適用 20% 所得稅，第一年增額自由現金流量為多少萬元？",
+      "options": [
+        "252 萬元",
+        "284 萬元",
+        "300 萬元",
+        "380 萬元"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "accounting-21",
+      "sourceIds": [
+        "accounting-21"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-21",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-34",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 34,
+      "stem": "甲、乙公司間沒有相互持股，甲公司董事長與乙公司董事長為配偶。甲公司為適用《證券發行人財務報告編製準則》之發行人，且無事證能證明雙方不具控制、聯合控制或重大影響。甲公司判斷乙公司是否為關係人時，下列何者正確？",
+      "options": [
+        "沒有相互持股即非關係人",
+        "只要交易價格與市價相同，就毋須判斷關係人關係",
+        "應依實質關係人規定處理，並依 IAS 24 揭露相關資訊",
+        "只有交易金額達資產總額 50% 才屬關係人"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "accounting-23",
+      "sourceIds": [
+        "accounting-23"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-23",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-35",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 35,
+      "stem": "信原公司之功能性貨幣為新臺幣，購入價款 10 萬美元的存貨。11 月 1 日預付 3 萬美元，匯率為 1 美元兌新臺幣 31 元；該預付款以交付商品結清，無固定現金退款權。12 月 1 日商品控制移轉，當日匯率 1 美元兌新臺幣 32 元，剩餘 7 萬美元尚未支付；年底匯率 1 美元兌新臺幣 33 元。無其他取得成本，年底全數未售且無沖減。該存貨年底應列報多少萬元新臺幣？",
+      "options": [
+        "310 萬元",
+        "317 萬元",
+        "320 萬元",
+        "330 萬元"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "accounting-23",
+      "sourceIds": [
+        "accounting-23"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-23",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-01",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 1,
+      "stem": "在什麼情況下，通貨對活期存款的比率會上升？",
+      "options": [
+        "稅率愈高，地下經濟活動愈猖獗",
+        "耐久財和金融資產交易量增加",
+        "電子貨幣快速發展",
+        "選項(A)(B)(C) 皆正確"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "macro-06",
+      "sourceIds": [
+        "macro-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-02",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 2,
+      "stem": "使投資組合對利率風險免疫的債券策略之概念為：",
+      "options": [
+        "存續期間",
+        "主動式分析",
+        "買入持有",
+        "指數化"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "macro-13",
+      "sourceIds": [
+        "macro-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-03",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 3,
+      "stem": "如果所得大於充分就業的所得，將造成：",
+      "options": [
+        "貨幣供給增加",
+        "政府支出增加",
+        "緊縮缺口",
+        "膨脹缺口"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "macro-03",
+      "sourceIds": [
+        "macro-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-04",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 4,
+      "stem": "當國際收支出現大幅逆差時，央行如何採取「沖銷式外匯干預」？",
+      "options": [
+        "買進外匯、賣出債券",
+        "買進外匯、買進債券",
+        "賣出外匯、賣出債券",
+        "賣出外匯、買進債券"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "macro-11",
+      "sourceIds": [
+        "macro-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-05",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 5,
+      "stem": "充分就業是指：",
+      "options": [
+        "在勞動市場上的勞工都找到工作",
+        "循環性失業不存在",
+        "結構性失業不存在",
+        "摩擦性失業不存在"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "macro-10",
+      "sourceIds": [
+        "macro-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-10",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-06",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 6,
+      "stem": "若勞動市場已達充分就業，則總合需求增加，長期將導致：",
+      "options": [
+        "產出增加",
+        "物價上升",
+        "產出減少",
+        "物價下跌"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "macro-08",
+      "sourceIds": [
+        "macro-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-07",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 7,
+      "stem": "國防設備的購買應計入：",
+      "options": [
+        "民間消費",
+        "固定資本形成",
+        "政府最終消費支出",
+        "淨出口"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "macro-01",
+      "sourceIds": [
+        "macro-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-08",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 8,
+      "stem": "關於價格變動與市場收益率變動之關係，下列何者為真？",
+      "options": [
+        "若市場收益率下降，短期債券價格上升大於長期債券價格上升",
+        "若市場收益率下降，短期債券價格不變，但長期債券價格上升",
+        "若市場收益率下降，短期債券價格上升小於長期債券價格上升",
+        "若市場收益率下降，短期與長期債券價格上升幅度一致"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "macro-13",
+      "sourceIds": [
+        "macro-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-09",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 9,
+      "stem": "下列何者非我國製造業採購經理人指數所涵蓋之內容？",
+      "options": [
+        "生產數量",
+        "存貨",
+        "人力平均雇用薪資",
+        "新增訂單數量"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "macro-09",
+      "sourceIds": [
+        "macro-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-09",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-10",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 10,
+      "stem": "銀行顧客存入一萬元時，若法定準備率為 10%，而且假設銀行體系無現金外流且不願持有超額準備，則銀行體系額外可創造出：",
+      "options": [
+        "放款與存款各十萬元",
+        "放款與存款各九萬元",
+        "放款十萬元而存款九萬元",
+        "放款九萬元而存款十萬元"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "macro-06",
+      "sourceIds": [
+        "macro-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-11",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 11,
+      "stem": "哪一位諾貝爾經濟獎得主以研究理性預期而得到諾貝爾經濟學獎？",
+      "options": [
+        "納許(Nash)",
+        "弗利曼(Friedman)",
+        "盧卡斯(Lucas)",
+        "普列斯卡(Prescott)"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "macro-02",
+      "sourceIds": [
+        "macro-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-12",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 12,
+      "stem": "目前美元對新臺幣匯率為 28，若預期未來一年臺灣物價成長率為 10%，外國物價成長率為 5%，依據相對購買力平價，預期一年後美元對新臺幣匯率為：(以接近答案為主)",
+      "options": [
+        "30.8",
+        "25.2",
+        "26.6",
+        "29.3"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "macro-11",
+      "sourceIds": [
+        "macro-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-13",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 13,
+      "stem": "下列何者可以用來評價債券？",
+      "options": [
+        "市場的即期收益率曲線",
+        "遠期收益率曲線",
+        "歷史的即期收益率曲線",
+        "理論的即期收益率曲線"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "macro-13",
+      "sourceIds": [
+        "macro-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-14",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 14,
+      "stem": "假如加拿大在 2022 年的通貨膨脹率是 6%，墨西哥的通貨膨脹率是 8%，那麼根據購買力平價說，在 2022 年預期加拿大幣對墨西哥幣將：",
+      "options": [
+        "升值 2%",
+        "貶值 2%",
+        "升值 4%",
+        "貶值 4%"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "macro-11",
+      "sourceIds": [
+        "macro-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-15",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 15,
+      "stem": "某經濟體的名目與實質 GDP 如下表。第 2 年的實質 GDP 成長率與 GDP 平減指數年增率，分別最接近下列何者？\n\n| 年度 | 名目 GDP | 實質 GDP |\n| --- | --- | --- |\n| 第 1 年 | 1,188 | 1,080 |\n| 第 2 年 | 1,320 | 1,155 |",
+      "options": [
+        "6.94%；10.00%",
+        "6.94%；3.90%",
+        "11.11%；10.00%",
+        "11.11%；3.90%"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "macro-01",
+      "sourceIds": [
+        "macro-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-16",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 16,
+      "stem": "某年度資料如下：民間消費 800（含進口消費品 120）、固定資本形成 300（含進口機器 80）、政府購買 200、移轉支付 60、出口 100；存貨由期初 50 減為期末 20。除此之外沒有其他進口。該年度 GDP 為多少？",
+      "options": [
+        "1,200",
+        "1,170",
+        "1,230",
+        "1,370"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "macro-01",
+      "sourceIds": [
+        "macro-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-17",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 17,
+      "stem": "某開放經濟：\\(C=120+0.75(Y-T)\\)，\\(T=80+0.2Y\\)，\\(I=200\\)，\\(G=180\\)，\\(X=120\\)，\\(IM=40+0.1Y\\)。均衡所得與淨出口分別為何？",
+      "options": [
+        "1,300；−24",
+        "1,040；80",
+        "1,300；−50",
+        "1,040；−24"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "macro-11",
+      "sourceIds": [
+        "macro-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-18",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 18,
+      "stem": "\\(IS\\)曲線為\\(Y=1,500-50r\\)，實質貨幣需求為\\(L=0.5Y-25r\\)。名目貨幣供給為 600，物價水準為 1.25。均衡所得與利率分別為何？（\\(r\\)以百分比表示，例如\\(r=5\\)表示利率為 5%）",
+      "options": [
+        "1,230；5.40%",
+        "1,200；6.00%",
+        "1,260；4.80%",
+        "1,350；3.00%"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "macro-07",
+      "sourceIds": [
+        "macro-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-19",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 19,
+      "stem": "貨幣乘數\\(m=\\dfrac{1+c}{c+rr+er}\\)，其中\\(c\\)為通貨比率、\\(rr\\)為法定準備率、\\(er\\)為超額準備率。原基礎貨幣\\(H=200\\)，\\(c=0.2\\)，\\(rr=0.1\\)，\\(er=0.1\\)。若\\(H\\)增加為 220，同時\\(c\\)上升為 0.4（\\(rr\\)、\\(er\\)不變），貨幣供給約變動多少？",
+      "options": [
+        "增加 60.00",
+        "減少 40.00",
+        "減少 86.67",
+        "增加 73.33"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "macro-06",
+      "sourceIds": [
+        "macro-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-20",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 20,
+      "stem": "某投資一年的名目報酬率為 7.12%。投資時預期通膨率為 2%，實際通膨率為 4%。以精確 Fisher 式\\(1+r=\\dfrac{1+i}{1+\\pi}\\)計算，實際實質報酬率為何？比投資時預期的實質報酬率低多少個百分點？",
+      "options": [
+        "3.00%；1.96 個百分點",
+        "3.00%；2.02 個百分點",
+        "5.02%；0 個百分點",
+        "3.12%；2.00 個百分點"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "macro-13",
+      "sourceIds": [
+        "macro-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-21",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 21,
+      "stem": "一年期與二年期零息即期利率分別為 4% 與 8%（年複利）。一年後起算、期間一年的遠期利率為何？",
+      "options": [
+        "12.0000%",
+        "3.8462%",
+        "12.1538%",
+        "8.0000%"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "macro-13",
+      "sourceIds": [
+        "macro-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-22",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 22,
+      "stem": "一年、二年、三年期零息即期利率分別為 3%、4%、5%（年複利）。一張 3 年期、面額 1,000 元、每年底付息 40 元的公債，合理價格最接近多少元？",
+      "options": [
+        "972.77",
+        "1,028.29",
+        "974.20",
+        "1,000.00"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "macro-13",
+      "sourceIds": [
+        "macro-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-23",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 23,
+      "stem": "債券組合市值 2,000 萬元，甲債占 60%、乙債占 40%，Macaulay 存續期間分別為 4.2 年與 7.35 年，殖利率均為 5%（年複利）。若殖利率全面上升 50 個基點，以修正存續期間估計（忽略凸性），組合的修正存續期間與市值損失分別為何？",
+      "options": [
+        "4.80 年；48.00 萬元",
+        "5.20 年；520.00 萬元",
+        "5.20 年；52.00 萬元",
+        "5.46 年；54.60 萬元"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "macro-13",
+      "sourceIds": [
+        "macro-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-24",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 24,
+      "stem": "某債券現貨全價為 98,000 元，遠期契約半年後交割；持有期間第 3 個月會收到票息 2,000 元。融資與票息再投資的利率均為年利率 4%（單利）。半年期遠期的無套利價格為多少元？",
+      "options": [
+        "97,940",
+        "99,960",
+        "95,940",
+        "97,980"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "macro-13",
+      "sourceIds": [
+        "macro-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-25",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 25,
+      "stem": "即期匯率為 32NT$/US$，新臺幣與美元年利率分別為 3% 與 5%（單利）。依拋補利率平價，6 個月期遠期匯率為何（取至小數點後 4 位）？",
+      "options": [
+        "31.6878",
+        "31.3600",
+        "32.3153",
+        "32.0000"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "macro-11",
+      "sourceIds": [
+        "macro-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-26",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 26,
+      "stem": "某公司預期明年每股股利 3 元，股利年成長率 4%，投資人要求報酬率 10%。若央行升息使要求報酬率升至 11%（成長率不變），依固定成長股利折現模型，股價約變動多少？",
+      "options": [
+        "下跌 7.14%",
+        "下跌 10.00%",
+        "下跌 14.29%",
+        "下跌 16.67%"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "macro-14",
+      "sourceIds": [
+        "macro-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-14",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-27",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 27,
+      "stem": "5 年期公債殖利率 1.8%，同年期 BBB 級公司債殖利率 3.3%。景氣轉弱後，公債殖利率降至 1.5%，公司債殖利率升至 3.6%。下列敘述何者正確？",
+      "options": [
+        "信用利差縮小 30 個基點，反映違約風險下降",
+        "信用利差擴大 60 個基點，反映違約風險上升",
+        "信用利差擴大 30 個基點，反映資金避險需求下降",
+        "信用利差不變，兩者殖利率同步變動"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "macro-13",
+      "sourceIds": [
+        "macro-13"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-13",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-28",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 28,
+      "stem": "面額 1,000 萬元、180 天期國庫券以貼現方式標售，得標價格為 990 萬元。投資人持有至到期，以單利、一年 365 天計算的年化投資收益率約為多少？",
+      "options": [
+        "1.0101%",
+        "2.0000%",
+        "2.0278%",
+        "2.0482%"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "macro-14",
+      "sourceIds": [
+        "macro-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-14",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-29",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 29,
+      "stem": "投資人在 20,000 點買進 1 口臺股期貨（每點 200 元），原始保證金 300,000 元、維持保證金 230,000 元。不考慮其他損益，指數跌破多少點時，保證金餘額會低於維持保證金而被追繳？",
+      "options": [
+        "18,850 點",
+        "19,650 點",
+        "18,500 點",
+        "19,300 點"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "macro-14",
+      "sourceIds": [
+        "macro-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-14",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-30",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 30,
+      "stem": "某 ETF 每單位淨值為 50.00 元，市價為 50.60 元。下列敘述何者正確？",
+      "options": [
+        "折價 1.19%，參與券商可在市場買進 ETF 後向投信申請買回以套利",
+        "溢價 1.20%，代表該 ETF 的追蹤誤差為 1.20%",
+        "溢價 1.20%，參與券商可向投信申購 ETF 後在市場賣出，使溢價收斂",
+        "溢價 1.19%，投資人此時買進的成本低於淨值"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "macro-14",
+      "sourceIds": [
+        "macro-14"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-14",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-31",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 31,
+      "stem": "某小國市場\\(Q_d=160-P\\)，\\(Q_s=P-40\\)，國際價格為 80。若政府對每單位進口課徵關稅 10，關稅收入與社會福利淨損失分別為何？",
+      "options": [
+        "200；100",
+        "400；200",
+        "200；200",
+        "400；100"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "macro-11",
+      "sourceIds": [
+        "macro-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-32",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 32,
+      "stem": "Solow 模型中，每人產出\\(y=\\sqrt{k}\\)，折舊率為 10%，無人口成長與技術進步。若儲蓄率由 20% 永久提高為 30%，到達新穩態後，每人消費與每人產出的年成長率分別為何？",
+      "options": [
+        "2.10；50%",
+        "3.00；50%",
+        "3.00；0%",
+        "2.10；0%"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "macro-09",
+      "sourceIds": [
+        "macro-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-09",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-33",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 33,
+      "stem": "Phillips 曲線為\\(\\pi_t=\\pi_{t-1}-0.5(u_t-4)\\)（適應性預期，單位皆為 %）。目前通膨率為 6%，政府希望第 2 年通膨率降為 2%，且第 1、2 年失業率相同。所需失業率與第 2 年的預期通膨率分別為何？",
+      "options": [
+        "8%；2%",
+        "6%；2%",
+        "8%；4%",
+        "6%；4%"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "macro-10",
+      "sourceIds": [
+        "macro-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-10",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-34",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 34,
+      "stem": "政府支出不變，以發行公債支應當期減稅，未來再加稅償還。下列哪一種情況，最可能使李嘉圖等值不成立（減稅會提高當期消費）？",
+      "options": [
+        "家庭把公債與未來稅負一併納入跨期預算",
+        "部分家庭受借貸限制，減稅後得以增加消費",
+        "家庭可按同一利率自由借貸",
+        "未來增稅的現值等於當期減稅額"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "macro-08",
+      "sourceIds": [
+        "macro-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-35",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 35,
+      "stem": "假設領先指標已連續 3 個月下降，製造業 PMI 由 47 升至 49，上一季實質 GDP 年增 2%。下列判讀何者最合理？",
+      "options": [
+        "PMI 仍低於 50，製造業仍在收縮但幅度減緩；上季 GDP 正成長，不代表未來沒有下行風險",
+        "PMI 回升代表製造業已轉為擴張，足以推翻領先指標的警訊",
+        "上季 GDP 成長 2%，代表目前各產業都在擴張",
+        "領先指標連降 3 個月，代表下一季 GDP 必定負成長"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "macro-09",
+      "sourceIds": [
+        "macro-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-09",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
       "id": "futures-115Q1-futures-law-01",
       "sessionId": "futures-115Q1",
       "year": 115,
@@ -14273,6 +17843,2946 @@ window.PAST_EXAMS_YEAR_BUNDLES["115"] = {
       "sourceRefs": [
         {
           "chapterId": "futures-derivatives-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-01",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 1,
+      "stem": "期貨交易法的主管機關為何？",
+      "options": [
+        "中央銀行",
+        "金融監督管理委員會",
+        "經濟部",
+        "財政部"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-02",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 2,
+      "stem": "期貨交易所上交易之期貨交易契約，若涉及新臺幣與外幣間兌換之貨幣期貨交易契約時，主管機關於核准時，應先會商何單位同意？",
+      "options": [
+        "中央銀行",
+        "財政部",
+        "經濟部",
+        "證券櫃檯買賣中心"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-03",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 3,
+      "stem": "依期貨交易法規定，公司制期貨交易所之董事、監察人中，至少應有多少比例由非股東之相關專家擔任？",
+      "options": [
+        "十分之九",
+        "四分之三",
+        "四分之一",
+        "十分之一"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-04",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 4,
+      "stem": "依期貨交易法規定，期貨結算會員因期貨結算所生之債務，其債權人對該結算會員之交割結算基金有優先受償之權，其優先受償順序第一位為何？",
+      "options": [
+        "期貨結算機構",
+        "期貨交易人",
+        "期貨結算會員",
+        "主管機關"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-05",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 5,
+      "stem": "期貨商接受期貨交易人開戶時，應由何種資格人員為之？",
+      "options": [
+        "公司任何職員",
+        "稽核人員",
+        "具有業務員資格者",
+        "總經理"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-04",
+      "sourceIds": [
+        "futures-law-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-06",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 6,
+      "stem": "會員制期貨交易所之法人組織形態為何？",
+      "options": [
+        "財團法人",
+        "以營利為目的之社團法人",
+        "非以營利為目的之社團法人",
+        "股份有限公司"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-07",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 7,
+      "stem": "期貨商原則上不得由客戶保證金專戶內提取款項，下列何者「不屬於」得提取之例外情形？",
+      "options": [
+        "依期貨交易人之指示交付賸餘保證金、權利金",
+        "為期貨交易人支付期貨經紀商之佣金、利息或其他手續費",
+        "為期貨商自身營運資金週轉之需要",
+        "經主管機關核准者"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-08",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 8,
+      "stem": "依期貨交易法之規定，相關人員獲悉足以重大影響期貨交易價格之消息時，於該消息未公開前或公開後多久內，不得從事與該消息有關之期貨或其相關現貨交易？",
+      "options": [
+        "十八小時",
+        "二十四小時",
+        "三十六小時",
+        "四十八小時"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-09",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 9,
+      "stem": "期貨業違反期貨交易法或依本法所發布之命令者，主管機關得命令其停止全部或一部之營業，其期間最長為多久？",
+      "options": [
+        "一週",
+        "五年",
+        "六個月",
+        "十年"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-10",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 10,
+      "stem": "期貨交易法第 80 條所稱「槓桿交易商」，係指經營何種契約交易之事業？",
+      "options": [
+        "期貨選擇權契約",
+        "槓桿保證金契約",
+        "交換契約",
+        "股票選擇權契約"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-11",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 11,
+      "stem": "期貨商接受期貨交易人委託後，未至期貨交易所從事期貨交易，而直接或間接私自承受或居間與其他期貨交易人為交易之行為，在法律上稱為下列何者？",
+      "options": [
+        "場外沖銷",
+        "交叉交易",
+        "擅為交易相對人",
+        "配合交易"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-12",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 12,
+      "stem": "依法律規定，若期貨商為使特定期貨交易人成為與另一期貨交易人之期貨交易之他方當事人，未依公開競價方式，而直接或間接私自居間所為期貨交易之行為，稱為何者？",
+      "options": [
+        "配合交易",
+        "交叉交易",
+        "場外沖銷",
+        "擅為交易相對人"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-13",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 13,
+      "stem": "期貨主管機關在認定期貨交易法第 73 條第 2 項所定「非必要之交易」時，下列何者「非」其考量因素？",
+      "options": [
+        "佣金占期貨交易人權益之比例",
+        "期貨交易人之年齡與職業",
+        "當日沖銷之比例",
+        "期貨交易人帳戶之款項是否足以支付其期貨交易保證金或權利金"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-14",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 14,
+      "stem": "期貨信託事業應於每會計年度終了後多久內，公告並向主管機關申報經會計師查核簽證之年度財務報告？",
+      "options": [
+        "一週內",
+        "三個月內",
+        "六個月內",
+        "九個月內"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-15",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 15,
+      "stem": "期貨信託事業發生重大影響受益人權益之事項時，應於事實發生之日起幾日內公告、向主管機關申報並抄送同業公會？",
+      "options": [
+        "二日內",
+        "三十日內",
+        "十四日內",
+        "七日內"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-16",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 16,
+      "stem": "期貨信託事業及其委任之基金銷售機構，基金之宣傳資料、廣告物及相關紀錄，依法最少應保存多久？",
+      "options": [
+        "六個月",
+        "二年",
+        "二十年",
+        "五十年"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-12",
+      "sourceIds": [
+        "futures-law-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-17",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 17,
+      "stem": "就期貨信託事業所繳存之營業保證金，下列管理規範何者「正確」？",
+      "options": [
+        "得視營運需求辦理分散存放",
+        "得設定質權擔保",
+        "不得分散存放、辦理掛失或解約",
+        "無須經主管機關核准即可隨時調換"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-18",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 18,
+      "stem": "期貨信託事業有變更公司名稱時，應如何處理？",
+      "options": [
+        "應先報主管機關核准",
+        "事後三十日內報備即可",
+        "僅需函知期貨公會",
+        "僅需股東會決議免向主管機關申報"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-16",
+      "sourceIds": [
+        "futures-law-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-19",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 19,
+      "stem": "期貨信託事業為因應鉅額受益憑證買回向金融機構辦理借款時，其借款之利息費用由誰負擔？",
+      "options": [
+        "申請買回之受益人",
+        "全體受益人（由基金資產扣除）",
+        "期貨信託事業",
+        "基金保管機構"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-15",
+      "sourceIds": [
+        "futures-law-15"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-15",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-20",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 20,
+      "stem": "保本型期貨信託基金之保本比率應達投資本金之多少以上？",
+      "options": [
+        "百分之三十",
+        "百分之五十",
+        "百分之九十",
+        "百分之九十九"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-17",
+      "sourceIds": [
+        "futures-law-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-21",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 21,
+      "stem": "期貨信託事業對符合主管機關所定條件之自然人、法人或基金募集期貨信託基金者，其受益人人數上限為何？",
+      "options": [
+        "不得超過十人",
+        "不得超過九十九人",
+        "不得超過五百人",
+        "無人數限制"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-17",
+      "sourceIds": [
+        "futures-law-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-22",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 22,
+      "stem": "期貨信託事業首次對不特定人募集期貨信託基金，自成立日滿多久之後，受益人始得申請買回？",
+      "options": [
+        "一日",
+        "四十五日",
+        "六個月",
+        "一年"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-17",
+      "sourceIds": [
+        "futures-law-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-23",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 23,
+      "stem": "期貨信託事業對符合一定資格條件之人募集期貨信託基金，於招募及銷售期間「不得」有下列何種行為？",
+      "options": [
+        "提供公開說明書",
+        "簽訂期貨信託契約",
+        "為一般性廣告或公開勸誘之行為",
+        "進行認識客戶及風險評估"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-18",
+      "sourceIds": [
+        "futures-law-18"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-18",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-24",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 24,
+      "stem": "保證型期貨信託基金依法應經保證機構保證，該保證機構之資格為何？",
+      "options": [
+        "證券投資信託",
+        "經主管機關核准經營保證業務之本國銀行",
+        "人壽保險公司",
+        "期貨經紀商"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-17",
+      "sourceIds": [
+        "futures-law-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-25",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 25,
+      "stem": "依期貨信託事業募集期貨信託基金公開說明書應行記載事項準則規定，公開說明書之封底應由何人簽名或蓋章？",
+      "options": [
+        "基金經理人及會計師",
+        "基金保管機構負責人",
+        "期貨信託事業及其董事長",
+        "律師及總經理"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-18",
+      "sourceIds": [
+        "futures-law-18"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-18",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-26",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 26,
+      "stem": "依期貨信託事業募集期貨信託基金公開說明書應行記載事項準則規定，保本型期貨信託基金為「保護型」者，其封面警語應特別標明何種事項？",
+      "options": [
+        "投資絕對無風險",
+        "無提供保證機構保證之機制，係透過投資工具達成保護本金功能",
+        "由中央銀行提供保證",
+        "由期貨公會提供保護"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-18",
+      "sourceIds": [
+        "futures-law-18"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-18",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-27",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 27,
+      "stem": "期貨經理事業與委任人簽訂期貨交易全權委任契約前，應有多久以上之期間供委任人審閱全部條款內容？",
+      "options": [
+        "一日以上",
+        "三日以上",
+        "七日以上",
+        "三十日以上"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-07",
+      "sourceIds": [
+        "futures-law-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-28",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 28,
+      "stem": "期貨經理事業接受共同委任從事全權委託期貨交易時，共同委任人不得超過多少人？",
+      "options": [
+        "二人",
+        "十五人",
+        "五十人",
+        "七十人"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-08",
+      "sourceIds": [
+        "futures-law-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-29",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 29,
+      "stem": "委任人委託資產之淨值減損達原委託資產多少比例以上時，期貨經理事業應於事實發生當日內編製報告書通知委任人？",
+      "options": [
+        "百分之一",
+        "百分之三",
+        "百分之二十",
+        "百分之百"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-07",
+      "sourceIds": [
+        "futures-law-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-30",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 30,
+      "stem": "期貨交易全權委任契約及相關資料，期貨經理事業應自委任關係消滅之日起至少保存多久？",
+      "options": [
+        "一個月",
+        "六個月",
+        "五年",
+        "五十年"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-07",
+      "sourceIds": [
+        "futures-law-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-31",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 31,
+      "stem": "就期貨經理事業，關於全權委託資產之交付方式，下列何者符合規定？",
+      "options": [
+        "由期貨經理事業直接保管現金",
+        "由業務員代為保管並進行交易",
+        "分期於一年內交付完成",
+        "由委任人於簽約時一次全額交由保管機構辦理"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-08",
+      "sourceIds": [
+        "futures-law-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-32",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 32,
+      "stem": "下列何者，期貨商「仍得」接受其委託開戶？",
+      "options": [
+        "年齡未滿十八歲者",
+        "受破產之宣告未經復權者",
+        "法人委託開戶未能提出該法人授權開戶之證明書者",
+        "曾違背期貨交易契約，但已結案者"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-33",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 33,
+      "stem": "期貨商之宣傳資料及廣告物之形式及內容，應經何人審核及簽名或蓋章後始可使用？",
+      "options": [
+        "業務員",
+        "金融監督管理委員會",
+        "同業公會",
+        "期貨商經理人"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-34",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 34,
+      "stem": "期貨商之董事長原則上不得兼任總經理，但有特定情形經金管會核准者不在此限。下列何者「不屬於」該例外情形？",
+      "options": [
+        "期貨商營業收入達一定規模者",
+        "期貨商未兼營其他事業並僅經營單一業務種類，且僅有單一營業據點",
+        "期貨商將因合併或解散而消滅，且其董事長或總經理有辭職、解任或其他無法繼續執行職務之情形",
+        "期貨商經撤銷營業許可，且其董事長或總經理有無法繼續執行職務之情形"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-03",
+      "sourceIds": [
+        "futures-law-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-35",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 35,
+      "stem": "期貨商業務員未參加職前或在職訓練，或訓練成績不合格者，應於多久內再行補訓一次，成績仍不合格者應撤銷其業務員登記？",
+      "options": [
+        "五年",
+        "十年",
+        "一個月",
+        "一年"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-law-04",
+      "sourceIds": [
+        "futures-law-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-01",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 1,
+      "stem": "某自營交易部門連續 20 個交易日的損益排序結果（單位：百萬元，負號代表損失）由最差至最佳依序為：-18, -14, -11, -8, -6, -4, -3, -2, -1, 0, …。請問該部門單日 90% 風險值（\\(\\mathrm{VaR}_{0.90}\\)）與單日 90% 條件風險值（\\(\\mathrm{CVaR}_{0.90}\\)）分別為何？",
+      "options": [
+        "\\(\\mathrm{VaR}_{0.90}=11\\)百萬元；\\(\\mathrm{CVaR}_{0.90}=16\\)百萬元",
+        "\\(\\mathrm{VaR}_{0.90}=14\\)百萬元；\\(\\mathrm{CVaR}_{0.90}=16\\)百萬元",
+        "\\(\\mathrm{VaR}_{0.90}=11\\)百萬元；\\(\\mathrm{CVaR}_{0.90}=14.33\\)百萬元",
+        "\\(\\mathrm{VaR}_{0.90}=14\\)百萬元；\\(\\mathrm{CVaR}_{0.90}=18\\)百萬元"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-02",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 2,
+      "stem": "在常態分配假設且平均日報酬為零的情況下，若某投資組合的單日 95% VaR 為 1,000 萬元，當風險管理部門將信心水準提高至 99.5%（已知\\(Z_{0.95}=1.645\\)，\\(Z_{0.995}=2.576\\)），且評估期間不變時，新的 VaR 約為多少？",
+      "options": [
+        "1,288 萬元",
+        "1,414 萬元",
+        "1,566 萬元",
+        "2,576 萬元"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-03",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 3,
+      "stem": "當金融監理機關將市場風險資本計提指標從傳統的「99% 風險值（VaR）」改採巴塞爾協定新制（FRTB）的「97.5% 預期短缺（Expected Shortfall / CVaR）」，其最主要的實務考量為何？",
+      "options": [
+        "計算速度比 VaR 更快，且不需要模擬尾部情境",
+        "能夠捕捉超過臨界點之後的「尾部損失嚴重度」，並避免機構透過拆分交易簿來規避資本要求（滿足分散化原則）",
+        "使得所有銀行的法定資本計提金額大幅下降",
+        "因為 Expected Shortfall 不需要進行任何回溯測試（Backtesting）"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-04",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 4,
+      "stem": "比較「參數法（變異數-共變異數法）」、「歷史模擬法」與「蒙地卡羅模擬法」在計算 VaR 時的優缺點，下列敘述何者錯誤？",
+      "options": [
+        "參數法計算速度最快，但若資產報酬呈現嚴重偏態或厚尾，常態分配假設將低估尾部風險",
+        "歷史模擬法無需假設報酬率服從特定機率分配，能自然保留歷史資料中的厚尾與跨資產相關性",
+        "歷史模擬法最大的限制在於假設未來市場情境的機率分配與過去歷史樣本視窗完全一致",
+        "蒙地卡羅模擬法無法處理包含選擇權等非線性商品的投資組合風險"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-06",
+      "sourceIds": [
+        "futures-risk-06"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-06",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-05",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 5,
+      "stem": "驗證內部 VaR 模型準確度時需進行「回溯測試」。在巴塞爾監理架構下，若銀行使用 99% 單尾信心水準計算單日 VaR，在過去 250 個交易日的觀察視窗中，期望的例外突破次數（Exceptions）為 2.5 次。若實際發生 10 次以上突破（進入紅燈區），監理機關通常會採取何種處置？",
+      "options": [
+        "調降該銀行的市場風險資本乘數（Multiplier）以獎勵保守估計",
+        "提高資本乘數並要求銀行檢討修正風險模型，甚至暫停其使用內部模型法計提資本",
+        "改用 90% 信心水準重新計算，以減少例外次數",
+        "認定市場處於無風險狀態，免除資本計提"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-08",
+      "sourceIds": [
+        "futures-risk-08"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-08",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-06",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 6,
+      "stem": "下列哪一項風險管理工具最主要的功能在於彌補 VaR 無法衡量「極端但發生機率極低之歷史未見黑天鵝事件（如 2008 年金融海嘯或 Covid-19 流動性枯竭）」的缺陷？",
+      "options": [
+        "移動平均線（Moving Average）",
+        "壓力測試（Stress Testing）與情境分析（Scenario Analysis）",
+        "特雷諾比率（Treynor Ratio）",
+        "修正存續期間（Modified Duration）"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-07",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 7,
+      "stem": "某金融機構的量化風控團隊為了因應未來模型參數可能失準（Model Uncertainty），設計了一套「穩健風險測度（Robust Risk Measure）」。該方法在基準歷史機率分布之外，允許機率權重進行壓力調整，但限制各情境調整後的概似比（Likelihood Ratio，即調整後機率與基準機率的比值）不得超過某一特定上限（例如設定為依市場流動性或情境變化的上界，而非傳統\\(\\mathrm{CVaR}_{\\alpha}\\)固定的\\(\\dfrac{1}{1-\\alpha}\\)，並以該受限集合下所能產生的「最大期望損失」作為最終風險值。）從風險管理理論與監理實務的角度評估，這套自訂的穩健風險測度具備下列哪一項重要特性？",
+      "options": [
+        "它仍然屬於「一致性風險測度（Coherent Risk Measure）」，因此保證滿足次可加性（分散投資不會使帳面風險上升）與正齊次性",
+        "因為概似比上限不是\\(\\dfrac{1}{1-\\alpha}\\)，它將喪失次可加性，變成與傳統風險值（VaR）相同的非一致性風險測度",
+        "只要改變概似比上限，該風險測度就會失去平移不變性（加入無風險現金後，風險值無法等額下降）",
+        "這種「在受限情境集合中取最大期望損失」的架構，僅在損失分配為常態分配時才成立"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-08",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 8,
+      "stem": "關於指數加權移動平均模型（EWMA）與 GARCH(1,1) 波動率模型的比較，下列敘述何者正確？",
+      "options": [
+        "EWMA 模型假設長期平均波動率為正的常數，具備波動率均值回歸（Mean Reversion）特性",
+        "GARCH(1,1) 模型估計的當期條件變異數，包含長期變異數項、前一期報酬率平方項與前一期條件變異數項",
+        "EWMA 模型給予較遙遠歷史時期的報酬率更高的權重",
+        "兩個模型皆假設市場波動率在任何時間點皆保持固定常數"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-09",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 9,
+      "stem": "某風險分析師使用 EWMA 模型估算每日波動率，設定衰退因子\\(\\lambda=0.94\\)。已知昨日估計的日波動率為 1.50%，而昨日市場實際日報酬率為 -2.50%。請問今日更新後的日波動率最接近下列何者？",
+      "options": [
+        "1.50%",
+        "1.58%",
+        "1.85%",
+        "2.12%"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-10",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 10,
+      "stem": "關於波動率風險（Vega Risk）與波動率微笑（Volatility Smile），下列敘述何者正確？",
+      "options": [
+        "Black-Scholes 模型假設所有履約價與到期日的選擇權皆具有相同的隱含波動率，這與實務上觀察到的波動率微笑相符",
+        "買進買權與買進賣權的 Vega 皆為正值，表示當市場隱含波動率上升時，兩者的權利金價值皆會上漲",
+        "價平選擇權的 Vega 趨近於零，深度價內選擇權的 Vega 最大",
+        "隱含波動率是根據過去 30 天歷史股價報酬標準差直接計算而得"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-11",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 11,
+      "stem": "關於 VIX 期貨期限結構（Term Structure）呈現「逆價差（Backwardation）」時的市場風險意涵，下列敘述何者正確？",
+      "options": [
+        "代表市場極度平靜，投資人預期短期內不會有任何風險事件發生",
+        "反映市場正處於高度恐慌或突發危機之中，短期避險需求急升，屬於重要的系統性風險警訊",
+        "代表持有 VIX 期貨多頭部位在展期（Rollover）時會產生嚴重的正價差轉倉虧損",
+        "逆價差僅會出現在牛市主升段期間"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-09",
+      "sourceIds": [
+        "futures-risk-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-09",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-12",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 12,
+      "stem": "隱含波動率曲面\\(\\sigma_{imp}(K,T)\\)描述波動率隨履約價\\(K\\)及期限\\(T\\)變化。下列何者正確？",
+      "options": [
+        "標的價格固定時，選擇權價格與曲面變化無關",
+        "曲面僅與初次定價有關，不影響避險",
+        "曲面變化影響選擇權 Vega、跨履約價波動率風險與投資組合損益",
+        "Black–Scholes 完全符合實際市場的波動率微笑"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-13",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 13,
+      "stem": "假設現貨 VIX=32，近月、次近月、第三月 VIX 期貨價格分別為 30、27、25。何者最合理？",
+      "options": [
+        "期貨期限結構是 Contango",
+        "期貨期限結構是 Backwardation，可能反映短期市場壓力與避險需求提高",
+        "期限結構與風險管理無關",
+        "此結構保證股票市場未來必然下跌"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-14",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 14,
+      "stem": "銀行選擇權交易簿目前持有 1,000 單位某股票歐式買權的空頭部位（每單位對應 1 股），該買權的 Delta 為 0.55、Gamma 為 0.04。若銀行欲建立「Delta-Gamma 中立」部位，可利用標的股票與另一檔同標的、Delta 為 0.25、Gamma 為 0.02 的交易型買權進行避險，請問銀行應採取何種操作？",
+      "options": [
+        "買進 2,000 單位交易型買權，並買進 50 股標的股票",
+        "買進 2,000 單位交易型買權，並賣空 50 股標的股票",
+        "賣空 2,000 單位交易型買權，並買進 50 股標的股票",
+        "買進 1,000 單位交易型買權，並買進 300 股標的股票"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-15",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 15,
+      "stem": "選擇權造市商在對其賣出的歐式買權進行「動態 Delta 避險（Dynamic Delta Hedging）」時，隨著標的股價上下波動，造市商在再平衡（Rebalancing）部位時呈現何種交易行為？",
+      "options": [
+        "股價上漲時賣出股票、股價下跌時買進股票（買低賣高），賺取 Gamma 收益",
+        "股價上漲時買進股票、股價下跌時賣出股票（買高賣低），承擔 Gamma 避險成本",
+        "無論股價如何變動，持有的標的股票數量始終保持不變",
+        "僅需在選擇權到期日當天進行一次股票買賣即可"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-16",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 16,
+      "stem": "選擇權投資組合的 Gamma 風險在下列哪一種市場情境下最為劇烈，使得單純依賴線性 Delta-Normal 法估算的 VaR 會產生最嚴重的誤差？",
+      "options": [
+        "持有深度價外選擇權，且距離到期日尚有 2 年",
+        "持有深度價內選擇權，且市場波動率極低",
+        "賣出大量價平（At-the-money）選擇權，且距離到期日僅剩數日（Gamma 急劇放大）",
+        "僅持有現貨股票與無風險公債的線性投資組合"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-17",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 17,
+      "stem": "投資機構持有 2,000 萬元的股票投資組合（相對於大盤指數的\\(\\beta\\)值為 1.25），若經理人希望在未來 3 個月內將投資組合的市場系統性風險完全規避（目標\\(\\beta=0\\)），目前大盤指數期貨報價為 20,000 點，每點價值 200 元。請問應如何操作期貨？",
+      "options": [
+        "買進 5 口期貨合約",
+        "賣出 5 口期貨合約",
+        "賣出 6 口期貨合約（精確值 6.25 口）",
+        "買進 6 口期貨合約（精確值 6.25 口）"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-18",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 18,
+      "stem": "實務上被動式追蹤指數的 ETF 仍會產生顯著的「追蹤誤差（Tracking Error）」與報酬偏離，下列哪些是造成 ETF 追蹤誤差的主要原因？I.基金內扣管理費、保管費及成分股調整再平衡（Rebalancing）時產生的交易手續費與衝擊成本 II.採「最佳化抽樣複製法（Sampling）」而非完全複製法，導致持有權重與基準指數成分股出現結構性偏離 III.成分股發放現金股息的除息日與實際收到股息再投資的時間落差（現金拖累，Cash Drag）IV.跨國 ETF 未進行匯率避險時，匯率波動對淨值換算的影響（若基準指數為原幣計價）",
+      "options": [
+        "僅 I、II",
+        "僅 I、II、III",
+        "僅 II、III、IV",
+        "I、II、III、IV 皆是"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-19",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 19,
+      "stem": "某公司需在 5 個月後採購一批航空燃油，但市場上並無流動性佳的航空燃油期貨。經統計分析，原油期貨與熱燃油期貨，其和航空燃油的價格相關係數分別為 0.82 與 0.91，且兩者皆有 3 個月與 6 個月到期的合約。若欲最小化基差風險（Basis Risk），該公司應選擇哪一種期貨合約進行交叉避險（Cross Hedging）？",
+      "options": [
+        "3 個月到期的原油期貨",
+        "6 個月到期的原油期貨",
+        "3 個月到期的熱燃油期貨",
+        "6 個月到期的熱燃油期貨"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-09",
+      "sourceIds": [
+        "futures-risk-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-09",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-20",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 20,
+      "stem": "2026 年 7 月，韓國股市因為單一個股槓反型 ETF 出現劇烈波動並觸發市場熔斷，此現象最主要涉及下列何種風險？",
+      "options": [
+        "匯率風險（Exchange Rate Risk）",
+        "槓桿風險（Leverage Risk）",
+        "發行機構信用違約風險（Issuer Credit Default Risk）",
+        "主權債務風險（Sovereign Debt Risk）"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-21",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 21,
+      "stem": "在債券風險管理中，若債券投資組合的資產存續期間（Asset Duration）等於負債存續期間（Liability Duration），即實施「存續期間免疫策略（Duration Immunization）」，此策略在下列哪一種利率變動情境下最為有效？",
+      "options": [
+        "殖利率曲線發生小幅度的平行移動（Parallel Shift）",
+        "殖利率曲線發生劇烈的非平行扭曲（如短率暴升、長率暴跌）",
+        "發行機構發生信用評等調降或實質違約",
+        "市場殖利率大幅上升 500 個基點且未調整凸性"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-12",
+      "sourceIds": [
+        "futures-risk-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-22",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 22,
+      "stem": "在總體經濟處於「利率高原期（Higher-for-Longer）」的環境下，理論上高負債比的高風險企業（非投資等級債發行人）將面臨再融資利息成本攀升與違約壓力增大的挑戰。然而，若市場上卻觀察到高風險公司債的信用利差（Credit Spread）持續收窄（Tightening），甚至逼近歷史低點，從風險管理的角度分析，此現象最主要反映出下列哪一種市場狀態與潛在風險？",
+      "options": [
+        "高風險公司的違約機率已完全歸零，其信用風險水準已等同於無風險的政府公債",
+        "市場資金追逐高名目殖利率（Reach for Yield），投資人對經濟軟著陸高度樂觀並壓縮了風險溢酬；但從風控角度而言，這代表投資人承擔單位信用風險所獲得的「安全邊際（補償）」大幅縮水，一旦總體基本面轉弱，將面臨劇烈的利差擴大（Spread Widening）與非對稱下檔風險",
+        "政府公債殖利率正在大幅暴跌，導致高風險公司債的絕對價格同步重挫",
+        "債券市場的流動性已經完全枯竭，造市商不再提供高風險公司債的買賣報價"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-12",
+      "sourceIds": [
+        "futures-risk-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-23",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 23,
+      "stem": "在信用風險的結構化模型（如 Merton 模型與 KMV 模型）中，企業發生違約的核心經濟機制被建模為下列何者？",
+      "options": [
+        "企業股東持有一份以企業資產為標的、以債務面額為履約價的「歐式買權」；當到期時資產價值低於違約點（Default Point）時，股東選擇放棄履約（違約）",
+        "企業債權人持有一份以企業資產為標的的歐式買權",
+        "企業違約機率僅取決於所屬產業別，與企業自身的財務槓桿及資產波動率無關",
+        "企業的預期違約頻率（EDF）與其違約距離（Distance to Default, DD）呈正相關"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-10",
+      "sourceIds": [
+        "futures-risk-10"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-10",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-24",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 24,
+      "stem": "衡量單一信用曝險部位的「預期信用損失（Expected Loss, EL）」時，標準的計算公式為下列何者？",
+      "options": [
+        "\\(EL=PD\\times EAD\\times RR\\)（違約機率 × 違約曝險額 × 回收率）",
+        "\\(EL=PD\\times EAD\\times(1-RR)\\)（違約機率 × 違約曝險額 × 違約損失率 LGD）",
+        "\\(EL=EAD\\times(1-PD)\\)",
+        "\\(EL=\\mathrm{VaR}_{0.99}-\\mathrm{CVaR}_{0.99}\\)"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-25",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 25,
+      "stem": "金融機構在區分「市場流動性風險（Market Liquidity Risk）」與「資金流動性風險（Funding Liquidity Risk）」時，下列敘述何者正確？",
+      "options": [
+        "市場流動性風險是指銀行無法順利展延短期同業拆借或面臨存戶擠兌的風險",
+        "資金流動性風險可以透過觀察個別證券的買賣價差（Bid-Ask Spread）直接衡量",
+        "當市場發生危機時，兩者往往產生惡性循環（Liquidity Spiral）：資金緊縮迫使機構拋售資產，進一步擴大市場買賣價差並壓低資產價格，引發更多保證金追繳",
+        "只要銀行持有的資產帳面價值大於負債，就永遠不會發生資金流動性風險"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-09",
+      "sourceIds": [
+        "futures-risk-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-09",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-26",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 26,
+      "stem": "當金融機構依據市場即時報價對複雜衍生性商品定價模型進行參數校準（Calibration）後，模型的理論估值與市場實際成交價格之間仍出現顯著且持續的偏離，此種風險主要歸類為下列何者？",
+      "options": [
+        "作業風險中的外部詐欺風險",
+        "模型風險（Model Risk）",
+        "法律合規風險",
+        "匯率換算風險"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-27",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 27,
+      "stem": "金融機構內部建立作業風險（Operational Risk）損失模型時，通常將「損失頻率（Loss Frequency）」與「損失嚴重度（Loss Severity）」分開建模。下列哪一種機率分配組合最符合實務上的典型假設？",
+      "options": [
+        "損失頻率採用常態分配；損失嚴重度採用均勻分配",
+        "損失頻率採用卜瓦松分配（Poisson Distribution）；損失嚴重度採用對數常態分配（Lognormal）或廣義帕累托分配（GPD，具右端厚尾特徵）",
+        "損失頻率採用二項分配；損失嚴重度採用對稱短尾分配",
+        "兩者皆必須假設為標準常態分配"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-28",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 28,
+      "stem": "金融機構在彙總全行不同業務部門的經濟資本（Economic Capital）時，若將各部門的風險值直接相加（簡單加總），通常會比考慮部門間相關性後的整合風險值高出許多。此一差額在風險管理中稱為何者？",
+      "options": [
+        "風險溢酬（Risk Premium）",
+        "分散化效益（Diversification Benefit）",
+        "追蹤誤差（Tracking Error）",
+        "流動性貼水（Liquidity Discount）"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-07",
+      "sourceIds": [
+        "futures-risk-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-29",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 29,
+      "stem": "近年美元穩定幣逐漸應用於數位資產交易、跨境支付與資產代幣化（RWA）。部分法幣儲備型穩定幣宣稱以美元計價的儲備資產支持其發行，並提供持有人依相關條件以固定比例贖回的機制。關於金融機構評估穩定幣所涉及的核心風險，下列敘述何者正確？",
+      "options": [
+        "只要穩定幣宣稱與美元維持 1：1 掛鉤，其市場價格便不可能偏離 1 美元",
+        "若穩定幣儲備資產包含銀行存款與短期政府債券，便能完全消除信用風險、利率風險及流動性風險",
+        "穩定幣的價格穩定程度取決於儲備資產品質、贖回機制、發行機構信用、金融市場流動性及市場信心等因素；當大規模贖回發生時，可能出現脫鉤與流動性危機",
+        "穩定幣僅面臨區塊鏈技術風險，不涉及傳統金融體系中的市場風險及信用風險"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-12",
+      "sourceIds": [
+        "futures-risk-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-30",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 30,
+      "stem": "近年金融市場出現投資人同時透過「房屋貸款、房屋增貸／理財型房貸、個人信用貸款、股票質押或融資」將資金層層投入股市的「四貸同堂」高槓桿現象。從金融機構與投資人風險管理的角度分析，當市場發生劇烈反轉下跌時，此種多重槓桿結構最核心的脆弱點在於何者？",
+      "options": [
+        "各項貸款的利率皆為固定利率，導致通貨膨脹上升時實質負債增加",
+        "跨金融機構（銀行與券商）之間存在總負債資訊落差導致槓桿被低估，且一旦股價下跌，觸發券商股票質押斷頭追繳，將引發「市場風險轉化為流動性風險與信用違約」的連鎖現金流斷裂",
+        "股票質押與房屋增貸具有天然的完全負相關避險效果，可抵銷股市下跌損失",
+        "銀行對房屋增貸設有每日按市值計價機制，會隨股價波動每日追繳房貸保證金"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-31",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 31,
+      "stem": "在地緣政治衝突升溫（如關鍵科技出口管制、能源運輸航道受阻或關稅壁壘提高）的情境下，特定產業（如半導體供應鏈或航運業）首先面臨營運中斷與成本激增的「產業風險」，進而引發相關類股與大盤指數劇烈震盪的「市場風險」。此一現象在風險管理分類與傳導機制上說明了什麼？",
+      "options": [
+        "地緣政治屬於可透過買進單一公司股票完全分散的純粹非系統性風險",
+        "宏觀層面的策略與地緣政治事件會透過供應鏈衝擊與市場避險情緒，產生跨資產相關性急升的「風險傳染（Contagion）」與波動率跳升",
+        "在地緣政治危機期間，歷史模擬法 VaR 因為納入了過去平穩期的數據，會過度高估當下的市場風險",
+        "產業風險與市場風險彼此完全獨立，在壓力測試中不應設定兩者的聯合情境"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-32",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 32,
+      "stem": "隨著全球永續金融監理趨嚴，企業在推動 ESG 轉型時，關於「董事會獨立性、高階主管薪酬與績效連結、股東行動主義、反貪腐與商業道德，以及內部稽核與風險管理委員會運作」等議題，應歸屬於 ESG 架構中的哪一個構面？",
+      "options": [
+        "環境保護（Environmental,E）",
+        "社會責任（Social,S）",
+        "公司治理（Governance,G）",
+        "僅屬於財務會計準則（IFRS），不屬於 ESG 範疇"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-33",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 33,
+      "stem": "關於深度學習方法如 DNN、LSTM 與 Transformer 在風險管理的應用，下列何者正確？",
+      "options": [
+        "只適用於預測股價，不適用於信用風險",
+        "可處理高維、非線性資料並用於波動率、VaR/CVaR、信用風險與異常偵測，但須注意過度擬合、資料漂移與可解釋性",
+        "歷史訓練績效高可保證金融危機時準確",
+        "可完全取代回溯測試和壓力測試"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-05",
+      "sourceIds": [
+        "futures-risk-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-34",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 34,
+      "stem": "某大型銀行導入以深度學習為基礎的黑箱 AI 模型，自動審核信用貸款申請。上線後，發現對特定族群或地區的拒貸率異常偏高，引發法遵與歧視疑慮。為符合金融 AI 的公平性、透明性與人類可控原則，最適當的改善措施為何？",
+      "options": [
+        "全面擴大 AI 自動決策權限，完全排除人員介入以減少主觀情緒",
+        "將模型運作邏輯列為商業機密，拒絕向受影響申請人與監理機關提供必要說明",
+        "導入可解釋 AI（XAI）及群體公平性檢測，並建立人在迴路（Human-in-the-loop）機制，由人員覆核關鍵或爭議性決策",
+        "刪除所有與申請人背景相關的欄位，改以隨機抽樣核貸"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-02",
+      "sourceIds": [
+        "futures-risk-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-35",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 35,
+      "stem": "依臺灣金融監督管理委員會《金融業運用人工智慧（AI）指引》所列六大核心原則，下列何者「不屬於」其核心原則？",
+      "options": [
+        "建立治理及問責機制",
+        "重視公平性及以人為本的價值觀",
+        "追求技術創新與獲利極大化",
+        "保護隱私及客戶權益"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-01",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 1,
+      "stem": "若\\(X\\)之隨機過程為：\\(d\\ln X=u\\,dt+s\\,dW\\)，其中\\(W\\)是布朗運動（Brownian Motion），其中\\(\\ln\\)代表 Natural Logarithm，則\\(dX\\)的隨機過程中\\(dt\\)項前面的係數依 Ito's Lemma 應該是下列何者？",
+      "options": [
+        "\\(uX+0.5s^2X\\)",
+        "\\(uX+0.5s^2X^2\\)",
+        "\\(uX\\)",
+        "\\(u-0.5s^2\\)"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-01",
+      "sourceIds": [
+        "futures-derivatives-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-02",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 2,
+      "stem": "某可轉換公司債資產交換選擇權契約的債券賣回價格為面額的 102.00%，履約利率為年利率 4.80%。履約價格為賣回價格按年複利折現的現值，以一年 365 天計。若交割結算日距賣回日 365 天時，履約價格為面額的多少？",
+      "options": [
+        "102.00%",
+        "97.33%",
+        "106.90%",
+        "93.20%"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-03",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 3,
+      "stem": "以 36,055 點買進 2 口指數期貨，每點 50 元，當日結算價 36,000 點。多方當日損益為多少元？",
+      "options": [
+        "−5,500",
+        "2,750",
+        "5,500",
+        "−2,750"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-04",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 4,
+      "stem": "交易帳戶原有 196,000 元，原始保證金 196,000 元、維持保證金 172,000 元。若當日虧損 29,000 元，則至少需補回(追繳額) 多少元？",
+      "options": [
+        "29,000",
+        "67,000",
+        "5,000",
+        "24,000"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-05",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 5,
+      "stem": "Proective Put 的交易策略是如何構成？",
+      "options": [
+        "投資人賣出標的資產並同時買進該標的資產的賣權",
+        "投資人賣出標的資產並同時賣出該標的資產的賣權",
+        "投資人買進標的資產並同時買進該標的資產的賣權",
+        "投資人買進標的資產並同時賣出該標的資產的賣權"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-01",
+      "sourceIds": [
+        "futures-derivatives-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-06",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 6,
+      "stem": "某投資人持有台灣股票的投資組合市值為 4,800 萬元，對應的\\(\\beta=1.5\\)，假設目前台股期貨（TX）報價為 40,000 點，每點 200 元。若要消除市場曝險，台股期貨部位應如何採取？",
+      "options": [
+        "放空 9 口",
+        "買進 9 口",
+        "買進 6 口",
+        "放空 6 口"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-11",
+      "sourceIds": [
+        "futures-derivatives-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-07",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 7,
+      "stem": "現貨與期貨每單位價格變動的標準差分別為 40 及 50，相關係數為 0.75。最小變異避險比率為何？",
+      "options": [
+        "0.9375",
+        "0.75",
+        "1.20",
+        "0.60"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-07",
+      "sourceIds": [
+        "futures-derivatives-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-08",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 8,
+      "stem": "假設在民國 115 年 11 月 27 日時，投資人想調整投資組合之 β 值，若要使用臺股期貨(TX) 避險，可使用的契約到期月份有(例如 202610 代表到期日為 2026 年 10 月的第三個星期三)",
+      "options": [
+        "202611、202612、202701、202702、202703、202706",
+        "202612、202703、202706、202709",
+        "202612、202701、202702、202703、202706、202709",
+        "202612、202703、202706、202709、202712、202803"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-16",
+      "sourceIds": [
+        "futures-derivatives-16"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-16",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-09",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 9,
+      "stem": "一年及兩年期零息債每 1,000 元面額現值為 980 元與 940 元。第二年的一年期隱含遠期利率（年複利）約為多少百分比(四捨五入到小數點第二位)？",
+      "options": [
+        "4.00",
+        "2.13",
+        "4.26",
+        "6.38"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-10",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 10,
+      "stem": "公司將於三個月後借款，擔心屆時浮動利率上升。欲利用遠期利率協定（FRA）固定利息，應選何種現金流？",
+      "options": [
+        "只買入遠期外幣",
+        "同時收取固定及浮動",
+        "收固定、付浮動",
+        "付固定、收浮動"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-11",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 11,
+      "stem": "投資人持有債券投資組合的 DV01 為 36,000 元，假設每口公債期貨 DV01 為 800 元，皆為利率敏感度絕對值。若擔心利率上升而要全額避險，最適合的公債期貨交易策略為何？",
+      "options": [
+        "買進 90 口",
+        "放空 90 口",
+        "買進 45 口",
+        "放空 45 口"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-07",
+      "sourceIds": [
+        "futures-derivatives-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-12",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 12,
+      "stem": "對於相同標的資產之 Greek 值，無股利清況下，下列敘述何者錯誤？",
+      "options": [
+        "歐式買權的 Delta 減歐式賣權的 Delta 等於 1",
+        "歐式賣權的 Vega＝歐式買權的 Vega",
+        "歐式賣權的 Gamma＝歐式買權的 Gamma",
+        "歐式賣權的 Theta＝歐式買權的 Theta"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-09",
+      "sourceIds": [
+        "futures-derivatives-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-09",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-13",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 13,
+      "stem": "【題組 13-14】\n由 Black-Scholes 公式可知，在不考量股利情況下，歐式賣權價格公式為\\(P=K(1+r)^{-T}N(-d_2)-S\\cdot N(-d_1)\\)，下列敘述何者錯誤？",
+      "options": [
+        "歐式買權價格可用 Black-Scholes 之歐式買權價格公式與 Put-Call Parity 求得",
+        "\\(N(-d_1)\\)代表對數常態分配累積到\\(-d_1\\)的機率值",
+        "歐式賣權的避險比率（hedge ratio）為\\(-N(-d_1)\\)",
+        "標的資產價格越高，\\(N(-d_1)\\)與\\(N(-d_2)\\)越逼近 0"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-18",
+      "sourceIds": [
+        "futures-derivatives-18"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-18",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-14",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 14,
+      "stem": "【題組 13-14】\n如果原本\\(d_1=0.45\\)，假設\\(S\\)與\\(K\\)均放大 2 倍，其他參數不變下，\\(d_1\\)變為？",
+      "options": [
+        "0.45",
+        "0.9",
+        "0.225",
+        "1.8"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-18",
+      "sourceIds": [
+        "futures-derivatives-18"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-18",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-15",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 15,
+      "stem": "於 Cox-Ross-Rubinstein 之 CRR 二元樹模型中，向上移動的比率（the proportional up-movement）為\\(u\\)，向下移動的比率為\\(d\\)，若\\(u=1.25\\)，向下移動的比率\\(d\\)為何？",
+      "options": [
+        "0.75",
+        "0.25",
+        "0.80",
+        "1.20"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-16",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 16,
+      "stem": "用蒙地卡羅法估計歐式選擇權，假設單條折現對應標準差不變下，若獨立路徑由 100,000 條增至 400,000 條。估計標準誤約變為原來的幾倍？",
+      "options": [
+        "0.25",
+        "2.00",
+        "0.50",
+        "4.00"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-03",
+      "sourceIds": [
+        "futures-derivatives-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-03",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-17",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 17,
+      "stem": "造市商賣出 40 口歐式買權，每口對應 100 股，\\(\\Delta=0.30\\)。若以現股建立 Delta 中性（Delta Neutral），應如何交易？",
+      "options": [
+        "買進 1,200 股",
+        "買進 3,000 股",
+        "賣出 3,000 股",
+        "賣出 1,200 股"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-09",
+      "sourceIds": [
+        "futures-derivatives-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-09",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-18",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 18,
+      "stem": "交易員使用甲股票對沖甲股票對應的歐式買權之空單，若股價連續上升，在其他條件相同下，為維持 Delta 中性，應如何調整？",
+      "options": [
+        "改持相同股數的空頭",
+        "只要曾避險就永久不需調整",
+        "逐步賣掉現股",
+        "追加買股"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-07",
+      "sourceIds": [
+        "futures-derivatives-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-19",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 19,
+      "stem": "【題組 19-20】\n在 TAIFEX 交易的台指選擇權，交割月份為 12 月份，其權利金報價如下表：\n\n| 臺指買權成交價 | 履約價格 | 臺指賣權成交價 |\n| --- | --- | --- |\n| 1,080 | 40,100 | 856 |\n| X | 40,200 | 886 |\n| 900 | 40,300 | 876 |\n\n假設所有交易成本與稅捐均為零且交易量活絡，請回答 19~20 題：\n\n12 月份到期之台股期貨最可能報價為：",
+      "options": [
+        "40,324",
+        "40,076",
+        "42,096",
+        "42,076"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-18",
+      "sourceIds": [
+        "futures-derivatives-18"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-18",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-20",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 20,
+      "stem": "【題組 19-20】\n在 TAIFEX 交易的台指選擇權，交割月份為 12 月份，其權利金報價如下表：\n\n| 臺指買權成交價 | 履約價格 | 臺指賣權成交價 |\n| --- | --- | --- |\n| 1,080 | 40,100 | 856 |\n| X | 40,200 | 886 |\n| 900 | 40,300 | 876 |\n\n假設所有交易成本與稅捐均為零且交易量活絡，請回答 19~20 題：\n\n合理的 X 值應該是：",
+      "options": [
+        "990",
+        "950",
+        "1,010",
+        "1,050"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-18",
+      "sourceIds": [
+        "futures-derivatives-18"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-18",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-21",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 21,
+      "stem": "市場觀察到一筆歐式買權價格，其他模型輸入已知。如何取得該報價的隱含波動率？",
+      "options": [
+        "計算標的資產股價過去一段時間(例如 60 天或 240 天) 的年化平均報酬率",
+        "將選擇權成交量除以現貨成交量，並計算對應的年化標準差",
+        "反求使得模型價格等於市場價格的對應波動率",
+        "計算標的資產股價過去一段時間(例如 60 天或 240 天) 的年化標準差"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-22",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 22,
+      "stem": "假設 GARCH(1,1) 的下一期變異數為\\(\\omega+\\alpha\\varepsilon^2+\\beta h\\)，若兩個（甲模型跟乙模型）的 GARCH(1,1) 具有相同長期變異數，甲的\\(\\alpha+\\beta=0.95\\)、乙的\\(\\alpha+\\beta=0.85\\)。其他條件相同，哪一模型預測較慢回到長期均值？",
+      "options": [
+        "只由長期均值決定，與係數無關",
+        "兩者必須同速",
+        "乙",
+        "甲"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-01",
+      "sourceIds": [
+        "futures-derivatives-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-23",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 23,
+      "stem": "其他條件不變下，價外台指賣權越深價外，時間價值變化為？",
+      "options": [
+        "上升",
+        "不變",
+        "下降",
+        "不受影響"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-24",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 24,
+      "stem": "某正二倍指數型 ETF(2×Leveraged Exchange-Traded Fund) 期初淨值為 150 億元，對 ETF 的標的指數的多頭曝險為 300 億元。假設指數下跌 8%，曝險市值與指數等比例變動，忽略費用及資金流入流出。若收盤前再平衡時，經理人應如何調整曝險，才能恢復二倍槓桿？",
+      "options": [
+        "增加曝險 24 億元",
+        "維持原部位",
+        "減少曝險 24 億元",
+        "減少曝險 48 億元"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-11",
+      "sourceIds": [
+        "futures-derivatives-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-25",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 25,
+      "stem": "某基金持有市值 6,000 萬元的甲債與 4,000 萬元的乙債，修正存續期間分別為 3 年與 8 年。則該基金的加權修正存續期間為何？",
+      "options": [
+        "5.5 年",
+        "5 年",
+        "11 年",
+        "4 年"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-26",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 26,
+      "stem": "一張兩年期保本型票券以 1,000 元發行，兩年折現因子為 0.94。若兩年後的保本型票券之保本率為 100%，且甲指數的歐式買權兩年後到期給付為\\(\\max(S_T-S_0,0)\\)，\\(S_0\\)與\\(S_T\\)為甲指數目前與兩年後價格，目前該歐式買權每單位報價 15 元。則每張保本型票券最多可購入幾單位甲指數的歐式買權？",
+      "options": [
+        "60",
+        "15",
+        "6",
+        "4"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-27",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 27,
+      "stem": "假設甲公司股票現價為每股 2,000 元，距到期日尚有 90 個日曆天的甲公司股票期貨報價為每股 2,350 元。投資人可按年單利 2% 借款，以一年 365 天計息。假設期間內不配發股利，忽略交易成本、稅負及保證金資金成本，且期貨與現貨價格於到期時收斂。下列哪一項套利策略最為正確？",
+      "options": [
+        "借款買進甲公司股票，同時賣出等股數的甲公司期貨",
+        "賣空甲公司股票，同時買進等股數的甲公司期貨",
+        "賣空甲公司股票",
+        "買進甲公司股票"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-28",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 28,
+      "stem": "二項樹觀點下，假設目前股票價格為 60 元，一年後股票價格可能為 80 或 40 元。若年無風險利率為 0.05，則風險中立的下跌機率是多少？",
+      "options": [
+        "0.50",
+        "0.25",
+        "0.425",
+        "0.575"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-29",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 29,
+      "stem": "假設各選項的 Delta、Gamma 絕對值相同，請問下列哪種部位在標的資產價格下跌時的投資組合虧損最大？",
+      "options": [
+        "負 Gamma、負 Delta",
+        "正 Gamma、正 Delta",
+        "負 Gamma、正 Delta",
+        "正 Gamma、負 Delta"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-09",
+      "sourceIds": [
+        "futures-derivatives-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-09",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-30",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 30,
+      "stem": "假設某綜合證券商發行以甲公司股票為標的之認售權證，若證券商進行 Delta-Neutral 避險，應採取下列哪一項操作最為合適？",
+      "options": [
+        "買進甲公司股票",
+        "放空甲公司股票",
+        "買進台指期貨",
+        "放空台指期貨"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-07",
+      "sourceIds": [
+        "futures-derivatives-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-31",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 31,
+      "stem": "截至 2026 年 11 月，下列哪一項國外股價指數，是臺灣期貨交易所掛牌交易的股價指數期貨契約標的？",
+      "options": [
+        "日本日經 225 指數(Nikkei 225)",
+        "美國那斯達克 100 指數(Nasdaq-100)",
+        "德國 DAX 指數",
+        "香港恒生指數(Hang Seng Index)"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-11",
+      "sourceIds": [
+        "futures-derivatives-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-32",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 32,
+      "stem": "某公債期貨於交割日的結算價為 100.00。三檔可交割債券的現貨淨價與轉換因子如下。若空方可在市場上買入任一檔債券並立即交割，應選擇哪一檔，才能使淨交割成本最低？\n\n| 債券 | 現貨淨價 | 轉換因子 |\n| --- | --- | --- |\n| 甲 | 99.1 | 0.985 |\n| 乙 | 103.6 | 1.035 |\n| 丙 | 96.75 | 0.96 |",
+      "options": [
+        "甲債券",
+        "乙債券",
+        "丙債券",
+        "三者淨交割成本相同"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-17",
+      "sourceIds": [
+        "futures-derivatives-17"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-17",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-33",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 33,
+      "stem": "下列敘述何者錯誤？",
+      "options": [
+        "Bull Spread 可以由買進低履約價格的歐式買權，並賣出相同標的物、相同到期日的高履約價格的歐式買權組成",
+        "Bull Spread 可以由買進低履約價格的歐式賣權，並賣出相同標的物、相同到期日的高履約價格的歐式賣權組成",
+        "Bull Spread 可以由買進高履約價格的歐式賣權，並賣出相同標的物、相同到期日的低履約價格的歐式賣權組成",
+        "不配息股票的美式買權價格等於歐式買權價格"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-34",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 34,
+      "stem": "假設\\(S\\)為今日股價，\\(C_A\\)與\\(P_A\\)分別代表同一股票、同一履約價\\(K\\)、同一到期日\\(T\\)的美式買權與美式賣權價格。假設股票不配息、無風險利率非負，且市場無交易成本。下列敘述何者錯誤？",
+      "options": [
+        "\\(C_A-P_A\\le S-PV(K)\\)，\\(PV(K)\\)代表到期支付\\(K\\)元的零息債券價值",
+        "\\(C_A\\le S\\)",
+        "\\(P_A\\le PV(K)\\)，\\(PV(K)\\)代表到期支付\\(K\\)元的零息債券價值",
+        "\\(S-K\\le C_A-P_A\\)"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-35",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 35,
+      "stem": "某基金經理人預期市場殖利率將上升 0.50 個百分點。下列四檔公司債目前價格相同，若僅考慮修正存續期間與凸性，哪一檔債券的預估價格跌幅最小？",
+      "options": [
+        "甲債券修正存續期間 4 年、凸性 25",
+        "乙債券修正存續期間 4 年、凸性 50",
+        "丙債券修正存續期間 7 年、凸性 25",
+        "丁債券修正存續期間 7 年、凸性 50"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-derivatives-12",
+      "sourceIds": [
+        "futures-derivatives-12"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-12",
           "sectionIndex": 1
         }
       ]

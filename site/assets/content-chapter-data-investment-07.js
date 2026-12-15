@@ -5,7 +5,7 @@ window.CHAPTER_DATA["investment-07"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["investment-07"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["investment-07"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["investment-07"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["investment-07"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -6018,15 +6055,183 @@ window.CHAPTER_DATA["investment-07"] = {
           "sectionIndex": 2
         }
       ]
+    },
+    {
+      "id": "115Q3-investment-01",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 1,
+      "stem": "甲、乙二種債券之票面利率、殖利率、到期等條件皆相等，但甲債券每年付息一次，乙債券每半年付息一次，則下列何者正確？",
+      "options": [
+        "甲債券的價格會比乙債券高",
+        "若殖利率高於票面利率，甲債券可能為折價債券，而乙債券為溢價債券",
+        "若殖利率等於票面利率，甲、乙二債券之價格相等",
+        "如果甲債券設有贖回條款(Call Provisions)，則價格會比乙債券高"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "investment-07",
+      "sourceIds": [
+        "investment-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-03",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 3,
+      "stem": "以下何者凸性最大？I.10 年零息債；II.票面利率為 6% 之 10 年債券；III.票面利率為 9% 之 10 年債券",
+      "options": [
+        "I",
+        "II",
+        "III",
+        "無法判定"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "investment-07",
+      "sourceIds": [
+        "investment-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-17",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 17,
+      "stem": "某公司發行了一檔兩年期固定利率普通公司債，票面利率為 3%，每年付息一次。該債券剛支付完第一年的債息（即距離到期日尚餘一年），目前市場交易價格為 $100.46。若目前市場上相同到期日之一年期無風險零息公債殖利率為 1%，且該公司債違約時的預期本息回收率（Recovery Rate）為 30%。在風險中立的假設下，試問該公司在未來一年內發生違約的機率最接近下列何者？",
+      "options": [
+        "2.13%",
+        "2.18%",
+        "3.01%",
+        "4.97%"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "investment-07",
+      "sourceIds": [
+        "investment-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-19",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 19,
+      "stem": "【題組 19-21】依下列資訊，試回答以下三題：\n某債券距離到期日尚有一年，面額為 $100,000，每半年付息一次，其後兩期的債息分別依序為 $6,000 和 $5,000。若目前同類型債券之市場殖利率為 8%，試計算該債券目前之合理價格約為多少？",
+      "options": [
+        "$95,577",
+        "$102,848",
+        "$102,997",
+        "$111,000"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "investment-07",
+      "sourceIds": [
+        "investment-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-20",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 20,
+      "stem": "【題組 19-21】依下列資訊，試回答以下三題：\n延續上題，自購買至半年後（剛發放完第一期債息 $6,000），此時該債券之市場殖利率下降至 6%。試問在其他條件不變下，單純因「時間流逝」（時間效果）對該債券價格的影響金額約為多少？",
+      "options": [
+        "減少 $1,906",
+        "減少 $1,886",
+        "減少 $906",
+        "增加 $1,646"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "investment-07",
+      "sourceIds": [
+        "investment-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-07",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-21",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 21,
+      "stem": "【題組 19-21】依下列資訊，試回答以下三題：\n延續上題，在購買半年後（第一期債息已發放），因市場殖利率由 8% 下降至 6%，試計算此一「殖利率下降」（利率效果）對該債券價值的影響金額約為多少？",
+      "options": [
+        "減少 $906",
+        "增加 $906",
+        "增加 $980",
+        "增加 $1,834"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "investment-07",
+      "sourceIds": [
+        "investment-07"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-07",
+          "sectionIndex": 1
+        }
+      ]
     }
   ]
 },
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -6049,9 +6254,9 @@ window.CHAPTER_DATA["investment-07"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {
@@ -6318,6 +6523,26 @@ window.CHAPTER_DATA["investment-07"] = {
         "以近似法：YTM≈[7＋(100−97.66)/3]÷[(100＋97.66)/2]≈7.87%；精確值可用現值試誤法求解。"
       ],
       "answerType": "reference"
+    },
+    {
+      "id": "115Q3-investment-written-1",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 1,
+      "stem": "甲債券為 2 年期、票面利率 20% 的公司債；乙債券為 5 年期之零息公司債。兩債券均為每年付息一次，且目前的殖利率皆為 20%。試計算並回答下列問題：\n(1) 甲債券之存續期間（Macaulay Duration）為多少年？（5 分）\n(2) 若某公司分別投資甲債券 300 萬元與乙債券 700 萬元，則該債券投資組合之存續期間為多少年？（2 分）\n(3) 利用第(2)小題求得之存續期間，估計當殖利率上漲 0.5% 時，該債券投資組合之價格變動金額約為多少元？（3 分）",
+      "sourceIds": [
+        "investment-07"
+      ],
+      "kind": "計算題",
+      "note": "本站參考解答（非官方）",
+      "answer": [
+        "(1) 甲債券面額以 100 元表示，票面利率等於殖利率均為 20%，每年付息一次，故目前價格等於面額 100 元。第 1 年現金流 20 元、第 2 年現金流 120 元，折現後現值分別為 \\(20/1.2=16.6667\\) 與 \\(120/1.2^2=83.3333\\)，合計 100 元。Macaulay 存續期間 \\(D_{\\text{甲}}=(16.6667\\times1+83.3333\\times2)/100=1.8333\\) 年。",
+        "(2) 乙債券為 5 年期零息債券，其 Macaulay 存續期間等於到期期間 5 年。投資組合存續期間為以市價計算之加權平均：\\((300/1,000)\\times1.8333+(700/1,000)\\times5=0.55+3.5=4.05\\) 年。",
+        "(3) 組合之修正存續期間 \\(D_{\\text{mod}}=D/(1+y)=4.05/1.2=3.375\\) 年。殖利率上升 \\(\\Delta y=0.5\\%=0.005\\)，組合總市值 1,000 萬元，價格變動約 \\(\\Delta P\\approx-D_{\\text{mod}}\\times P\\times\\Delta y=-3.375\\times10,000,000\\times0.005=-168,750\\) 元，即價格約減少 168,750 元。"
+      ],
+      "answerType": "reference"
     }
   ]
 },
@@ -6389,6 +6614,17 @@ window.CHAPTER_DATA["investment-07"] = {
             ],
             "takeaway": "利率下跌時，duration 與凸性效果都為正；凸性效果是二階小項，但大變動時不能忽略。",
             "trap": "把凸性效果也乘上 \\(\\Delta y\\) 的一次方；凸性項是 \\((\\Delta y)^2\\)。"
+          },
+          {
+            "questionId": "115Q3-investment-written-1",
+            "steps": [
+              "甲債券票面利率等於殖利率20%，每年付息、2年期，價格等於面額100；現金流20與120，現值16.6667與83.3333，合計100。",
+              "甲債券Macaulay存續期間＝(16.6667×1＋83.3333×2)/100＝1.8333年；乙債券為5年期零息債，存續期間等於5年。",
+              "組合存續期間以市價加權：300/1,000×1.8333＋700/1,000×5＝0.55＋3.5＝4.05年。",
+              "修正存續期間＝4.05/1.2＝3.375年；殖利率上升0.5%，1,000萬元組合價格變動約－3.375×10,000,000×0.005＝－168,750元。"
+            ],
+            "takeaway": "債券存續期間先算各期現值權重；零息債存續期間等於到期期間，組合存續期間用市價加權。",
+            "trap": "把零息債存續期間算成加權平均，或忘記修正存續期間要除以(1＋y)。"
           }
         ]
       },

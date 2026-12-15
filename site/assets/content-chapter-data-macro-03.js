@@ -5,7 +5,7 @@ window.CHAPTER_DATA["macro-03"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["macro-03"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["macro-03"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["macro-03"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["macro-03"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -2853,15 +2890,43 @@ window.CHAPTER_DATA["macro-03"] = {
           "sectionIndex": 1
         }
       ]
+    },
+    {
+      "id": "115Q3-macro-03",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 3,
+      "stem": "如果所得大於充分就業的所得，將造成：",
+      "options": [
+        "貨幣供給增加",
+        "政府支出增加",
+        "緊縮缺口",
+        "膨脹缺口"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "macro-03",
+      "sourceIds": [
+        "macro-03"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-03",
+          "sectionIndex": 1
+        }
+      ]
     }
   ]
 },
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -2884,9 +2949,9 @@ window.CHAPTER_DATA["macro-03"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {
@@ -3134,6 +3199,28 @@ window.CHAPTER_DATA["macro-03"] = {
         "可支配所得Yd=Y-T=3,280-300=2,980。消費C=260+0.8×2,980=2,644。儲蓄S=Yd-C=2,980-2,644=336（或S=Y-C-T=3,280-2,644-300=336）。"
       ],
       "answerType": "reference"
+    },
+    {
+      "id": "115Q3-macro-written-1",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 1,
+      "stem": "\\(C=150+0.8(Y-T+TR)\\)，\\(T=100+0.25Y\\)，\\(TR=50\\)（移轉支付），\\(I=300\\)，\\(G=250\\)，\\(X=200\\)，\\(IM=100+0.1Y\\)。私人儲蓄 \\(S_p=Y-T+TR-C\\)，政府儲蓄 \\(S_g=T-G-TR\\)。\n(1) 求均衡所得、可支配所得與私人儲蓄。（6 分）\n(2) 若出口降為 120，政府只調整 \\(G\\)，使均衡所得達到 1,600，求所需的 \\(G\\) 之增加額。（4 分）",
+      "sourceIds": [
+        "macro-03",
+        "macro-11"
+      ],
+      "kind": "計算題",
+      "note": "本站參考解答（非官方）",
+      "answer": [
+        "(1) 先整理消費函數：\\(C=150+0.8(Y-(100+0.25Y)+50)=150+0.8(0.75Y-50)=150+0.6Y-40=110+0.6Y\\)。商品市場均衡 \\(Y=C+I+G+X-IM\\)，代入得 \\(Y=110+0.6Y+300+250+200-(100+0.1Y)=760+0.5Y\\)，故 \\(0.5Y=760\\)，均衡所得 \\(Y=1,520\\)。",
+        "稅收 \\(T=100+0.25\\times1,520=100+380=480\\)；可支配所得 \\(Y_d=Y-T+TR=1,520-480+50=1,090\\)。消費 \\(C=110+0.6\\times1,520=1,022\\)，私人儲蓄 \\(S_p=Y_d-C=1,090-1,022=68\\)。政府儲蓄 \\(S_g=T-G-TR=480-250-50=180\\)。",
+        "(2) 出口降為 \\(X'=120\\)，欲使 \\(Y'=1,600\\)：此時 \\(T'=100+0.25\\times1,600=100+400=500\\)，可支配所得 \\(Y'-T'+TR=1,600-500+50=1,150\\)，消費 \\(C'=150+0.8\\times1,150=150+920=1,070\\)。進口 \\(IM'=100+0.1\\times1,600=260\\)。由均衡條件 \\(1,600=1,070+300+G'+120-260\\)，得 \\(G'=370\\)。",
+        "原政府支出 \\(G=250\\)，故 \\(G\\) 需增加 \\(\\Delta G=370-250=120\\)。也可用乘數驗證：原均衡 1,520 至 1,600 需增加所得 80，進口漏損使自發支出乘數為 \\(1/(1-0.6+0.1)=2\\)，出口減少 80 使所得減少 160，需合計增加政府支出 120（80 補出口缺口＋40 帶動目標增幅）。"
+      ],
+      "answerType": "reference"
     }
   ]
 },
@@ -3183,6 +3270,17 @@ window.CHAPTER_DATA["macro-03"] = {
             ],
             "takeaway": "簡單凱因斯的核心假設是「物價固定、產出由需求決定」。",
             "trap": "把古典學派的物價靈活調整套到簡單凱因斯模型。"
+          },
+          {
+            "questionId": "115Q3-macro-written-1",
+            "steps": [
+              "整理消費函數：C＝150＋0.8(Y－(100＋0.25Y)＋50)＝110＋0.6Y。均衡Y＝C＋I＋G＋X－IM＝110＋0.6Y＋300＋250＋200－(100＋0.1Y)＝760＋0.5Y，解得Y＝1,520。",
+              "稅收T＝100＋0.25×1,520＝480；可支配所得Yd＝Y－T＋TR＝1,520－480＋50＝1,090；消費C＝110＋0.6×1,520＝1,022；私人儲蓄Sp＝Yd－C＝68。",
+              "出口降為120、目標Y＝1,600：T＝100＋0.25×1,600＝500，C＝150＋0.8(1,600－500＋50)＝1,070，IM＝100＋0.1×1,600＝260。",
+              "由1,600＝1,070＋300＋G＋120－260，得G＝370；原G＝250，故政府支出需增加120。"
+            ],
+            "takeaway": "開放經濟模型先整理C與IM成Y的函數，再用Y＝C＋I＋G＋X－IM解均衡；政策變動可代回同一均衡式求新G。",
+            "trap": "把移轉支付TR誤當成稅收扣除，或忘記進口是漏損。"
           }
         ]
       }

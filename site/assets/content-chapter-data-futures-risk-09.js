@@ -5,7 +5,7 @@ window.CHAPTER_DATA["futures-risk-09"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["futures-risk-09"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["futures-risk-09"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["futures-risk-09"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["futures-risk-09"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -4810,15 +4847,99 @@ window.CHAPTER_DATA["futures-risk-09"] = {
           "sectionIndex": 1
         }
       ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-11",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 11,
+      "stem": "關於 VIX 期貨期限結構（Term Structure）呈現「逆價差（Backwardation）」時的市場風險意涵，下列敘述何者正確？",
+      "options": [
+        "代表市場極度平靜，投資人預期短期內不會有任何風險事件發生",
+        "反映市場正處於高度恐慌或突發危機之中，短期避險需求急升，屬於重要的系統性風險警訊",
+        "代表持有 VIX 期貨多頭部位在展期（Rollover）時會產生嚴重的正價差轉倉虧損",
+        "逆價差僅會出現在牛市主升段期間"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-09",
+      "sourceIds": [
+        "futures-risk-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-09",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-19",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 19,
+      "stem": "某公司需在 5 個月後採購一批航空燃油，但市場上並無流動性佳的航空燃油期貨。經統計分析，原油期貨與熱燃油期貨，其和航空燃油的價格相關係數分別為 0.82 與 0.91，且兩者皆有 3 個月與 6 個月到期的合約。若欲最小化基差風險（Basis Risk），該公司應選擇哪一種期貨合約進行交叉避險（Cross Hedging）？",
+      "options": [
+        "3 個月到期的原油期貨",
+        "6 個月到期的原油期貨",
+        "3 個月到期的熱燃油期貨",
+        "6 個月到期的熱燃油期貨"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-09",
+      "sourceIds": [
+        "futures-risk-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-09",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-25",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 25,
+      "stem": "金融機構在區分「市場流動性風險（Market Liquidity Risk）」與「資金流動性風險（Funding Liquidity Risk）」時，下列敘述何者正確？",
+      "options": [
+        "市場流動性風險是指銀行無法順利展延短期同業拆借或面臨存戶擠兌的風險",
+        "資金流動性風險可以透過觀察個別證券的買賣價差（Bid-Ask Spread）直接衡量",
+        "當市場發生危機時，兩者往往產生惡性循環（Liquidity Spiral）：資金緊縮迫使機構拋售資產，進一步擴大市場買賣價差並壓低資產價格，引發更多保證金追繳",
+        "只要銀行持有的資產帳面價值大於負債，就永遠不會發生資金流動性風險"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-09",
+      "sourceIds": [
+        "futures-risk-09"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-09",
+          "sectionIndex": 1
+        }
+      ]
     }
   ]
 },
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -4841,9 +4962,9 @@ window.CHAPTER_DATA["futures-risk-09"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {
@@ -4943,6 +5064,29 @@ window.CHAPTER_DATA["futures-risk-09"] = {
         "正價差（Contango）：遠月 VIX 期貨高於近月或現貨，曲線向上。代表市場預期未來波動率上升，或當前市場平穩、波動率將均值回歸；對長期持有 VIX 期貨的多方不利，因轉倉買高賣低產生負 roll yield，避險成本較高。",
         "逆價差（Backwardation）：近月或現貨高於遠月，曲線向下。代表市場處於恐慌或供給衝擊，預期波動率將回落；對 VIX 期貨多方有利（正 roll yield），但同時反映風險厭惡與流動性緊縮。",
         "其他形狀包括平坦（市場對各期限波動率看法接近）、駝峰（短期事件後回落）、扭結（特定到期事件或流動性不足）與季節性形狀。判讀時應結合 VIX 現貨、期貨基差、未平倉量與總體事件，不宜只看單一形狀。"
+      ],
+      "answerType": "reference",
+      "note": "本站參考解答（非官方）"
+    },
+    {
+      "id": "futures-115Q3-futures-risk-written-2",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 2,
+      "stem": "某基金經理人持有 10,000 股指數 ETF，每股價格為 100 元，並透過賣出該 ETF 歐式買權執行 Covered Call 策略。已知買權 Delta 為 0.50、Gamma 為 0.50，ETF 單日波動率為 2%。設 \\(w\\) 為買權覆蓋比例，基金賣出 10,000 乘以 \\(w\\) 單位的買權，每單位對應 1 股 ETF，且覆蓋比例須滿足 \\(0\\le w\\le1\\)。假設 ETF 單日價格變動為：\\(\\Delta S=S_0\\sigma_dZ=2Z,\\ Z\\sim N(0,1)\\)。模型簡化假設：僅考慮標的價格變動造成的 Delta 與 Gamma 效果，採用二階 Taylor 展開近似單日損益。假設單日內隱含波動率、無風險利率及其他定價參數不變，忽略其他高階 Greeks，同時忽略交易成本及動態再避險；Delta 與 Gamma 固定為期初數值。給定標準常態分配動差：\\(E(Z)=E(Z^3)=0\\)，\\(E(Z^2)=1\\)，\\(E(Z^4)=3\\)。\n(1) 求出投資組合的總 Delta 與總 Gamma，並以二階 Taylor 展開將單日損益表示為 \\(a(w)Z-b(w)Z^2\\)，求出 \\(a(w)\\) 與 \\(b(w)\\)。（3 分）\n(2) 利用所給常態動差，推導投資組合單日損益的變異數 \\(V(w)\\)，並將其整理成 \\(w\\) 的二次函數。（3 分）\n(3) 在下列限制下：\\(\\min V(w)\\)，\\(0\\le w\\le1\\)，利用一階及二階微分條件求出最適覆蓋比例，計算最小變異數，並簡述其經濟意義。（4 分）",
+      "sourceIds": [
+        "futures-risk-10",
+        "futures-risk-09"
+      ],
+      "kind": "計算題",
+      "answer": [
+        "(1) 投資組合為多頭 10,000 股 ETF、空頭 \\(10,000w\\) 單位買權。總 Delta：\\(\\Delta_P=10,000-10,000w\\times0.50=10,000-5,000w\\)；總 Gamma：\\(\\Gamma_P=0-10,000w\\times0.50=-5,000w\\)（標的股票 Gamma 為 0）。",
+        "二階 Taylor 展開：\\(\\Delta P\\approx\\Delta_P\\Delta S+\\frac12\\Gamma_P(\\Delta S)^2=(10,000-5,000w)(2Z)+\\frac12(-5,000w)(2Z)^2=(20,000-10,000w)Z-10,000wZ^2\\)。故 \\(a(w)=20,000-10,000w\\)，\\(b(w)=10,000w\\)。",
+        "(2) 令 \\(X=aZ-bZ^2\\)。\\(E(X)=aE(Z)-bE(Z^2)=-b\\)；\\(E(X^2)=a^2E(Z^2)-2abE(Z^3)+b^2E(Z^4)=a^2+3b^2\\)。因此 \\(V(w)=E(X^2)-[E(X)]^2=a^2+3b^2-b^2=a^2+2b^2\\)。代入 \\(a=20,000-10,000w\\)、\\(b=10,000w\\)：\\(V(w)=(20,000-10,000w)^2+2(10,000w)^2=400,000,000-400,000,000w+300,000,000w^2\\)，即 \\(10^8(4-4w+3w^2)\\)。",
+        "(3) 一階條件：\\(V'(w)=-400,000,000+600,000,000w=0\\)，得 \\(w^*=2/3\\approx0.6667\\)，落於 \\([0,1]\\)。二階條件：\\(V''(w)=600,000,000>0\\)，確為極小值。最小變異數 \\(V(2/3)=10^8(4-8/3+3\\times4/9)=10^8\\times(8/3)=266,666,666.67\\)，標準差約 \\(\\sqrt{266,666,666.67}=16,329.93\\) 元。端點比較：\\(w=0\\) 時 \\(V=4\\times10^8\\)、\\(w=1\\) 時 \\(V=3\\times10^8\\)，均高於 \\(w=2/3\\) 的 \\(2.667\\times10^8\\)。",
+        "經濟意義：Covered Call 以賣出買權權利金換取收益，但空頭買權帶來負 Gamma；當標的價格大幅波動時，負 Gamma 使損失呈二次放大。最適覆蓋比例 \\(w=2/3\\) 是在「降低線性 Delta 曝險」與「增加負 Gamma 尾部風險」間取得平衡，而非賣出越多越好；當覆蓋比例過高，負 Gamma 造成的波動風險反而上升。"
       ],
       "answerType": "reference",
       "note": "本站參考解答（非官方）"

@@ -5,7 +5,7 @@ window.CHAPTER_DATA["futures-law-01"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["futures-law-01"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["futures-law-01"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["futures-law-01"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["futures-law-01"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -14498,15 +14535,323 @@ window.CHAPTER_DATA["futures-law-01"] = {
           "sectionIndex": 1
         }
       ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-01",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 1,
+      "stem": "期貨交易法的主管機關為何？",
+      "options": [
+        "中央銀行",
+        "金融監督管理委員會",
+        "經濟部",
+        "財政部"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-02",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 2,
+      "stem": "期貨交易所上交易之期貨交易契約，若涉及新臺幣與外幣間兌換之貨幣期貨交易契約時，主管機關於核准時，應先會商何單位同意？",
+      "options": [
+        "中央銀行",
+        "財政部",
+        "經濟部",
+        "證券櫃檯買賣中心"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-03",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 3,
+      "stem": "依期貨交易法規定，公司制期貨交易所之董事、監察人中，至少應有多少比例由非股東之相關專家擔任？",
+      "options": [
+        "十分之九",
+        "四分之三",
+        "四分之一",
+        "十分之一"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-04",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 4,
+      "stem": "依期貨交易法規定，期貨結算會員因期貨結算所生之債務，其債權人對該結算會員之交割結算基金有優先受償之權，其優先受償順序第一位為何？",
+      "options": [
+        "期貨結算機構",
+        "期貨交易人",
+        "期貨結算會員",
+        "主管機關"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-06",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 6,
+      "stem": "會員制期貨交易所之法人組織形態為何？",
+      "options": [
+        "財團法人",
+        "以營利為目的之社團法人",
+        "非以營利為目的之社團法人",
+        "股份有限公司"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-08",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 8,
+      "stem": "依期貨交易法之規定，相關人員獲悉足以重大影響期貨交易價格之消息時，於該消息未公開前或公開後多久內，不得從事與該消息有關之期貨或其相關現貨交易？",
+      "options": [
+        "十八小時",
+        "二十四小時",
+        "三十六小時",
+        "四十八小時"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-09",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 9,
+      "stem": "期貨業違反期貨交易法或依本法所發布之命令者，主管機關得命令其停止全部或一部之營業，其期間最長為多久？",
+      "options": [
+        "一週",
+        "五年",
+        "六個月",
+        "十年"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-10",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 10,
+      "stem": "期貨交易法第 80 條所稱「槓桿交易商」，係指經營何種契約交易之事業？",
+      "options": [
+        "期貨選擇權契約",
+        "槓桿保證金契約",
+        "交換契約",
+        "股票選擇權契約"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-11",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 11,
+      "stem": "期貨商接受期貨交易人委託後，未至期貨交易所從事期貨交易，而直接或間接私自承受或居間與其他期貨交易人為交易之行為，在法律上稱為下列何者？",
+      "options": [
+        "場外沖銷",
+        "交叉交易",
+        "擅為交易相對人",
+        "配合交易"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-13",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 13,
+      "stem": "期貨主管機關在認定期貨交易法第 73 條第 2 項所定「非必要之交易」時，下列何者「非」其考量因素？",
+      "options": [
+        "佣金占期貨交易人權益之比例",
+        "期貨交易人之年齡與職業",
+        "當日沖銷之比例",
+        "期貨交易人帳戶之款項是否足以支付其期貨交易保證金或權利金"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-law-17",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 17,
+      "stem": "就期貨信託事業所繳存之營業保證金，下列管理規範何者「正確」？",
+      "options": [
+        "得視營運需求辦理分散存放",
+        "得設定質權擔保",
+        "不得分散存放、辦理掛失或解約",
+        "無須經主管機關核准即可隨時調換"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-law-01",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-law-01",
+          "sectionIndex": 1
+        }
+      ]
     }
   ]
 },
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -14529,9 +14874,9 @@ window.CHAPTER_DATA["futures-law-01"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {
@@ -15929,6 +16274,48 @@ window.CHAPTER_DATA["futures-law-01"] = {
       "answer": [
         "依期貨交易法第71條，期貨商除有下列情形之一者外，不得自客戶保證金專戶內提取款項：（1）依期貨交易人之指示交付賸餘保證金、權利金；（2）為期貨交易人支付必須支付之保證金、權利金或清算差額；（3）為期貨交易人支付期貨經紀商之佣金、利息或其他手續費；（4）經主管機關核准者。",
         "期貨商違反第71條規定者，依第115條第2款處3年以下有期徒刑、拘役或科或併科新臺幣240萬元以下罰金；法人依第118條亦可能被科以罰金。行政責任方面，主管機關得依第100條為糾正、警告、撤換負責人、停止6個月以內全部或一部營業、撤銷或廢止營業許可等處分；民事上，期貨商應對期貨交易人負損害賠償責任。"
+      ],
+      "answerType": "reference",
+      "note": "本站參考解答（非官方）"
+    },
+    {
+      "id": "futures-115Q3-futures-law-written-1",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 1,
+      "stem": "假設甲公司係股票於臺灣證券交易所上市交易的上市公司，於臺灣期貨交易所上，亦有連結至甲公司股票之個股期貨及選擇權契約，乙為甲公司之董事長。今若乙已知甲公司有未經公開之重大消息，在該消息公布前，乙於臺灣期貨交易所上交易以甲公司為標的選擇權契約。試分析乙之交易行為是否可能違反期貨交易法規定？（10 分）",
+      "sourceIds": [
+        "futures-law-01"
+      ],
+      "kind": "申論題",
+      "answer": [
+        "可能違反期貨交易法第 107 條第 1 項第 4 款之內線交易規定。該款明定：股票期貨契約或股票選擇權契約之標的證券發行公司之董事、監察人、經理人、受雇人或受任人，及持有該公司股份超過 10% 之股東，直接或間接獲悉足以重大影響期貨交易價格之消息時，於該消息未公開前，或公開後 18 小時內，不得自行或以他人名義買入或賣出，或使他人從事與該消息有關之期貨或其相關現貨交易行為。",
+        "乙為甲公司董事長，屬第 4 款所稱標的證券發行公司之董事；其知悉之未公開重大消息如足以影響甲公司股價及以甲公司股票為標的之個股期貨、選擇權價格，乙在消息公開前交易該選擇權契約，即可能構成第 107 條第 1 項之行為。主觀上須實際知悉重大消息，且消息在其交易時尚未公開或公開後未滿 18 小時；不以實際獲利為必要。",
+        "法律責任方面，違反者依期貨交易法相關罰則（第 112 條）負刑事責任，並可能負損害賠償責任；犯罪所得除發還被害人外，得沒收或追徵。另甲公司股價若受影響，亦可能涉及證券交易法第 157 條之 1 內線交易規定，二者可能競合。若乙能證明消息非重大、已公開、未影響交易價格或無主觀認識，則不構成。"
+      ],
+      "answerType": "reference",
+      "note": "本站參考解答（非官方）"
+    },
+    {
+      "id": "futures-115Q3-futures-law-written-2",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-law",
+      "number": 2,
+      "stem": "請簡述期貨商於收到客戶提交之保證金時，應如何保管？（10 分）",
+      "sourceIds": [
+        "futures-law-03",
+        "futures-law-01"
+      ],
+      "kind": "申論題",
+      "answer": [
+        "期貨交易法第 70 條規定，期貨商應於主管機關指定之金融機構開設客戶保證金專戶，存放期貨交易人之交易保證金或權利金，並與期貨商之自有資產分離；期貨商不得挪用客戶保證金專戶內之款項。",
+        "期貨商管理規則並要求，期貨商接受期貨交易人開戶並收取保證金時，應以客戶名義在主管機關指定之金融機構開立存款帳戶，或以期貨商名義開設客戶保證金專戶，各客戶之保證金應分別清楚記載；期貨商並應按月編製對帳單送交客戶，記載交易明細、保證金餘額及權益數等資料。",
+        "期貨商除有下列情形之一外，不得自客戶保證金專戶內提取款項：一、依期貨交易人指示交付賸餘保證金、權利金；二、為期貨交易人支付必須支付之保證金、權利金或清算差額；三、為期貨交易人支付期貨經紀商之佣金、利息或其他手續費；四、經主管機關核准者。",
+        "此外，期貨商應將客戶保證金與自有財產、其他客戶保證金分戶保管，不得以客戶保證金為自己或他人債務之擔保，不得擅自動用或出借；如因期貨交易人違約或期貨商違規，主管機關得依期貨交易法處分，期貨商並負民事、刑事責任。"
       ],
       "answerType": "reference",
       "note": "本站參考解答（非官方）"

@@ -5,7 +5,7 @@ window.CHAPTER_DATA["futures-risk-11"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["futures-risk-11"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["futures-risk-11"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["futures-risk-11"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["futures-risk-11"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -6295,15 +6332,267 @@ window.CHAPTER_DATA["futures-risk-11"] = {
           "sectionIndex": 1
         }
       ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-08",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 8,
+      "stem": "關於指數加權移動平均模型（EWMA）與 GARCH(1,1) 波動率模型的比較，下列敘述何者正確？",
+      "options": [
+        "EWMA 模型假設長期平均波動率為正的常數，具備波動率均值回歸（Mean Reversion）特性",
+        "GARCH(1,1) 模型估計的當期條件變異數，包含長期變異數項、前一期報酬率平方項與前一期條件變異數項",
+        "EWMA 模型給予較遙遠歷史時期的報酬率更高的權重",
+        "兩個模型皆假設市場波動率在任何時間點皆保持固定常數"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-13",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 13,
+      "stem": "假設現貨 VIX=32，近月、次近月、第三月 VIX 期貨價格分別為 30、27、25。何者最合理？",
+      "options": [
+        "期貨期限結構是 Contango",
+        "期貨期限結構是 Backwardation，可能反映短期市場壓力與避險需求提高",
+        "期限結構與風險管理無關",
+        "此結構保證股票市場未來必然下跌"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-14",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 14,
+      "stem": "銀行選擇權交易簿目前持有 1,000 單位某股票歐式買權的空頭部位（每單位對應 1 股），該買權的 Delta 為 0.55、Gamma 為 0.04。若銀行欲建立「Delta-Gamma 中立」部位，可利用標的股票與另一檔同標的、Delta 為 0.25、Gamma 為 0.02 的交易型買權進行避險，請問銀行應採取何種操作？",
+      "options": [
+        "買進 2,000 單位交易型買權，並買進 50 股標的股票",
+        "買進 2,000 單位交易型買權，並賣空 50 股標的股票",
+        "賣空 2,000 單位交易型買權，並買進 50 股標的股票",
+        "買進 1,000 單位交易型買權，並買進 300 股標的股票"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-15",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 15,
+      "stem": "選擇權造市商在對其賣出的歐式買權進行「動態 Delta 避險（Dynamic Delta Hedging）」時，隨著標的股價上下波動，造市商在再平衡（Rebalancing）部位時呈現何種交易行為？",
+      "options": [
+        "股價上漲時賣出股票、股價下跌時買進股票（買低賣高），賺取 Gamma 收益",
+        "股價上漲時買進股票、股價下跌時賣出股票（買高賣低），承擔 Gamma 避險成本",
+        "無論股價如何變動，持有的標的股票數量始終保持不變",
+        "僅需在選擇權到期日當天進行一次股票買賣即可"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-17",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 17,
+      "stem": "投資機構持有 2,000 萬元的股票投資組合（相對於大盤指數的\\(\\beta\\)值為 1.25），若經理人希望在未來 3 個月內將投資組合的市場系統性風險完全規避（目標\\(\\beta=0\\)），目前大盤指數期貨報價為 20,000 點，每點價值 200 元。請問應如何操作期貨？",
+      "options": [
+        "買進 5 口期貨合約",
+        "賣出 5 口期貨合約",
+        "賣出 6 口期貨合約（精確值 6.25 口）",
+        "買進 6 口期貨合約（精確值 6.25 口）"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-18",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 18,
+      "stem": "實務上被動式追蹤指數的 ETF 仍會產生顯著的「追蹤誤差（Tracking Error）」與報酬偏離，下列哪些是造成 ETF 追蹤誤差的主要原因？I.基金內扣管理費、保管費及成分股調整再平衡（Rebalancing）時產生的交易手續費與衝擊成本 II.採「最佳化抽樣複製法（Sampling）」而非完全複製法，導致持有權重與基準指數成分股出現結構性偏離 III.成分股發放現金股息的除息日與實際收到股息再投資的時間落差（現金拖累，Cash Drag）IV.跨國 ETF 未進行匯率避險時，匯率波動對淨值換算的影響（若基準指數為原幣計價）",
+      "options": [
+        "僅 I、II",
+        "僅 I、II、III",
+        "僅 II、III、IV",
+        "I、II、III、IV 皆是"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-20",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 20,
+      "stem": "2026 年 7 月，韓國股市因為單一個股槓反型 ETF 出現劇烈波動並觸發市場熔斷，此現象最主要涉及下列何種風險？",
+      "options": [
+        "匯率風險（Exchange Rate Risk）",
+        "槓桿風險（Leverage Risk）",
+        "發行機構信用違約風險（Issuer Credit Default Risk）",
+        "主權債務風險（Sovereign Debt Risk）"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-30",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 30,
+      "stem": "近年金融市場出現投資人同時透過「房屋貸款、房屋增貸／理財型房貸、個人信用貸款、股票質押或融資」將資金層層投入股市的「四貸同堂」高槓桿現象。從金融機構與投資人風險管理的角度分析，當市場發生劇烈反轉下跌時，此種多重槓桿結構最核心的脆弱點在於何者？",
+      "options": [
+        "各項貸款的利率皆為固定利率，導致通貨膨脹上升時實質負債增加",
+        "跨金融機構（銀行與券商）之間存在總負債資訊落差導致槓桿被低估，且一旦股價下跌，觸發券商股票質押斷頭追繳，將引發「市場風險轉化為流動性風險與信用違約」的連鎖現金流斷裂",
+        "股票質押與房屋增貸具有天然的完全負相關避險效果，可抵銷股市下跌損失",
+        "銀行對房屋增貸設有每日按市值計價機制，會隨股價波動每日追繳房貸保證金"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-35",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 35,
+      "stem": "依臺灣金融監督管理委員會《金融業運用人工智慧（AI）指引》所列六大核心原則，下列何者「不屬於」其核心原則？",
+      "options": [
+        "建立治理及問責機制",
+        "重視公平性及以人為本的價值觀",
+        "追求技術創新與獲利極大化",
+        "保護隱私及客戶權益"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-11",
+      "sourceIds": [
+        "futures-risk-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-11",
+          "sectionIndex": 1
+        }
+      ]
     }
   ]
 },
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -6326,9 +6615,9 @@ window.CHAPTER_DATA["futures-risk-11"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {

@@ -5,7 +5,7 @@ window.CHAPTER_DATA["macro-11"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["macro-11"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["macro-11"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["macro-11"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["macro-11"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -5837,15 +5874,183 @@ window.CHAPTER_DATA["macro-11"] = {
           "sectionIndex": 5
         }
       ]
+    },
+    {
+      "id": "115Q3-macro-04",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 4,
+      "stem": "當國際收支出現大幅逆差時，央行如何採取「沖銷式外匯干預」？",
+      "options": [
+        "買進外匯、賣出債券",
+        "買進外匯、買進債券",
+        "賣出外匯、賣出債券",
+        "賣出外匯、買進債券"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "macro-11",
+      "sourceIds": [
+        "macro-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-12",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 12,
+      "stem": "目前美元對新臺幣匯率為 28，若預期未來一年臺灣物價成長率為 10%，外國物價成長率為 5%，依據相對購買力平價，預期一年後美元對新臺幣匯率為：(以接近答案為主)",
+      "options": [
+        "30.8",
+        "25.2",
+        "26.6",
+        "29.3"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "macro-11",
+      "sourceIds": [
+        "macro-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-14",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 14,
+      "stem": "假如加拿大在 2022 年的通貨膨脹率是 6%，墨西哥的通貨膨脹率是 8%，那麼根據購買力平價說，在 2022 年預期加拿大幣對墨西哥幣將：",
+      "options": [
+        "升值 2%",
+        "貶值 2%",
+        "升值 4%",
+        "貶值 4%"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "macro-11",
+      "sourceIds": [
+        "macro-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-17",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 17,
+      "stem": "某開放經濟：\\(C=120+0.75(Y-T)\\)，\\(T=80+0.2Y\\)，\\(I=200\\)，\\(G=180\\)，\\(X=120\\)，\\(IM=40+0.1Y\\)。均衡所得與淨出口分別為何？",
+      "options": [
+        "1,300；−24",
+        "1,040；80",
+        "1,300；−50",
+        "1,040；−24"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "macro-11",
+      "sourceIds": [
+        "macro-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-25",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 25,
+      "stem": "即期匯率為 32NT$/US$，新臺幣與美元年利率分別為 3% 與 5%（單利）。依拋補利率平價，6 個月期遠期匯率為何（取至小數點後 4 位）？",
+      "options": [
+        "31.6878",
+        "31.3600",
+        "32.3153",
+        "32.0000"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "macro-11",
+      "sourceIds": [
+        "macro-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-11",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-macro-31",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 31,
+      "stem": "某小國市場\\(Q_d=160-P\\)，\\(Q_s=P-40\\)，國際價格為 80。若政府對每單位進口課徵關稅 10，關稅收入與社會福利淨損失分別為何？",
+      "options": [
+        "200；100",
+        "400；200",
+        "200；200",
+        "400；100"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "macro-11",
+      "sourceIds": [
+        "macro-11"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "macro-11",
+          "sectionIndex": 1
+        }
+      ]
     }
   ]
 },
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -5868,9 +6073,9 @@ window.CHAPTER_DATA["macro-11"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {
@@ -6160,6 +6365,49 @@ window.CHAPTER_DATA["macro-11"] = {
         "可支配所得Yd=Y-T=3,280-300=2,980。消費C=260+0.8×2,980=2,644。儲蓄S=Yd-C=2,980-2,644=336（或S=Y-C-T=3,280-2,644-300=336）。"
       ],
       "answerType": "reference"
+    },
+    {
+      "id": "115Q3-macro-written-1",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 1,
+      "stem": "\\(C=150+0.8(Y-T+TR)\\)，\\(T=100+0.25Y\\)，\\(TR=50\\)（移轉支付），\\(I=300\\)，\\(G=250\\)，\\(X=200\\)，\\(IM=100+0.1Y\\)。私人儲蓄 \\(S_p=Y-T+TR-C\\)，政府儲蓄 \\(S_g=T-G-TR\\)。\n(1) 求均衡所得、可支配所得與私人儲蓄。（6 分）\n(2) 若出口降為 120，政府只調整 \\(G\\)，使均衡所得達到 1,600，求所需的 \\(G\\) 之增加額。（4 分）",
+      "sourceIds": [
+        "macro-03",
+        "macro-11"
+      ],
+      "kind": "計算題",
+      "note": "本站參考解答（非官方）",
+      "answer": [
+        "(1) 先整理消費函數：\\(C=150+0.8(Y-(100+0.25Y)+50)=150+0.8(0.75Y-50)=150+0.6Y-40=110+0.6Y\\)。商品市場均衡 \\(Y=C+I+G+X-IM\\)，代入得 \\(Y=110+0.6Y+300+250+200-(100+0.1Y)=760+0.5Y\\)，故 \\(0.5Y=760\\)，均衡所得 \\(Y=1,520\\)。",
+        "稅收 \\(T=100+0.25\\times1,520=100+380=480\\)；可支配所得 \\(Y_d=Y-T+TR=1,520-480+50=1,090\\)。消費 \\(C=110+0.6\\times1,520=1,022\\)，私人儲蓄 \\(S_p=Y_d-C=1,090-1,022=68\\)。政府儲蓄 \\(S_g=T-G-TR=480-250-50=180\\)。",
+        "(2) 出口降為 \\(X'=120\\)，欲使 \\(Y'=1,600\\)：此時 \\(T'=100+0.25\\times1,600=100+400=500\\)，可支配所得 \\(Y'-T'+TR=1,600-500+50=1,150\\)，消費 \\(C'=150+0.8\\times1,150=150+920=1,070\\)。進口 \\(IM'=100+0.1\\times1,600=260\\)。由均衡條件 \\(1,600=1,070+300+G'+120-260\\)，得 \\(G'=370\\)。",
+        "原政府支出 \\(G=250\\)，故 \\(G\\) 需增加 \\(\\Delta G=370-250=120\\)。也可用乘數驗證：原均衡 1,520 至 1,600 需增加所得 80，進口漏損使自發支出乘數為 \\(1/(1-0.6+0.1)=2\\)，出口減少 80 使所得減少 160，需合計增加政府支出 120（80 補出口缺口＋40 帶動目標增幅）。"
+      ],
+      "answerType": "reference"
+    },
+    {
+      "id": "115Q3-macro-written-3",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "macro",
+      "number": 3,
+      "stem": "一年期利率：新臺幣存款 2%、借款 4%；美元存款 3%、借款 5%。銀行報價如下（NT$/US$，買價、賣價皆以銀行立場表示）：\n\n| 報價 | 銀行買價 | 銀行賣價 |\n| --- | --- | --- |\n| 即期 | 31.90 | 32.00 |\n| 一年期遠期 | 32.40 | 32.50 |\n\n(1) 借入新臺幣 320 萬元，即期買進美元存款，並以遠期賣出到期的美元本息。計算到期淨損益，並判斷能否套利。（5 分）\n(2) 使第(1)小題策略損益兩平的遠期買價為多少？遠期匯率能否直接視為市場對一年後即期匯率的預期？請說明。（5 分）",
+      "sourceIds": [
+        "macro-11",
+        "macro-13"
+      ],
+      "kind": "計算題",
+      "note": "本站參考解答（非官方）",
+      "answer": [
+        "(1) 借入新臺幣 320 萬元，一年後本息 \\(=3,200,000\\times(1+4\\%)=3,328,000\\) 元。以銀行即期賣價 32.00 買進美元：\\(3,200,000/32.00=100,000\\) 美元；存入美元一年，利率 3%，到期本息 \\(=100,000\\times1.03=103,000\\) 美元。同時以一年期遠期銀行買價 32.40 賣出美元，到期得新臺幣 \\(=103,000\\times32.40=3,337,200\\) 元。淨損益 \\(=3,337,200-3,328,000=+9,200\\) 元，為正，故存在拋補利率套利機會。",
+        "(2) 令損益兩平之遠期買價為 \\(F\\)：需 \\(103,000\\times F=3,328,000\\)，解得 \\(F=3,328,000/103,000=32.3107\\)（約 32.3107 NT$/US$；取四位為 32.3107）。只要實際遠期買價高於 32.3107，借新臺幣、買美元存款並遠期賣美元的套利即有正利潤；目前報價 32.40 高於損益兩平價，故可套利。",
+        "遠期匯率不能直接視為市場對未來即期匯率的預期。遠期匯率主要由兩國利率差與拋補利率平價決定，並受銀行買賣價差影響；在風險溢酬存在或市場預期偏誤時，遠期匯率可能是未來即期匯率的不偏估計或帶有偏誤，應區分「遠期匯率」與「預期未來即期匯率」。"
+      ],
+      "answerType": "reference"
     }
   ]
 },
@@ -6198,6 +6446,17 @@ window.CHAPTER_DATA["macro-11"] = {
             ],
             "takeaway": "避險成本＝遠期匯率−預期未來即期匯率。",
             "trap": "把避險成本寫成即期與遠期的差；即期與遠期的差是遠期溢價/折價。"
+          },
+          {
+            "questionId": "115Q3-macro-written-3",
+            "steps": [
+              "借入新臺幣320萬元，一年後本息＝3,200,000×1.04＝3,328,000元；以即期銀行賣價32.00買美元＝3,200,000/32＝100,000美元。",
+              "美元存款一年利率3%，到期本息＝100,000×1.03＝103,000美元；以一年期遠期銀行買價32.40賣出，得新臺幣103,000×32.40＝3,337,200元。",
+              "淨損益＝3,337,200－3,328,000＝＋9,200元，為正，存在拋補利率套利。",
+              "損益兩平遠期買價F：103,000×F＝3,328,000，F＝32.3107；目前遠期買價32.40高於此值，故有套利空間。遠期匯率由利率平價決定，不能直接視為未來即期匯率的預期。"
+            ],
+            "takeaway": "拋補利率套利要按銀行報價方向：即期用賣價買美元、遠期用買價賣美元；損益兩平遠期匯率＝本息債務／外幣本息。",
+            "trap": "用錯即期或遠期買賣價，或把遠期匯率直接當成市場預期。"
           }
         ]
       },

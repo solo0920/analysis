@@ -5,7 +5,7 @@ window.CHAPTER_DATA["futures-risk-04"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["futures-risk-04"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["futures-risk-04"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["futures-risk-04"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1221,6 +1241,23 @@ window.CHAPTER_DATA["futures-risk-04"] = {
         "futures-risk": 35,
         "futures-derivatives": 35
       },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
       "questionUrl": "https://examweb.sfi.org.tw/Download/01/34.pdf",
       "answerUrl": "https://examweb.sfi.org.tw/Download/01/34a.pdf",
       "sourceName": "證基會官方試題與解答"
@@ -1484,9 +1521,9 @@ window.CHAPTER_DATA["futures-risk-04"] = {
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -1509,11 +1546,33 @@ window.CHAPTER_DATA["futures-risk-04"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
-  "questions": []
+  "questions": [
+    {
+      "id": "futures-115Q3-futures-risk-written-1",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 1,
+      "stem": "某期貨商的風險管理部門導入一套以深度學習（Deep Learning）為基礎的 AI 風險模型，利用期貨價格、成交量、未平倉量（Open Interest）、歷史波動率及其他市場資訊，預測交易部位未來一日的波動率與風險值（Value at Risk, VaR）。\n\n模型開發團隊宣稱，新模型在歷史訓練資料中的預測績效優於傳統 EWMA 與 GARCH 模型，因此建議直接採用 AI 模型取代現有的市場風險衡量系統。假設你是負責獨立模型驗證（Independent Model Validation）的風險分析師，請回答下列問題。\n(1) 為何 AI 模型在歷史訓練資料上具有較佳預測績效，並不足以證明其風險預測能力優於傳統模型？請說明如何利用樣本外測試（Out-of-sample Testing）與滾動視窗驗證（Walk-forward Validation），評估 AI 風險模型的可靠性。（3 分）\n(2) 若風險管理部門發現 AI 模型的 VaR 突破事件（VaR Exceptions）在短期間內連續發生，這可能反映模型存在何種問題？風險管理部門應採取哪些因應措施？請至少提出兩項具體作法。（3 分）\n(3) 即使 AI 模型在一般市場情況下具有良好的樣本外預測績效，是否代表該模型在金融危機或市場結構發生重大變化時，仍能維持可靠的風險衡量能力？請說明至少兩項 AI 風險模型可能面臨的模型風險，並提出相應的壓力測試、模型監控或治理措施。（4 分）",
+      "sourceIds": [
+        "futures-risk-08",
+        "futures-risk-04"
+      ],
+      "kind": "申論題",
+      "answer": [
+        "(1) 訓練資料績效佳可能來自過度擬合（overfitting）、資料洩漏（look-ahead bias）或樣本涵蓋的市場狀態有限，無法證明對未來未見資料的預測能力。應使用時間序列切分，保留不參與訓練的樣本外期間，並採滾動視窗（walk-forward）驗證：以過去固定長度視窗訓練模型，預測下一期（或下一段期間）VaR，再向前滾動並重新估計；比較預測值與實際實現報酬，計算 VaR 例外率、Kupiec／Christoffersen 檢定、損失函數（如 quantile loss、tick loss）與回顧測試結果，且必須打敗 EWMA／GARCH 等基準模型。資料前處理、特徵工程與超參數選擇也只能在訓練視窗內完成，避免洩漏未來資訊。",
+        "(2) VaR 例外在短期間內連續發生，可能表示模型低估尾部風險、波動率模型未能即時反應波動叢聚（volatility clustering）、資料漂移或市場結構改變、特徵分布外（out-of-distribution）、模型過度擬合或參數失效、資料品質異常或系統計算錯誤，也可能是部位集中或流動性風險未被納入。因應措施包括：立即檢視並重算 VaR、啟動回顧測試與例外分析、暫停或調降模型使用並改以保守方法（如歷史模擬、壓力測試或加乘資本緩衝）計提資本；重新校準或重新訓練模型並加入近期資料；提高模型監控頻率與例外門檻、建立 challenger model 與人工覆核、檢查資料品質與系統流程，並向風險委員會與監理機關報告。",
+        "(3) 否。金融危機或結構性轉折時，歷史樣本未必包含極端情境、相關性可能急升、流動性枯竭，AI 模型可能出現資料漂移、特徵失效、過度擬合與無法外推、黑箱不可解釋、對抗性操縱或資料品質問題。應建立情境壓力測試與歷史極端情境重演、反向壓力測試；設定模型風險治理（模型登錄、獨立驗證、定期再驗證、模型使用限制與人工 override／kill switch）；監控特徵與預測分布漂移、例外率與效能衰減；維持傳統模型作為基準與備援，並在危機時提高資本緩衝與流動性準備，確保人類可控與可解釋性。"
+      ],
+      "answerType": "reference",
+      "note": "本站參考解答（非官方）"
+    }
+  ]
 },
   solutions: []
 };

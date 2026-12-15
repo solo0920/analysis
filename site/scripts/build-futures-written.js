@@ -25,11 +25,11 @@ const subjectOrder = ["futures-law", "futures-risk", "futures-derivatives"];
 const securities = (Array.isArray(existing.questions) ? existing.questions : []).filter(function (question) {
   return String(question.id).indexOf("futures-") !== 0;
 });
-if (securities.length !== 348) {
-  throw new Error("既有證券申論題應為 348 題，目前 " + securities.length);
+if (securities.length !== 360) {
+  throw new Error("既有證券申論題應為 360 題，目前 " + securities.length);
 }
-if (questions.length !== 297) {
-  throw new Error("期貨申論題應為 297 題，目前 " + questions.length);
+if (questions.length !== 306) {
+  throw new Error("期貨申論題應為 306 題，目前 " + questions.length);
 }
 
 const missing = questions.filter(function (question) {
@@ -131,14 +131,14 @@ const futures = questions.map(function (question) {
 const all = securities.concat(futures);
 const meta = Object.assign({}, existing.meta, {
   title: "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-  updated: "2026-12-07",
-  sessionCount: 62,
+  updated: "2026-12-15",
+  sessionCount: 64,
   questionCount: all.length,
   subjects: ["law", "investment", "accounting", "macro", "futures-law", "futures-risk", "futures-derivatives"],
   years: [105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115],
-  scopeNote: "收錄 105–115 年共 62 次考試、七個專業科目共 " + all.length + " 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+  scopeNote: "收錄 105–115 年共 64 次考試、七個專業科目共 " + all.length + " 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
   sourceNote: "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-  answerReview: "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+  answerReview: "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
 });
 
 fs.writeFileSync(

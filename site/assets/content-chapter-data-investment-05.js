@@ -5,7 +5,7 @@ window.CHAPTER_DATA["investment-05"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["investment-05"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["investment-05"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["investment-05"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["investment-05"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -4045,15 +4082,127 @@ window.CHAPTER_DATA["investment-05"] = {
           "sectionIndex": 2
         }
       ]
+    },
+    {
+      "id": "115Q3-investment-14",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 14,
+      "stem": "假設某共同基金之報酬率與股票市場指數報酬率之相關係數為 0.6。該基金之總風險變異數中，屬於非系統風險之比例為何？",
+      "options": [
+        "36%",
+        "40%",
+        "60%",
+        "64%"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "investment-05",
+      "sourceIds": [
+        "investment-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-22",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 22,
+      "stem": "【題組 22-25】依下列資訊，試回答以下四題：\n已知市場投資組合的報酬率標準差 25%。某投資人目前僅持有股票 X 與股票 Y 所組成的投資組合，兩者的相關市場數據如下表所示：\n\n| 資產 | 市場價值(萬元) |\\(\\beta\\)值 | 報酬率標準差 |\n| --- | --- | --- | --- |\n| 股票 X | 200 | 0.4 | 30% |\n| 股票 Y | 800 | 1.2 | 40% |\n\n假設市場環境完全符合單因子市場模式（Market Model）。\n\n試估計股票 X 與股票 Y 兩者報酬率的相關係數為何？",
+      "options": [
+        "0.00",
+        "0.25",
+        "0.50",
+        "0.75"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "investment-05",
+      "sourceIds": [
+        "investment-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-24",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 24,
+      "stem": "【題組 22-25】依下列資訊，試回答以下四題：\n已知市場投資組合的報酬率標準差 25%。某投資人目前僅持有股票 X 與股票 Y 所組成的投資組合，兩者的相關市場數據如下表所示：\n\n| 資產 | 市場價值(萬元) |\\(\\beta\\)值 | 報酬率標準差 |\n| --- | --- | --- | --- |\n| 股票 X | 200 | 0.4 | 30% |\n| 股票 Y | 800 | 1.2 | 40% |\n\n假設市場環境完全符合單因子市場模式（Market Model）。\n\n試估計該股票投資組合之非系統風險變異數（殘差變異數）為何？",
+      "options": [
+        "0.048",
+        "0.068",
+        "0.075",
+        "0.150"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "investment-05",
+      "sourceIds": [
+        "investment-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-05",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-25",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 25,
+      "stem": "【題組 22-25】依下列資訊，試回答以下四題：\n已知市場投資組合的報酬率標準差 25%。某投資人目前僅持有股票 X 與股票 Y 所組成的投資組合，兩者的相關市場數據如下表所示：\n\n| 資產 | 市場價值(萬元) |\\(\\beta\\)值 | 報酬率標準差 |\n| --- | --- | --- | --- |\n| 股票 X | 200 | 0.4 | 30% |\n| 股票 Y | 800 | 1.2 | 40% |\n\n假設市場環境完全符合單因子市場模式（Market Model）。\n\n若該投資人計畫在新投資組合中加入第三檔股票 Z，其報酬率標準差高達 50%，但\\(\\beta\\)值等於 0。關於將股票 Z 納入投資組合後所產生的風險效應，下列敘述何者正確？",
+      "options": [
+        "由於股票 Z 的總風險極大，新投資組合的總變異數必定會大幅上升",
+        "新投資組合的系統風險會降低，且非系統風險仍能發揮分散效果",
+        "由於股票 Z 的\\(\\beta=0\\)，其加入將導致該組合違反單因子市場模式中關於因子的基本定義",
+        "由於股票 Z 的\\(\\beta=0\\)，代表該股票對新投資組合的總變異數完全沒有任何貢獻"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "investment-05",
+      "sourceIds": [
+        "investment-05"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-05",
+          "sectionIndex": 1
+        }
+      ]
     }
   ]
 },
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -4076,9 +4225,9 @@ window.CHAPTER_DATA["investment-05"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {

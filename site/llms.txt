@@ -12,16 +12,16 @@
 - [期貨法規與自律規範](https://analysis.ragdemo.win/#/subject/futures-law)：20 章，含期貨交易法、期貨商、顧問、經理、信託與公會自律；14 章提供 812 條官方全文。
 - [衍生性商品之風險管理](https://analysis.ragdemo.win/#/subject/futures-risk)：13 章，含風險分類、IFRS 避險、回顧與壓力測試、VaR 與投資組合風險。
 - [期貨、選擇權與其他衍生性商品](https://analysis.ragdemo.win/#/subject/futures-derivatives)：18 章，含持有成本、Black-Scholes、二元樹、避險套利與主要商品。
-- [考古題練習庫](https://analysis.ragdemo.win/#/past-exams)：證券四科 107–115 年 3,710 題與期貨三科 105–115 年 3,458 題選擇題，合計 62 個場次、7,168 題；證券題逐選項解析，期貨題官方答案對照。
-- [計算／申論題](https://analysis.ragdemo.win/#/past-exams/written)：348 題，附完整參考解答。
-- [題組解析](https://analysis.ragdemo.win/#/question-groups)：7 科 7,813 題考古題依科目、章節與出題概念分組；選擇題與計算題分開列出，可展開題目、解答、公式與推導，並手動調整題組。
+- [考古題練習庫](https://analysis.ragdemo.win/#/past-exams)：證券四科 107–115 年 3,836 題與期貨三科 105–115 年 3,563 題選擇題，合計 64 個場次、7,399 題；證券題逐選項解析，期貨題官方答案對照。
+- [計算／申論題](https://analysis.ragdemo.win/#/past-exams/written)：666 題，附完整參考解答。
+- [題組解析](https://analysis.ragdemo.win/#/question-groups)：7 科 8,065 題考古題依科目、章節與出題概念分組；選擇題與計算題分開列出，可展開題目、解答、公式與推導，並手動調整題組。
 - [考前猜題](https://analysis.ragdemo.win/#/exam-forecast)：2026 年 12 月四科 97 題組／118 個部分，含 38 條整合公式與敏感度分析。
 - [近二年總經時事](https://analysis.ragdemo.win/#/macro-current)：15 個國際金融與臺灣政策主題、20 則美國重大經濟新聞摘要與 KaTeX 公式。
 - [資料來源](https://analysis.ragdemo.win/#/sources)：官方連結、版本與查核紀錄。
 
 ## 可索引的靜態入口
 
-- [125 章章節索引](https://analysis.ragdemo.win/chapters/)
+- [137 章章節索引](https://analysis.ragdemo.win/chapters/)
 - [總體經濟學科目頁](https://analysis.ragdemo.win/subjects/macro/)
 - [投資學科目頁](https://analysis.ragdemo.win/subjects/investment/)
 - [會計學科目頁](https://analysis.ragdemo.win/subjects/accounting/)
@@ -40,7 +40,7 @@
 
 - 4 個科目、74 章、245 個學習單元、1,829 張名詞卡。
 - 127 個學習單元的 KaTeX 公式、69 張章節教學圖、17 組諾貝爾經濟學獎模型。
-- 105–115 年 7,168 題選擇題（證券 3,710、期貨 3,458）與 348 題計算／申論題。
+- 105–115 年 7,399 題選擇題（證券 3,836、期貨 3,563）與 666 題計算／申論題。
 - 法規 15 部、1,507 條官方條文；另有自律規範與主管機關連結。
 - 考前猜題為模擬題，不是官方題目；時事數字與法規版本請以官方公告為準。
 

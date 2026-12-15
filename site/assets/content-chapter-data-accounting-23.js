@@ -5,7 +5,7 @@ window.CHAPTER_DATA["accounting-23"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["accounting-23"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["accounting-23"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["accounting-23"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["accounting-23"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -2419,15 +2456,99 @@ window.CHAPTER_DATA["accounting-23"] = {
           "sectionIndex": 1
         }
       ]
+    },
+    {
+      "id": "115Q3-accounting-10",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 10,
+      "stem": "受同一企業控制之各企業：",
+      "options": [
+        "互為關係人",
+        "並非關係人",
+        "若彼此間有交易，則互為關係人",
+        "若彼此間有交互持股的關係，則互為關係人"
+      ],
+      "answer": [
+        "A"
+      ],
+      "sourceId": "accounting-23",
+      "sourceIds": [
+        "accounting-23"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-23",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-34",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 34,
+      "stem": "甲、乙公司間沒有相互持股，甲公司董事長與乙公司董事長為配偶。甲公司為適用《證券發行人財務報告編製準則》之發行人，且無事證能證明雙方不具控制、聯合控制或重大影響。甲公司判斷乙公司是否為關係人時，下列何者正確？",
+      "options": [
+        "沒有相互持股即非關係人",
+        "只要交易價格與市價相同，就毋須判斷關係人關係",
+        "應依實質關係人規定處理，並依 IAS 24 揭露相關資訊",
+        "只有交易金額達資產總額 50% 才屬關係人"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "accounting-23",
+      "sourceIds": [
+        "accounting-23"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-23",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-accounting-35",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 35,
+      "stem": "信原公司之功能性貨幣為新臺幣，購入價款 10 萬美元的存貨。11 月 1 日預付 3 萬美元，匯率為 1 美元兌新臺幣 31 元；該預付款以交付商品結清，無固定現金退款權。12 月 1 日商品控制移轉，當日匯率 1 美元兌新臺幣 32 元，剩餘 7 萬美元尚未支付；年底匯率 1 美元兌新臺幣 33 元。無其他取得成本，年底全數未售且無沖減。該存貨年底應列報多少萬元新臺幣？",
+      "options": [
+        "310 萬元",
+        "317 萬元",
+        "320 萬元",
+        "330 萬元"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "accounting-23",
+      "sourceIds": [
+        "accounting-23"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "accounting-23",
+          "sectionIndex": 1
+        }
+      ]
     }
   ]
 },
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -2450,9 +2571,9 @@ window.CHAPTER_DATA["accounting-23"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {
@@ -2743,6 +2864,48 @@ window.CHAPTER_DATA["accounting-23"] = {
         "加權平均流通在外股數＝\\([160,000\\times1.2\\times1.1\\times2\\times2+125,000\\times1.2\\times1.1\\times2\\times1+150,000\\times1.1\\times2\\times3+225,000\\times2\\times3+450,000\\times2+480,000\\times1]/12=407,900\\)股。"
       ],
       "answerType": "reference"
+    },
+    {
+      "id": "115Q3-accounting-written-2",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 2,
+      "stem": "華衡公司 X1 年度繼續營業單位稅後淨利 840 萬元、停業單位稅後淨損 1,200 萬元。全年流通普通股 250 萬股，沒有增資、減資、股票股利或庫藏股變動。另有全年流通、分類為權益之累積、非參加且不可轉換特別股，本年度應享有之特別股股利為 60 萬元；公司無子公司。\n\n以下兩筆可轉換公司債全年流通且年底尚未轉換，利息均已計入繼續營業損益，所得稅效果為 20%；假設年初轉換之增額股數如下：\n\n| 工具 | 全年有效利息費用 | 假設轉換增加之普通股 |\n| --- | --- | --- |\n| 甲可轉換公司債 | 50 萬元 | 20 萬股 |\n| 乙可轉換公司債 | 90 萬元 | 20 萬股 |\n\n假設轉換不影響其他收入或費用，且無其他潛在普通股。\n(1) X1 年度繼續營業單位之基本每股盈餘為多少元？（4 分）\n(2) X1 年度包含停業損益之稀釋每股盈餘為多少元？虧損請填負號。（6 分）",
+      "sourceIds": [
+        "accounting-23"
+      ],
+      "kind": "計算題",
+      "note": "本站參考解答（非官方）",
+      "answer": [
+        "(1) 繼續營業單位基本每股盈餘：歸屬於普通股股東之繼續營業淨利＝840－60（累積特別股股利）＝780 萬元；加權平均流通普通股 250 萬股，基本 EPS＝780/250＝3.12 元／股。",
+        "(2) 先計算基礎：包含停業損益之歸屬於普通股股東淨損＝840－1,200－60＝－420 萬元；基本每股虧損＝－420/250＝－1.68 元。可轉換公司債若轉換，甲稅後利息節省＝50×（1－20%）＝40 萬元，增額 20 萬股；乙＝90×80%＝72 萬元，增額 20 萬股。",
+        "稀釋性判斷：由於繼續營業單位為正獲利，潛在普通股之增量每股盈餘甲為 40/20＝2.00 元、乙為 72/20＝3.60 元，均小於基本繼續營業 EPS 3.12 元？乙 3.60＞3.12，具反稀釋效果，不得計入；甲 2.00＜3.12，具稀釋效果。惟本題第(2)小題係問包含停業損益之稀釋每股盈餘：若將甲計入，分子＝－420＋40＝－380 萬元，分母＝250＋20＝270 萬股，稀釋 EPS＝－380/270＝－1.41 元（約－1.41 元），此較基本虧損－1.68 元減少虧損，屬反稀釋；依 IAS 33，潛在普通股若轉換會使每股虧損減少（即虧損幅度縮小），不得計入稀釋 EPS。故包含停業損益之稀釋每股盈餘應等於基本每股虧損－1.68 元。",
+        "補充：若題目係分別表達「繼續營業單位稀釋 EPS」與「停業單位稀釋 EPS」，則甲可轉換公司債對繼續營業單位具稀釋性，可計入：繼續營業稀釋 EPS＝（780＋40）/（250＋20）＝3.04 元；停業單位稀釋 EPS＝－1,200/270＝－4.44 元；合計約－1.41 元。惟就本題所問「包含停業損益之稀釋每股盈餘」，因整體為虧損且轉換具反稀釋，答案為－1.68 元。"
+      ],
+      "answerType": "reference"
+    },
+    {
+      "id": "115Q3-accounting-written-3",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "accounting",
+      "number": 3,
+      "stem": "海岳公司 X0 年底普通股每股帳面權益 40 元，無特別股。下列均為每股金額，且收益已扣除所得稅；現金股利於各年底支付：\n\n| 項目 | X1 年度預期 | X2 年度預期 |\n| --- | --- | --- |\n| 本期淨利 | 8 元 | 6 元 |\n| 其他綜合損益 | 損失 3 元 | 0 元 |\n| 現金股利 | 2 元 | 3 元 |\n\n除上表項目外，沒有增減資、庫藏股、其他與股東交易或其他權益變動。股東要求報酬率為 10%。已知 X1 年底每股帳面權益為 43 元；自 X3 年度起，各年預期每股剩餘利益均為零。\n\n公式提示：每股剩餘利益＝當年度評價用每股收益－期初每股帳面權益×股東要求報酬率。本題評價用收益須將本期淨利與其他綜合損益合計；X0 年底每股價值＝X0 年底每股帳面權益＋未來每股剩餘利益的折現值。\n(1) 依上述評價資料，X2 年度預期每股剩餘利益為多少元？（4 分）\n(2) 採剩餘利益評價模型，X0 年底普通股每股合理價值為多少元？（6 分）",
+      "sourceIds": [
+        "accounting-23"
+      ],
+      "kind": "計算題",
+      "note": "本站參考解答（非官方）",
+      "answer": [
+        "(1) 評價用收益（綜合損益）X1＝本期淨利 8＋其他綜合損益（損失 3）＝5 元；X1 期初每股帳面權益 40 元，剩餘利益 RI1＝5－40×10%＝5－4＝1 元。X1 年底每股帳面權益檢核：40＋5－現金股利 2＝43 元，與題目相符。",
+        "X2 評價用收益＝6＋0＝6 元；X2 期初每股帳面權益為 X1 年底 43 元，RI2＝6－43×10%＝6－4.3＝1.7 元。故 X2 年度預期每股剩餘利益為 1.7 元。",
+        "(2) 自 X3 年度起各年預期剩餘利益均為零，故僅有 X1、X2 兩期剩餘利益需折現。X0 年底每股合理價值 \\(V_0=B_0+\\operatorname{RI}_1/(1+r)+\\operatorname{RI}_2/(1+r)^2=40+1/1.1+1.7/1.1^2=40+0.9091+1.4050=42.3141\\) 元，約 42.31 元。",
+        "剩餘利益模型的重點是：價值等於目前帳面權益加上未來超額報酬（剩餘利益）的現值；當後續剩餘利益為零時，公司僅能賺取股東要求報酬率，不再創造額外價值。本題亦須注意評價用收益包含其他綜合損益，不能只使用本期淨利。"
+      ],
+      "answerType": "reference"
     }
   ]
 },
@@ -2792,6 +2955,37 @@ window.CHAPTER_DATA["accounting-23"] = {
             ],
             "takeaway": "可轉債稀釋EPS：分子加回稅後利息，分母加轉換股數。",
             "trap": "分子忘記加回利息，或分母忘記加400,000股。"
+          },
+          {
+            "questionId": "115Q3-accounting-written-2",
+            "steps": [
+              "繼續營業單位基本EPS：歸屬普通股股東＝840－60特別股股利＝780萬元；780/250＝3.12元。",
+              "包含停業損益之基本每股虧損：歸屬普通股股東＝840－1,200－60＝－420萬元；－420/250＝－1.68元。",
+              "可轉換公司債稅後利息節省：甲50×0.8＝40萬元、乙90×0.8＝72萬元；增額股數各20萬股，增量EPS甲2.00元、乙3.60元。",
+              "稀釋性判斷：甲相對於繼續營業EPS3.12元具稀釋性，乙3.60元反稀釋；惟整體包含停業損失為虧損，計入甲後EPS由－1.68變為－1.41元（虧損縮小），具反稀釋效果，依IAS 33不得計入，故包含停業損益之稀釋EPS為－1.68元。"
+            ],
+            "takeaway": "含停業損益之稀釋EPS要先用繼續營業損益判斷個別潛在普通股是否稀釋，再檢查對整體損益是否反稀釋；反稀釋不得計入。",
+            "trap": "看到可轉換公司債就全部計入，或忘記扣除特別股股利。"
+          }
+        ]
+      },
+      "accounting-23::2": {
+        "focus": "剩餘利益評價模型把公司價值拆成「目前帳面權益＋未來超額報酬現值」；重點是評價用收益包含本期淨利與其他綜合損益，並以期初帳面權益計算要求報酬。",
+        "strategies": [
+          "先算各期評價用收益（綜合損益＝本期淨利＋其他綜合損益），再減期初每股帳面權益×股東要求報酬率，得剩餘利益。",
+          "股利支付會減少期末帳面權益，但不直接減少剩餘利益；期末帳面權益＝期初帳面權益＋綜合損益－現金股利。",
+          "若自某年度起剩餘利益預期為零，企業價值＝目前帳面權益＋可預見期間剩餘利益折現值，不需再外推成長。"
+        ],
+        "examples": [
+          {
+            "questionId": "115Q3-accounting-written-3",
+            "steps": [
+              "X1評價用收益＝本期淨利8＋其他綜合損益(損失3)＝5元；RI1＝5－40×10%＝1元。期末帳面權益檢核：40＋5－現金股利2＝43元，與題目相符。",
+              "X2評價用收益＝6＋0＝6元；期初每股帳面權益43元，RI2＝6－43×10%＝1.7元。",
+              "自 X3 年起剩餘利益為零，X0 年底每股價值＝\\(V_0=B_0+\\dfrac{\\mathrm{RI}_1}{1+r}+\\dfrac{\\mathrm{RI}_2}{(1+r)^2}=40+1/1.1+1.7/1.1^2=40+0.9091+1.4050=42.3141\\) 元，約 42.31 元。"
+            ],
+            "takeaway": "剩餘利益＝評價用綜合損益－期初帳面權益×要求報酬率；後續剩餘利益為零時，價值就是帳面權益加兩期超額報酬現值。",
+            "trap": "只用本期淨利而漏計其他綜合損益，或折現時把RI2多折一期。"
           }
         ]
       }

@@ -5,7 +5,7 @@ window.CHAPTER_DATA["investment-04"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["investment-04"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["investment-04"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["investment-04"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["investment-04"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -4272,15 +4309,127 @@ window.CHAPTER_DATA["investment-04"] = {
           "sectionIndex": 1
         }
       ]
+    },
+    {
+      "id": "115Q3-investment-08",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 8,
+      "stem": "下列哪種操作方式比較有效規避系統性風險？",
+      "options": [
+        "部分買債券、部分買股票",
+        "讓投資組合的證券數目越多越好",
+        "買進股票並搭配賣出賣權",
+        "買進某檔股票並放空同產業同類性質另檔股票"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "investment-04",
+      "sourceIds": [
+        "investment-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-12",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 12,
+      "stem": "依據平均數-變異數分析（Mean-Variance Analysis）與期望效用理論（Expected Utility Theory），假設某風險資產之期望報酬率為 20%、標準差大於零，而無風險資產之報酬率為 5%。若某一理性投資人最終之最佳決策為「全額配置於無風險資產」，關於此現象之財務經濟學解釋，下列敘述何者正確？",
+      "options": [
+        "只要風險資產之期望報酬率大於無風險利率，全額配置於無風險資產即違反效率市場假說（EMH）",
+        "此決策意謂該投資人之風險趨避程度極高，致使風險資產所提供之風險溢酬，不足以彌補因承擔風險所帶來的效用損失",
+        "由於無風險資產之標準差為零，其夏普指標（Sharpe's Index）在數學上趨近於無限大，故其投資效率必然優於該風險資產",
+        "根據資本資產定價模式（CAPM），無風險資產不具系統風險，在市場均衡時其期望報酬率必然高於證券市場線（SML）上\\(\\beta\\)值小於 1 之防禦型股票"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "investment-04",
+      "sourceIds": [
+        "investment-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-13",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 13,
+      "stem": "假設一投資組合由資產 X 與資產 Y 所構建。其資產 X 的報酬率標準差為 10%，資產 Y 的報酬率標準差為 20%，且兩者的報酬率相關係數為零。若希望將此投資組合的總風險降至最低，則資產 X 的最佳投資權重應為何？",
+      "options": [
+        "50%",
+        "60%",
+        "80%",
+        "90%"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "investment-04",
+      "sourceIds": [
+        "investment-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-04",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "115Q3-investment-23",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 23,
+      "stem": "【題組 22-25】依下列資訊，試回答以下四題：\n已知市場投資組合的報酬率標準差 25%。某投資人目前僅持有股票 X 與股票 Y 所組成的投資組合，兩者的相關市場數據如下表所示：\n\n| 資產 | 市場價值(萬元) |\\(\\beta\\)值 | 報酬率標準差 |\n| --- | --- | --- | --- |\n| 股票 X | 200 | 0.4 | 30% |\n| 股票 Y | 800 | 1.2 | 40% |\n\n假設市場環境完全符合單因子市場模式（Market Model）。\n\n試估計該股票投資組合之報酬率標準差約為多少？",
+      "options": [
+        "26.0%",
+        "32.6%",
+        "34.0%",
+        "40.0%"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "investment-04",
+      "sourceIds": [
+        "investment-04"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "investment-04",
+          "sectionIndex": 1
+        }
+      ]
     }
   ]
 },
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -4303,9 +4452,9 @@ window.CHAPTER_DATA["investment-04"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {
@@ -4388,6 +4537,27 @@ window.CHAPTER_DATA["investment-04"] = {
         "\\(E(R)=0.1739\\times20\\%+0.8261\\times12\\%=13.39\\%\\)。\\(\\sigma^2=w_S^2\\times900+w_B^2\\times225+2w_Sw_B\\times45\\approx193.7\\)，\\(\\sigma\\approx13.92\\%\\)。"
       ],
       "answerType": "reference"
+    },
+    {
+      "id": "115Q3-investment-written-2",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "investment",
+      "number": 2,
+      "stem": "假設股票 X 的期望報酬率與標準差分別為 10% 與 20%；股票 Y 的期望報酬率與標準差分別為 20% 與 40%，兩股票報酬率之相關係數為 0.6。某投資人以 5% 的固定利率融資借入 1,000 萬元，連同自有資金 500 萬元，將總投資金額 1,500 萬元全部投入股市。其中，總投資金額的 80% 配置於股票 X，20% 配置於股票 Y。試回答下列問題：\n(1) 若以投資人之自有資金為衡量基礎，試問其對股票 X、股票 Y 以及融資借款的投資權數（Weights）分別為多少？（3 分）\n(2) 試計算該投資人自有資金部位的期望報酬率為多少？（3 分）\n(3) 試計算該投資人自有資金部位的報酬率標準差為多少？（4 分）",
+      "sourceIds": [
+        "investment-03",
+        "investment-04"
+      ],
+      "kind": "計算題",
+      "note": "本站參考解答（非官方）",
+      "answer": [
+        "(1) 總投資金額 1,500 萬元中，股票 X 占 80% 即 1,200 萬元，股票 Y 占 20% 即 300 萬元；借款 1,000 萬元為負債。以自有資金 500 萬元為分母：\\(w_X=1,200/500=2.4\\)（240%）、\\(w_Y=300/500=0.6\\)（60%）、\\(w_{\\text{借款}}=-1,000/500=-2.0\\)（-200%），權數合計為 1。",
+        "(2) 自有資金部位期望報酬率 \\(E(R_E)=2.4\\times10\\%+0.6\\times20\\%+(-2.0)\\times5\\%=24\\%+12\\%-10\\%=26\\%\\)。亦可先算資產組合期望報酬率 \\(0.8\\times10\\%+0.2\\times20\\%=12\\%\\)，再以槓桿 3 倍計算：\\(3\\times12\\%-2\\times5\\%=26\\%\\)。",
+        "(3) 先算股票組合報酬率變異數：\\(\\sigma_p^2=0.8^2\\times0.2^2+0.2^2\\times0.4^2+2\\times0.8\\times0.2\\times0.6\\times0.2\\times0.4=0.0256+0.0064+0.01536=0.04736\\)，標準差 \\(\\sigma_p=\\sqrt{0.04736}=21.7624\\%\\)。以自有資金衡量，X 權數 2.4、Y 權數 0.6，變異數為 \\(2.4^2\\times0.2^2+0.6^2\\times0.4^2+2\\times2.4\\times0.6\\times0.6\\times0.2\\times0.4=0.2304+0.0576+0.13824=0.42624\\)，標準差 \\(\\sigma_E=\\sqrt{0.42624}=65.2871\\%\\)，約 65.29%。"
+      ],
+      "answerType": "reference"
     }
   ]
 },
@@ -4437,6 +4607,17 @@ window.CHAPTER_DATA["investment-04"] = {
             ],
             "takeaway": "在 CML 上的資產，\\(\\beta=\\sigma/\\sigma_m\\)；不需要另外算共變數。",
             "trap": "把 CML 與 SML 混淆；SML 的橫軸是 \\(\\beta\\)，CML 的橫軸是標準差。"
+          },
+          {
+            "questionId": "115Q3-investment-written-2",
+            "steps": [
+              "總投資1,500萬元：X占80%＝1,200萬元，Y占20%＝300萬元；借款1,000萬元為負債。以自有資金500萬元為分母，權重wX＝1,200/500＝2.4（240%）、wY＝300/500＝0.6（60%）、借款－1,000/500＝－2.0（－200%）。",
+              "自有資金期望報酬率＝2.4×10%＋0.6×20%＋(－2.0)×5%＝24%＋12%－10%＝26%；或以資產組合期望報酬12%，槓桿3倍：3×12%－2×5%＝26%。",
+              "股票組合變異數＝\\(0.8^2\\times0.2^2+0.2^2\\times0.4^2+2\\times0.8\\times0.2\\times0.6\\times0.2\\times0.4=0.04736\\)，標準差 21.7624%。",
+              "以自有資金權重 2.4 與 0.6 計算變異數＝\\(2.4^2\\times0.2^2+0.6^2\\times0.4^2+2\\times2.4\\times0.6\\times0.6\\times0.2\\times0.4=0.42624\\)；標準差 \\(\\sqrt{0.42624}=65.2871\\%\\)，約 65.29%。"
+            ],
+            "takeaway": "自有資金報酬率與風險要把借款視為權重－2.0的資產；也可先算資產組合再乘槓桿3倍，但標準差也是3倍。",
+            "trap": "只算股票X、Y的80%/20%權重，忘了以自有資金500萬元為衡量基礎。"
           }
         ]
       }

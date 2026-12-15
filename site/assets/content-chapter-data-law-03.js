@@ -5,7 +5,7 @@ window.CHAPTER_DATA["law-03"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["law-03"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["law-03"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["law-03"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["law-03"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -6055,9 +6092,9 @@ window.CHAPTER_DATA["law-03"] = {
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -6080,9 +6117,9 @@ window.CHAPTER_DATA["law-03"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {
@@ -6149,6 +6186,28 @@ window.CHAPTER_DATA["law-03"] = {
       ],
       "answerType": "reference",
       "note": "本站參考解答（非官方）"
+    },
+    {
+      "id": "115Q3-law-written-3",
+      "sessionId": "115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "law",
+      "number": 3,
+      "stem": "上市(櫃)公司依現行證交法規定私募有價證券時，如何選定私募的對象？（10 分）",
+      "sourceIds": [
+        "law-01",
+        "law-03"
+      ],
+      "kind": "申論題",
+      "note": "本站參考解答（非官方）",
+      "answer": [
+        "依證券交易法第 43 條之 6 第 1 項，公開發行公司私募有價證券，其應募人以下列三款為限：（一）銀行業、票券業、信託業、保險業、證券業或其他經主管機關核准之法人或機構；（二）符合主管機關所定條件之自然人、法人或基金；（三）該公司或其關係企業之董事、監察人及經理人。",
+        "其中第 2 款及第 3 款之應募人總數，不得超過 35 人。所謂符合主管機關所定條件之自然人、法人或基金，依「公開發行公司辦理私募有價證券應注意事項」等規定認定，例如自然人須年滿 20 歲且具備一定財務能力或專業知識，法人或基金須符合淨資產或專業投資能力等條件。",
+        "公司應於股東會召集事由中列舉並說明私募價格訂定之依據及合理性、特定人選擇之方式；已洽定應募人者，並應說明應募人與公司之關係，及辦理私募之必要理由，不得以臨時動議提出。私募係為公司引進策略性投資人或籌措資金，公司得依資金需求、策略目的、投資人專業能力與認同度選定應募人，但仍受上開資格、人數及程序限制。",
+        "此外，私募普通股或公司債等應於股款或價款繳納完成日起 15 日內報請主管機關備查；私募有價證券於交付日起 3 年內原則上不得自由轉讓，除符合主管機關規定之例外情形外，並應依規定辦理補辦公開發行。"
+      ],
+      "answerType": "reference"
     }
   ]
 },
@@ -6221,6 +6280,17 @@ window.CHAPTER_DATA["law-03"] = {
             ],
             "takeaway": "轉投資上限題：先算40%上限，再扣掉已投資金額。",
             "trap": "忘記扣除已投資的100萬元，直接選200萬元。"
+          },
+          {
+            "questionId": "115Q3-law-written-3",
+            "steps": [
+              "私募對象三款：證交法第43條之6第1項限於銀行、票券、信託、保險、證券業或其他經主管機關核准之法人或機構；符合主管機關所定條件之自然人、法人或基金；該公司或其關係企業之董事、監察人及經理人。",
+              "人數限制：第2款及第3款應募人總數不得超過35人；第1款金融機構等不受35人限制。",
+              "選定程序：應於股東會召集事由列舉並說明價格訂定依據及合理性、特定人選擇方式、已洽定應募人與公司關係、辦理私募必要理由，不得以臨時動議提出。",
+              "後續義務：股款或價款繳納完成日起15日內報請主管機關備查；私募有價證券交付日起3年內原則不得自由轉讓。"
+            ],
+            "takeaway": "私募對象先列三款，再背35人上限與股東會應說明事項；第1款機構與第2、3款適用不同人數規範。",
+            "trap": "把35人限制套用到第1款金融機構，或漏寫股東會不得以臨時動議提出。"
           }
         ]
       }

@@ -5,7 +5,7 @@ window.CHAPTER_DATA["futures-risk-01"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["futures-risk-01"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["futures-risk-01"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["futures-risk-01"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["futures-risk-01"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -6239,15 +6276,99 @@ window.CHAPTER_DATA["futures-risk-01"] = {
           "sectionIndex": 1
         }
       ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-09",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 9,
+      "stem": "某風險分析師使用 EWMA 模型估算每日波動率，設定衰退因子\\(\\lambda=0.94\\)。已知昨日估計的日波動率為 1.50%，而昨日市場實際日報酬率為 -2.50%。請問今日更新後的日波動率最接近下列何者？",
+      "options": [
+        "1.50%",
+        "1.58%",
+        "1.85%",
+        "2.12%"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-27",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 27,
+      "stem": "金融機構內部建立作業風險（Operational Risk）損失模型時，通常將「損失頻率（Loss Frequency）」與「損失嚴重度（Loss Severity）」分開建模。下列哪一種機率分配組合最符合實務上的典型假設？",
+      "options": [
+        "損失頻率採用常態分配；損失嚴重度採用均勻分配",
+        "損失頻率採用卜瓦松分配（Poisson Distribution）；損失嚴重度採用對數常態分配（Lognormal）或廣義帕累托分配（GPD，具右端厚尾特徵）",
+        "損失頻率採用二項分配；損失嚴重度採用對稱短尾分配",
+        "兩者皆必須假設為標準常態分配"
+      ],
+      "answer": [
+        "B"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-risk-32",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 32,
+      "stem": "隨著全球永續金融監理趨嚴，企業在推動 ESG 轉型時，關於「董事會獨立性、高階主管薪酬與績效連結、股東行動主義、反貪腐與商業道德，以及內部稽核與風險管理委員會運作」等議題，應歸屬於 ESG 架構中的哪一個構面？",
+      "options": [
+        "環境保護（Environmental,E）",
+        "社會責任（Social,S）",
+        "公司治理（Governance,G）",
+        "僅屬於財務會計準則（IFRS），不屬於 ESG 範疇"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-risk-01",
+      "sourceIds": [
+        "futures-risk-01"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-risk-01",
+          "sectionIndex": 1
+        }
+      ]
     }
   ]
 },
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -6270,9 +6391,9 @@ window.CHAPTER_DATA["futures-risk-01"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {
@@ -6617,6 +6738,28 @@ window.CHAPTER_DATA["futures-risk-01"] = {
         "限價加 ROD：優點是可控制成交價格、當日有效，適合有耐心且在意價位者；缺點是可能整天未成交，錯失機會，且有逆選擇風險（價格不利時才成交）。",
         "停損單：優點是預設觸發價，自動停損或追蹤趨勢，降低情緒干擾；缺點是觸發後以市價成交，跳空或流動性不足時成交價可能遠差於停損價，且盤整時容易反覆觸發。",
         "觸價單（MIT）：優點是價格觸及設定價才轉市價單，可用於突破進場或停利，避免提前成交；缺點同樣有滑價與跳空風險，且短暫觸價可能造成誤觸發。"
+      ],
+      "answerType": "reference",
+      "note": "本站參考解答（非官方）"
+    },
+    {
+      "id": "futures-115Q3-futures-risk-written-3",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-risk",
+      "number": 3,
+      "stem": "某跨國科技企業的財務風險管理部門正在評估一項即將在下個月揭曉的重大關稅政策風險（事件 E）：若某國政府宣布對進口半導體加徵 25% 懲罰性關稅（事件 E 發生），該企業海外供應鏈將產生 1,000 萬美元的額外營運損失；若未加徵關稅（事件 E 未發生），則無額外損失。目前某受監管的預測市場（Prediction Market）掛牌了一檔針對該關稅政策的二元事件合約（Binary Event Contract）：若事件 E 發生，每口合約到期結算賠付 1 美元；若未發生則賠付 0 美元。目前正面合約市場價格為 0.40 美元（計算時忽略無風險利率折現與交易成本）。請結合定量計算與風險治理觀點，回答下列問題。\n(1) i. 根據無套利定價原則，目前市場隱含的事件發生機率為多少？企業不避險時的市場隱含預期損失為何？（2 分）\nii. 若決定利用事件合約完全避險，應買進或賣出多少口合約？初始成本多少美元？請驗證事件發生及未發生兩種情境下，加計避險損益後的淨財務結果。（2 分）\n(2) 若另一平台針對同一關稅事件推出反面事件合約（事件 E 不發生時賠付 1 美元，發生時賠付 0 美元），報價為 0.55 美元，市場是否存在套利機會？若存在，應如何操作？每組合約可獲得多少利潤？（3 分）\n(3) 若企業風控團隊直接將合約價格 0.40 美元視為事件發生的客觀真實機率（Real-World Probability），並代入內部 VaR 模型計算資本準備，可能面臨哪兩項重要偏誤或市場風險？（3 分）",
+      "sourceIds": [
+        "futures-risk-01",
+        "futures-risk-08"
+      ],
+      "kind": "計算題",
+      "answer": [
+        "(1) i. 二元事件合約到期賠付為事件 E 發生時 1 美元、未發生時 0 美元，忽略折現下其價格等於風險中立機率 \\(q\\)。市價 0.40 美元，故市場隱含發生機率 \\(q=0.40=40\\%\\)。企業不避險時，預期損失（以風險中立機率計）＝\\(0.40\\times10,000,000+0.60\\times0=4,000,000\\) 美元。",
+        "ii. 事件發生時企業損失 1,000 萬美元，合約每口賠付 1 美元，故應買進 \\(N=10,000,000\\) 口合約，方向為買進（做多事件 E 發生合約）。初始成本＝\\(10,000,000\\times0.40=4,000,000\\) 美元。情境驗證：若 E 發生，營運損失 -1,000 萬美元，合約賠付 +1,000 萬美元，扣除成本 400 萬美元後淨結果＝-400 萬美元；若 E 未發生，營運損失 0，合約賠付 0，扣除成本 400 萬美元後淨結果＝-400 萬美元。兩種情境淨財務結果均為 -400 萬美元，已完全鎖定。",
+        "(2) 存在套利機會。買進 1 口正面合約（價格 0.40 美元）與 1 口反面合約（價格 0.55 美元），總成本 0.95 美元；到期不論 E 是否發生，正面與反面合約合計賠付恰為 1 美元。每組（1 正 + 1 反）無風險利潤＝\\(1.00-0.95=0.05\\) 美元。可依資金與流動性擴大操作倍數；若交易成本與保證金為零，此為無風險套利，套利力量應使兩合約價格之和趨近 1。",
+        "(3) 可能面臨兩項重要偏誤或風險：一、風險中立機率與真實世界機率的混淆。預測市場價格反映風險中立測度下的機率，可能包含風險溢酬、流動性貼水、買賣價差、參與者情緒與市場失靈，不必然等於客觀真實機率；直接視為 0.40 會低估或高估實際違約／事件機率，且只取得單一機率，未涵蓋尾部損失分布，代入 VaR 會產生模型參數偏誤。二、流動性與市場操縱／基差風險。預測市場可能交易量小而價格易被操縱、定義或結算條件與企業實際損失不完全對應（basis risk），且受監管、法律與平台信用風險影響；以該價格作為資本計提基礎可能低估流動性風險與事件定義不一致的風險。應以多來源資訊校準真實機率、進行情境分析與壓力測試、保留保守資本緩衝，並將模型風險與流動性風險納入治理。"
       ],
       "answerType": "reference",
       "note": "本站參考解答（非官方）"

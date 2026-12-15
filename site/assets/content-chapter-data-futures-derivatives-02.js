@@ -5,7 +5,7 @@ window.CHAPTER_DATA["futures-derivatives-02"] = {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員歷屆考古題練習庫",
     "examName": "證券投資分析人員／期貨交易分析人員資格測驗",
-    "updated": "2026-12-06",
+    "updated": "2026-12-15",
     "years": [
       105,
       106,
@@ -19,11 +19,11 @@ window.CHAPTER_DATA["futures-derivatives-02"] = {
       114,
       115
     ],
-    "sessionCount": 62,
-    "questionCount": 7168,
+    "sessionCount": 64,
+    "questionCount": 7399,
     "subjectCount": 7,
-    "scopeNote": "收錄 105–115 年共 62 次筆試、七個專業科目的選擇題；證券四科為 107–115 年，期貨三科為 105–115 年。申論題與計算題請點擊各次考試的原始試題連結。",
-    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年連結證基會官方檔案；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
+    "scopeNote": "收錄 105–115 年共 64 次筆試、七個專業科目的選擇題；證券四科為 107–115 年（含 115 年第 3 次），期貨三科為 105–115 年（含 115 年第 3 次）。申論題與計算題請點擊各次考試的原始試題連結。",
+    "sourceNote": "題目與選擇題答案整理自證券暨期貨市場發展基金會公告之歷屆試題與使用者提供之 Google Drive 備份。115 年第 2、3 次連結證基會官方檔案，115 年第 1 次連結公開鏡像；105–114 年期貨試題連結 Google Drive 備份，證券試題連結公開題庫鏡像。題目著作權屬原命題單位，本站僅供個人考試複習。",
     "officialPageUrl": "https://www.sfi.org.tw/Node?id=217",
     "disclaimer": "答案以證基會公告之選擇題解答為準；若官方公告多個可接受答案或「均給分」，本站會標示全部可接受選項。期貨選擇題的逐選項解析為本站依題目與科目內容整理的參考解析，不是官方公告。",
     "explanationSubjects": [
@@ -637,11 +637,11 @@ window.CHAPTER_DATA["futures-derivatives-02"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
+      "questionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
+      "answerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q1a.pdf",
-      "sourceName": "證基會官方試題",
+      "sourceName": "證基會歷屆試題公開鏡像（115Q1）",
       "examType": "securities"
     },
     {
@@ -657,10 +657,30 @@ window.CHAPTER_DATA["futures-derivatives-02"] = {
         "accounting": 28,
         "macro": 35
       },
-      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
-      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/04a.pdf",
       "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2.pdf",
       "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q2a.pdf",
+      "sourceName": "證基會官方試題",
+      "examType": "securities"
+    },
+    {
+      "id": "115Q3",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次",
+      "shortLabel": "115 Q3",
+      "questionCount": 126,
+      "counts": {
+        "law": 28,
+        "investment": 28,
+        "accounting": 35,
+        "macro": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/01/04.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/01/04a.pdf",
+      "mirrorQuestionUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3.pdf",
+      "mirrorAnswerUrl": "https://lidapon.azurewebsites.net/files/E1/115Q3a.pdf",
       "sourceName": "證基會官方試題",
       "examType": "securities"
     },
@@ -1215,6 +1235,23 @@ window.CHAPTER_DATA["futures-derivatives-02"] = {
       "session": 2,
       "label": "115 年第 2 次（期貨交易分析人員）",
       "shortLabel": "115 Q2 期貨",
+      "questionCount": 105,
+      "counts": {
+        "futures-law": 35,
+        "futures-risk": 35,
+        "futures-derivatives": 35
+      },
+      "questionUrl": "https://examweb.sfi.org.tw/Download/02/34.pdf",
+      "answerUrl": "https://examweb.sfi.org.tw/Download/02/34a.pdf",
+      "sourceName": "證基會官方試題與解答"
+    },
+    {
+      "id": "futures-115Q3",
+      "examType": "futures",
+      "year": 115,
+      "session": 3,
+      "label": "115 年第 3 次（期貨交易分析人員）",
+      "shortLabel": "115 Q3 期貨",
       "questionCount": 105,
       "counts": {
         "futures-law": 35,
@@ -6941,15 +6978,155 @@ window.CHAPTER_DATA["futures-derivatives-02"] = {
           "sectionIndex": 1
         }
       ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-21",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 21,
+      "stem": "市場觀察到一筆歐式買權價格，其他模型輸入已知。如何取得該報價的隱含波動率？",
+      "options": [
+        "計算標的資產股價過去一段時間(例如 60 天或 240 天) 的年化平均報酬率",
+        "將選擇權成交量除以現貨成交量，並計算對應的年化標準差",
+        "反求使得模型價格等於市場價格的對應波動率",
+        "計算標的資產股價過去一段時間(例如 60 天或 240 天) 的年化標準差"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-23",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 23,
+      "stem": "其他條件不變下，價外台指賣權越深價外，時間價值變化為？",
+      "options": [
+        "上升",
+        "不變",
+        "下降",
+        "不受影響"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-26",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 26,
+      "stem": "一張兩年期保本型票券以 1,000 元發行，兩年折現因子為 0.94。若兩年後的保本型票券之保本率為 100%，且甲指數的歐式買權兩年後到期給付為\\(\\max(S_T-S_0,0)\\)，\\(S_0\\)與\\(S_T\\)為甲指數目前與兩年後價格，目前該歐式買權每單位報價 15 元。則每張保本型票券最多可購入幾單位甲指數的歐式買權？",
+      "options": [
+        "60",
+        "15",
+        "6",
+        "4"
+      ],
+      "answer": [
+        "D"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-33",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 33,
+      "stem": "下列敘述何者錯誤？",
+      "options": [
+        "Bull Spread 可以由買進低履約價格的歐式買權，並賣出相同標的物、相同到期日的高履約價格的歐式買權組成",
+        "Bull Spread 可以由買進低履約價格的歐式賣權，並賣出相同標的物、相同到期日的高履約價格的歐式賣權組成",
+        "Bull Spread 可以由買進高履約價格的歐式賣權，並賣出相同標的物、相同到期日的低履約價格的歐式賣權組成",
+        "不配息股票的美式買權價格等於歐式買權價格"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-34",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 34,
+      "stem": "假設\\(S\\)為今日股價，\\(C_A\\)與\\(P_A\\)分別代表同一股票、同一履約價\\(K\\)、同一到期日\\(T\\)的美式買權與美式賣權價格。假設股票不配息、無風險利率非負，且市場無交易成本。下列敘述何者錯誤？",
+      "options": [
+        "\\(C_A-P_A\\le S-PV(K)\\)，\\(PV(K)\\)代表到期支付\\(K\\)元的零息債券價值",
+        "\\(C_A\\le S\\)",
+        "\\(P_A\\le PV(K)\\)，\\(PV(K)\\)代表到期支付\\(K\\)元的零息債券價值",
+        "\\(S-K\\le C_A-P_A\\)"
+      ],
+      "answer": [
+        "C"
+      ],
+      "sourceId": "futures-derivatives-02",
+      "sourceIds": [
+        "futures-derivatives-02"
+      ],
+      "sourceRefs": [
+        {
+          "chapterId": "futures-derivatives-02",
+          "sectionIndex": 1
+        }
+      ]
     }
   ]
 },
   written: {
   "meta": {
     "title": "證券投資分析人員與期貨交易分析人員 105–115 年計算與申論題",
-    "updated": "2026-12-07",
-    "sessionCount": 62,
-    "questionCount": 645,
+    "updated": "2026-12-15",
+    "sessionCount": 64,
+    "questionCount": 666,
     "subjects": [
       "law",
       "investment",
@@ -6972,9 +7149,9 @@ window.CHAPTER_DATA["futures-derivatives-02"] = {
       114,
       115
     ],
-    "scopeNote": "收錄 105–115 年共 62 次考試、七個專業科目共 645 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
+    "scopeNote": "收錄 105–115 年共 64 次考試、七個專業科目共 666 題計算與申論題；證券四科為 107–115 年、期貨三科為 105–115 年，全部提供本站參考解答。",
     "sourceNote": "題目取自證基會公告之歷屆試題 PDF；官方解答 PDF 只有選擇題答案，計算／申論題沒有官方公告解答。證券四科沿用既有參考解答；期貨三科參考解答為本站依題意、章節知識與公式整理。",
-    "answerReview": "證券四科 348 題已逐題檢核；期貨三科 297 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
+    "answerReview": "證券四科 360 題已逐題檢核；期貨三科 306 題已逐題建立參考解答並標示非官方，尚待與原始試卷逐題全文覆核。"
   },
   "questions": [
     {
@@ -7564,6 +7741,28 @@ window.CHAPTER_DATA["futures-derivatives-02"] = {
         "（1）Covered Call 主動式 ETF 的基本結構：持有股票或指數現貨多頭部位，同時賣出（write）相同標的的買權，通常為近月、價外契約；主動式操作可依市場看法調整履約價、到期日與賣出比例。目的是以權利金收入增強收益、降低波動，並在盤整或小漲時提供部分下檔緩衝。",
         "（2）大漲：現貨上漲但賣出的買權在履約價以上被行使，ETF 的上漲報酬被截斷，績效通常落後純現貨；仍為正報酬。大跌：權利金只能提供有限緩衝，ETF 仍承受大部分現貨跌幅，但比未掩護的現貨少虧權利金。盤整：最有利，指數停留在履約價以下時可完整收取權利金，績效優於純現貨。",
         "此策略的核心取捨是「以放棄上方尾部報酬換取權利金」，並非保本；若波動率上升、跳空大漲或流動性變差，賣方可能面臨較大機會成本與保證金壓力。"
+      ],
+      "answerType": "reference",
+      "note": "本站參考解答（非官方）"
+    },
+    {
+      "id": "futures-115Q3-futures-derivatives-written-2",
+      "sessionId": "futures-115Q3",
+      "year": 115,
+      "session": 3,
+      "subject": "futures-derivatives",
+      "number": 2,
+      "stem": "甲銀行發行一張連結 A 公司普通股的兩年期高收益票據，面額 100,000 元，年票面利率 8%。第一年底與第二年底各以現金支付票息 8,000 元。令 \\(S(T)\\) 為 A 公司股票到期日收盤價。若契約僅觀察到期日收盤價，當 \\(S(T)\\ge50\\) 元，甲銀行以現金償還本金 100,000 元；若 \\(S(T)<50\\) 元，則交付 A 公司股票 2,000 股抵償全部本金。兩種情況均另付第二年票息。目前甲銀行發行的零息債每張面額均為 100,000 元，一年期市價為 99,000 元，兩年期市價為 97,000 元。A 公司股票的兩年期歐式賣權，履約價 45 元及 50 元的權利金分別為 3 點與 5 點。每口選擇權表彰 1,000 股，1 點值 1,000 元。假設甲銀行及選擇權交易對手均依約履行，忽略交易成本、稅捐及發行費用，請計算每張兩年期高收益票據的今日合理發行價格為何？（10 分）",
+      "sourceIds": [
+        "futures-derivatives-02",
+        "futures-derivatives-04"
+      ],
+      "kind": "計算題",
+      "answer": [
+        "票據之現金流量：第 1 年底支付票息 8,000 元；第 2 年底支付票息 8,000 元及本金償付。本金給付在 \\(S(T)\\ge50\\) 時為現金 100,000 元；在 \\(S(T)<50\\) 時為 2,000 股股票，價值 \\(2,000S(T)\\)。可將其寫成：本金給付＝\\(100,000-2,000\\max(50-S(T),0)\\)，即無條件支付 100,000 元減去 2,000 股賣權（履約價 50 元）之到期報酬。",
+        "甲公司零息債價格隱含折現因子：一年期 \\(d_1=99,000/100,000=0.99\\)；兩年期 \\(d_2=97,000/100,000=0.97\\)。票息現值＝\\(8,000\\times0.99+8,000\\times0.97=7,920+7,760=15,680\\) 元；固定本金現值＝\\(100,000\\times0.97=97,000\\) 元；合計不含選擇權之債券價值為 112,680 元。",
+        "內含之賣權：需 2,000 股，每口選擇權表彰 1,000 股，相當於 2 口賣權。履約價 50 元之賣權權利金 5 點，每口價值 \\(5\\times1,000=5,000\\) 元，2 口合計 10,000 元。故賣權價值為 10,000 元；履約價 45 元之賣權（每口 3 點）在本票據條款下不會用到，係干擾資訊（若用 45 元履約價僅能部分避險，無法複製本票據之本金給付）。",
+        "票據合理發行價格＝票息與固定本金現值－賣權價值＝\\(15,680+97,000-10,000=102,680\\) 元。"
       ],
       "answerType": "reference",
       "note": "本站參考解答（非官方）"

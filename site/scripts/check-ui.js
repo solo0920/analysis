@@ -444,23 +444,23 @@ async function checkFuturesChapterScope(send, events, args) {
     const problems = [];
     if (!chapterReady) problems.push("futures chapter totals missing");
     if (!chapter.totals[0] || chapter.totals[0].href !== "#/past-exams?chapter=futures-law-03") problems.push("futures chapter href " + JSON.stringify(chapter.totals[0] && chapter.totals[0].href));
-    if (!chapter.totals[0] || chapter.totals[0].text.indexOf("163") === -1) problems.push("futures chapter count " + JSON.stringify(chapter.totals[0] && chapter.totals[0].text));
+    if (!chapter.totals[0] || chapter.totals[0].text.indexOf("168") === -1) problems.push("futures chapter count " + JSON.stringify(chapter.totals[0] && chapter.totals[0].text));
     if (!chapter.totals[1] || chapter.totals[1].href !== "#/past-exams/written?chapter=futures-law-03") problems.push("futures chapter written href " + JSON.stringify(chapter.totals[1] && chapter.totals[1].href));
-    if (!chapter.totals[1] || chapter.totals[1].text.indexOf("1") === -1) problems.push("futures chapter written count " + JSON.stringify(chapter.totals[1] && chapter.totals[1].text));
+    if (!chapter.totals[1] || chapter.totals[1].text.indexOf("2") === -1) problems.push("futures chapter written count " + JSON.stringify(chapter.totals[1] && chapter.totals[1].text));
     if (chapter.note.indexOf("105–115") === -1) problems.push("futures chapter year range " + chapter.note);
     if (!chapter.related) problems.push("futures chapter related questions missing");
     if (chapter.overflow > 1) problems.push("chapter overflow " + chapter.overflow);
 
     if (chapter.totals[0]) {
       await evaluate(send, `document.querySelector("#chapter-exam-sources .chapter-exam-total").click()`);
-      const scopeReady = await waitFor(send, `location.hash === "#/past-exams?chapter=futures-law-03" && Boolean(document.querySelector("#past-exam-chapter-scope")) && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 163`, 25000);
+      const scopeReady = await waitFor(send, `location.hash === "#/past-exams?chapter=futures-law-03" && Boolean(document.querySelector("#past-exam-chapter-scope")) && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 168`, 25000);
       const scope = await evaluate(send, `(() => ({
         text: document.querySelector("#past-exam-chapter-scope") ? document.querySelector("#past-exam-chapter-scope").textContent.replace(/\\s+/g, " ").trim() : "",
         count: document.querySelectorAll("#past-exam-search-results [data-past-open]").length
       }))()`);
       if (!scopeReady) problems.push("futures chapter scope not ready");
-      if (scope.text.indexOf("163 題選擇題") === -1 || scope.text.indexOf("105–115 年") === -1) problems.push("futures chapter scope text " + scope.text);
-      if (scope.count !== 163) problems.push("futures chapter scope count " + scope.count);
+      if (scope.text.indexOf("168 題選擇題") === -1 || scope.text.indexOf("105–115 年") === -1) problems.push("futures chapter scope text " + scope.text);
+      if (scope.count !== 168) problems.push("futures chapter scope count " + scope.count);
     }
 
     await send("Page.navigate", { url: urlFor(args.base, "/#/subject/futures-risk") });
@@ -475,8 +475,8 @@ async function checkFuturesChapterScope(send, events, args) {
     }))()`);
     if (!subjectReady) problems.push("futures subject exam block missing");
     if (subject.href !== "#/past-exams?year=all&exam=futures&subject=futures-risk") problems.push("futures subject href " + subject.href);
-    if (subject.text.indexOf("1155") === -1 || subject.text.indexOf("第11章 權益商品風險計算") === -1) problems.push("futures subject exam text incomplete");
-    if (subject.written.indexOf("99") === -1) problems.push("futures subject written count " + JSON.stringify(subject.written));
+    if (subject.text.indexOf("1190") === -1 || subject.text.indexOf("第11章 權益商品風險計算") === -1) problems.push("futures subject exam text incomplete");
+    if (subject.written.indexOf("102") === -1) problems.push("futures subject written count " + JSON.stringify(subject.written));
     if (subject.writtenHref !== "#/past-exams/written?subject=futures-risk") problems.push("futures subject written href " + subject.writtenHref);
     if (subject.overflow > 1) problems.push("subject overflow " + subject.overflow);
 
@@ -731,12 +731,12 @@ async function checkChapterExamScope(send, events, args) {
     if (links.length !== 2) problems.push("chapter total links " + links.length);
     if (!links[0] || links[0].href !== "#/past-exams?chapter=investment-17") problems.push("choice link " + JSON.stringify(links[0] && links[0].href));
     if (!links[1] || links[1].href !== "#/past-exams/written?chapter=investment-17") problems.push("written link " + JSON.stringify(links[1] && links[1].href));
-    if (!links[0] || links[0].text.indexOf("28") === -1 || links[0].text.indexOf("選擇題") === -1) problems.push("choice label " + JSON.stringify(links[0] && links[0].text));
+    if (!links[0] || links[0].text.indexOf("31") === -1 || links[0].text.indexOf("選擇題") === -1) problems.push("choice label " + JSON.stringify(links[0] && links[0].text));
     if (!links[1] || links[1].text.indexOf("5") === -1 || links[1].text.indexOf("申論題") === -1) problems.push("written label " + JSON.stringify(links[1] && links[1].text));
 
     if (links.length === 2) {
       await evaluate(send, `document.querySelectorAll("#chapter-exam-sources .chapter-exam-total")[0].click()`);
-      const choiceReady = await waitFor(send, `Boolean(document.querySelector("#past-exam-chapter-scope")) && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 28`);
+      const choiceReady = await waitFor(send, `Boolean(document.querySelector("#past-exam-chapter-scope")) && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 31`);
       const choice = await evaluate(send, `(() => {
         const scope = document.querySelector("#past-exam-chapter-scope");
         return {
@@ -755,9 +755,9 @@ async function checkChapterExamScope(send, events, args) {
       })()`);
       if (!choiceReady) problems.push("choice scope not ready");
       if (choice.hash !== "#/past-exams?chapter=investment-17") problems.push("choice hash " + choice.hash);
-      if (choice.scopeText.indexOf("本章考古題") === -1 || choice.scopeText.indexOf("28 題選擇題") === -1) problems.push("choice scope text " + choice.scopeText);
+      if (choice.scopeText.indexOf("本章考古題") === -1 || choice.scopeText.indexOf("31 題選擇題") === -1) problems.push("choice scope text " + choice.scopeText);
       if (choice.summary.indexOf("全部年度") === -1 || choice.summary.indexOf("投資學") === -1) problems.push("choice summary " + choice.summary);
-      if (choice.count !== 28) problems.push("choice count " + choice.count);
+      if (choice.count !== 31) problems.push("choice count " + choice.count);
       if (choice.badges.length !== 0) problems.push("choice badges " + choice.badges.join(","));
       if (choice.yearChips || choice.subjectChips) problems.push("choice filters still visible");
       if (choice.overview) problems.push("year overview still visible");
@@ -797,7 +797,7 @@ async function checkChapterExamScope(send, events, args) {
       if (written.katexErrors) problems.push("written katex errors " + written.katexErrors);
 
       await evaluate(send, `document.querySelector("[data-chapter-scope-other]").click()`);
-      const backReady = await waitFor(send, `location.hash === "#/past-exams?chapter=investment-17" && Boolean(document.querySelector("#past-exam-chapter-scope")) && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 28`);
+      const backReady = await waitFor(send, `location.hash === "#/past-exams?chapter=investment-17" && Boolean(document.querySelector("#past-exam-chapter-scope")) && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 31`);
       const back = await evaluate(send, `({
         hash: location.hash,
         count: document.querySelectorAll("#past-exam-search-results [data-past-open]").length,
@@ -805,11 +805,11 @@ async function checkChapterExamScope(send, events, args) {
       })`);
       if (!backReady) problems.push("choice scope not restored");
       if (back.hash !== "#/past-exams?chapter=investment-17") problems.push("choice scope hash " + back.hash);
-      if (back.count !== 28) problems.push("choice scope count " + back.count);
+      if (back.count !== 31) problems.push("choice scope count " + back.count);
       if (!back.scope) problems.push("choice scope missing after switch");
 
       await evaluate(send, `document.querySelector("[data-chapter-scope-all]").click()`);
-      const choiceAllReady = await waitFor(send, `location.hash === "#/past-exams?year=all&subject=all" && Boolean(document.querySelector("[data-practice-year]")) && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 7168`, 20000);
+      const choiceAllReady = await waitFor(send, `location.hash === "#/past-exams?year=all&subject=all" && Boolean(document.querySelector("[data-practice-year]")) && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 7399`, 20000);
       const choiceAll = await evaluate(send, `({
         hash: location.hash,
         scope: Boolean(document.querySelector("#past-exam-chapter-scope")),
@@ -822,7 +822,7 @@ async function checkChapterExamScope(send, events, args) {
       if (!choiceAllReady) problems.push("choice clear not ready");
       if (choiceAll.hash !== "#/past-exams?year=all&subject=all") problems.push("choice clear hash " + choiceAll.hash);
       if (choiceAll.scope) problems.push("choice scope visible after clear");
-      if (choiceAll.count !== 7168) problems.push("choice all count " + choiceAll.count);
+      if (choiceAll.count !== 7399) problems.push("choice all count " + choiceAll.count);
       if (choiceAll.summary.indexOf("全部年度") === -1 || choiceAll.summary.indexOf("全部科目") === -1) problems.push("choice all summary " + choiceAll.summary);
       if (choiceAll.yearChips < 11 || choiceAll.subjectChips < 7) problems.push("choice filters missing after clear");
       if (choiceAll.saved !== JSON.stringify({ year: 113, subject: "accounting" })) problems.push("saved filters changed after choice clear " + choiceAll.saved);
@@ -852,7 +852,7 @@ async function checkChapterExamScope(send, events, args) {
       if (allCount.hash !== "#/past-exams/written") problems.push("clear hash " + allCount.hash);
       if (allCount.scope) problems.push("scope still visible after clear");
       if (allCount.subjectChips < 7) problems.push("written subject filters missing");
-      if (allCount.count !== 645) problems.push("written all count " + allCount.count);
+      if (allCount.count !== 666) problems.push("written all count " + allCount.count);
       if (allCount.saved !== JSON.stringify({ year: 113, subject: "accounting" })) problems.push("saved filters changed after clear " + allCount.saved);
     }
 
@@ -1242,7 +1242,7 @@ async function checkWrittenSearchSidebar(send, events, args) {
     if (initial.sessionControls) problems.push("session controls " + initial.sessionControls);
     if (initial.filterLabels !== "年度|科目") problems.push("filter labels " + initial.filterLabels);
     if (initial.exactSearch) problems.push("exact search controls " + initial.exactSearch);
-    if (initial.resultCount !== 645) problems.push("question count " + initial.resultCount);
+    if (initial.resultCount !== 666) problems.push("question count " + initial.resultCount);
     if (initial.activeCount !== 1) problems.push("active question count " + initial.activeCount);
     if (initial.title) problems.push("sidebar title still present " + initial.title);
     if (!/^\d+\/\d+$/.test(initial.status)) problems.push("sidebar status " + initial.status);
@@ -2164,8 +2164,8 @@ async function checkExamTopicRanking(send, events, args, names) {
   });
   let failures = 0;
   const configs = [
-    { name: "past", route: "/#/past-exams", toggle: "[data-practice-topics-toggle]", prefix: "practice", list: "#past-exam-search-results [data-past-open]", summary: "#past-exam-filter-summary", total: 462 },
-    { name: "written", route: "/#/past-exams/written", toggle: "[data-written-topics-toggle]", prefix: "written", list: "#written-search-results [data-written-open]", summary: "#written-filter-summary", total: 645 }
+    { name: "past", route: "/#/past-exams", toggle: "[data-practice-topics-toggle]", prefix: "practice", list: "#past-exam-search-results [data-past-open]", summary: "#past-exam-filter-summary", total: 693 },
+    { name: "written", route: "/#/past-exams/written", toggle: "[data-written-topics-toggle]", prefix: "written", list: "#written-search-results [data-written-open]", summary: "#written-filter-summary", total: 666 }
   ].filter(function (config) {
     return !names || names.indexOf(config.name) !== -1;
   });
@@ -3223,7 +3223,7 @@ async function checkHoverTooltipDelay(send, events, args) {
     const problems = [];
     events.length = 0;
     await send("Page.navigate", { url: urlFor(args.base, "/#/past-exams?chapter=investment-17") });
-    const choiceReady = await waitFor(send, `document.readyState === "complete" && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 28`);
+    const choiceReady = await waitFor(send, `document.readyState === "complete" && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 31`);
     if (!choiceReady) problems.push("choice sidebar not ready");
     await sleep(500);
     await centerTooltipTarget(send, "#past-exam-search-results [data-past-open]");
@@ -3294,7 +3294,7 @@ async function checkMockExam(send, events, args) {
   })()`);
   const uniqueTypes = typeIds ? new Set(typeIds) : new Set();
   const typeMapCount = await evaluate(send, `window.PAST_EXAM_TYPES && window.PAST_EXAM_TYPES.byQuestion ? Object.keys(window.PAST_EXAM_TYPES.byQuestion).length : 0`);
-  if (typeMapCount !== 7168) problems.push("type map count " + typeMapCount);
+  if (typeMapCount !== 7399) problems.push("type map count " + typeMapCount);
   if (setQuestionIds.length !== 700) problems.push("total questions " + setQuestionIds.length);
   if (uniqueIds.size !== 700) problems.push("unique questions " + uniqueIds.size);
   if (!typeIds) problems.push("type map missing");
@@ -3454,14 +3454,14 @@ async function checkAnswersReset(send, events, args) {
     const problems = [];
     events.length = 0;
     await send("Page.navigate", { url: urlFor(args.base, "/#/past-exams?chapter=investment-17") });
-    const ready = await waitFor(send, `document.readyState === "complete" && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 28`);
+    const ready = await waitFor(send, `document.readyState === "complete" && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 31`);
     await evaluate(send, `document.documentElement.setAttribute("data-theme", ${JSON.stringify(viewport.theme)})`);
     const firstId = await evaluate(send, `document.querySelector("#past-exam-search-results [data-past-open]") ? document.querySelector("#past-exam-search-results [data-past-open]").dataset.pastOpen : ""`);
     if (!ready || !firstId) problems.push("choice scope not ready");
     if (firstId) {
       await evaluate(send, `localStorage.setItem("analyst-past-exam-progress-v1", JSON.stringify({ ${JSON.stringify(firstId)}: "A" }))`);
       await send("Page.reload", { ignoreCache: true });
-      await waitFor(send, `document.readyState === "complete" && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 28`);
+      await waitFor(send, `document.readyState === "complete" && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 31`);
       await sleep(200);
       const snapshot = () => evaluate(send, `(() => {
         const button = document.querySelector("[data-practice-answers-reset]");
@@ -3483,7 +3483,7 @@ async function checkAnswersReset(send, events, args) {
       const initial = await snapshot();
       if (initial.button !== "全部未答") problems.push("initial button " + initial.button);
       if (initial.pressed !== "false" || initial.disabled) problems.push("initial toggle state " + initial.pressed + " / " + initial.disabled);
-      if (initial.score.indexOf("已答 1 / 28") === -1) problems.push("initial score " + initial.score);
+      if (initial.score.indexOf("已答 1 / 31") === -1) problems.push("initial score " + initial.score);
       if (initial.selected.join(",") !== "A") problems.push("initial selected " + initial.selected.join(","));
       if (!initial.feedback) problems.push("initial answer not revealed");
       if (initial.buttonRight !== initial.actionsRight) problems.push("initial button not at far right");
@@ -3493,7 +3493,7 @@ async function checkAnswersReset(send, events, args) {
       const cleared = await snapshot();
       if (cleared.button !== "恢復已答") problems.push("cleared button " + cleared.button);
       if (cleared.pressed !== "true") problems.push("cleared aria-pressed " + cleared.pressed);
-      if (cleared.score.indexOf("已答 0 / 28") === -1 || cleared.score.indexOf("答對 0") === -1) problems.push("cleared score " + cleared.score);
+      if (cleared.score.indexOf("已答 0 / 31") === -1 || cleared.score.indexOf("答對 0") === -1) problems.push("cleared score " + cleared.score);
       if (cleared.selected.length) problems.push("cleared still selected " + cleared.selected.join(","));
       if (cleared.feedback) problems.push("cleared feedback still visible");
       if (!cleared.submit) problems.push("cleared submit missing");
@@ -3502,18 +3502,18 @@ async function checkAnswersReset(send, events, args) {
       await evaluate(send, `location.hash = "#/chapter/investment-17"`);
       await waitFor(send, `location.hash === "#/chapter/investment-17" && Boolean(document.querySelector("#chapter-exam-sources .chapter-exam-total"))`);
       await evaluate(send, `location.hash = "#/past-exams?chapter=investment-17"`);
-      await waitFor(send, `document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 28`);
+      await waitFor(send, `document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 31`);
       await sleep(200);
       const afterRoute = await snapshot();
       if (afterRoute.button !== "恢復已答") problems.push("route clear state lost " + afterRoute.button);
-      if (afterRoute.score.indexOf("已答 0 / 28") === -1) problems.push("route cleared score " + afterRoute.score);
+      if (afterRoute.score.indexOf("已答 0 / 31") === -1) problems.push("route cleared score " + afterRoute.score);
 
       await evaluate(send, `document.querySelector("[data-practice-answers-reset]").click()`);
       await sleep(200);
       const restored = await snapshot();
       if (restored.button !== "全部未答") problems.push("restored button " + restored.button);
       if (restored.pressed !== "false") problems.push("restored aria-pressed " + restored.pressed);
-      if (restored.score.indexOf("已答 1 / 28") === -1) problems.push("restored score " + restored.score);
+      if (restored.score.indexOf("已答 1 / 31") === -1) problems.push("restored score " + restored.score);
       if (restored.selected.join(",") !== "A") problems.push("restored selected " + restored.selected.join(","));
       if (!restored.feedback) problems.push("restored answer not revealed");
       if (restored.buttonRight !== restored.actionsRight) problems.push("restored button not at far right");
@@ -3597,7 +3597,7 @@ async function checkQuestionScopeEditor(send, events, args) {
     events.length = 0;
     await evaluate(send, `localStorage.removeItem("analyst-past-exam-overrides-v1")`);
     await send("Page.navigate", { url: urlFor(args.base, "/#/past-exams?chapter=investment-17") });
-    const ready = await waitFor(send, `document.readyState === "complete" && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 28`);
+    const ready = await waitFor(send, `document.readyState === "complete" && document.querySelectorAll("#past-exam-search-results [data-past-open]").length === 31`);
     await evaluate(send, `document.documentElement.setAttribute("data-theme", ${JSON.stringify(viewport.theme)})`);
     const firstId = await evaluate(send, `document.querySelector("#past-exam-search-results [data-past-open]") ? document.querySelector("#past-exam-search-results [data-past-open]").dataset.pastOpen : ""`);
     const editedSelector = '#past-exam-search-results [data-past-open="' + firstId + '"]';
@@ -3652,7 +3652,7 @@ async function checkQuestionScopeEditor(send, events, args) {
         override: (() => { try { return JSON.parse(localStorage.getItem("analyst-past-exam-overrides-v1") || "null"); } catch (error) { return null; } })()
       })`);
       if (!closed) problems.push("scope editor did not close after save");
-      if (saved.count !== 27) problems.push("old chapter count " + saved.count);
+      if (saved.count !== 30) problems.push("old chapter count " + saved.count);
       if (saved.editedVisible) problems.push("edited question still in old chapter");
       if (!saved.override || !saved.override[firstId] || saved.override[firstId].chapterId !== "investment-05" || Object.prototype.hasOwnProperty.call(saved.override[firstId], "subject")) {
         problems.push("override not saved " + JSON.stringify(saved.override));
@@ -3700,7 +3700,7 @@ async function checkQuestionScopeEditor(send, events, args) {
       const restoredReady = await waitFor(send, `document.readyState === "complete" && Boolean(document.querySelector(${JSON.stringify(editedSelector)}))`);
       const restoredCount = await evaluate(send, `document.querySelectorAll("#past-exam-search-results [data-past-open]").length`);
       if (!restoredReady) problems.push("question did not return to original chapter");
-      if (restoredCount !== 28) problems.push("restored chapter count " + restoredCount);
+      if (restoredCount !== 31) problems.push("restored chapter count " + restoredCount);
     }
     await evaluate(send, `localStorage.removeItem("analyst-past-exam-overrides-v1")`);
     if (problems.length) failed += 1;
@@ -4900,7 +4900,7 @@ async function main() {
   await waitFor(send, `document.querySelector('[data-search-scope="all"]').getAttribute("aria-pressed") === "true"`, 2000);
   const scopeProblems = [];
   if (allScope.count === 0) scopeProblems.push("all empty");
-  if (allScope.indexTotal !== 7813) scopeProblems.push("search index total " + allScope.indexTotal + " != 7813");
+  if (allScope.indexTotal !== 8065) scopeProblems.push("search index total " + allScope.indexTotal + " != 8065");
   if (!allScope.types.some((type) => type === "考古") || !allScope.types.some((type) => type !== "考古")) scopeProblems.push("all types " + allScope.types.join(","));
   if (coreScope.count === 0) scopeProblems.push("core empty");
   if (coreScope.types.some((type) => type === "考古" || type === "考前")) scopeProblems.push("core leaked " + coreScope.types.join(","));
