@@ -8086,6 +8086,7 @@
   function practiceApplyYearState() {
     practiceSyncTopic();
     practiceRefreshSessionRow();
+    practiceRefreshSubjectRow();
     practiceSyncFilterChips();
     practiceRefreshTopicRow();
     practiceResetCursor(practiceFilteredQuestions());
@@ -8153,6 +8154,7 @@
     }
     practiceSyncTopic();
     practiceRefreshSessionRow();
+    practiceRefreshSubjectRow();
     practiceRefreshTopicRow();
     practiceResetCursor(practiceFilteredQuestions());
     practiceSyncFilterChips();
@@ -9526,27 +9528,47 @@
     ].join("");
   }
 
+  function practiceSubjectButtonsHtml() {
+    const currentSubject = practiceState ? practiceState.subject : "all";
+    const currentYear = practiceState ? practiceState.year : "all";
+    const currentExamType = practiceState ? practiceState.examType || "all" : "all";
+    const buttons = [
+      '<button class="past-exam-chip' + (currentSubject === "all" ? " is-active" : "") + '" type="button" data-practice-subject="all" aria-pressed="' + (currentSubject === "all") + '">全部科目</button>'
+    ];
+    practiceSubjects.filter(function (subject) {
+      if (currentYear !== "all" && !practiceSessions.some(function (session) {
+        return session.year === Number(currentYear) && session.counts && session.counts[subject.id];
+      })) {
+        return false;
+      }
+      if (currentExamType === "all") {
+        return true;
+      }
+      const isFutures = String(subject.id).indexOf("futures-") === 0;
+      return currentExamType === "futures" ? isFutures : !isFutures;
+    }).forEach(function (subject) {
+      buttons.push('<button class="past-exam-chip' + (currentSubject === subject.id ? " is-active" : "") + '" type="button" data-practice-subject="' + escapeHtml(subject.id) + '" aria-pressed="' + (currentSubject === subject.id) + '">' + escapeHtml(subject.short || subject.name) + "</button>");
+    });
+    return buttons.join("");
+  }
+
+  function practiceRefreshSubjectRow() {
+    if (!practiceState) {
+      return;
+    }
+    const target = document.getElementById("past-exam-subject-chips");
+    if (target) {
+      target.innerHTML = practiceSubjectButtonsHtml();
+    }
+    practiceSyncFilterChips();
+  }
+
   function renderPracticeFilters() {
     ensurePracticeState();
     if (practiceState.chapter) {
       return renderChapterScopeBar(practiceChapterScopeChapter(), "choice") + renderPracticeTopicRow();
     }
-    const subjectButtons = [
-      '<button class="past-exam-chip' + (practiceState.subject === "all" ? " is-active" : "") + '" type="button" data-practice-subject="all" aria-pressed="' + (practiceState.subject === "all") + '">全部科目</button>'
-    ].concat(practiceSubjects.filter(function (subject) {
-      if (practiceState.year !== "all" && !practiceSessions.some(function (session) {
-        return session.year === Number(practiceState.year) && session.counts && session.counts[subject.id];
-      })) {
-        return false;
-      }
-      if (!practiceState.examType || practiceState.examType === "all") {
-        return true;
-      }
-      const isFutures = String(subject.id).indexOf("futures-") === 0;
-      return practiceState.examType === "futures" ? isFutures : !isFutures;
-    }).map(function (subject) {
-      return '<button class="past-exam-chip' + (practiceState.subject === subject.id ? " is-active" : "") + '" type="button" data-practice-subject="' + escapeHtml(subject.id) + '" aria-pressed="' + (practiceState.subject === subject.id) + '">' + escapeHtml(subject.short || subject.name) + "</button>";
-    })).join("");
+    const subjectButtons = practiceSubjectButtonsHtml();
     const examButtons = [
       '<button class="past-exam-chip' + ((practiceState.examType || "all") === "all" ? " is-active" : "") + '" type="button" data-practice-exam="all" aria-pressed="' + ((practiceState.examType || "all") === "all") + '">全部考試</button>',
       '<button class="past-exam-chip' + (practiceState.examType === "securities" ? " is-active" : "") + '" type="button" data-practice-exam="securities" aria-pressed="' + (practiceState.examType === "securities") + '">證券投資分析人員</button>',
@@ -9561,7 +9583,7 @@
     const subjectRow = [
       '<div class="past-exam-filter-row past-exam-filter-row-subject">',
       '  <span class="past-exam-filter-label">科目</span>',
-      '  <div class="past-exam-chips">' + subjectButtons + "</div>",
+      '  <div class="past-exam-chips" id="past-exam-subject-chips">' + subjectButtons + "</div>",
       '  <div class="past-exam-filter-summary" id="past-exam-filter-summary">' + practiceSummaryHtml() + "</div>",
       "</div>"
     ].join("");

@@ -703,6 +703,13 @@ async function checkPracticeFilterPersistence(send, events, args) {
   const fallback = await waitFor(send, `document.readyState === "complete" && document.querySelector('[data-practice-year="115"]') && document.querySelector('[data-practice-year="115"]').classList.contains("is-active") && document.querySelector('[data-practice-subject="all"]') && document.querySelector('[data-practice-subject="all"]').classList.contains("is-active") && document.querySelector("#past-exam-filter-summary").textContent.includes("115 年") && document.querySelector("#past-exam-filter-summary").textContent.includes("全部科目")`, 15000);
   if (!fallback) problems.push("invalid stored filters did not fall back to latest year");
 
+  await evaluate(send, `document.querySelector('[data-practice-exam="futures"]').click()`);
+  const futuresSubjectsReady = await waitFor(send, `document.querySelector('[data-practice-exam="futures"]') && document.querySelector('[data-practice-exam="futures"]').classList.contains("is-active") && Array.from(document.querySelectorAll("[data-practice-subject]")).map((button) => button.dataset.practiceSubject).join(",") === "all,futures-law,futures-risk,futures-derivatives"`, 5000);
+  if (!futuresSubjectsReady) problems.push("futures subject buttons " + await evaluate(send, `Array.from(document.querySelectorAll("[data-practice-subject]")).map((button) => button.dataset.practiceSubject).join(",")`));
+  await evaluate(send, `document.querySelector('[data-practice-exam="all"]').click()`);
+  const allSubjectsReady = await waitFor(send, `document.querySelector('[data-practice-exam="all"]').classList.contains("is-active") && Array.from(document.querySelectorAll("[data-practice-subject]")).map((button) => button.dataset.practiceSubject).join(",") === "all,law,investment,accounting,macro,futures-law,futures-risk,futures-derivatives"`, 5000);
+  if (!allSubjectsReady) problems.push("all subject buttons " + await evaluate(send, `Array.from(document.querySelectorAll("[data-practice-subject]")).map((button) => button.dataset.practiceSubject).join(",")`));
+
   await evaluate(send, `localStorage.removeItem("analyst-past-exam-filter-v1")`);
   if (problems.length) failures += 1;
   console.log((problems.length ? "FAIL" : "ok  ") + " practice filter persistence" +
