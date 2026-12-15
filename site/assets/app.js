@@ -8877,6 +8877,20 @@
     return '<button class="btn btn-small past-exam-answers-reset' + (practiceAnswersCleared ? " is-restore" : "") + '" type="button" data-practice-answers-reset aria-pressed="' + practiceAnswersCleared + '"' + (disabled ? " disabled" : "") + ' title="' + title + '">' + (practiceAnswersCleared ? "恢復已答" : "全部未答") + "</button>";
   }
 
+  function renderPracticeAnswersToggleButton() {
+    const expanded = Boolean(practiceState && practiceState.answersOpen);
+    return '<button class="btn answers-toggle" type="button" data-practice-answers-toggle aria-expanded="' + expanded + '" aria-controls="past-exam-panel">' + (expanded ? "收合解答" : "開啟解答") + "</button>";
+  }
+
+  function renderPracticeAnswerActions() {
+    return [
+      '<span class="past-exam-answer-actions">',
+      renderPracticeAnswersResetButton(),
+      renderPracticeAnswersToggleButton(),
+      "</span>"
+    ].join("");
+  }
+
   function renderPracticeEditScopeButton() {
     return '<button class="btn btn-small" type="button" data-practice-edit-scope title="編輯此題的科目與章節">編輯題目</button>';
   }
@@ -9813,7 +9827,7 @@
       '<div class="past-exam-toolbar-actions">',
       '  <span class="past-exam-score">' + practiceScoreHtml(score, questions.length) + "</span>",
       renderPracticeEditScopeButton(),
-      renderPracticeAnswersResetButton(),
+      renderPracticeAnswerActions(),
       "</div>",
       "</div>",
       '<article class="past-exam-card">',
@@ -9939,7 +9953,7 @@
       '  <button class="btn btn-small" type="button" data-practice-browse-all>' + (practiceState.answersOpen ? "收起全部答案" : "展開全部答案") + "</button>",
       '  <button class="btn btn-small" type="button" data-practice-score-toggle aria-expanded="' + (practiceState.scoreOpen ? "true" : "false") + '">' + (practiceState.scoreOpen ? "收起計分" : "計分") + "</button>",
       practiceState.scoreOpen ? '  <span class="past-exam-score">' + practiceScoreHtml(score, questions.length) + "</span>" : "",
-      renderPracticeAnswersResetButton(),
+      renderPracticeAnswerActions(),
       "</div>",
       "</div>",
       '<div class="past-exam-browse-list">' + pageQuestions.map(renderPracticeBrowseCard).join("") + "</div>",
@@ -13946,7 +13960,6 @@
       '        <a class="btn" href="#/past-exams/written">計算／申論題</a>',
       '        <a class="btn" href="' + escapeHtml(officialUrl) + '" target="_blank" rel="noopener noreferrer">證基會考題下載</a>',
       '        <button class="btn" type="button" data-practice-topics-toggle aria-expanded="' + (practiceTopicsOpen ? "true" : "false") + '" aria-controls="past-exam-filter-rows"' + (practiceState.mock && practiceState.mock.active ? " hidden" : "") + ">" + (practiceTopicsOpen ? "收起題型排行" : "熱門題型排行") + "</button>",
-      '        <button class="btn answers-toggle" type="button" data-practice-answers-toggle aria-expanded="' + (practiceState.answersOpen ? "true" : "false") + '" aria-controls="past-exam-panel">' + (practiceState.answersOpen ? "收合解答" : "開啟解答") + "</button>",
       "      </div>",
       "    </div>",
       "  </section>",

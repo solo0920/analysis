@@ -7508,6 +7508,18 @@ html.is-search-jump {
   margin-left: auto;
 }
 
+.past-exam-toolbar-actions .answers-toggle {
+  margin-left: 0;
+}
+
+.past-exam-answer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
 .past-exam-stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -9049,7 +9061,7 @@ body.scope-editor-open {
     justify-content: space-between;
   }
 
-  .past-exam-toolbar-actions .past-exam-answers-reset {
+  .past-exam-toolbar-actions .past-exam-answer-actions {
     margin-left: auto;
   }
 }

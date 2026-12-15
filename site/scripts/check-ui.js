@@ -1077,12 +1077,17 @@ async function checkPracticeSidebar(send, events, args) {
       const button = document.querySelector("[data-practice-answers-toggle]");
       const topics = document.querySelector("[data-practice-topics-toggle]");
       const panel = document.querySelector("#past-exam-panel");
+      const resetButton = panel ? panel.querySelector("[data-practice-answers-reset]") : null;
+      const toolbarActions = panel ? panel.querySelector(".past-exam-toolbar-actions") : null;
       const bs = button ? getComputedStyle(button) : null;
       const ts = topics ? getComputedStyle(topics) : null;
       return {
         label: button ? button.textContent.trim() : "",
         expanded: button ? button.getAttribute("aria-expanded") : "",
         className: button ? button.className : "",
+        inToolbar: Boolean(button && toolbarActions && toolbarActions.contains(button)),
+        inHero: Boolean(button && button.closest(".past-exam-hero-actions")),
+        afterReset: Boolean(button && resetButton && resetButton.nextElementSibling === button),
         feedback: panel ? panel.querySelectorAll(".past-exam-feedback").length : 0,
         collapseButton: Boolean(panel && panel.querySelector("[data-practice-collapse]")),
         height: button ? Math.round(button.getBoundingClientRect().height) : 0,
@@ -1097,13 +1102,10 @@ async function checkPracticeSidebar(send, events, args) {
     })()`);
     if (practiceAnswersBefore.label !== "開啟解答") problems.push("practice answers label " + practiceAnswersBefore.label);
     if (practiceAnswersBefore.expanded !== "false") problems.push("practice answers initial expanded " + practiceAnswersBefore.expanded);
+    if (!practiceAnswersBefore.inToolbar || practiceAnswersBefore.inHero || !practiceAnswersBefore.afterReset) problems.push("practice answers placement " + JSON.stringify({ inToolbar: practiceAnswersBefore.inToolbar, inHero: practiceAnswersBefore.inHero, afterReset: practiceAnswersBefore.afterReset }));
     if (practiceAnswersBefore.feedback) problems.push("practice answer initially visible");
     if (practiceAnswersBefore.collapseButton) problems.push("practice collapse initially visible");
     if (practiceAnswersBefore.className.split(/\s+/).indexOf("btn") === -1 || practiceAnswersBefore.className.split(/\s+/).indexOf("btn-primary") !== -1) problems.push("practice answers class " + practiceAnswersBefore.className);
-    if (practiceAnswersBefore.height !== practiceAnswersBefore.topicHeight) problems.push("practice answers height " + practiceAnswersBefore.height + " != " + practiceAnswersBefore.topicHeight);
-    if (practiceAnswersBefore.font !== practiceAnswersBefore.topicFont) problems.push("practice answers font " + practiceAnswersBefore.font + " != " + practiceAnswersBefore.topicFont);
-    if (practiceAnswersBefore.padding !== practiceAnswersBefore.topicPadding) problems.push("practice answers padding " + practiceAnswersBefore.padding + " != " + practiceAnswersBefore.topicPadding);
-    if (practiceAnswersBefore.color !== practiceAnswersBefore.topicColor) problems.push("practice answers color " + practiceAnswersBefore.color + " != " + practiceAnswersBefore.topicColor);
 
     await evaluate(send, `document.querySelector("[data-practice-answers-toggle]").click()`);
     const practiceAnswersOpened = await waitFor(send, `document.querySelector("[data-practice-answers-toggle]").textContent.trim() === "收合解答" && Boolean(document.querySelector("#past-exam-panel .past-exam-feedback")) && Boolean(document.querySelector("#past-exam-panel [data-practice-collapse]"))`, 5000);
@@ -3478,6 +3480,7 @@ async function checkAnswersReset(send, events, args) {
       await sleep(200);
       const snapshot = () => evaluate(send, `(() => {
         const button = document.querySelector("[data-practice-answers-reset]");
+        const answersButton = document.querySelector("[data-practice-answers-toggle]");
         const actions = document.querySelector(".past-exam-toolbar-actions");
         return {
           button: button ? button.textContent.trim() : "",
@@ -3489,7 +3492,8 @@ async function checkAnswersReset(send, events, args) {
           submit: Boolean(document.querySelector("[data-practice-submit]")),
           saved: (() => { try { return localStorage.getItem("analyst-past-exam-progress-v1"); } catch (error) { return ""; } })(),
           actionsRight: actions ? Math.round(actions.getBoundingClientRect().right) : null,
-          buttonRight: button ? Math.round(button.getBoundingClientRect().right) : null,
+          answersAfterReset: Boolean(button && answersButton && button.nextElementSibling === answersButton),
+          answersRight: answersButton ? Math.round(answersButton.getBoundingClientRect().right) : null,
           overflow: document.documentElement.scrollWidth - window.innerWidth
         };
       })()`);
@@ -3499,7 +3503,8 @@ async function checkAnswersReset(send, events, args) {
       if (initial.score.indexOf("已答 1 / 31") === -1) problems.push("initial score " + initial.score);
       if (initial.selected.join(",") !== "A") problems.push("initial selected " + initial.selected.join(","));
       if (!initial.feedback) problems.push("initial answer not revealed");
-      if (initial.buttonRight !== initial.actionsRight) problems.push("initial button not at far right");
+      if (!initial.answersAfterReset) problems.push("initial answers toggle not right of reset");
+      if (initial.answersRight !== initial.actionsRight) problems.push("initial answers toggle not at far right");
 
       await evaluate(send, `document.querySelector("[data-practice-answers-reset]").click()`);
       await sleep(200);
@@ -3529,7 +3534,8 @@ async function checkAnswersReset(send, events, args) {
       if (restored.score.indexOf("已答 1 / 31") === -1) problems.push("restored score " + restored.score);
       if (restored.selected.join(",") !== "A") problems.push("restored selected " + restored.selected.join(","));
       if (!restored.feedback) problems.push("restored answer not revealed");
-      if (restored.buttonRight !== restored.actionsRight) problems.push("restored button not at far right");
+      if (!restored.answersAfterReset) problems.push("restored answers toggle not right of reset");
+      if (restored.answersRight !== restored.actionsRight) problems.push("restored answers toggle not at far right");
       if (restored.overflow > 1) problems.push("answers reset overflow " + restored.overflow);
     }
     await evaluate(send, `localStorage.removeItem("analyst-past-exam-progress-v1")`);
