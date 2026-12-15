@@ -666,23 +666,27 @@ async function checkPracticeFilterPersistence(send, events, args) {
   const yearReady = await waitFor(send, `document.querySelector('[data-practice-year="113"]') && document.querySelector('[data-practice-year="113"]').classList.contains("is-active") && !document.querySelector("#past-exam-filter-rows").classList.contains("is-loading")`, 10000);
   await evaluate(send, `document.querySelector('[data-practice-subject="accounting"]').click()`);
   const subjectReady = await waitFor(send, `document.querySelector('[data-practice-subject="accounting"]') && document.querySelector('[data-practice-subject="accounting"]').classList.contains("is-active") && document.querySelector("#past-exam-filter-summary").textContent.includes("會計")`, 5000);
+  await evaluate(send, `document.querySelector('[data-practice-session="2"]').click()`);
+  const sessionReady = await waitFor(send, `document.querySelector('[data-practice-session="2"]') && document.querySelector('[data-practice-session="2"]').classList.contains("is-active") && document.querySelector("#past-exam-filter-summary").textContent.includes("第 2 次")`, 5000);
   const saved = await evaluate(send, `(() => {
     try { return JSON.parse(localStorage.getItem("analyst-past-exam-filter-v1") || "null"); } catch (error) { return null; }
   })()`);
   if (!yearReady) problems.push("year 113 not applied");
   if (!subjectReady) problems.push("accounting not applied");
+  if (!sessionReady) problems.push("session 2 not applied");
   if (!saved || Number(saved.year) !== 113) problems.push("stored year " + JSON.stringify(saved && saved.year));
   if (!saved || saved.subject !== "accounting") problems.push("stored subject " + JSON.stringify(saved && saved.subject));
+  if (!saved || Number(saved.session) !== 2) problems.push("stored session " + JSON.stringify(saved && saved.session));
 
   await evaluate(send, `location.hash = "#/"`);
   const homeReady = await waitFor(send, `Boolean(document.querySelector(".hero"))`, 5000);
   await evaluate(send, `location.hash = "#/past-exams"`);
-  const restored = await waitFor(send, `document.querySelector('[data-practice-year="113"]') && document.querySelector('[data-practice-year="113"]').classList.contains("is-active") && document.querySelector('[data-practice-subject="accounting"]') && document.querySelector('[data-practice-subject="accounting"]').classList.contains("is-active") && document.querySelector("#past-exam-filter-summary").textContent.includes("113 年") && document.querySelector("#past-exam-filter-summary").textContent.includes("會計")`, 10000);
+  const restored = await waitFor(send, `document.querySelector('[data-practice-year="113"]') && document.querySelector('[data-practice-year="113"]').classList.contains("is-active") && document.querySelector('[data-practice-subject="accounting"]') && document.querySelector('[data-practice-subject="accounting"]').classList.contains("is-active") && document.querySelector('[data-practice-session="2"]') && document.querySelector('[data-practice-session="2"]').classList.contains("is-active") && document.querySelector("#past-exam-filter-summary").textContent.includes("113 年") && document.querySelector("#past-exam-filter-summary").textContent.includes("會計") && document.querySelector("#past-exam-filter-summary").textContent.includes("第 2 次")`, 10000);
   if (!homeReady) problems.push("home route did not open");
   if (!restored) problems.push("filters not restored after navigation");
 
   await send("Page.reload", { ignoreCache: true });
-  const reloaded = await waitFor(send, `document.readyState === "complete" && document.querySelector('[data-practice-year="113"]') && document.querySelector('[data-practice-year="113"]').classList.contains("is-active") && document.querySelector('[data-practice-subject="accounting"]') && document.querySelector('[data-practice-subject="accounting"]').classList.contains("is-active") && document.querySelector("#past-exam-filter-summary").textContent.includes("113 年") && document.querySelector("#past-exam-filter-summary").textContent.includes("會計")`, 15000);
+  const reloaded = await waitFor(send, `document.readyState === "complete" && document.querySelector('[data-practice-year="113"]') && document.querySelector('[data-practice-year="113"]').classList.contains("is-active") && document.querySelector('[data-practice-subject="accounting"]') && document.querySelector('[data-practice-subject="accounting"]').classList.contains("is-active") && document.querySelector('[data-practice-session="2"]') && document.querySelector('[data-practice-session="2"]').classList.contains("is-active") && document.querySelector("#past-exam-filter-summary").textContent.includes("113 年") && document.querySelector("#past-exam-filter-summary").textContent.includes("會計") && document.querySelector("#past-exam-filter-summary").textContent.includes("第 2 次")`, 15000);
   if (!reloaded) problems.push("filters not restored after reload");
 
   await evaluate(send, `document.querySelector('[data-practice-year="114"]').click()`);
@@ -690,7 +694,7 @@ async function checkPracticeFilterPersistence(send, events, args) {
   await evaluate(send, `location.hash = "#/"`);
   await waitFor(send, `Boolean(document.querySelector(".hero"))`, 5000);
   await evaluate(send, `location.hash = "#/past-exams"`);
-  const changedRestored = await waitFor(send, `document.querySelector('[data-practice-year="114"]') && document.querySelector('[data-practice-year="114"]').classList.contains("is-active") && document.querySelector('[data-practice-subject="accounting"]') && document.querySelector('[data-practice-subject="accounting"]').classList.contains("is-active")`, 10000);
+  const changedRestored = await waitFor(send, `document.querySelector('[data-practice-year="114"]') && document.querySelector('[data-practice-year="114"]').classList.contains("is-active") && document.querySelector('[data-practice-subject="accounting"]') && document.querySelector('[data-practice-subject="accounting"]').classList.contains("is-active") && document.querySelector('[data-practice-session="2"]') && document.querySelector('[data-practice-session="2"]').classList.contains("is-active") && document.querySelector("#past-exam-filter-summary").textContent.includes("第 2 次")`, 10000);
   if (!changed) problems.push("year 114 not applied");
   if (!changedRestored) problems.push("changed filters not restored");
 
@@ -903,6 +907,7 @@ async function checkPracticeSidebar(send, events, args) {
         smallCount: document.querySelectorAll("#past-exam-search-results small").length,
         cardHeight: Math.max(...Array.from(results).slice(0, 20).map((button) => button.getBoundingClientRect().height)),
         sessionControls: document.querySelectorAll("[data-practice-session]").length,
+        sessionButtons: Array.from(document.querySelectorAll("[data-practice-session]")).map((button) => button.dataset.practiceSession).join(","),
         filterLabels: Array.from(document.querySelectorAll("#past-exam-filter-rows .past-exam-filter-label")).map((label) => label.textContent.trim()).join("|"),
         exactSearch: document.querySelectorAll("[data-practice-search]").length,
         sidebarLeft: sidebarRect ? sidebarRect.left : -1,
@@ -924,8 +929,8 @@ async function checkPracticeSidebar(send, events, args) {
     if (initial.resultCount < 200) problems.push("default range " + initial.resultCount);
     if (initial.smallCount) problems.push("sidebar metadata count " + initial.smallCount);
     if (viewport.width > 900 && initial.cardHeight > 58) problems.push("sidebar card height " + initial.cardHeight);
-    if (initial.sessionControls) problems.push("session controls " + initial.sessionControls);
-    if (initial.filterLabels !== "考試|年度|科目") problems.push("filter labels " + initial.filterLabels);
+    if (!initial.sessionControls || initial.sessionButtons.indexOf("all") === -1 || initial.sessionButtons.indexOf("3") === -1) problems.push("session controls " + initial.sessionControls + " / " + initial.sessionButtons);
+    if (initial.filterLabels !== "考試|年度|次別|科目") problems.push("filter labels " + initial.filterLabels);
     if (initial.exactSearch) problems.push("exact search controls " + initial.exactSearch);
     if (viewport.width > 900) {
       if (!(initial.sidebarLeft < initial.panelLeft)) problems.push("sidebar is not left of panel");
@@ -1207,6 +1212,7 @@ async function checkWrittenSearchSidebar(send, events, args) {
         smallCount: document.querySelectorAll("#written-search-results small").length,
         cardHeight: Math.max(...Array.from(results).slice(0, 20).map((button) => button.getBoundingClientRect().height)),
         sessionControls: document.querySelectorAll("[data-written-session]").length,
+        sessionButtons: Array.from(document.querySelectorAll("[data-written-session]")).map((button) => button.dataset.writtenSession).join(","),
         filterLabels: Array.from(document.querySelectorAll("#written-filter-rows .past-exam-filter-label")).map((label) => label.textContent.trim()).join("|"),
         exactSearch: document.querySelectorAll("[data-written-keyword]").length,
         resultCount: results.length,
@@ -1239,8 +1245,8 @@ async function checkWrittenSearchSidebar(send, events, args) {
     if (initial.toggleLabel !== "顯示參考解答") problems.push("default answer toggle " + initial.toggleLabel);
     if (initial.smallCount) problems.push("sidebar metadata count " + initial.smallCount);
     if (viewport.width > 900 && initial.cardHeight > 58) problems.push("sidebar card height " + initial.cardHeight);
-    if (initial.sessionControls) problems.push("session controls " + initial.sessionControls);
-    if (initial.filterLabels !== "年度|科目") problems.push("filter labels " + initial.filterLabels);
+    if (!initial.sessionControls || initial.sessionButtons.indexOf("all") === -1 || initial.sessionButtons.indexOf("4") === -1) problems.push("session controls " + initial.sessionControls + " / " + initial.sessionButtons);
+    if (initial.filterLabels !== "年度|次別|科目") problems.push("filter labels " + initial.filterLabels);
     if (initial.exactSearch) problems.push("exact search controls " + initial.exactSearch);
     if (initial.resultCount !== 666) problems.push("question count " + initial.resultCount);
     if (initial.activeCount !== 1) problems.push("active question count " + initial.activeCount);

@@ -7088,6 +7088,35 @@
     })];
   }
 
+  function normalizePracticeSessionFilter(value) {
+    if (value === "all" || value === "" || value === null || typeof value === "undefined") {
+      return "all";
+    }
+    const number = Number(value);
+    return Number.isInteger(number) && number >= 1 && number <= 4 ? number : "all";
+  }
+
+  function practiceAvailableSessionNumbers(examType, year) {
+    return Array.from(new Set(practiceSessions.filter(function (session) {
+      if (examType && examType !== "all" && (session.examType || "securities") !== examType) {
+        return false;
+      }
+      if (year && year !== "all" && Number(session.year) !== Number(year)) {
+        return false;
+      }
+      return Number.isInteger(session.session);
+    }).map(function (session) {
+      return session.session;
+    }))).sort(function (a, b) { return a - b; });
+  }
+
+  function practiceSessionAvailable(session, examType, year) {
+    if (session === "all") {
+      return true;
+    }
+    return practiceAvailableSessionNumbers(examType, year).indexOf(Number(session)) !== -1;
+  }
+
   function loadPracticeFilterState() {
     try {
       const raw = window.localStorage.getItem(PRACTICE_FILTER_KEY);
@@ -7103,7 +7132,8 @@
           ? "all"
           : (/^\d{3}$/.test(String(saved.year || "")) ? Number(saved.year) : null),
         subject: typeof saved.subject === "string" && saved.subject ? saved.subject : "all",
-        examType: saved.examType === "securities" || saved.examType === "futures" ? saved.examType : "all"
+        examType: saved.examType === "securities" || saved.examType === "futures" ? saved.examType : "all",
+        session: normalizePracticeSessionFilter(saved.session)
       };
     } catch (error) {
       return null;
@@ -7118,7 +7148,8 @@
       window.localStorage.setItem(PRACTICE_FILTER_KEY, JSON.stringify({
         year: practiceState.year,
         subject: practiceState.subject,
-        examType: practiceState.examType || "all"
+        examType: practiceState.examType || "all",
+        session: practiceState.session || "all"
       }));
     } catch (error) {
       /* localStorage 可能被停用；不影響本次篩選。 */
@@ -7204,6 +7235,10 @@
     const requestedChapter = route.query.get("chapter") || "";
     const requestedSubject = route.query.get("subject") || "";
     const requestedExamType = route.query.get("exam") || "";
+    const requestedSession = route.query.get("session") || "";
+    const explicitSession = requestedSession
+      ? normalizePracticeSessionFilter(requestedSession)
+      : "";
     const scopedChapter = requestedChapter ? getChapter(requestedChapter) : null;
     const chapterId = scopedChapter ? scopedChapter.id : "";
     const explicitSubject = requestedSubject === "all"
@@ -7247,6 +7282,7 @@
         ? chapterSubject
         : (explicitSubject || (savedSubjectAvailable && !questionId ? saved.subject : "all")),
       examType: chapterId ? (chapterId.indexOf("futures-") === 0 ? "futures" : "securities") : (explicitExamType || (saved && saved.examType ? saved.examType : "all")),
+      session: "all",
       topic: "",
       fuzzyQuery: pastFuzzyQuery,
       mode: "practice",
@@ -7268,6 +7304,18 @@
           return session.year === Number(practiceState.year) && session.counts && session.counts[practiceState.subject];
         })) {
       practiceState.subject = "all";
+    }
+    const savedSession = saved ? normalizePracticeSessionFilter(saved.session) : "all";
+    if (chapterId) {
+      practiceState.session = "all";
+    } else if (explicitSession !== "") {
+      practiceState.session = explicitSession;
+    } else if (!questionId && savedSession !== "all" &&
+        practiceSessionAvailable(savedSession, practiceState.examType, practiceState.year)) {
+      practiceState.session = savedSession;
+    }
+    if (!practiceSessionAvailable(practiceState.session, practiceState.examType, practiceState.year)) {
+      practiceState.session = "all";
     }
     practiceLoadCurrent(practiceFilteredQuestions());
   }
@@ -7463,6 +7511,9 @@
         return false;
       }
       if (practiceState.year !== "all" && question.year !== practiceState.year) {
+        return false;
+      }
+      if (practiceState.session !== "all" && Number(question.session) !== Number(practiceState.session)) {
         return false;
       }
       if (practiceState.subject !== "all" && question.subject !== practiceState.subject) {
@@ -7947,8 +7998,9 @@
     const examSuffix = practiceState.examType !== "all" ? " · " + practiceExamTypeLabel() : "";
     const topicSuffix = practiceState.topic ? " · 題型「" + escapeHtml(topicLabel(practiceState.topic)) + "」" : "";
     const chapterSuffix = escapeHtml(chapterScopeSummarySuffix(practiceChapterScopeChapter()));
+    const sessionSuffix = practiceState.session && practiceState.session !== "all" ? " · 第 " + escapeHtml(practiceState.session) + " 次" : "";
     return '<span id="past-exam-search-status" role="status" aria-live="polite"><strong>' + searchCount + "</strong>/" + total + "</span> 題 · " +
-      sessionCount + " 個場次 · " + escapeHtml(yearLabel) + " · " + escapeHtml(subjectLabel) + examSuffix + topicSuffix + chapterSuffix;
+      sessionCount + " 個場次 · " + escapeHtml(yearLabel) + sessionSuffix + " · " + escapeHtml(subjectLabel) + examSuffix + topicSuffix + chapterSuffix;
   }
 
   function practiceSummaryHtml() {
@@ -7994,6 +8046,11 @@
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", active ? "true" : "false");
     });
+    document.querySelectorAll("[data-practice-session]").forEach(function (button) {
+      const active = String(button.dataset.practiceSession) === String(practiceState.session || "all");
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
     document.querySelectorAll("[data-practice-subject]").forEach(function (button) {
       const active = button.dataset.practiceSubject === practiceState.subject;
       button.classList.toggle("is-active", active);
@@ -8028,12 +8085,41 @@
 
   function practiceApplyYearState() {
     practiceSyncTopic();
+    practiceRefreshSessionRow();
     practiceSyncFilterChips();
     practiceRefreshTopicRow();
     practiceResetCursor(practiceFilteredQuestions());
     practiceRefreshPastSearch(true);
     practiceRefreshSummary();
     practiceRefreshPanel(true);
+  }
+
+  function practiceSessionButtonsHtml() {
+    const current = practiceState ? practiceState.session || "all" : "all";
+    const available = practiceState
+      ? practiceAvailableSessionNumbers(practiceState.examType, practiceState.year)
+      : [];
+    const allActive = current === "all";
+    return [
+      '<button class="past-exam-chip' + (allActive ? " is-active" : "") + '" type="button" data-practice-session="all" aria-pressed="' + allActive + '">全部次別</button>'
+    ].concat(available.map(function (sessionNumber) {
+      const active = String(current) === String(sessionNumber);
+      return '<button class="past-exam-chip' + (active ? " is-active" : "") + '" type="button" data-practice-session="' + sessionNumber + '" aria-pressed="' + active + '">第 ' + sessionNumber + " 次</button>";
+    })).join("");
+  }
+
+  function practiceRefreshSessionRow() {
+    if (!practiceState) {
+      return;
+    }
+    if (!practiceSessionAvailable(practiceState.session, practiceState.examType, practiceState.year)) {
+      practiceState.session = "all";
+    }
+    const target = document.getElementById("past-exam-session-chips");
+    if (target) {
+      target.innerHTML = practiceSessionButtonsHtml();
+    }
+    practiceSyncFilterChips();
   }
 
   function practiceExamTypeHasYear(examType, year) {
@@ -8058,11 +8144,15 @@
         practiceState.subject = "all";
       }
     }
+    if (!practiceSessionAvailable(practiceState.session, practiceState.examType, practiceState.year)) {
+      practiceState.session = "all";
+    }
     if (!practiceExamTypeHasYear(practiceState.examType, practiceState.year)) {
       practiceSetYear("all");
       return;
     }
     practiceSyncTopic();
+    practiceRefreshSessionRow();
     practiceRefreshTopicRow();
     practiceResetCursor(practiceFilteredQuestions());
     practiceSyncFilterChips();
@@ -8094,6 +8184,7 @@
       year: practiceState.year,
       subject: practiceState.subject,
       examType: practiceState.examType,
+      session: practiceState.session,
       index: practiceState.index,
       browsePage: practiceState.browsePage
     };
@@ -8117,6 +8208,9 @@
       })) {
         practiceState.subject = "all";
       }
+    }
+    if (!practiceSessionAvailable(practiceState.session, practiceState.examType, target)) {
+      practiceState.session = "all";
     }
     practiceState.index = 0;
     practiceState.browsePage = 0;
@@ -8162,6 +8256,7 @@
       practiceState.year = previous.year;
       practiceState.subject = previous.subject;
       practiceState.examType = previous.examType;
+      practiceState.session = previous.session;
       practiceState.index = previous.index;
       practiceState.browsePage = previous.browsePage;
       practiceLoadCurrent(practiceFilteredQuestions());
@@ -8226,6 +8321,9 @@
       return false;
     }
     if (practiceState.year !== "all" && Number(question.year) !== Number(practiceState.year)) {
+      return false;
+    }
+    if (practiceState.session !== "all" && Number(question.session) !== Number(practiceState.session)) {
       return false;
     }
     if (practiceState.subject !== "all" && question.subject !== practiceState.subject) {
@@ -9019,6 +9117,9 @@
       if (practiceState.year !== "all" && question.year !== practiceState.year) {
         return false;
       }
+      if (practiceState.session !== "all" && Number(question.session) !== Number(practiceState.session)) {
+        return false;
+      }
       if (practiceState.subject !== "all" && question.subject !== practiceState.subject) {
         return false;
       }
@@ -9275,6 +9376,9 @@
     practiceState.year = mock.previousYear || "all";
     practiceState.subject = mock.previousSubject || "all";
     practiceState.chapter = mock.previousChapter || "";
+    if (!practiceSessionAvailable(practiceState.session, practiceState.examType, practiceState.year)) {
+      practiceState.session = "all";
+    }
     practiceState.topic = "";
     practiceState.index = 0;
     practiceState.browsePage = 0;
@@ -9472,12 +9576,19 @@
     ].concat(years.map(function (year) {
       return '<button class="past-exam-chip' + (practiceState.year === year ? " is-active" : "") + '" type="button" data-practice-year="' + year + '" aria-pressed="' + (practiceState.year === year) + '">' + year + " 年</button>";
     })).join("");
+    const sessionRow = [
+      '<div class="past-exam-filter-row past-exam-filter-row-session">',
+      '  <span class="past-exam-filter-label">次別</span>',
+      '  <div class="past-exam-chips" id="past-exam-session-chips">' + practiceSessionButtonsHtml() + "</div>",
+      "</div>"
+    ].join("");
     return [
       examRow,
       '<div class="past-exam-filter-row">',
       '  <span class="past-exam-filter-label">年度</span>',
       '  <div class="past-exam-chips">' + yearButtons + "</div>",
       "</div>",
+      sessionRow,
       subjectRow,
       renderPracticeTopicRow()
     ].join("");
@@ -12446,11 +12557,14 @@
     }
     const route = parseRoute();
     const requestedChapter = route.query.get("chapter") || "";
+    const requestedSession = route.query.get("session") || "";
     const scopedChapter = requestedChapter ? getChapter(requestedChapter) : null;
+    const explicitSession = requestedSession ? normalizePracticeSessionFilter(requestedSession) : "all";
     writtenState = {
       chapter: scopedChapter ? scopedChapter.id : "",
       year: "all",
       subject: scopedChapter ? scopedChapter.subjectId : "all",
+      session: scopedChapter ? "all" : explicitSession,
       topic: "",
       open: new Set(),
       answersOpen: false
@@ -12511,6 +12625,29 @@
     }).map(writtenSubjectEntry);
   }
 
+  function writtenAvailableSessionNumbers(year, subject) {
+    const targetYear = typeof year === "undefined" ? writtenState.year : year;
+    const targetSubject = typeof subject === "undefined" ? writtenState.subject : subject;
+    return Array.from(new Set(writtenQuestions.filter(function (question) {
+      if (targetYear !== "all" && Number(question.year) !== Number(targetYear)) {
+        return false;
+      }
+      if (targetSubject !== "all" && question.subject !== targetSubject) {
+        return false;
+      }
+      return Number.isInteger(question.session);
+    }).map(function (question) {
+      return question.session;
+    }))).sort(function (a, b) { return a - b; });
+  }
+
+  function writtenSessionAvailable(session, year, subject) {
+    if (session === "all") {
+      return true;
+    }
+    return writtenAvailableSessionNumbers(year, subject).indexOf(Number(session)) !== -1;
+  }
+
   function writtenFilteredQuestions() {
     ensureWrittenState();
     return writtenQuestions.filter(function (question) {
@@ -12518,6 +12655,9 @@
         return false;
       }
       if (writtenState.year !== "all" && question.year !== writtenState.year) {
+        return false;
+      }
+      if (writtenState.session !== "all" && Number(question.session) !== Number(writtenState.session)) {
         return false;
       }
       if (writtenState.subject !== "all" && question.subject !== writtenState.subject) {
@@ -12542,8 +12682,9 @@
     const searchCount = writtenFuzzyQuery.trim() ? (writtenFuzzyState.total || 0) : total;
     const topicSuffix = writtenState.topic ? " · 題型「" + escapeHtml(topicLabel(writtenState.topic)) + "」" : "";
     const chapterSuffix = escapeHtml(chapterScopeSummarySuffix(writtenChapterScopeChapter()));
+    const sessionSuffix = writtenState.session && writtenState.session !== "all" ? " · 第 " + escapeHtml(writtenState.session) + " 次" : "";
     return '<span id="written-search-status" role="status" aria-live="polite"><strong>' + searchCount + "</strong>/" + total + "</span> 題 · " +
-      sessionCount + " 次考試 · " + escapeHtml(yearLabel) + " · " + escapeHtml(subjectLabel) + topicSuffix + chapterSuffix;
+      sessionCount + " 次考試 · " + escapeHtml(yearLabel) + sessionSuffix + " · " + escapeHtml(subjectLabel) + topicSuffix + chapterSuffix;
   }
 
   function writtenMatchesMetadata(question) {
@@ -12554,6 +12695,9 @@
       return false;
     }
     if (writtenState.year !== "all" && Number(question.year) !== Number(writtenState.year)) {
+      return false;
+    }
+    if (writtenState.session !== "all" && Number(question.session) !== Number(writtenState.session)) {
       return false;
     }
     if (writtenState.subject !== "all" && question.subject !== writtenState.subject) {
@@ -12836,12 +12980,45 @@
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", active ? "true" : "false");
     });
+    document.querySelectorAll("[data-written-session]").forEach(function (button) {
+      const active = String(button.dataset.writtenSession) === String(writtenState.session || "all");
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
     document.querySelectorAll("[data-written-subject]").forEach(function (button) {
       const active = button.dataset.writtenSubject === writtenState.subject;
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", active ? "true" : "false");
     });
     writtenSyncTopicChips();
+  }
+
+  function writtenSessionButtonsHtml() {
+    const current = writtenState ? writtenState.session || "all" : "all";
+    const available = writtenState
+      ? writtenAvailableSessionNumbers(writtenState.year, writtenState.subject)
+      : [];
+    const allActive = current === "all";
+    return [
+      '<button class="past-exam-chip' + (allActive ? " is-active" : "") + '" type="button" data-written-session="all" aria-pressed="' + allActive + '">全部次別</button>'
+    ].concat(available.map(function (sessionNumber) {
+      const active = String(current) === String(sessionNumber);
+      return '<button class="past-exam-chip' + (active ? " is-active" : "") + '" type="button" data-written-session="' + sessionNumber + '" aria-pressed="' + active + '">第 ' + sessionNumber + " 次</button>";
+    })).join("");
+  }
+
+  function writtenRefreshSessionRow() {
+    if (!writtenState) {
+      return;
+    }
+    if (!writtenSessionAvailable(writtenState.session, writtenState.year, writtenState.subject)) {
+      writtenState.session = "all";
+    }
+    const target = document.getElementById("written-session-chips");
+    if (target) {
+      target.innerHTML = writtenSessionButtonsHtml();
+    }
+    writtenSyncFilterChips();
   }
 
   function writtenRefreshSearch(immediate) {
@@ -12892,6 +13069,7 @@
   }
 
   function writtenApplyFilterState() {
+    writtenRefreshSessionRow();
     writtenSyncTopic();
     writtenSyncFilterChips();
     writtenRefreshTopicRow();
@@ -12982,6 +13160,9 @@
         return false;
       }
       if (writtenState.year !== "all" && question.year !== writtenState.year) {
+        return false;
+      }
+      if (writtenState.session !== "all" && Number(question.session) !== Number(writtenState.session)) {
         return false;
       }
       if (writtenState.subject !== "all" && question.subject !== writtenState.subject) {
@@ -13127,6 +13308,11 @@
       years.map(function (year) {
         return '<button class="past-exam-chip' + (writtenState.year === year ? " is-active" : "") + '" type="button" data-written-year="' + year + '" aria-pressed="' + (writtenState.year === year) + '">' + year + ' 年</button>';
       }).join(""),
+      '    </div>',
+      '  </div>',
+      '  <div class="past-exam-filter-row past-exam-filter-row-session"><span class="past-exam-filter-label">次別</span>',
+      '    <div class="past-exam-chips" id="written-session-chips">',
+      writtenSessionButtonsHtml(),
       '    </div>',
       '  </div>',
       '  <div class="past-exam-filter-row past-exam-filter-row-subject"><span class="past-exam-filter-label">科目</span>',
@@ -13841,7 +14027,25 @@
       event.preventDefault();
       ensureWrittenState();
       writtenState.year = year.dataset.writtenYear === "all" ? "all" : Number(year.dataset.writtenYear);
+      if (!writtenSessionAvailable(writtenState.session, writtenState.year, writtenState.subject)) {
+        writtenState.session = "all";
+      }
       writtenApplyFilterState();
+      return true;
+    }
+    const session = event.target.closest("[data-written-session]");
+    if (session) {
+      event.preventDefault();
+      ensureWrittenState();
+      const targetSession = normalizePracticeSessionFilter(session.dataset.writtenSession);
+      writtenState.session = writtenSessionAvailable(targetSession, writtenState.year, writtenState.subject)
+        ? targetSession
+        : "all";
+      writtenSyncTopic();
+      writtenSyncFilterChips();
+      writtenRefreshTopicRow();
+      writtenRefreshSummary();
+      writtenRefreshSearch(true);
       return true;
     }
     const subject = event.target.closest("[data-written-subject]");
@@ -13849,6 +14053,9 @@
       event.preventDefault();
       ensureWrittenState();
       writtenState.subject = subject.dataset.writtenSubject;
+      if (!writtenSessionAvailable(writtenState.session, writtenState.year, writtenState.subject)) {
+        writtenState.session = "all";
+      }
       writtenApplyFilterState();
       return true;
     }
@@ -14000,6 +14207,27 @@
       practiceRefreshPastSearch(true);
       practiceRefreshSummary();
       practiceRefreshPanel(true);
+      return true;
+    }
+
+    const sessionButton = event.target.closest("[data-practice-session]");
+    if (sessionButton) {
+      event.preventDefault();
+      if (practiceState.mock && practiceState.mock.active) {
+        return true;
+      }
+      const targetSession = normalizePracticeSessionFilter(sessionButton.dataset.practiceSession);
+      practiceState.session = practiceSessionAvailable(targetSession, practiceState.examType, practiceState.year)
+        ? targetSession
+        : "all";
+      practiceSyncTopic();
+      practiceRefreshTopicRow();
+      practiceResetCursor(practiceFilteredQuestions());
+      practiceSyncFilterChips();
+      practiceRefreshPastSearch(true);
+      practiceRefreshSummary();
+      practiceRefreshPanel(true);
+      savePracticeFilterState();
       return true;
     }
 
