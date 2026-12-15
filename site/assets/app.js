@@ -8879,7 +8879,7 @@
 
   function renderPracticeAnswersToggleButton() {
     const expanded = Boolean(practiceState && practiceState.answersOpen);
-    return '<button class="btn answers-toggle" type="button" data-practice-answers-toggle aria-expanded="' + expanded + '" aria-controls="past-exam-panel">' + (expanded ? "收合解答" : "開啟解答") + "</button>";
+    return '<button class="btn btn-small answers-toggle" type="button" data-practice-answers-toggle aria-expanded="' + expanded + '" aria-controls="past-exam-panel">' + (expanded ? "收合解答" : "開啟解答") + "</button>";
   }
 
   function renderPracticeAnswerActions() {

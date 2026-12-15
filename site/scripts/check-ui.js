@@ -1078,9 +1078,13 @@ async function checkPracticeSidebar(send, events, args) {
       const topics = document.querySelector("[data-practice-topics-toggle]");
       const panel = document.querySelector("#past-exam-panel");
       const resetButton = panel ? panel.querySelector("[data-practice-answers-reset]") : null;
+      const editButton = panel ? panel.querySelector("[data-practice-edit-scope]") : null;
       const toolbarActions = panel ? panel.querySelector(".past-exam-toolbar-actions") : null;
       const bs = button ? getComputedStyle(button) : null;
+      const rs = resetButton ? getComputedStyle(resetButton) : null;
+      const es = editButton ? getComputedStyle(editButton) : null;
       const ts = topics ? getComputedStyle(topics) : null;
+      const styleOf = (style) => style ? [style.fontSize, style.fontWeight, style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft, style.color, style.backgroundColor, style.borderColor, style.borderRadius].join("|") : "";
       return {
         label: button ? button.textContent.trim() : "",
         expanded: button ? button.getAttribute("aria-expanded") : "",
@@ -1091,7 +1095,13 @@ async function checkPracticeSidebar(send, events, args) {
         feedback: panel ? panel.querySelectorAll(".past-exam-feedback").length : 0,
         collapseButton: Boolean(panel && panel.querySelector("[data-practice-collapse]")),
         height: button ? Math.round(button.getBoundingClientRect().height) : 0,
+        resetHeight: resetButton ? Math.round(resetButton.getBoundingClientRect().height) : 0,
+        editHeight: editButton ? Math.round(editButton.getBoundingClientRect().height) : 0,
         topicHeight: topics ? Math.round(topics.getBoundingClientRect().height) : 0,
+        style: styleOf(bs),
+        resetStyle: styleOf(rs),
+        editStyle: styleOf(es),
+        topicStyle: styleOf(ts),
         font: bs ? [bs.fontSize, bs.fontWeight].join("|") : "",
         topicFont: ts ? [ts.fontSize, ts.fontWeight].join("|") : "",
         padding: bs ? [bs.paddingTop, bs.paddingRight, bs.paddingBottom, bs.paddingLeft].join("|") : "",
@@ -1105,7 +1115,9 @@ async function checkPracticeSidebar(send, events, args) {
     if (!practiceAnswersBefore.inToolbar || practiceAnswersBefore.inHero || !practiceAnswersBefore.afterReset) problems.push("practice answers placement " + JSON.stringify({ inToolbar: practiceAnswersBefore.inToolbar, inHero: practiceAnswersBefore.inHero, afterReset: practiceAnswersBefore.afterReset }));
     if (practiceAnswersBefore.feedback) problems.push("practice answer initially visible");
     if (practiceAnswersBefore.collapseButton) problems.push("practice collapse initially visible");
-    if (practiceAnswersBefore.className.split(/\s+/).indexOf("btn") === -1 || practiceAnswersBefore.className.split(/\s+/).indexOf("btn-primary") !== -1) problems.push("practice answers class " + practiceAnswersBefore.className);
+    if (practiceAnswersBefore.className.split(/\s+/).indexOf("btn") === -1 || practiceAnswersBefore.className.split(/\s+/).indexOf("btn-small") === -1 || practiceAnswersBefore.className.split(/\s+/).indexOf("btn-primary") !== -1) problems.push("practice answers class " + practiceAnswersBefore.className);
+    if (practiceAnswersBefore.height !== practiceAnswersBefore.resetHeight || practiceAnswersBefore.height !== practiceAnswersBefore.editHeight) problems.push("practice answers height " + practiceAnswersBefore.height + " / reset " + practiceAnswersBefore.resetHeight + " / edit " + practiceAnswersBefore.editHeight);
+    if (practiceAnswersBefore.style !== practiceAnswersBefore.resetStyle || practiceAnswersBefore.style !== practiceAnswersBefore.editStyle) problems.push("practice answers style " + practiceAnswersBefore.style + " / reset " + practiceAnswersBefore.resetStyle + " / edit " + practiceAnswersBefore.editStyle);
 
     await evaluate(send, `document.querySelector("[data-practice-answers-toggle]").click()`);
     const practiceAnswersOpened = await waitFor(send, `document.querySelector("[data-practice-answers-toggle]").textContent.trim() === "收合解答" && Boolean(document.querySelector("#past-exam-panel .past-exam-feedback")) && Boolean(document.querySelector("#past-exam-panel [data-practice-collapse]"))`, 5000);
